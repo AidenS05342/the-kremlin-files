@@ -55,13 +55,19 @@
     - **Known limit, left unchanged:** refreshing the browser tab (rather than loading a save) still resumes from the start of the current passage, because SugarCube's own session copy is only updated when the player moves to a new passage. Changing that would mean altering the save architecture, which this phase ruled out.
     - **Not done in this phase (by design):** remaining endings and branches, glossary expansion, audio, images, tutorial, and encrypted documents.
 
+12. **Phase 2 of final development: onboarding (7 December 2026).** The professor and several classmates said the game was hard to get into. The student asked for an introduction and a *How to play* guide, with limits: no practice mode, no changes to ending logic or the loyalty/reform/survival mechanics, no unnecessary rewriting of existing passages, no images or sound, and no commit, merge or push.
+    - **Briefing.** The AI wrote a one-page briefing that New game now shows before the Prologue, styled as Volkov's fictional personnel file. It introduces Moscow in August 1991, Volkov's job, the uncertainty around the Union Treaty, why correspondence matters, and the player's task and its consequences. It deliberately says nothing about the coup, Packet 7/С, the characters or the endings, and a test checks for those words. The historical statements (fifteen republics, Gorbachev's reforms, the Union Treaty due on 20 August) repeat what the game's verified notes and the Prologue bulletin already say.
+    - **How to play.** A short guide to every desk instrument, with a four-step explanation of marking key phrases and unlocking restricted registry records. It opens as a dialog, not a new page, so it cannot change story variables, history or saves. This was confirmed in the browser by comparing the game state, the save slot and the autosave before and after opening it. Each claim in the guide was checked against the code (for example the "Recorded in notebook" message, the "ДОСТУП ОГРАНИЧЕН" terminal reply, and the save-to-file option).
+    - **Independent decisions** (reported to the student): the guide is a dialog rather than a page; the desk bar's screen-reader label became "Desk tools"; Escape now closes all dialogs; the briefing is not autosaved, so starting and abandoning a new game does not overwrite an existing autosave.
+    - **Verification.** 48 of 48 automated tests pass (6 new). Browser checks at 1280 px and 390 px: every new link, keyboard opening and closing with focus returned to the link, no sideways scrolling, and no script errors.
+
 ## 3. Software installed or downloaded
 
 - **Tweego 2.1.1** (a Twine compiler), downloaded into the project's `tools/` folder with the student's explicit approval. Nothing else was installed.
 
 ## 4. How AI output was verified
 
-- **Automated tests (31 as of 22 November 2026; 42 as of 7 December 2026)**, run with `node --test tests/`. They check that every story link leads to an existing passage, that there are no dead ends, and that every Russian word, historical note, clue and document referenced in the story exists. They check that every historical note cites a source in the bibliography, and they test the game rules: trust limits, clue recording, terminal search and ending selection.
+- **Automated tests (31 as of 22 November 2026; 42 after Phase 1 and 48 after Phase 2, 7 December 2026)**, run with `node --test tests/`. They check that every story link leads to an existing passage, that there are no dead ends, and that every Russian word, historical note, clue and document referenced in the story exists. They check that every historical note cites a source in the bibliography, and they test the game rules: trust limits, clue recording, terminal search and ending selection.
 - **Browser playthroughs** on a local preview server, including:
   - the full route from the title screen to *The Survivor*;
   - two Prologue runs (first choice and last choice everywhere), with all scores checked against the plan;

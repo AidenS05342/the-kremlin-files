@@ -27,6 +27,22 @@
 		}
 	};
 
+	/* How to play: the HowToPlay passage, shown in a dialog over whatever is on
+	   screen. Opening it never navigates, so story variables, history and saves
+	   are untouched, and closing it returns focus to the link that opened it. */
+	setup.openManual = function () {
+		Dialog.setup('Desk instructions · How to play', 'manual-dialog');
+		Dialog.wiki(Story.get('HowToPlay').processText());
+		Dialog.open();
+	};
+	/* SugarCube 2.30 dialogs have no keyboard dismissal; Escape closes any open
+	   dialog (instructions, historical notes, saves). */
+	$(document).on('keydown', function (ev) {
+		if (ev.key === 'Escape' && Dialog.isOpen()) {
+			Dialog.close();
+		}
+	});
+
 	/* Accessibility: the passage area is not a live region (it would re-read the
 	   whole page on every move). Instead, focus moves to the new passage text, so
 	   keyboard and screen-reader users continue reading from its start. */

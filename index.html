@@ -100,7 +100,7 @@ var saveAs=saveAs||navigator.msSaveBlob&&navigator.msSaveBlob.bind(navigator)||f
 		<div id="init-lacking">Your browser lacks required capabilities. Please upgrade it or switch to another to continue.</div>
 		<div id="init-loading"><div>Loading&hellip;</div></div>
 	</div>
-	<!-- UUID://C9E94DF2-E150-485B-8B83-B726627425FB// --><tw-storydata name="The Kremlin Files" startnode="48" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="C9E94DF2-E150-485B-8B83-B726627425FB" zoom="1" format="SugarCube" format-version="2.30.0" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* twine-user-stylesheet #1: "academic.css" */
+	<!-- UUID://C9E94DF2-E150-485B-8B83-B726627425FB// --><tw-storydata name="The Kremlin Files" startnode="50" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="C9E94DF2-E150-485B-8B83-B726627425FB" zoom="1" format="SugarCube" format-version="2.30.0" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* twine-user-stylesheet #1: "academic.css" */
 /* ===== About, Bibliography, Credits ===== */
 .academic-page {
 	max-width: 760px;
@@ -346,6 +346,19 @@ a:focus-visible .ru::after { opacity: 1; }
 #ui-dialog-body { background-color: #111; color: var(--cream); font-family: var(--serif); }
 #ui-dialog-body h3 { font: 700 13px var(--narrow); letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass); margin-bottom: 0.3em; }
 #ui-dialog-body em { color: inherit; }
+/* How to play (desk instructions) */
+.manual { font-size: 16px; line-height: 1.55; }
+.manual-lede { margin-top: 0; }
+.manual h3 { margin-top: 1.4em; }
+.manual-list { margin: 0; }
+.manual-list dt { font: 700 15px var(--narrow); letter-spacing: 0.04em; color: var(--cream); margin-top: 0.7em; }
+.manual-list dd { margin: 0.15em 0 0 1em; }
+.manual-steps { padding-left: 1.4em; }
+.manual-steps li { margin-bottom: 0.45em; }
+.manual-note { font-style: italic; color: #e0d3b4; border-left: 3px solid var(--brass); padding-left: 0.6em; }
+.demo-clue { border-bottom: 2px dashed #ec8a7c; }
+.demo-ru { border-bottom: 1px dotted currentColor; }
+.manual .stamp-inline { background: var(--paper); }
 .note-date { font: 700 14px var(--narrow); color: #ec8a7c; letter-spacing: 0.05em; margin-top: 0; }
 .note-sources { padding-left: 1.2em; font-size: 15px; overflow-wrap: anywhere; }
 .note-sources li { margin-bottom: 0.4em; }
@@ -658,11 +671,13 @@ html[data-kind~="title"] #desk-header, html[data-kind~="title"] #tray,
 html[data-kind~="title"] #instruments, html[data-kind~="title"] #desk-bar,
 html[data-kind~="bulletin"] #desk-header, html[data-kind~="bulletin"] #tray,
 html[data-kind~="bulletin"] #instruments, html[data-kind~="bulletin"] #desk-bar,
+html[data-kind~="briefing"] #desk-header, html[data-kind~="briefing"] #tray,
+html[data-kind~="briefing"] #instruments, html[data-kind~="briefing"] #desk-bar,
 html[data-kind~="academic"] #tray, html[data-kind~="academic"] #instruments,
 html[data-kind~="academic"] #desk-header {
 	display: none;
 }
-html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kind~="academic"] #desk {
+html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kind~="briefing"] #desk, html[data-kind~="academic"] #desk {
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-areas: "main" "bar";
 	grid-template-rows: 1fr auto;
@@ -934,6 +949,15 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 /* Notebook & dictionary */
 .notebook { background: repeating-linear-gradient(var(--paper) 0 27px, #c8d3de 27px 28px); font-family: var(--serif); }
 .state-of-mind { font-style: italic; color: var(--ink-soft); }
+/* New-game briefing: a personnel file */
+.briefing { margin-top: 4vh; }
+.briefing-head { font: 700 15px var(--narrow); letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin: 1.4em 0 0.5em; }
+.briefing p { margin: 0 0 0.9em; }
+.briefing .routing-slip th { width: 6.5em; }
+.briefing-actions { margin-top: 1.6em; }
+/* The file stamp sits in the top corner, clear of the text. */
+.briefing .stamp--violet { position: static; display: table; margin: -12px 0 12px auto; transform: rotate(4deg); }
+
 .clue-list li { margin-bottom: 0.5em; }
 .clue-key { display: block; font-size: 14px; color: var(--ink-soft); }
 .clue-key code { font-family: var(--mono); color: var(--red); }
@@ -1700,6 +1724,22 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 			el.empty().wiki(Story.get(name).processText().trim());
 		}
 	};
+
+	/* How to play: the HowToPlay passage, shown in a dialog over whatever is on
+	   screen. Opening it never navigates, so story variables, history and saves
+	   are untouched, and closing it returns focus to the link that opened it. */
+	setup.openManual = function () {
+		Dialog.setup('Desk instructions · How to play', 'manual-dialog');
+		Dialog.wiki(Story.get('HowToPlay').processText());
+		Dialog.open();
+	};
+	/* SugarCube 2.30 dialogs have no keyboard dismissal; Escape closes any open
+	   dialog (instructions, historical notes, saves). */
+	$(document).on('keydown', function (ev) {
+		if (ev.key === 'Escape' && Dialog.isOpen()) {
+			Dialog.close();
+		}
+	});
 
 	/* Accessibility: the passage area is not a live region (it would re-read the
 	   whole page on every move). Instead, focus moves to the new passage text, so
@@ -2473,20 +2513,73 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 	&lt;aside id=&quot;tray&quot; aria-label=&quot;In-tray and kept files&quot; data-passage=&quot;PanelTray&quot;&gt;&lt;/aside&gt;
 	&lt;main id=&quot;passages&quot; tabindex=&quot;-1&quot;&gt;&lt;/main&gt;
 	&lt;aside id=&quot;instruments&quot; aria-label=&quot;Telephone and registry terminal&quot; data-passage=&quot;PanelPhone&quot;&gt;&lt;/aside&gt;
-	&lt;nav id=&quot;desk-bar&quot; aria-label=&quot;Desk drawer&quot; data-passage=&quot;PanelBar&quot;&gt;&lt;/nav&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="37" name="PanelCalendar" tags="panel nobr" position="850,475" size="100,100">&lt;div class=&quot;calendar&quot; aria-label=&quot;Date&quot;&gt;&lt;span class=&quot;cal-month&quot; lang=&quot;ru&quot;&gt;$date&lt;/span&gt;&lt;/div&gt;
+	&lt;nav id=&quot;desk-bar&quot; aria-label=&quot;Desk tools&quot; data-passage=&quot;PanelBar&quot;&gt;&lt;/nav&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="37" name="Briefing" tags="briefing nobr" position="850,475" size="100,100">&lt;div class=&quot;doc briefing&quot;&gt;
+&lt;span class=&quot;stamp stamp--violet&quot; lang=&quot;ru&quot;&gt;ЛИЧНОЕ ДЕЛО&lt;/span&gt;
+&lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot; lang=&quot;ru&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;Personnel file · staff card&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;routing-slip&quot;&gt;&lt;table&gt;
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Name&lt;/th&gt;&lt;td&gt;Volkov, Andrei Nikolaevich &lt;span lang=&quot;ru&quot;&gt;(Волков А. Н.)&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Born&lt;/th&gt;&lt;td&gt;1953 · age thirty-eight&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Post&lt;/th&gt;&lt;td&gt;&lt;em&gt;Referent&lt;/em&gt; (records officer), General Department, Central Committee of the Communist Party of the Soviet Union&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;Duties&lt;/th&gt;&lt;td&gt;Receive, register, number and route the Party&#39;s correspondence. Keep the registry complete.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+&lt;h2 class=&quot;briefing-head&quot;&gt;Moscow · August 1991&lt;/h2&gt;
+&lt;p&gt;The Soviet Union is fifteen republics ruled from Moscow by the Communist Party, and it is changing faster than anyone can follow. Mikhail Gorbachev&#39;s reforms have loosened the Party&#39;s grip. Several republics want to leave. A new Union Treaty, to be signed on 20 August, would give them far more power. Some in the leadership call it reform; others call it the end of the state.&lt;/p&gt;
+&lt;p&gt;In this building, power travels on paper. Orders, reports and decrees all pass through your department, and every one of them is supposed to be logged. When a document moves outside the rules, it usually means something.&lt;/p&gt;
+&lt;h2 class=&quot;briefing-head&quot;&gt;Your task&lt;/h2&gt;
+&lt;p&gt;Read what crosses your desk. Notice what does not add up, check it against the registry, and decide what to do with what you find: file it, keep it, pass it on, or keep quiet. Your colleagues will notice. Your choices change whom you can trust, how much attention you draw to yourself, and how your story ends.&lt;/p&gt;
+&lt;p&gt;You do not need to know Soviet history or Russian. Russian words come with translations, and anything marked with the red stamp &lt;span class=&quot;stamp-inline&quot; lang=&quot;ru&quot;&gt;ИСТОРИЧЕСКАЯ СПРАВКА&lt;/span&gt; explains the real events, with sources.&lt;/p&gt;
+&lt;div class=&quot;choices briefing-actions&quot;&gt;&lt;&lt;link &quot;Read the desk instructions (how to play)&quot;&gt;&gt;&lt;&lt;run setup.openManual()&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;Report for duty →&quot; &quot;Prologue_Bulletin&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
+&lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional personnel file created for this game.&lt;/em&gt; Volkov and his colleagues are invented; the events of August 1991 are real.&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="38" name="HowToPlay" tags="manual nobr" position="975,475" size="100,100">&lt;div class=&quot;manual&quot;&gt;
+&lt;p class=&quot;manual-lede&quot;&gt;You are Andrei Volkov, a records officer at the Communist Party&#39;s headquarters in Moscow, August 1991. Read the documents that reach you, find what does not add up, and decide what to do about it. &lt;strong&gt;No Russian is needed:&lt;/strong&gt; every Russian word is translated.&lt;/p&gt;
+
+&lt;h3&gt;&lt;span lang=&quot;ru&quot;&gt;Стол&lt;/span&gt; · The desk&lt;/h3&gt;
+&lt;p&gt;On a phone, the desk is stacked below the story text: scroll down to reach it.&lt;/p&gt;
+&lt;dl class=&quot;manual-list&quot;&gt;
+&lt;dt&gt;In-tray &lt;span lang=&quot;ru&quot;&gt;(Входящие)&lt;/span&gt;&lt;/dt&gt;&lt;dd&gt;On the left of the desk. New documents arrive here. Click a title to read it; files you have read are marked “read”.&lt;/dd&gt;
+&lt;dt&gt;Desk drawer &lt;span lang=&quot;ru&quot;&gt;(Ящик стола)&lt;/span&gt;&lt;/dt&gt;&lt;dd&gt;Under the in-tray. Files you decide to keep instead of filing go here, and you can reread them at any time.&lt;/dd&gt;
+&lt;dt&gt;Registry terminal&lt;/dt&gt;&lt;dd&gt;On the right of the desk. The department&#39;s computer index of every registered document. Type a registration number or key phrase, or click one of your index cards under the screen. Records you are allowed to see may add a file to your in-tray.&lt;/dd&gt;
+&lt;dt&gt;Telephone &lt;span lang=&quot;ru&quot;&gt;(Вертушка)&lt;/span&gt;&lt;/dt&gt;&lt;dd&gt;Also on the right. When it rings, the caller&#39;s name appears; choose “Answer the phone” to take the call.&lt;/dd&gt;
+&lt;/dl&gt;
+
+&lt;h3&gt;&lt;span lang=&quot;ru&quot;&gt;Улики&lt;/span&gt; · Marking key phrases&lt;/h3&gt;
+&lt;p&gt;Some phrases in documents are &lt;span class=&quot;demo-clue&quot;&gt;underlined with red dashes&lt;/span&gt;. These are leads.&lt;/p&gt;
+&lt;ol class=&quot;manual-steps&quot;&gt;
+&lt;li&gt;Click (or press Enter on) an underlined phrase to mark it. It turns solid with a ✓, and “Recorded in notebook” appears.&lt;/li&gt;
+&lt;li&gt;The phrase goes into your Notebook with a &lt;strong&gt;registry key&lt;/strong&gt;, and becomes an index card at the terminal.&lt;/li&gt;
+&lt;li&gt;Search the terminal with that card. You never have to type Russian.&lt;/li&gt;
+&lt;li&gt;Some records answer &lt;span lang=&quot;ru&quot;&gt;«ДОСТУП ОГРАНИЧЕН»&lt;/span&gt;, access restricted. They open once you have marked the right phrases, sometimes more than one. A restricted record is a sign you are on to something.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Marking is never wrong and costs nothing. If a lead goes nowhere, read the other documents again.&lt;/p&gt;
+
+&lt;h3&gt;&lt;span lang=&quot;ru&quot;&gt;Ящик&lt;/span&gt; · Your tools&lt;/h3&gt;
+&lt;p&gt;The bar along the bottom of the desk opens these.&lt;/p&gt;
+&lt;dl class=&quot;manual-list&quot;&gt;
+&lt;dt&gt;Notebook&lt;/dt&gt;&lt;dd&gt;Every phrase you have marked, with its registry key, and a line on how Volkov is holding up.&lt;/dd&gt;
+&lt;dt&gt;Dictionary&lt;/dt&gt;&lt;dd&gt;Words with a &lt;span class=&quot;demo-ru&quot;&gt;dotted underline&lt;/span&gt; are Russian. Hover, tap or tab to one to see its meaning. Each word you meet is added to the Dictionary.&lt;/dd&gt;
+&lt;dt&gt;Historical notes&lt;/dt&gt;&lt;dd&gt;Click a red &lt;span class=&quot;stamp-inline&quot; lang=&quot;ru&quot;&gt;ИСТОРИЧЕСКАЯ СПРАВКА&lt;/span&gt; stamp to read what really happened, with sources. Notes you open are listed here. Everything without the stamp is fiction.&lt;/dd&gt;
+&lt;dt&gt;Save / Load&lt;/dt&gt;&lt;dd&gt;The game saves itself each time a new scene begins, and “Continue” on the title screen returns you there. Use a save slot to keep your exact place, for example before closing the page, or to try a different choice later. Slots can also be saved to a file.&lt;/dd&gt;
+&lt;/dl&gt;
+
+&lt;h3&gt;&lt;span lang=&quot;ru&quot;&gt;Решения&lt;/span&gt; · Decisions&lt;/h3&gt;
+&lt;p&gt;Choices appear as boxed lines under the text; the note in brackets, such as “(press him)”, tells you how Volkov will say it. A choice cannot be taken back: the browser&#39;s Back button does not undo it. What you say and do changes whom you can trust, how much attention you draw, and which ending you reach. There is no single right path.&lt;/p&gt;
+&lt;p class=&quot;manual-note&quot;&gt;This is a prototype: one route can be played to its ending; endings still in development are clearly marked.&lt;/p&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="39" name="PanelCalendar" tags="panel nobr" position="1100,475" size="100,100">&lt;div class=&quot;calendar&quot; aria-label=&quot;Date&quot;&gt;&lt;span class=&quot;cal-month&quot; lang=&quot;ru&quot;&gt;$date&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;org&quot;&gt;&lt;span class=&quot;org-ru&quot; lang=&quot;ru&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;org-en&quot;&gt;CPSU Central Committee · General Department&lt;/span&gt;&lt;/div&gt;
-&lt;div class=&quot;clock&quot; aria-label=&quot;Time&quot;&gt;$time&lt;/div&gt;</tw-passagedata><tw-passagedata pid="38" name="PanelTray" tags="panel nobr" position="975,475" size="100,100">&lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Входящие&lt;/span&gt; In-tray&lt;/h2&gt;
+&lt;div class=&quot;clock&quot; aria-label=&quot;Time&quot;&gt;$time&lt;/div&gt;</tw-passagedata><tw-passagedata pid="40" name="PanelTray" tags="panel nobr" position="1225,475" size="100,100">&lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Входящие&lt;/span&gt; In-tray&lt;/h2&gt;
 &lt;&lt;if $tray.length is 0&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Empty.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;tray-list&quot;&gt;&lt;&lt;for _id range $tray&gt;&gt;&lt;&lt;capture _id&gt;&gt;&lt;li class=&quot;tray-item&quot; @data-class=&quot;setup.documents[_id].classification&quot;&gt;&lt;&lt;link setup.documents[_id].title setup.documents[_id].passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if $docs[_id] and $docs[_id].seen&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;read&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;
 &lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Ящик стола&lt;/span&gt; Desk drawer&lt;/h2&gt;
-&lt;&lt;if $kept.length is 0&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Nothing kept.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;tray-list kept&quot;&gt;&lt;&lt;for _id range $kept&gt;&gt;&lt;&lt;capture _id&gt;&gt;&lt;li class=&quot;tray-item&quot; @data-class=&quot;setup.documents[_id].classification&quot;&gt;&lt;&lt;link setup.documents[_id].title setup.documents[_id].passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if $docs[_id] and $docs[_id].copied&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;carbon copy&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="39" name="PanelPhone" tags="panel nobr" position="1100,475" size="100,100">&lt;div @class=&quot;&#39;phone&#39; + ($phone ? &#39; ringing&#39; : &#39;&#39;)&quot;&gt;
+&lt;&lt;if $kept.length is 0&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Nothing kept.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;tray-list kept&quot;&gt;&lt;&lt;for _id range $kept&gt;&gt;&lt;&lt;capture _id&gt;&gt;&lt;li class=&quot;tray-item&quot; @data-class=&quot;setup.documents[_id].classification&quot;&gt;&lt;&lt;link setup.documents[_id].title setup.documents[_id].passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if $docs[_id] and $docs[_id].copied&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;carbon copy&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="41" name="PanelPhone" tags="panel nobr" position="100,600" size="100,100">&lt;div @class=&quot;&#39;phone&#39; + ($phone ? &#39; ringing&#39; : &#39;&#39;)&quot;&gt;
 &lt;svg class=&quot;phone-svg&quot; viewBox=&quot;0 0 120 90&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;ph-handset&quot; d=&quot;M10 22c0-8 16-14 50-14s50 6 50 14l-4 10c-1 3-4 4-7 3l-14-4c-3-1-4-3-4-6v-5c-14-3-28-3-42 0v5c0 3-1 5-4 6l-14 4c-3 1-6 0-7-3z&quot;/&gt;&lt;path class=&quot;ph-body&quot; d=&quot;M24 44c4-6 14-8 36-8s32 2 36 8l14 34c1 4-1 7-5 7H15c-4 0-6-3-5-7z&quot;/&gt;&lt;circle class=&quot;ph-dial&quot; cx=&quot;60&quot; cy=&quot;62&quot; r=&quot;17&quot;/&gt;&lt;circle class=&quot;ph-hub&quot; cx=&quot;60&quot; cy=&quot;62&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;
 &lt;&lt;if $phone&gt;&gt;&lt;p class=&quot;phone-label&quot;&gt;☎ &lt;&lt;print $phone.from&gt;&gt;&lt;/p&gt;&lt;&lt;link &quot;Answer the phone&quot; $phone.passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;else&gt;&gt;&lt;p class=&quot;phone-label&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Вертушка&lt;/span&gt; · silent&lt;/p&gt;&lt;&lt;/if&gt;&gt;
 &lt;/div&gt;
 &lt;div class=&quot;terminal-card&quot;&gt;
 &lt;div class=&quot;term-screen&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;ЕС-1841&lt;/span&gt;&lt;span class=&quot;term-cursor&quot;&gt;█&lt;/span&gt;&lt;/div&gt;
 [[Registry terminal|Terminal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="40" name="PanelBar" tags="panel nobr" position="1225,475" size="100,100">&lt;ul class=&quot;bar-list&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="42" name="PanelBar" tags="panel nobr" position="225,600" size="100,100">&lt;ul class=&quot;bar-list&quot;&gt;
+&lt;li&gt;&lt;&lt;link &quot;How to play&quot;&gt;&gt;&lt;&lt;run setup.openManual()&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/li&gt;
 &lt;li&gt;[[Notebook|Notebook]]&lt;/li&gt;
 &lt;li&gt;[[Dictionary|Dictionary]]&lt;/li&gt;
 &lt;li&gt;[[Historical notes|NotesIndex]]&lt;/li&gt;
@@ -2494,22 +2587,22 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 &lt;li&gt;[[About|About]]&lt;/li&gt;
 &lt;li&gt;[[Bibliography|Bibliography]]&lt;/li&gt;
 &lt;li&gt;[[Title|Start]]&lt;/li&gt;
-&lt;/ul&gt;</tw-passagedata><tw-passagedata pid="41" name="Notebook" tags="side nobr" position="100,600" size="100,100">&lt;div class=&quot;sheet notebook&quot;&gt;
+&lt;/ul&gt;</tw-passagedata><tw-passagedata pid="43" name="Notebook" tags="side nobr" position="350,600" size="100,100">&lt;div class=&quot;sheet notebook&quot;&gt;
 &lt;h1&gt;&lt;span lang=&quot;ru&quot;&gt;Блокнот&lt;/span&gt; · Notebook&lt;/h1&gt;
 &lt;p class=&quot;state-of-mind&quot;&gt;&lt;&lt;print setup.stateOfMind(State.variables)&gt;&gt;&lt;/p&gt;
 &lt;&lt;if $clues.length is 0&gt;&gt;&lt;p&gt;No notes yet. Click underlined key phrases in documents to record them here.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ol class=&quot;clue-list&quot;&gt;&lt;&lt;for _c range $clues&gt;&gt;&lt;li&gt;&lt;&lt;print setup.clues[_c].label&gt;&gt; &lt;span class=&quot;clue-key&quot;&gt;registry key: &lt;code&gt;&lt;&lt;print setup.clues[_c].registryKey&gt;&gt;&lt;/code&gt;&lt;/span&gt;&lt;/li&gt;&lt;&lt;/for&gt;&gt;&lt;/ol&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;returnlink&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="42" name="Dictionary" tags="side nobr" position="225,600" size="100,100">&lt;div class=&quot;sheet dictionary&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="44" name="Dictionary" tags="side nobr" position="475,600" size="100,100">&lt;div class=&quot;sheet dictionary&quot;&gt;
 &lt;h1&gt;&lt;span lang=&quot;ru&quot;&gt;Словарь&lt;/span&gt; · Dictionary&lt;/h1&gt;
 &lt;p&gt;Russian words you have met so far. Hover or tap any dotted word in the game to see its meaning.&lt;/p&gt;
 &lt;&lt;if $glossary.length is 0&gt;&gt;&lt;p&gt;No words yet.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;dl class=&quot;dict&quot;&gt;&lt;&lt;for _g range setup.sortedGlossary(State.variables)&gt;&gt;&lt;dt lang=&quot;ru&quot;&gt;&lt;&lt;print setup.glossary[_g].ru&gt;&gt;&lt;/dt&gt;&lt;dd&gt;&lt;em&gt;&lt;&lt;print setup.glossary[_g].translit&gt;&gt;&lt;/em&gt; — &lt;&lt;print setup.glossary[_g].en&gt;&gt;&lt;/dd&gt;&lt;&lt;/for&gt;&gt;&lt;/dl&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;returnlink&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="43" name="NotesIndex" tags="side nobr" position="350,600" size="100,100">&lt;div class=&quot;sheet notes-index&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="45" name="NotesIndex" tags="side nobr" position="600,600" size="100,100">&lt;div class=&quot;sheet notes-index&quot;&gt;
 &lt;h1&gt;&lt;span lang=&quot;ru&quot;&gt;Исторические справки&lt;/span&gt; · Historical notes&lt;/h1&gt;
 &lt;p&gt;Notes you have opened. Everything marked with the red stamp is documented history; everything else in the game is fiction.&lt;/p&gt;
 &lt;&lt;if $notesSeen.length is 0&gt;&gt;&lt;p&gt;No notes opened yet.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;notes-list&quot;&gt;&lt;&lt;for _n range $notesSeen&gt;&gt;&lt;&lt;capture _n&gt;&gt;&lt;li&gt;&lt;&lt;link setup.plainTitle(_n)&gt;&gt;&lt;&lt;run setup.openNote(_n)&gt;&gt;&lt;&lt;/link&gt;&gt; &lt;span class=&quot;note-date-inline&quot;&gt;&lt;&lt;print setup.notes[_n].date&gt;&gt;&lt;/span&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;returnlink&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="44" name="Stub_Witness" tags="stub" position="475,600" size="100,100">&lt;div class=&quot;stub-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="46" name="Stub_Witness" tags="stub" position="725,600" size="100,100">&lt;div class=&quot;stub-card&quot;&gt;
 &lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Свидетель&lt;/span&gt;
 &lt;h1&gt;The Witness&lt;/h1&gt;
 &lt;span class=&quot;stub-flag&quot;&gt;Branch in development · final version&lt;/span&gt;
@@ -2520,7 +2613,7 @@ This branch is in development for the final version of the game. The complete pr
 
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;returnlink &quot;← Return to the last decision&quot;&gt;&gt;
 [[Title screen|Start]]&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="45" name="Stub_Loyalist" tags="stub" position="600,600" size="100,100">&lt;div class=&quot;stub-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="47" name="Stub_Loyalist" tags="stub" position="850,600" size="100,100">&lt;div class=&quot;stub-card&quot;&gt;
 &lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Верный&lt;/span&gt;
 &lt;h1&gt;The Loyalist&lt;/h1&gt;
 &lt;span class=&quot;stub-flag&quot;&gt;Branch in development · final version&lt;/span&gt;
@@ -2531,7 +2624,7 @@ This branch is in development for the final version of the game. The complete pr
 
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;returnlink &quot;← Return to the last decision&quot;&gt;&gt;
 [[Title screen|Start]]&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="46" name="Stub_Scapegoat" tags="stub" position="725,600" size="100,100">&lt;div class=&quot;stub-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="48" name="Stub_Scapegoat" tags="stub" position="975,600" size="100,100">&lt;div class=&quot;stub-card&quot;&gt;
 &lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Козёл отпущения&lt;/span&gt;
 &lt;h1&gt;The Scapegoat&lt;/h1&gt;
 &lt;span class=&quot;stub-flag&quot;&gt;Branch in development · final version&lt;/span&gt;
@@ -2542,7 +2635,7 @@ This branch is in development for the final version of the game. To reach &lt;em
 
 &lt;div class=&quot;choices&quot;&gt;[[Title screen|Start]]
 &lt;&lt;link &quot;Start a new game&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Prologue_Bulletin&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="47" name="Terminal" tags="terminal side nobr" position="850,600" size="100,100">&lt;div class=&quot;term-wrap&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="49" name="Terminal" tags="terminal side nobr" position="1100,600" size="100,100">&lt;div class=&quot;term-wrap&quot;&gt;
 &lt;div class=&quot;term-bezel&quot;&gt;&lt;div class=&quot;term-crt&quot;&gt;
 &lt;div class=&quot;term-boot&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;ЕС-1841 · АСУ «ДЕЛОПРОИЗВОДСТВО» · ЦК КПСС&lt;/span&gt;&lt;br&gt;registry control system · General Department · terminal 3&lt;/div&gt;
 &lt;div class=&quot;term-help&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;ВВЕДИТЕ: ПОИСК &amp;lt;номер | ключ&amp;gt;&lt;/span&gt; — enter a registration number or key&lt;/div&gt;
@@ -2556,14 +2649,15 @@ This branch is in development for the final version of the game. To reach &lt;em
 &lt;&lt;returnlink&gt;&gt;
 &lt;span class=&quot;term-note&quot;&gt;&lt;&lt;note &quot;office-computers&quot;&gt;&gt;&lt;/span&gt;
 &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="48" name="Start" tags="title nobr" position="975,600" size="100,100">&lt;div class=&quot;title-screen&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="50" name="Start" tags="title nobr" position="1225,600" size="100,100">&lt;div class=&quot;title-screen&quot;&gt;
 &lt;div class=&quot;title-star&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
 &lt;p class=&quot;title-kicker&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Совершенно секретно&lt;/span&gt; · Top secret&lt;/p&gt;
 &lt;h1 class=&quot;title-main&quot;&gt;&lt;span class=&quot;title-ru&quot; lang=&quot;ru&quot;&gt;Кремлёвские досье&lt;/span&gt;&lt;span class=&quot;title-en&quot;&gt;The Kremlin Files&lt;/span&gt;&lt;/h1&gt;
 &lt;p class=&quot;title-sub&quot;&gt;Moscow · August 1991 · An interactive political mystery&lt;/p&gt;
 &lt;div class=&quot;title-actions&quot;&gt;
-&lt;&lt;link &quot;New game&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Prologue_Bulletin&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;New game&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Briefing&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;if Save.autosave.ok() and Save.autosave.has()&gt;&gt;&lt;&lt;link &quot;Continue&quot;&gt;&gt;&lt;&lt;run Save.autosave.load()&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;link &quot;How to play&quot;&gt;&gt;&lt;&lt;run setup.openManual()&gt;&gt;&lt;&lt;/link&gt;&gt;
 [[About this project|About]]
 [[Bibliography|Bibliography]]
 &lt;/div&gt;

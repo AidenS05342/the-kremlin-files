@@ -24,6 +24,7 @@
 
 :: PanelBar [panel nobr]
 <ul class="bar-list">
+<li><<link "How to play">><<run setup.openManual()>><</link>></li>
 <li>[[Notebook|Notebook]]</li>
 <li>[[Dictionary|Dictionary]]</li>
 <li>[[Historical notes|NotesIndex]]</li>

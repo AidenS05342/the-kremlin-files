@@ -26,6 +26,7 @@ The game argues that the Soviet collapse was not a single event but a contested 
 | Relationships (trust with four characters), loyalty/reform/survival tracking, cumulative exposure | Ambient sound |
 | One complete route through 23 August to the ending ***The Survivor*** (~15–20 min) | Page-level verification of every citation; expanded bibliography |
 | 15 historical notes, 38-entry dictionary, About, Bibliography, Credits | Playtesting and timing |
+| Onboarding: a new-game briefing (Volkov's personnel file) and *How to play* desk instructions, available from the title screen and the desk bar | Interactive practice mode |
 
 ## How to play locally
 
@@ -41,7 +42,7 @@ Requires [Tweego](https://www.motoslave.net/tweego/) 2.1.1, unpacked into `tools
 
     node --test tests/      # story-graph, cross-reference and game-logic tests (Node 18+, no packages)
 
-The tests check that every link leads to a real passage, that no passage is a dead end, that every Russian word, historical note, clue and document referenced in the story exists and every clue is placed in the story, that every note cites a known source, and the game rules (trust limits, clue recording, registry search, Packet 7/С holdings, save contents and ending resolution).
+The tests check that every link leads to a real passage, that no passage is a dead end, that every Russian word, historical note, clue and document referenced in the story exists and every clue is placed in the story, that every note cites a known source, and the game rules (trust limits, clue recording, registry search, Packet 7/С holdings, save contents and ending resolution). They also check the onboarding: New game passes through the briefing, *How to play* is offered on the title screen, in the briefing and on the desk bar, the instructions cannot change game state, and neither the briefing nor the instructions reveal plot.
 
 Development of the final version happens on the `final-development` branch; `main` is the published version.
 

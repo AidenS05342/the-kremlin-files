@@ -5,5 +5,5 @@
 	<aside id="tray" aria-label="In-tray and kept files" data-passage="PanelTray"></aside>
 	<main id="passages" tabindex="-1"></main>
 	<aside id="instruments" aria-label="Telephone and registry terminal" data-passage="PanelPhone"></aside>
-	<nav id="desk-bar" aria-label="Desk drawer" data-passage="PanelBar"></nav>
+	<nav id="desk-bar" aria-label="Desk tools" data-passage="PanelBar"></nav>
 </div>

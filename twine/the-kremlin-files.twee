@@ -1343,6 +1343,22 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		}
 	};
 
+	/* How to play: the HowToPlay passage, shown in a dialog over whatever is on
+	   screen. Opening it never navigates, so story variables, history and saves
+	   are untouched, and closing it returns focus to the link that opened it. */
+	setup.openManual = function () {
+		Dialog.setup('Desk instructions · How to play', 'manual-dialog');
+		Dialog.wiki(Story.get('HowToPlay').processText());
+		Dialog.open();
+	};
+	/* SugarCube 2.30 dialogs have no keyboard dismissal; Escape closes any open
+	   dialog (instructions, historical notes, saves). */
+	$(document).on('keydown', function (ev) {
+		if (ev.key === 'Escape' && Dialog.isOpen()) {
+			Dialog.close();
+		}
+	});
+
 	/* Accessibility: the passage area is not a live region (it would re-read the
 	   whole page on every move). Instead, focus moves to the new passage text, so
 	   keyboard and screen-reader users continue reading from its start. */
@@ -1606,7 +1622,67 @@ The Kremlin Files
 	<aside id="tray" aria-label="In-tray and kept files" data-passage="PanelTray"></aside>
 	<main id="passages" tabindex="-1"></main>
 	<aside id="instruments" aria-label="Telephone and registry terminal" data-passage="PanelPhone"></aside>
-	<nav id="desk-bar" aria-label="Desk drawer" data-passage="PanelBar"></nav>
+	<nav id="desk-bar" aria-label="Desk tools" data-passage="PanelBar"></nav>
+</div>
+
+
+:: Briefing [briefing nobr]
+<div class="doc briefing">
+<span class="stamp stamp--violet" lang="ru">ЛИЧНОЕ ДЕЛО</span>
+<div class="doc-header"><span class="doc-org" lang="ru">ЦК КПСС · Общий отдел</span><span class="doc-sub">Personnel file · staff card</span></div>
+<div class="routing-slip"><table>
+<tr><th scope="row">Name</th><td>Volkov, Andrei Nikolaevich <span lang="ru">(Волков А. Н.)</span></td></tr>
+<tr><th scope="row">Born</th><td>1953 · age thirty-eight</td></tr>
+<tr><th scope="row">Post</th><td><em>Referent</em> (records officer), General Department, Central Committee of the Communist Party of the Soviet Union</td></tr>
+<tr><th scope="row">Duties</th><td>Receive, register, number and route the Party's correspondence. Keep the registry complete.</td></tr>
+</table></div>
+<h2 class="briefing-head">Moscow · August 1991</h2>
+<p>The Soviet Union is fifteen republics ruled from Moscow by the Communist Party, and it is changing faster than anyone can follow. Mikhail Gorbachev's reforms have loosened the Party's grip. Several republics want to leave. A new Union Treaty, to be signed on 20 August, would give them far more power. Some in the leadership call it reform; others call it the end of the state.</p>
+<p>In this building, power travels on paper. Orders, reports and decrees all pass through your department, and every one of them is supposed to be logged. When a document moves outside the rules, it usually means something.</p>
+<h2 class="briefing-head">Your task</h2>
+<p>Read what crosses your desk. Notice what does not add up, check it against the registry, and decide what to do with what you find: file it, keep it, pass it on, or keep quiet. Your colleagues will notice. Your choices change whom you can trust, how much attention you draw to yourself, and how your story ends.</p>
+<p>You do not need to know Soviet history or Russian. Russian words come with translations, and anything marked with the red stamp <span class="stamp-inline" lang="ru">ИСТОРИЧЕСКАЯ СПРАВКА</span> explains the real events, with sources.</p>
+<div class="choices briefing-actions"><<link "Read the desk instructions (how to play)">><<run setup.openManual()>><</link>>
+<<link "Report for duty →" "Prologue_Bulletin">><</link>></div>
+<div class="doc-footer"><em>Fictional personnel file created for this game.</em> Volkov and his colleagues are invented; the events of August 1991 are real.</div>
+</div>
+
+
+:: HowToPlay [manual nobr]
+<div class="manual">
+<p class="manual-lede">You are Andrei Volkov, a records officer at the Communist Party's headquarters in Moscow, August 1991. Read the documents that reach you, find what does not add up, and decide what to do about it. <strong>No Russian is needed:</strong> every Russian word is translated.</p>
+
+<h3><span lang="ru">Стол</span> · The desk</h3>
+<p>On a phone, the desk is stacked below the story text: scroll down to reach it.</p>
+<dl class="manual-list">
+<dt>In-tray <span lang="ru">(Входящие)</span></dt><dd>On the left of the desk. New documents arrive here. Click a title to read it; files you have read are marked “read”.</dd>
+<dt>Desk drawer <span lang="ru">(Ящик стола)</span></dt><dd>Under the in-tray. Files you decide to keep instead of filing go here, and you can reread them at any time.</dd>
+<dt>Registry terminal</dt><dd>On the right of the desk. The department's computer index of every registered document. Type a registration number or key phrase, or click one of your index cards under the screen. Records you are allowed to see may add a file to your in-tray.</dd>
+<dt>Telephone <span lang="ru">(Вертушка)</span></dt><dd>Also on the right. When it rings, the caller's name appears; choose “Answer the phone” to take the call.</dd>
+</dl>
+
+<h3><span lang="ru">Улики</span> · Marking key phrases</h3>
+<p>Some phrases in documents are <span class="demo-clue">underlined with red dashes</span>. These are leads.</p>
+<ol class="manual-steps">
+<li>Click (or press Enter on) an underlined phrase to mark it. It turns solid with a ✓, and “Recorded in notebook” appears.</li>
+<li>The phrase goes into your Notebook with a <strong>registry key</strong>, and becomes an index card at the terminal.</li>
+<li>Search the terminal with that card. You never have to type Russian.</li>
+<li>Some records answer <span lang="ru">«ДОСТУП ОГРАНИЧЕН»</span>, access restricted. They open once you have marked the right phrases, sometimes more than one. A restricted record is a sign you are on to something.</li>
+</ol>
+<p>Marking is never wrong and costs nothing. If a lead goes nowhere, read the other documents again.</p>
+
+<h3><span lang="ru">Ящик</span> · Your tools</h3>
+<p>The bar along the bottom of the desk opens these.</p>
+<dl class="manual-list">
+<dt>Notebook</dt><dd>Every phrase you have marked, with its registry key, and a line on how Volkov is holding up.</dd>
+<dt>Dictionary</dt><dd>Words with a <span class="demo-ru">dotted underline</span> are Russian. Hover, tap or tab to one to see its meaning. Each word you meet is added to the Dictionary.</dd>
+<dt>Historical notes</dt><dd>Click a red <span class="stamp-inline" lang="ru">ИСТОРИЧЕСКАЯ СПРАВКА</span> stamp to read what really happened, with sources. Notes you open are listed here. Everything without the stamp is fiction.</dd>
+<dt>Save / Load</dt><dd>The game saves itself each time a new scene begins, and “Continue” on the title screen returns you there. Use a save slot to keep your exact place, for example before closing the page, or to try a different choice later. Slots can also be saved to a file.</dd>
+</dl>
+
+<h3><span lang="ru">Решения</span> · Decisions</h3>
+<p>Choices appear as boxed lines under the text; the note in brackets, such as “(press him)”, tells you how Volkov will say it. A choice cannot be taken back: the browser's Back button does not undo it. What you say and do changes whom you can trust, how much attention you draw, and which ending you reach. There is no single right path.</p>
+<p class="manual-note">This is a prototype: one route can be played to its ending; endings still in development are clearly marked.</p>
 </div>
 
 
@@ -1636,6 +1712,7 @@ The Kremlin Files
 
 :: PanelBar [panel nobr]
 <ul class="bar-list">
+<li><<link "How to play">><<run setup.openManual()>><</link>></li>
 <li>[[Notebook|Notebook]]</li>
 <li>[[Dictionary|Dictionary]]</li>
 <li>[[Historical notes|NotesIndex]]</li>
@@ -1743,8 +1820,9 @@ This branch is in development for the final version of the game. To reach <em>Th
 <h1 class="title-main"><span class="title-ru" lang="ru">Кремлёвские досье</span><span class="title-en">The Kremlin Files</span></h1>
 <p class="title-sub">Moscow · August 1991 · An interactive political mystery</p>
 <div class="title-actions">
-<<link "New game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Prologue_Bulletin">><</link>>
+<<link "New game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
 <<if Save.autosave.ok() and Save.autosave.has()>><<link "Continue">><<run Save.autosave.load()>><</link>><</if>>
+<<link "How to play">><<run setup.openManual()>><</link>>
 [[About this project|About]]
 [[Bibliography|Bibliography]]
 </div>
@@ -2002,6 +2080,19 @@ a:focus-visible .ru::after { opacity: 1; }
 #ui-dialog-body { background-color: #111; color: var(--cream); font-family: var(--serif); }
 #ui-dialog-body h3 { font: 700 13px var(--narrow); letter-spacing: 0.1em; text-transform: uppercase; color: var(--brass); margin-bottom: 0.3em; }
 #ui-dialog-body em { color: inherit; }
+/* How to play (desk instructions) */
+.manual { font-size: 16px; line-height: 1.55; }
+.manual-lede { margin-top: 0; }
+.manual h3 { margin-top: 1.4em; }
+.manual-list { margin: 0; }
+.manual-list dt { font: 700 15px var(--narrow); letter-spacing: 0.04em; color: var(--cream); margin-top: 0.7em; }
+.manual-list dd { margin: 0.15em 0 0 1em; }
+.manual-steps { padding-left: 1.4em; }
+.manual-steps li { margin-bottom: 0.45em; }
+.manual-note { font-style: italic; color: #e0d3b4; border-left: 3px solid var(--brass); padding-left: 0.6em; }
+.demo-clue { border-bottom: 2px dashed #ec8a7c; }
+.demo-ru { border-bottom: 1px dotted currentColor; }
+.manual .stamp-inline { background: var(--paper); }
 .note-date { font: 700 14px var(--narrow); color: #ec8a7c; letter-spacing: 0.05em; margin-top: 0; }
 .note-sources { padding-left: 1.2em; font-size: 15px; overflow-wrap: anywhere; }
 .note-sources li { margin-bottom: 0.4em; }
@@ -2320,11 +2411,13 @@ html[data-kind~="title"] #desk-header, html[data-kind~="title"] #tray,
 html[data-kind~="title"] #instruments, html[data-kind~="title"] #desk-bar,
 html[data-kind~="bulletin"] #desk-header, html[data-kind~="bulletin"] #tray,
 html[data-kind~="bulletin"] #instruments, html[data-kind~="bulletin"] #desk-bar,
+html[data-kind~="briefing"] #desk-header, html[data-kind~="briefing"] #tray,
+html[data-kind~="briefing"] #instruments, html[data-kind~="briefing"] #desk-bar,
 html[data-kind~="academic"] #tray, html[data-kind~="academic"] #instruments,
 html[data-kind~="academic"] #desk-header {
 	display: none;
 }
-html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kind~="academic"] #desk {
+html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kind~="briefing"] #desk, html[data-kind~="academic"] #desk {
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-areas: "main" "bar";
 	grid-template-rows: 1fr auto;
@@ -2602,6 +2695,15 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 /* Notebook & dictionary */
 .notebook { background: repeating-linear-gradient(var(--paper) 0 27px, #c8d3de 27px 28px); font-family: var(--serif); }
 .state-of-mind { font-style: italic; color: var(--ink-soft); }
+/* New-game briefing: a personnel file */
+.briefing { margin-top: 4vh; }
+.briefing-head { font: 700 15px var(--narrow); letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin: 1.4em 0 0.5em; }
+.briefing p { margin: 0 0 0.9em; }
+.briefing .routing-slip th { width: 6.5em; }
+.briefing-actions { margin-top: 1.6em; }
+/* The file stamp sits in the top corner, clear of the text. */
+.briefing .stamp--violet { position: static; display: table; margin: -12px 0 12px auto; transform: rotate(4deg); }
+
 .clue-list li { margin-bottom: 0.5em; }
 .clue-key { display: block; font-size: 14px; color: var(--ink-soft); }
 .clue-key code { font-family: var(--mono); color: var(--red); }

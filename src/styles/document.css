@@ -109,6 +109,15 @@
 /* Notebook & dictionary */
 .notebook { background: repeating-linear-gradient(var(--paper) 0 27px, #c8d3de 27px 28px); font-family: var(--serif); }
 .state-of-mind { font-style: italic; color: var(--ink-soft); }
+/* New-game briefing: a personnel file */
+.briefing { margin-top: 4vh; }
+.briefing-head { font: 700 15px var(--narrow); letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin: 1.4em 0 0.5em; }
+.briefing p { margin: 0 0 0.9em; }
+.briefing .routing-slip th { width: 6.5em; }
+.briefing-actions { margin-top: 1.6em; }
+/* The file stamp sits in the top corner, clear of the text. */
+.briefing .stamp--violet { position: static; display: table; margin: -12px 0 12px auto; transform: rotate(4deg); }
+
 .clue-list li { margin-bottom: 0.5em; }
 .clue-key { display: block; font-size: 14px; color: var(--ink-soft); }
 .clue-key code { font-family: var(--mono); color: var(--red); }

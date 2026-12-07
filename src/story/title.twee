@@ -5,8 +5,9 @@
 <h1 class="title-main"><span class="title-ru" lang="ru">Кремлёвские досье</span><span class="title-en">The Kremlin Files</span></h1>
 <p class="title-sub">Moscow · August 1991 · An interactive political mystery</p>
 <div class="title-actions">
-<<link "New game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Prologue_Bulletin">><</link>>
+<<link "New game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
 <<if Save.autosave.ok() and Save.autosave.has()>><<link "Continue">><<run Save.autosave.load()>><</link>><</if>>
+<<link "How to play">><<run setup.openManual()>><</link>>
 [[About this project|About]]
 [[Bibliography|Bibliography]]
 </div>

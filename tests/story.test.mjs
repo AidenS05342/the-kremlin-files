@@ -9,8 +9,8 @@ const SRC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src')
 const passages = parseTwee(SRC);
 
 // Passages reached through interface panels, $tray, or the bar rather than story links.
-const INTERFACE_TAGS = ['panel', 'side', 'academic', 'stub', 'document', 'terminal', 'title'];
-const TERMINAL_TAGS = ['ending', 'stub', 'panel', 'side', 'academic', 'document', 'terminal'];
+const INTERFACE_TAGS = ['panel', 'side', 'academic', 'stub', 'document', 'terminal', 'title', 'manual'];
+const TERMINAL_TAGS = ['ending', 'stub', 'panel', 'side', 'academic', 'document', 'terminal', 'manual'];
 const hasAny = (p, tags) => p.tags.some((t) => tags.includes(t));
 
 test('parser handles all link forms', () => {
@@ -187,4 +187,56 @@ test('the desk has a skip link to the story text', () => {
   const ui = passages.get('StoryInterface').text;
   assert.match(ui, /class="skip-link"/);
   assert.doesNotMatch(ui, /id="passages"[^>]*aria-live/, 'the passage area should not be a live region');
+});
+
+// ---- Onboarding (Phase 2): briefing and How to play ----
+import fs from 'node:fs';
+
+test('New game opens the briefing, which leads into the Prologue', () => {
+  const start = passages.get('Start').text;
+  assert.match(start, /<<link "New game">>[^]*?<<goto "Briefing">>/);
+  assert.doesNotMatch(start, /<<goto "Prologue_Bulletin">>/, 'New game should not skip the briefing');
+  const briefing = passages.get('Briefing');
+  assert.ok(briefing.tags.includes('briefing'));
+  assert.ok([...linksOf(briefing.text)].includes('Prologue_Bulletin'));
+});
+
+test('How to play is offered on the title screen, in the briefing and on the desk bar', () => {
+  for (const name of ['Start', 'Briefing', 'PanelBar']) {
+    assert.match(passages.get(name).text, /<<link "[^"]*[Hh]ow to play[^"]*">><<run setup\.openManual\(\)>><<\/link>>/, name);
+  }
+  assert.ok(passages.get('HowToPlay').tags.includes('manual'));
+});
+
+test('the instructions are read-only: no macros that change state or navigate', () => {
+  const text = passages.get('HowToPlay').text;
+  const bad = text.match(/<<\s*(set|unset|run|script|ru|clue|note|goto|link|button|include|addclass|remember)\b|\[\[|State\.|\$[A-Za-z_]/g);
+  assert.equal(bad, null, `state-changing or navigating markup in HowToPlay: ${bad}`);
+  // openManual shows a dialog; it must not navigate or touch the story state.
+  const cfg = fs.readFileSync(path.join(SRC, 'scripts/ui/config.js'), 'utf8');
+  const body = cfg.match(/setup\.openManual = function \(\) \{([^]*?)\n\t\};/)[1];
+  assert.match(body, /Dialog\.open\(\)/);
+  assert.doesNotMatch(body, /Engine\.|State\.|Save\./);
+});
+
+test('the briefing and instructions are never autosaved', () => {
+  const cfg = fs.readFileSync(path.join(SRC, 'scripts/ui/config.js'), 'utf8');
+  const list = cfg.match(/Config\.saves\.autosave = \[([^\]]*)\]/)[1];
+  assert.doesNotMatch(list, /briefing|manual/);
+});
+
+test('How to play explains every desk instrument and mechanic', () => {
+  const text = passages.get('HowToPlay').text;
+  const topics = ['In-tray', 'Desk drawer', 'Registry terminal', 'Telephone', 'Notebook', 'Dictionary',
+    'Historical notes', 'Save / Load', 'Decisions', 'registry key', 'access restricted', 'No Russian is needed'];
+  for (const t of topics) assert.ok(text.includes(t), `missing topic: ${t}`);
+});
+
+test('the briefing establishes the premise without spoilers', () => {
+  const text = passages.get('Briefing').text;
+  for (const t of ['Andrei Nikolaevich', 'August 1991', 'Moscow', 'Referent', 'Union Treaty', 'registry', 'choices'])
+    assert.ok(text.includes(t), `briefing should mention ${t}`);
+  for (const text2 of [text, passages.get('HowToPlay').text]) {
+    assert.doesNotMatch(text2, /7\/С|7\/C|Packet|coup|ГКЧП|State Committee|Rudin|Belova|Zaitsev|Markova|Witness|Loyalist|Scapegoat|Survivor|19 August/);
+  }
 });
