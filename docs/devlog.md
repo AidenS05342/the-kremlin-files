@@ -33,3 +33,13 @@
 - Escape now closes any dialog (instructions, historical notes, saves); SugarCube 2.30 had no keyboard dismissal.
 - The desk bar's screen-reader label changed from "Desk drawer" to "Desk tools", so it is no longer confused with the drawer of kept files.
 - 48 automated tests pass (6 new); browser checks of every new link, keyboard use, state and save integrity, and desktop (1280 px) and phone (390 px) layouts.
+
+## 2026-12-07 — final development, Phase 3: ending logic and branching infrastructure
+- One ending system for every route (`src/scripts/logic/endings.js`): the Act I filing decision, the Act II route (insurance, press, Rudin) and the Act III final decision each go through one function, and every ending is reached through `A3_Exit`, where exposure is checked first. No story passage links straight to an ending any more.
+- Packet 7/С's state is tracked explicitly: where the original is (tray, registry, concealed, surrendered, destroyed, disclosed) and where Volkov's carbon copy is. Saves made before this phase are read correctly.
+- Choices now depend on what Volkov holds and whom he knows. The press needs Markova (whom Volkov meets only through Belova); keeping the file needs the file; a choice that is not open is shown struck through with a reason in the story's own terms.
+- The Act II press and Rudin choices no longer end the game: each leads to a short, clearly marked placeholder scene and rejoins the story for the night of 20–21 August and the final decision.
+- The terminal no longer re-issues Packet 7/С after the Act I decision.
+- Exposure threshold kept at 5. Simulation showed that phoning Markova in Act II and disclosing in Act III both raising exposure made the Witness route end mostly in the Scapegoat, so only the disclosure counts.
+- After review: the Survivor no longer needs Sergei (the design asks only that Volkov holds the documents; the epilogue now has a line for keeping them without him); the Loyalist is reached only by shredding or surrendering the packet, and a save with no valid decision goes to a recovery page instead of an ending; the Scapegoat card no longer shows exposure numbers.
+- 86 automated tests pass (38 new), including a path simulation over every combination of story choices; full Survivor playthrough and the new routes checked in the browser.

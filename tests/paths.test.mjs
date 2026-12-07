@@ -1,0 +1,164 @@
+// Path simulation: every combination of story choices, interpreted from the real
+// passages by tests/helpers/simulate.mjs. These are automated logic simulations,
+// not browser playthroughs (see the helper for the player model).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createSimulator } from './helpers/simulate.mjs';
+
+const sim = createSimulator();
+const { setup } = sim;
+const atOrder = [];
+const unresolved = [];
+const atArchive = [];
+const [first, v0] = sim.newGame();
+const result = sim.explore(first, v0, {
+  onVisit(name, v, shown) {
+    if (name === 'A3_Order') atOrder.push({ v, shown });
+    if (name === 'A2_Archive') atArchive.push({ v, shown });
+    if (name === setup.ENDING_UNRESOLVED) unresolved.push(v);
+  },
+});
+const ends = result.endings;
+const ending = (e) => setup.resolveEnding(e.v);
+
+test('simulation covers the story and reaches endings', () => {
+  assert.equal(first, 'Briefing', 'New game opens the briefing');
+  assert.ok(result.states > 1000, `explored ${result.states} states`);
+  assert.ok(ends.length > 100);
+});
+
+test('all four endings are reachable', () => {
+  const reached = new Set(ends.map((e) => e.passage));
+  assert.deepEqual([...reached].sort(), Object.values(setup.ENDINGS).sort());
+});
+
+test('no tested route gets stuck', () => {
+  assert.deepEqual(result.stuck.map((s) => `${s.passage}: ${s.path.slice(-3).join(' / ')}`), []);
+});
+
+test('every ending is reached through the ending resolution at A3_Exit', () => {
+  for (const e of ends) {
+    assert.equal(e.path[e.path.length - 2].endsWith('→ A3_Exit') || e.path[e.path.length - 2] === 'A3_Exit', true,
+      `${e.passage} reached without A3_Exit: ${e.path.slice(-3).join(' / ')}`);
+    assert.equal(e.passage, setup.ENDINGS[ending(e)]);
+  }
+});
+
+test('exposure is evaluated the same way on every route', () => {
+  for (const e of ends) {
+    const over = e.v.exposure >= setup.EXPOSURE_THRESHOLD;
+    assert.equal(e.passage === 'Stub_Scapegoat', over, `exposure ${e.v.exposure} → ${e.passage}`);
+  }
+});
+
+test('the Scapegoat is reachable from every route, not only the Survivor route', () => {
+  const routes = new Set(ends.filter((e) => e.passage === 'Stub_Scapegoat').map((e) => e.v.flags.route));
+  assert.deepEqual([...routes].sort(), ['loyalist', 'survivor', 'witness']);
+});
+
+test('each route can still end well: the threshold is not too low', () => {
+  const ok = (route, passage) => ends.some((e) => e.v.flags.route === route && e.passage === passage);
+  assert.ok(ok('survivor', 'Epilogue_Survivor'));
+  assert.ok(ok('witness', 'Stub_Witness'));
+  assert.ok(ok('loyalist', 'Stub_Loyalist'));
+});
+
+test('every end state has a final decision consistent with the documents', () => {
+  for (const e of ends) {
+    const d = e.v.flags.finalDecision;
+    const p = setup.packet(e.v);
+    assert.ok(['kept', 'disclosed', 'destroyed', 'surrendered'].includes(d), `finalDecision ${d}`);
+    if (d === 'kept') assert.ok(setup.hasEvidence(e.v), 'kept, but holds nothing');
+    if (d === 'disclosed') assert.ok(p.original === 'disclosed' || p.copy === 'disclosed');
+    if (d === 'destroyed') assert.ok(p.original === 'destroyed' && p.copy !== 'concealed');
+    if (d === 'surrendered') assert.equal(p.original, 'surrendered');
+    assert.notEqual(p.original, 'tray', 'the packet never stays in the tray to the end');
+  }
+});
+
+test('contact requirements are enforced on every path', () => {
+  for (const e of ends) {
+    if (e.v.flags.finalDecision === 'disclosed' || e.v.flags.route === 'witness') assert.ok(e.v.flags.markovaContact);
+  }
+  const noContact = atArchive.filter(({ v }) => !v.flags.markovaContact);
+  assert.ok(noContact.length > 0);
+  for (const { shown } of noContact) {
+    assert.ok(!shown.choices.some((c) => /Markova/.test(c.label)), 'press link offered without a contact');
+    assert.ok(shown.unavailable.some((u) => /press/.test(u.label)), 'no explanation for the missing press option');
+  }
+});
+
+test('document ownership decides which final choices are offered', () => {
+  const without = atOrder.filter(({ v }) => !setup.hasEvidence(v));
+  const withIt = atOrder.filter(({ v }) => setup.hasEvidence(v));
+  assert.ok(without.length > 0 && withIt.length > 0);
+  for (const { shown } of without) {
+    assert.ok(!shown.choices.some((c) => /briefcase|Markova/.test(c.label)), 'keep or disclose offered without the file');
+    assert.ok(shown.unavailable.some((u) => /briefcase/.test(u.label)));
+    assert.ok(shown.choices.some((c) => /shredder/.test(c.label)), 'compliance is always possible');
+  }
+  for (const { shown } of withIt) assert.ok(shown.choices.some((c) => /briefcase/.test(c.label)));
+  for (const { shown } of atOrder) {
+    for (const u of shown.unavailable) assert.ok(setup.choiceNotes[u.reason], `no text for ${u.reason}`);
+  }
+});
+
+test('carbon copies are handled on every path', () => {
+  const copied = ends.filter((e) => e.v.flags.a1Decision === 'copied');
+  assert.ok(copied.length > 0);
+  for (const e of copied) {
+    const p = setup.packet(e.v);
+    assert.notEqual(p.copy, 'none', 'the copy is never lost track of');
+    assert.notEqual(p.original, 'concealed', 'a copier never ends up with the original unless he retook it');
+    if (e.passage === 'Epilogue_Survivor') {
+      assert.equal(setup.packetHeld(e.v), 'copy');
+      assert.equal(p.original, 'destroyed');
+    }
+  }
+});
+
+test('the Survivor storyline is playable from the title screen (scripted walkthrough)', () => {
+  const steps = [
+    'Report for duty', 'Go to work', 'Open the routing slip', 'return', 'Take the routing slip down',
+    'ask gently', 'canteen', '(agree)', 'Answer the phone', '(admit it)', 'Monday', 'Staraya',
+    '(comply quietly)', 'Read the draft telegram', 'return', 'Search the registry terminal', 'return',
+    'Open Packet 7/С', 'return', 'Answer the phone', '(say nothing)', 'Answer the phone', '(refuse)',
+    'Lock it in your desk drawer', 'Tuesday', 'Go to the archive', 'Keep the file as insurance',
+    'Read the transcript', 'return', 'Dial', 'I have something', 'Wednesday', 'Friday',
+    'Slip Packet 7/С into your briefcase', 'December',
+  ];
+  let [name, v] = sim.newGame();
+  for (const step of steps) {
+    const { choices } = sim.view(name, structuredClone(v));
+    const live = structuredClone(v);
+    sim.view(name, live);
+    const c = choices.find((x) => x.label.includes(step));
+    assert.ok(c, `at ${name}: no choice "${step}" among ${choices.map((x) => x.label).join(' | ')}`);
+    [name, v] = sim.take(c, live);
+  }
+  assert.equal(name, 'Epilogue_Survivor');
+  assert.equal(v.exposure, 1);
+  assert.equal(setup.packetHeld(v), 'original');
+});
+
+test('every played path ends in a meaningful decision, never the invalid-state page', () => {
+  assert.equal(unresolved.length, 0);
+  for (const e of ends) assert.equal(setup.endingProblem(e.v), null, `${e.passage}: ${setup.endingProblem(e.v)}`);
+  const loyal = ends.filter((e) => e.passage === 'Stub_Loyalist');
+  assert.ok(loyal.every((e) => ['destroyed', 'surrendered'].includes(e.v.flags.finalDecision)));
+});
+
+test('the Survivor can be reached by keeping the packet without Sergei', () => {
+  assert.ok(ends.some((e) => e.passage === 'Epilogue_Survivor' && !e.v.flags.aideContact));
+  assert.ok(ends.some((e) => e.passage === 'Epilogue_Survivor' && e.v.flags.aideContact));
+});
+
+test('Markova is reached only through Belova', () => {
+  const withContact = ends.filter((e) => e.v.flags.markovaContact);
+  assert.ok(withContact.length > 0);
+  for (const e of withContact) {
+    const i = e.path.findIndex((s) => s.endsWith('→ A1_Call_Belova'));
+    const j = e.path.findIndex((s) => s.endsWith('→ A1_Markova_Ring'));
+    assert.ok(i !== -1 && j > i, 'Markova rang without Belova passing on the number');
+  }
+});

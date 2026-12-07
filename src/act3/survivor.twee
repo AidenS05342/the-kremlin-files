@@ -12,11 +12,11 @@ Rudin comes into your office without knocking. His tie is gone. He is carrying a
 
 <p class="say">We did nothing wrong. But they will not see it that way.</p>
 
-<<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is in your drawer. The original is in box twelve, and box twelve is about to be emptied. Your briefcase is under the desk.<<elseif $kept.includes("d4")>>Packet 7/С is in your drawer. Your briefcase is under the desk.<<else>>Packet 7/С is in box twelve, and box twelve is about to be emptied.<</if>>
+<<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is in your drawer. The original is in box twelve, and box twelve is about to be emptied. Your briefcase is under the desk.<<elseif setup.packetHeld(State.variables) is "original">>Packet 7/С is in your drawer. Your briefcase is under the desk.<<elseif setup.packet(State.variables).original is "surrendered">>Packet 7/С is already in Rudin's safe. You put it there yourself.<<else>>Packet 7/С is in box twelve, and box twelve is about to be emptied.<</if>>
 
-<div class="choices"><<link `setup.packetHeld(State.variables) is "copy" ? "Slip the carbon copy of Packet 7/С into your briefcase. Shred everything else." : "Slip Packet 7/С into your briefcase. Shred everything else."`>><<run setup.addExposure(State.variables, 1); if (setup.packetHeld(State.variables) !== "copy") { setup.setDoc(State.variables, "d4", "held"); } State.variables.tray.delete("d4"); State.variables.kept.pushUnique("d4")>><<set $flags.finalDecision to "kept">><<set $time to "16:30">><<goto "A3_Exit">><</link>>
-<<link "Feed Packet 7/С into the shredder yourself.">><<goto "Stub_Loyalist">><</link>><<if $flags.markovaContact>>
-<<link "Phone Lena Markova and tell her you are coming with the file.">><<goto "Stub_Witness">><</link>><</if>></div>
+<div class="choices"><<set _final to setup.finalOptions(State.variables)>><<if not _final.kept>><<link `setup.packetHeld(State.variables) is "copy" ? "Slip the carbon copy of Packet 7/С into your briefcase. Shred everything else." : "Slip Packet 7/С into your briefcase. Shred everything else."`>><<run setup.decideFinal(State.variables, "kept")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><<else>><<unavailable "Slip Packet 7/С into your briefcase. Shred everything else." _final.kept>><</if>>
+<<link `setup.packetHeld(State.variables) is "copy" ? "Feed your carbon copy of Packet 7/С into the shredder yourself." : setup.hasEvidence(State.variables) ? "Feed Packet 7/С into the shredder yourself." : "Do as you are told. Carry the boxes to the shredder."`>><<run setup.decideFinal(State.variables, "comply")>><<set $time to "16:30">><<goto "A3_Exit">><</link>>
+<<if not _final.disclosed>><<link "Phone Lena Markova and tell her you are coming with the file.">><<run setup.decideFinal(State.variables, "disclosed")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><<elseif $flags.markovaContact>><<unavailable "Phone Lena Markova and tell her you are coming with the file." _final.disclosed>><<else>><<unavailable "Take the file to the press." _final.disclosed>><</if>></div>
 </div>
 
 
@@ -26,11 +26,11 @@ Rudin comes into your office without knocking. His tie is gone. He is carrying a
 
 Late in the afternoon the order comes: everyone out. The building is to be sealed. <<note "old-square-sealed">> Staff file down the stairs with their coats over their arms. Some are carrying bags they did not arrive with. Outside, the crowd parts for you, slowly and with contempt.
 
-Your briefcase feels as heavy as a person. A policeman at the door looks at every face.
+<<if $flags.finalDecision is "kept" or $flags.finalDecision is "disclosed">>Your briefcase feels as heavy as a person.<<else>>You carry nothing out but your coat, and your hands feel strangely light.<</if>> A policeman at the door looks at every face.
 
 <<if setup.resolveEnding(State.variables) is "scapegoat">>He looks at yours for a long time. Then he looks at a list.
 
-<div class="continue"><<link "Continue →">><<goto "Stub_Scapegoat">><</link>></div><<else>>He looks at yours, and then at the next one. The doors close behind you. Someone fixes a wax <<ru "pechat">>, a seal, across the handles. The sign on the door now reads <<ru "zakryto">>.
+<div class="continue"><<link "Continue →">><<goto `setup.endingPassage(State.variables)`>><</link>></div><<else>>He looks at yours, and then at the next one. The doors close behind you. Someone fixes a wax <<ru "pechat">>, a seal, across the handles. The sign on the door now reads <<ru "zakryto">>.
 
-<div class="continue"><<link "December 1991 →">><<set $act to "epilogue">><<set $date to "25 ДЕК 1991">><<set $time to "19:30">><<goto "Epilogue_Survivor">><</link>></div><</if>>
+<div class="continue"><<link "December 1991 →">><<set $act to "epilogue">><<set $date to "25 ДЕК 1991">><<set $time to "19:30">><<goto `setup.endingPassage(State.variables)`>><</link>></div><</if>>
 </div>

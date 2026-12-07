@@ -116,7 +116,7 @@ The afternoon crawls. The cipher room has sent up the confirmation: the telegram
 <p class="say">Irina says you are an honest man in a dishonest building. If there is paper that shows this was planned in advance, people need to see it. Not today. But soon.</p>
 
 <div class="choices"><<link "“I'll meet you. Not this week. I'll call.” (agree)">><<run setup.adjustTrust(State.variables, "markova", 1); setup.addExposure(State.variables, 1)>><<set $flags.markovaContact to true>><<goto "A1_Evening">><</link>>
-<<link "“You have the wrong number.” (refuse)">><<run setup.addPull(State.variables, "survival", 1)>><<goto "A1_Evening">><</link>></div>
+<<link "“You have the wrong number.” (refuse)">><<run setup.addPull(State.variables, "survival", 1)>><<set $flags.markovaRefused to true>><<goto "A1_Evening">><</link>></div>
 </div></div>
 
 
@@ -129,9 +129,9 @@ The building is half empty. Outside, the evening has the strange quiet of a city
 
 By the rules in the circular, it should go back to the registry. By the rules of this building, it should go back to Rudin. By the rules of survival, it should go somewhere nobody else knows about.
 
-<div class="choices"><<link "File it back in the registry, as procedure requires.">><<run setup.addPull(State.variables, "loyalty", 1); setup.setDoc(State.variables, "d4", "held", false); State.variables.tray.delete("d4")>><<set $flags.a1Decision to "filed">><<goto "A1_End">><</link>>
-<<link "Lock it in your desk drawer.">><<run setup.addPull(State.variables, "survival", 1); setup.setDoc(State.variables, "d4", "held"); State.variables.tray.delete("d4"); State.variables.kept.pushUnique("d4")>><<set $flags.a1Decision to "kept">><<goto "A1_End">><</link>>
-<<link "Type a carbon copy first, then file the original.">><<run setup.addPull(State.variables, "reform", 1); setup.addPull(State.variables, "survival", 1); setup.addExposure(State.variables, 1); setup.setDoc(State.variables, "d4", "copied"); State.variables.tray.delete("d4"); State.variables.kept.pushUnique("d4")>><<set $flags.a1Decision to "copied">><<goto "A1_End">><</link>></div>
+<div class="choices"><<link "File it back in the registry, as procedure requires.">><<run setup.decideFiling(State.variables, "filed")>><<goto "A1_End">><</link>>
+<<link "Lock it in your desk drawer.">><<run setup.decideFiling(State.variables, "kept")>><<goto "A1_End">><</link>>
+<<link "Type a carbon copy first, then file the original.">><<run setup.decideFiling(State.variables, "copied")>><<goto "A1_End">><</link>></div>
 </div>
 
 

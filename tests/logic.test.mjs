@@ -51,19 +51,20 @@ test('setDoc initializes the record', () => {
   assert.equal(v.docs.d4.copied, false);
 });
 
-test('resolveEnding', () => {
+test('resolveEnding (full rules in endings.test.mjs)', () => {
   const v = setup.newGame();
   v.flags.finalDecision = 'kept';
+  v.flags.aideContact = true;
+  setup.movePacket(v, 'original', 'concealed');
   v.exposure = 5;
   assert.equal(setup.resolveEnding(v), 'scapegoat');
   v.exposure = 4;
   assert.equal(setup.resolveEnding(v), 'survivor');
-  v.flags.finalDecision = 'handed';
-  assert.equal(setup.resolveEnding(v), 'witness');
+  setup.movePacket(v, 'original', 'destroyed');
   v.flags.finalDecision = 'destroyed';
   assert.equal(setup.resolveEnding(v), 'loyalist');
   delete v.flags.finalDecision;
-  assert.equal(setup.resolveEnding(v), 'loyalist');
+  assert.equal(setup.resolveEnding(v), null, 'no decision is not an ending');
 });
 
 // ---- Registry search (Task 3) ----

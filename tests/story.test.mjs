@@ -12,6 +12,8 @@ const passages = parseTwee(SRC);
 const INTERFACE_TAGS = ['panel', 'side', 'academic', 'stub', 'document', 'terminal', 'title', 'manual'];
 const TERMINAL_TAGS = ['ending', 'stub', 'panel', 'side', 'academic', 'document', 'terminal', 'manual'];
 const hasAny = (p, tags) => p.tags.some((t) => tags.includes(t));
+// A3_Exit's ending link is computed (setup.endingPassage); it can lead to any ending.
+const storyLinks = (p) => [...linksOf(p.text), ...(p.text.includes('setup.endingPassage(') ? [...Object.values(setup.ENDINGS), setup.ENDING_UNRESOLVED] : [])];
 
 test('parser handles all link forms', () => {
   const got = linksOf('[[A]] [[b|B]] [[c->C]] [[D<-d]] <<link "e" "E">> <<goto "F">> <<include "G">> data-passage="H" <<button "i" "I">>');
@@ -34,7 +36,7 @@ test('every main-line passage is reachable from Start', () => {
   const queue = ['Start'];
   while (queue.length) {
     const p = passages.get(queue.shift());
-    for (const t of linksOf(p.text)) {
+    for (const t of storyLinks(p)) {
       if (passages.has(t) && !seen.has(t)) { seen.add(t); queue.push(t); }
     }
   }
@@ -46,7 +48,7 @@ test('every main-line passage is reachable from Start', () => {
 
 test('no dead ends', () => {
   const dead = [...passages.values()]
-    .filter((p) => !p.special && !hasAny(p, TERMINAL_TAGS) && p.name !== 'Start' && linksOf(p.text).length === 0)
+    .filter((p) => !p.special && !hasAny(p, TERMINAL_TAGS) && p.name !== 'Start' && storyLinks(p).length === 0)
     .map((p) => p.name);
   assert.deepEqual(dead, []);
 });
@@ -239,4 +241,58 @@ test('the briefing establishes the premise without spoilers', () => {
   for (const text2 of [text, passages.get('HowToPlay').text]) {
     assert.doesNotMatch(text2, /7\/С|7\/C|Packet|coup|ГКЧП|State Committee|Rudin|Belova|Zaitsev|Markova|Witness|Loyalist|Scapegoat|Survivor|19 August/);
   }
+});
+
+// ---- Ending architecture (Phase 3) ----
+test('no story passage links straight to an ending; A3_Exit resolves them all', () => {
+  const endings = new Set(Object.values(setup.ENDINGS));
+  for (const name of endings) assert.ok(passages.has(name), `ending passage ${name} exists`);
+  const direct = [];
+  for (const p of passages.values()) {
+    if (p.tags.includes('stub') || p.tags.includes('ending')) continue;
+    for (const t of linksOf(p.text)) if (endings.has(t)) direct.push(`${p.name} -> ${t}`);
+  }
+  assert.deepEqual(direct, []);
+  assert.equal((passages.get('A3_Exit').text.match(/<<goto `setup\.endingPassage\(State\.variables\)`>>/g) || []).length, 2);
+});
+
+test('major decisions go through the decision helpers', () => {
+  const uses = (name, call) => assert.match(passages.get(name).text, new RegExp(`setup\\.${call}\\(`), `${name} uses ${call}`);
+  uses('A1_Evening', 'decideFiling');
+  uses('A2_Archive', 'decideRoute');
+  uses('A3_Order', 'decideFinal');
+  for (const name of ['A1_Evening', 'A2_Archive', 'A3_Order']) {
+    assert.doesNotMatch(passages.get(name).text, /finalDecision to|setDoc\(State\.variables, "d4"/, `${name} sets packet state inline`);
+  }
+});
+
+test('route placeholders are clearly marked as in development', () => {
+  for (const name of ['A2_Press', 'A2_Rudin']) {
+    const p = passages.get(name);
+    assert.ok(p.tags.includes('placeholder'), `${name} tagged placeholder`);
+    assert.match(p.text, /Route in development/);
+  }
+});
+
+test('every story flag is documented in setup.FLAGS', () => {
+  const fs2 = fs.readdirSync(path.join(SRC, 'scripts', 'logic')).map((f) => fs.readFileSync(path.join(SRC, 'scripts', 'logic', f), 'utf8')).join('\n');
+  const used = new Set([...(allText + fs2).matchAll(/flags\.([A-Za-z0-9]+)/g)].map((m) => m[1]));
+  const unknown = [...used].filter((f) => !(f in setup.FLAGS));
+  assert.deepEqual(unknown, []);
+});
+
+test('every <<unavailable>> reason has explanation text', () => {
+  for (const id of Object.keys(setup.choiceNotes)) assert.ok(setup.choiceNotes[id].length > 20);
+  assert.match(allText, /<<unavailable /);
+});
+
+test('the Scapegoat card does not show exposure numbers', () => {
+  const card = passages.get('Stub_Scapegoat').text;
+  assert.doesNotMatch(card, /\$exposure|EXPOSURE_THRESHOLD|threshold/i);
+});
+
+test('the invalid-state page offers a way back', () => {
+  const p = passages.get('Ending_Unresolved');
+  assert.ok(p && !p.tags.includes('ending') && !p.tags.includes('stub'));
+  assert.ok(linksOf(p.text).includes('A3_Order'));
 });

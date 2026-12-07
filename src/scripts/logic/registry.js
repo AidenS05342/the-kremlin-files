@@ -41,6 +41,13 @@
 		return ACTS.indexOf(v.act) >= ACTS.indexOf(entry.fromAct);
 	}
 
+	/* Packet 7/С is issued once. After the Act I decision the terminal no longer sends
+	   it to the tray: it is filed, in Volkov's drawer, with Rudin, or gone. */
+	function issuable(docId, v) {
+		if (docId !== 'd4') { return true; }
+		return !(v.flags && v.flags.a1Decision);
+	}
+
 	setup.searchRegistry = function (query, v) {
 		var q = setup.normalizeQuery(query);
 		var entries = setup.registry || [];
@@ -50,7 +57,12 @@
 			if (!match || !existsYet(e, v)) { continue; }
 			if (hasAccess(e, v)) {
 				var found = { status: 'found', lines: e.foundLines.slice() };
-				if (e.docId) { found.docId = e.docId; }
+				if (e.docId && issuable(e.docId, v)) {
+					found.docId = e.docId;
+				} else if (e.docId) {
+					found.lines = found.lines.filter(function (l) { return l.indexOf('ВЫДАНА') === -1; });
+					found.lines.push('ПОВТОРНАЯ ВЫДАЧА НЕ ПРОИЗВОДИТСЯ', 'not issued again: the file has already left the registry');
+				}
 				return found;
 			}
 			return { status: 'restricted', lines: e.restrictedLines.slice() };

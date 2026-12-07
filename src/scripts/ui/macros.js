@@ -87,6 +87,19 @@
 		}
 	});
 
+	/* <<unavailable "label" "reason">> — a choice Volkov cannot take, shown as plain
+	   text (not a link) with an in-world reason from setup.choiceNotes. */
+	Macro.add('unavailable', {
+		handler: function () {
+			var note = setup.choiceNotes[this.args[1]];
+			if (!note) { return this.error('unknown choice note "' + this.args[1] + '"'); }
+			var el = $('<span class="choice-unavailable"></span>');
+			$('<span class="choice-label"></span>').text(this.args[0]).appendTo(el);
+			$('<span class="choice-why"></span>').text(note).appendTo(el);
+			el.appendTo(this.output);
+		}
+	});
+
 	/* <<returnlink ["label"]>> — back to the last main-line scene. */
 	Macro.add('returnlink', {
 		handler: function () {

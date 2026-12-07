@@ -241,7 +241,7 @@ The afternoon crawls. The cipher room has sent up the confirmation: the telegram
 <p class="say">Irina says you are an honest man in a dishonest building. If there is paper that shows this was planned in advance, people need to see it. Not today. But soon.</p>
 
 <div class="choices"><<link "“I'll meet you. Not this week. I'll call.” (agree)">><<run setup.adjustTrust(State.variables, "markova", 1); setup.addExposure(State.variables, 1)>><<set $flags.markovaContact to true>><<goto "A1_Evening">><</link>>
-<<link "“You have the wrong number.” (refuse)">><<run setup.addPull(State.variables, "survival", 1)>><<goto "A1_Evening">><</link>></div>
+<<link "“You have the wrong number.” (refuse)">><<run setup.addPull(State.variables, "survival", 1)>><<set $flags.markovaRefused to true>><<goto "A1_Evening">><</link>></div>
 </div></div>
 
 
@@ -254,9 +254,9 @@ The building is half empty. Outside, the evening has the strange quiet of a city
 
 By the rules in the circular, it should go back to the registry. By the rules of this building, it should go back to Rudin. By the rules of survival, it should go somewhere nobody else knows about.
 
-<div class="choices"><<link "File it back in the registry, as procedure requires.">><<run setup.addPull(State.variables, "loyalty", 1); setup.setDoc(State.variables, "d4", "held", false); State.variables.tray.delete("d4")>><<set $flags.a1Decision to "filed">><<goto "A1_End">><</link>>
-<<link "Lock it in your desk drawer.">><<run setup.addPull(State.variables, "survival", 1); setup.setDoc(State.variables, "d4", "held"); State.variables.tray.delete("d4"); State.variables.kept.pushUnique("d4")>><<set $flags.a1Decision to "kept">><<goto "A1_End">><</link>>
-<<link "Type a carbon copy first, then file the original.">><<run setup.addPull(State.variables, "reform", 1); setup.addPull(State.variables, "survival", 1); setup.addExposure(State.variables, 1); setup.setDoc(State.variables, "d4", "copied"); State.variables.tray.delete("d4"); State.variables.kept.pushUnique("d4")>><<set $flags.a1Decision to "copied">><<goto "A1_End">><</link>></div>
+<div class="choices"><<link "File it back in the registry, as procedure requires.">><<run setup.decideFiling(State.variables, "filed")>><<goto "A1_End">><</link>>
+<<link "Lock it in your desk drawer.">><<run setup.decideFiling(State.variables, "kept")>><<goto "A1_End">><</link>>
+<<link "Type a carbon copy first, then file the original.">><<run setup.decideFiling(State.variables, "copied")>><<goto "A1_End">><</link>></div>
 </div>
 
 
@@ -300,9 +300,43 @@ Zaitsev has made tea for two. He has never made tea for you before.
 
 <<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is locked in your desk drawer upstairs. The original is back in box twelve, a few metres from where you are sitting.<<elseif $kept.includes("d4")>>Packet 7/С is in your desk drawer upstairs.<<else>>Packet 7/С is back in box twelve, a few metres from where you are sitting. Zaitsev glances at the cabinet, then at you.<</if>>
 
-<div class="choices"><<if $kept.includes("d4")>><<link `setup.packetHeld(State.variables) is "copy" ? "Keep the carbon copy as insurance. Say nothing to anyone." : "Keep the file as insurance. Say nothing to anyone."`>><<run setup.addPull(State.variables, "survival", 2)>><<set $flags.insurance to true>><<goto "A2_Intercept">><</link>><<else>><<link "Take the file back out of box twelve and keep it.">><<run setup.addPull(State.variables, "survival", 2); setup.addExposure(State.variables, 1); setup.setDoc(State.variables, "d4", "held"); State.variables.tray.delete("d4"); State.variables.kept.pushUnique("d4")>><<set $flags.insurance to true>><<goto "A2_Intercept">><</link>><</if>>
-<<link "Take the file to the press. Let the country see it.">><<goto "Stub_Witness">><</link>>
-<<link "Give the file to Rudin and let the Party deal with it.">><<goto "Stub_Loyalist">><</link>></div>
+<div class="choices"><<set _route to setup.routeOptions(State.variables)>><<if setup.hasEvidence(State.variables)>><<link `setup.packetHeld(State.variables) is "copy" ? "Keep the carbon copy as insurance. Say nothing to anyone." : "Keep the file as insurance. Say nothing to anyone."`>><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><<else>><<link "Take the file back out of box twelve and keep it.">><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><</if>>
+<<if not _route.press>><<link "Phone Lena Markova. Arrange to get the file to her when it is safe.">><<run setup.decideRoute(State.variables, "press")>><<goto "A2_Press">><</link>><<else>><<unavailable "Take the file to the press. Let the country see it." _route.press>><</if>>
+<<link "Give the file to Rudin and let the Party deal with it.">><<run setup.decideRoute(State.variables, "rudin")>><<goto "A2_Rudin">><</link>></div>
+</div>
+
+
+:: A2_Press [scene placeholder]
+<div class="scene-body">
+<p class="lead">Room 412 · 20 August · 11:10</p>
+<div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
+
+You dial the number Lena Markova gave you on Monday, one hole at a time. She answers on the second ring. You tell her only that you have something.
+
+<p class="say">Not on this line. When it is over, if it is ever over, I will find you.</p>
+
+<<if setup.packetHeld(State.variables) is "copy">>The carbon copy stays in your drawer, under the spare typewriter ribbons.<<else>>Packet 7/С stays in your drawer, under the spare typewriter ribbons.<</if>>
+
+<div class="placeholder-note"><span class="stub-flag">Route in development · final version</span> The rest of Act II on this route, including the meeting with Markova, will be written in a later phase. The story continues with the night of 20–21 August.</div>
+
+<div class="continue"><<link "That night →">><<set $time to "23:30">><<goto "A2_Night">><</link>></div>
+</div>
+
+
+:: A2_Rudin [scene placeholder]
+<div class="scene-body">
+<p class="lead">Rudin's office · 20 August · 11:20</p>
+<div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
+
+You put the grey folder on Rudin's desk. He does not open it. For a moment he looks almost grateful.
+
+<<if $docs.d4 and $docs.d4.copy is "surrendered">><p class="say">And a carbon copy. Typed by you, Andrei Nikolaevich? I will remember that you brought it to me. I will also remember that you made it.</p><<else>><p class="say">You did the right thing. The Party does not forget the people who stood by it in a difficult week.</p><</if>>
+
+He puts the folder in his own safe and turns the key twice.
+
+<div class="placeholder-note"><span class="stub-flag">Route in development · final version</span> The rest of Act II on this route will be written in a later phase. The story continues with the night of 20–21 August.</div>
+
+<div class="continue"><<link "That night →">><<set $time to "23:30">><<goto "A2_Night">><</link>></div>
 </div>
 
 
@@ -333,7 +367,7 @@ The line crackles. Behind the voice there are other voices, a radio, someone sho
 <p class="say">We need people who know the system. Not the bosses. The ones who did the actual work. If you have something that shows good faith, bring it. We'll remember who helped.</p>
 
 <div class="choices"><<link "“I have something. I'll bring it when this is over.”">><<run setup.addPull(State.variables, "survival", 1)>><<set $flags.aideContact to true>><<goto "A2_Night">><</link>>
-<<link "Hang up. This is not what you want to become.">><<goto "Stub_Witness">><</link>></div>
+<<link "Hang up. This is not what you want to become.">><<set $flags.aideRefused to true>><<set $time to "23:45">><<goto "A2_Night">><</link>></div>
 </div></div>
 
 
@@ -378,11 +412,11 @@ Rudin comes into your office without knocking. His tie is gone. He is carrying a
 
 <p class="say">We did nothing wrong. But they will not see it that way.</p>
 
-<<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is in your drawer. The original is in box twelve, and box twelve is about to be emptied. Your briefcase is under the desk.<<elseif $kept.includes("d4")>>Packet 7/С is in your drawer. Your briefcase is under the desk.<<else>>Packet 7/С is in box twelve, and box twelve is about to be emptied.<</if>>
+<<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is in your drawer. The original is in box twelve, and box twelve is about to be emptied. Your briefcase is under the desk.<<elseif setup.packetHeld(State.variables) is "original">>Packet 7/С is in your drawer. Your briefcase is under the desk.<<elseif setup.packet(State.variables).original is "surrendered">>Packet 7/С is already in Rudin's safe. You put it there yourself.<<else>>Packet 7/С is in box twelve, and box twelve is about to be emptied.<</if>>
 
-<div class="choices"><<link `setup.packetHeld(State.variables) is "copy" ? "Slip the carbon copy of Packet 7/С into your briefcase. Shred everything else." : "Slip Packet 7/С into your briefcase. Shred everything else."`>><<run setup.addExposure(State.variables, 1); if (setup.packetHeld(State.variables) !== "copy") { setup.setDoc(State.variables, "d4", "held"); } State.variables.tray.delete("d4"); State.variables.kept.pushUnique("d4")>><<set $flags.finalDecision to "kept">><<set $time to "16:30">><<goto "A3_Exit">><</link>>
-<<link "Feed Packet 7/С into the shredder yourself.">><<goto "Stub_Loyalist">><</link>><<if $flags.markovaContact>>
-<<link "Phone Lena Markova and tell her you are coming with the file.">><<goto "Stub_Witness">><</link>><</if>></div>
+<div class="choices"><<set _final to setup.finalOptions(State.variables)>><<if not _final.kept>><<link `setup.packetHeld(State.variables) is "copy" ? "Slip the carbon copy of Packet 7/С into your briefcase. Shred everything else." : "Slip Packet 7/С into your briefcase. Shred everything else."`>><<run setup.decideFinal(State.variables, "kept")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><<else>><<unavailable "Slip Packet 7/С into your briefcase. Shred everything else." _final.kept>><</if>>
+<<link `setup.packetHeld(State.variables) is "copy" ? "Feed your carbon copy of Packet 7/С into the shredder yourself." : setup.hasEvidence(State.variables) ? "Feed Packet 7/С into the shredder yourself." : "Do as you are told. Carry the boxes to the shredder."`>><<run setup.decideFinal(State.variables, "comply")>><<set $time to "16:30">><<goto "A3_Exit">><</link>>
+<<if not _final.disclosed>><<link "Phone Lena Markova and tell her you are coming with the file.">><<run setup.decideFinal(State.variables, "disclosed")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><<elseif $flags.markovaContact>><<unavailable "Phone Lena Markova and tell her you are coming with the file." _final.disclosed>><<else>><<unavailable "Take the file to the press." _final.disclosed>><</if>></div>
 </div>
 
 
@@ -392,13 +426,13 @@ Rudin comes into your office without knocking. His tie is gone. He is carrying a
 
 Late in the afternoon the order comes: everyone out. The building is to be sealed. <<note "old-square-sealed">> Staff file down the stairs with their coats over their arms. Some are carrying bags they did not arrive with. Outside, the crowd parts for you, slowly and with contempt.
 
-Your briefcase feels as heavy as a person. A policeman at the door looks at every face.
+<<if $flags.finalDecision is "kept" or $flags.finalDecision is "disclosed">>Your briefcase feels as heavy as a person.<<else>>You carry nothing out but your coat, and your hands feel strangely light.<</if>> A policeman at the door looks at every face.
 
 <<if setup.resolveEnding(State.variables) is "scapegoat">>He looks at yours for a long time. Then he looks at a list.
 
-<div class="continue"><<link "Continue →">><<goto "Stub_Scapegoat">><</link>></div><<else>>He looks at yours, and then at the next one. The doors close behind you. Someone fixes a wax <<ru "pechat">>, a seal, across the handles. The sign on the door now reads <<ru "zakryto">>.
+<div class="continue"><<link "Continue →">><<goto `setup.endingPassage(State.variables)`>><</link>></div><<else>>He looks at yours, and then at the next one. The doors close behind you. Someone fixes a wax <<ru "pechat">>, a seal, across the handles. The sign on the door now reads <<ru "zakryto">>.
 
-<div class="continue"><<link "December 1991 →">><<set $act to "epilogue">><<set $date to "25 ДЕК 1991">><<set $time to "19:30">><<goto "Epilogue_Survivor">><</link>></div><</if>>
+<div class="continue"><<link "December 1991 →">><<set $act to "epilogue">><<set $date to "25 ДЕК 1991">><<set $time to "19:30">><<goto `setup.endingPassage(State.variables)`>><</link>></div><</if>>
 </div>
 
 
@@ -517,7 +551,7 @@ Ensure that Communists in the soviets, the economy and the law-enforcement bodie
 <h1>The Survivor</h1>
 <p class="lead-date"><strong>Moscow · 25 December 1991</strong></p>
 
-Your new office is in a ministry of the Russian Federation, two kilometres from Staraya Ploshchad. The desk is larger. The phone is the same model. Sergei kept his word: the government did remember who helped, and you helped it find the files. <<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is in your safe; the original went through Rudin's shredder in August. You have never shown the copy to anyone, and everyone who matters knows you have it.<<else>>Packet 7/С is in your safe. You have never shown it to anyone, and everyone who matters knows you have it.<</if>>
+Your new office is in a ministry of the Russian Federation, two kilometres from Staraya Ploshchad. The desk is larger. The phone is the same model. <<if $flags.aideContact>>Sergei kept his word: the government did remember who helped, and you helped it find the files.<<else>>Nobody asked where you had been in August. The new government needed people who knew where the files were, and you knew.<</if>> <<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is in your safe; the original went through Rudin's shredder in August. You have never shown the copy to anyone, and everyone who matters knows you have it.<<else>>Packet 7/С is in your safe. You have never shown it to anyone, and everyone who matters knows you have it.<</if>>
 
 <<if $trust.belova gte 1>>Irina Belova no longer returns your calls. You heard she is writing for one of the new papers.<<else>>You have not thought about Irina Belova in weeks.<</if>> <<if $trust.rudin gte 1>>Rudin telephoned in November. He needs a small favour, a signature on a pension document. You have not decided yet.<<else>>Rudin, they say, is unemployed and gives interviews to anyone who will listen.<</if>> <<if $flags.promisedZaitsev>>Zaitsev's name never came up. You kept that promise, at least.<<else>>Zaitsev retired in October. He sent you a postcard with no message on it.<</if>>
 
@@ -669,6 +703,21 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 
 <div class="continue"><<link "Monday, 19 August →">><<set $act to "act1">><<set $date to "19 АВГ 1991">><<set $time to "06:00">><<goto "Act1_Bulletin">><</link>></div>
 </div>
+
+
+:: choice-notes.js [script]
+/* Why a major choice is not open to Volkov, in his own world's terms (never in terms
+   of game variables). Keys come from setup.routeOptions and setup.finalOptions. */
+(function () {
+	'use strict';
+	setup.choiceNotes = {
+		evidenceInRegistry: 'Packet 7/С is in box twelve, and Rudin has the key.',
+		evidenceSurrendered: 'You gave Packet 7/С to Rudin yourself, on Tuesday.',
+		noContact: 'You do not know anyone outside this building who would print it.',
+		contactRefused: 'On Monday a journalist rang you, and you told her she had the wrong number.'
+	};
+}());
+
 
 
 :: clues.js [script]
@@ -1103,6 +1152,279 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 
 
 
+:: endings.js [script]
+/*
+ * Packet 7/С, the major decisions about it, and ending resolution.
+ * Node-safe: references only `setup`. Every helper takes State.variables as `v`.
+ *
+ * Design (docs/superpowers/specs/2026-11-18-kremlin-files-design.md §8): at the end of
+ * Act III, exposure at or above the threshold means the Scapegoat, whatever the player
+ * chose. Otherwise the ending follows the final decision about the documents, and each
+ * final decision is offered only if its document and contact conditions are met.
+ * The Loyalist is a decision too (shredding or surrendering the packet as directed),
+ * not a fallback: a state with no valid decision goes to a recovery page.
+ *
+ *   Act I evening (A1_Evening)  setup.decideFiling: filed | kept | copied
+ *   Act II archive (A2_Archive) setup.decideRoute:  insurance | press | rudin
+ *   Act III order (A3_Order)    setup.decideFinal: kept | disclosed | comply
+ *   Act III exit (A3_Exit)      setup.resolveEnding → setup.endingPassage
+ *
+ * Every route reaches its ending through A3_Exit; no story passage links to an ending
+ * directly (a test enforces this).
+ */
+(function () {
+	'use strict';
+
+	/* Where the original packet is, and where Volkov's carbon copy is (if he typed one).
+	   concealed = in his drawer or briefcase, i.e. in his possession. */
+	setup.PACKET_ORIGINAL = ['tray', 'registry', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
+	setup.PACKET_COPY = ['none', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
+
+	/* Ending id → passage. Witness, Loyalist and Scapegoat are placeholder cards until
+	   their narrative phases. */
+	setup.ENDINGS = {
+		survivor: 'Epilogue_Survivor',
+		witness: 'Stub_Witness',
+		loyalist: 'Stub_Loyalist',
+		scapegoat: 'Stub_Scapegoat'
+	};
+
+	function removeFrom(list, id) {
+		var i = list.indexOf(id);
+		if (i !== -1) { list.splice(i, 1); }
+	}
+	function addTo(list, id) {
+		if (list.indexOf(id) === -1) { list.push(id); }
+	}
+
+	/* The packet's state. Saves from before Phase 3 have no `original`/`copy` fields;
+	   their state is derived from the older fields (held, copied, tray, kept). */
+	setup.packet = function (v) {
+		var d = (v.docs && v.docs.d4) || {};
+		var original = d.original ||
+			(d.held ? 'concealed' : (v.tray.indexOf('d4') !== -1 ? 'tray' : 'registry'));
+		var copy = d.copy || (d.copied && v.kept.indexOf('d4') !== -1 ? 'concealed' : 'none');
+		return { original: original, copy: copy };
+	};
+
+	/* Move the original or the copy, keeping the older fields and the desk panels
+	   (in-tray, desk drawer) in step. */
+	setup.movePacket = function (v, which, where) {
+		var allowed = which === 'original' ? setup.PACKET_ORIGINAL : which === 'copy' ? setup.PACKET_COPY : null;
+		if (!allowed) { throw new Error('movePacket: unknown part "' + which + '"'); }
+		if (allowed.indexOf(where) === -1) { throw new Error('movePacket: unknown place "' + where + '"'); }
+		var p = setup.packet(v);
+		p[which] = where;
+		if (!v.docs.d4) { setup.setDoc(v, 'd4', 'seen', false); }
+		var d = v.docs.d4;
+		d.original = p.original;
+		d.copy = p.copy;
+		d.held = p.original === 'concealed';
+		if (p.copy !== 'none') { d.copied = true; }
+		d.destroyed = p.original === 'destroyed';
+		d.handed = p.original === 'disclosed' || p.copy === 'disclosed';
+		if (p.original === 'tray') { addTo(v.tray, 'd4'); } else { removeFrom(v.tray, 'd4'); }
+		if (p.original === 'concealed' || p.copy === 'concealed') { addTo(v.kept, 'd4'); } else { removeFrom(v.kept, 'd4'); }
+	};
+
+	/* What Volkov holds of Packet 7/С: 'original', 'copy' (a carbon copy while the
+	   original is elsewhere), or 'none'. */
+	setup.packetHeld = function (v) {
+		var p = setup.packet(v);
+		if (p.original === 'concealed') { return 'original'; }
+		if (p.copy === 'concealed') { return 'copy'; }
+		return 'none';
+	};
+
+	setup.hasEvidence = function (v) {
+		return setup.packetHeld(v) !== 'none';
+	};
+
+	/* Why Volkov cannot act on the packet: null if he holds it, otherwise where it is. */
+	function evidenceProblem(v) {
+		if (setup.hasEvidence(v)) { return null; }
+		var where = setup.packet(v).original;
+		return where === 'surrendered' ? 'evidenceSurrendered' : 'evidenceInRegistry';
+	}
+	/* Markova is the only disclosure contact. Belova is the intermediary: Markova
+	   rings Volkov only if Belova trusts him after her Act I call (A1_Call_Belova,
+	   trust.belova >= 1). Wider relationship mechanics come in a later phase. */
+	function contactProblem(v) {
+		if (v.flags.markovaContact) { return null; }
+		return v.flags.markovaRefused ? 'contactRefused' : 'noContact';
+	}
+
+	/* ---- Act I, evening: what to do with the packet overnight ---- */
+	setup.decideFiling = function (v, choice) {
+		if (choice === 'filed') {
+			setup.addPull(v, 'loyalty', 1);
+			setup.movePacket(v, 'original', 'registry');
+		} else if (choice === 'kept') {
+			setup.addPull(v, 'survival', 1);
+			setup.movePacket(v, 'original', 'concealed');
+		} else if (choice === 'copied') {
+			setup.addPull(v, 'reform', 1);
+			setup.addPull(v, 'survival', 1);
+			setup.addExposure(v, 1);
+			setup.movePacket(v, 'copy', 'concealed');
+			setup.movePacket(v, 'original', 'registry');
+		} else {
+			throw new Error('decideFiling: unknown choice "' + choice + '"');
+		}
+		v.flags.a1Decision = choice;
+	};
+
+	/* ---- Act II, archive: which way Volkov turns (the route) ----
+	   Returns null for each available option, or a reason key (setup.choiceNotes). */
+	setup.routeOptions = function (v) {
+		return { insurance: null, press: contactProblem(v), rudin: null };
+	};
+
+	setup.decideRoute = function (v, choice) {
+		var blocked = setup.routeOptions(v)[choice];
+		if (blocked === undefined) { throw new Error('decideRoute: unknown choice "' + choice + '"'); }
+		if (blocked) { return false; }
+		if (choice === 'insurance' || choice === 'press') {
+			if (!setup.hasEvidence(v)) {
+				/* He goes down to box twelve and takes the original back out. */
+				setup.movePacket(v, 'original', 'concealed');
+				setup.addExposure(v, 1);
+			}
+		}
+		if (choice === 'insurance') {
+			setup.addPull(v, 'survival', 2);
+			v.flags.insurance = true;
+			v.flags.route = 'survivor';
+		} else if (choice === 'press') {
+			/* A short call; Markova cuts it off before anything is said on the line.
+			   The risk comes in Act III, when the file leaves the building. */
+			setup.addPull(v, 'reform', 2);
+			v.flags.pressArranged = true;
+			v.flags.route = 'witness';
+		} else {
+			/* Hand everything to Rudin. A carbon copy tells him Volkov copied a secret file. */
+			setup.addPull(v, 'loyalty', 2);
+			setup.adjustTrust(v, 'rudin', 1);
+			if (setup.packet(v).copy === 'concealed') {
+				setup.movePacket(v, 'copy', 'surrendered');
+				setup.addExposure(v, 1);
+			}
+			setup.movePacket(v, 'original', 'surrendered');
+			v.flags.route = 'loyalist';
+		}
+		return true;
+	};
+
+	/* ---- Act III, Rudin's order: the final decision ---- */
+	setup.finalOptions = function (v) {
+		var evidence = evidenceProblem(v);
+		return {
+			kept: evidence,
+			disclosed: contactProblem(v) || evidence,
+			comply: null
+		};
+	};
+
+	setup.decideFinal = function (v, choice) {
+		var blocked = setup.finalOptions(v)[choice];
+		if (blocked === undefined) { throw new Error('decideFinal: unknown choice "' + choice + '"'); }
+		if (blocked) { return false; }
+		var p = setup.packet(v);
+		/* Rudin empties box twelve into the shredder whatever Volkov does. */
+		if (p.original === 'registry' || p.original === 'tray') { setup.movePacket(v, 'original', 'destroyed'); }
+		if (choice === 'kept') {
+			setup.addExposure(v, 1);
+			v.flags.finalDecision = 'kept';
+		} else if (choice === 'disclosed') {
+			setup.addExposure(v, 1);
+			if (p.original === 'concealed') { setup.movePacket(v, 'original', 'disclosed'); }
+			if (p.copy === 'concealed') { setup.movePacket(v, 'copy', 'disclosed'); }
+			v.flags.finalDecision = 'disclosed';
+		} else {
+			setup.addPull(v, 'loyalty', 1);
+			if (p.original === 'concealed') { setup.movePacket(v, 'original', 'destroyed'); }
+			if (p.copy === 'concealed') { setup.movePacket(v, 'copy', 'destroyed'); }
+			v.flags.finalDecision = p.original === 'surrendered' ? 'surrendered' : 'destroyed';
+		}
+		return true;
+	};
+
+	/* Is the final decision present and consistent with where the packet is? Returns
+	   null for every state a player can reach by playing; a reason string for a
+	   missing, unknown or corrupted decision (an edited or damaged save). */
+	setup.endingProblem = function (v) {
+		var d = v.flags.finalDecision;
+		var p = setup.packet(v);
+		if (!d) { return 'noDecision'; }
+		if (d === 'kept') { return setup.hasEvidence(v) ? null : 'keptNothing'; }
+		if (d === 'disclosed') {
+			if (!v.flags.markovaContact) { return 'disclosedWithoutContact'; }
+			return p.original === 'disclosed' || p.copy === 'disclosed' ? null : 'disclosedNothing';
+		}
+		if (d === 'destroyed') { return p.original === 'destroyed' && p.copy !== 'concealed' ? null : 'notDestroyed'; }
+		if (d === 'surrendered') { return p.original === 'surrendered' ? null : 'notSurrendered'; }
+		return 'unknownDecision';
+	};
+
+	/* The ending for a valid final decision: exposure at or above the threshold
+	   overrides it (Scapegoat); otherwise keeping the packet is the Survivor,
+	   disclosing it the Witness, and shredding or surrendering it as the Party
+	   directed the Loyalist. An invalid state has no ending: null. */
+	setup.resolveEnding = function (v) {
+		if (setup.endingProblem(v)) { return null; }
+		if (v.exposure >= setup.EXPOSURE_THRESHOLD) { return 'scapegoat'; }
+		return { kept: 'survivor', disclosed: 'witness', destroyed: 'loyalist', surrendered: 'loyalist' }[v.flags.finalDecision];
+	};
+
+	/* Invalid states go to a recovery page instead of an ending. */
+	setup.ENDING_UNRESOLVED = 'Ending_Unresolved';
+	setup.endingPassage = function (v) {
+		var e = setup.resolveEnding(v);
+		return e ? setup.ENDINGS[e] : setup.ENDING_UNRESOLVED;
+	};
+
+	/* How the Loyalist ending plays out depends on earlier relationships and choices.
+	   Keys for the ending text (written in the Loyalist narrative phase). */
+	setup.loyalistCircumstances = function (v) {
+		var out = [];
+		out.push(v.flags.finalDecision === 'surrendered' ? 'surrenderedEarly' : 'shreddedHimself');
+		if (v.trust.rudin >= 2) { out.push('rudinVouches'); } else if (v.trust.rudin <= -1) { out.push('rudinDistrusts'); }
+		if (v.flags.reportedBelova) { out.push('reportedBelova'); }
+		if (v.trust.zaitsev >= 2) { out.push('zaitsevAlly'); }
+		if (setup.packet(v).copy !== 'none') { out.push('copyExisted'); }
+		return out;
+	};
+
+	/* Story flags: what each one records and what reads it. Kept as a registry so that
+	   a test can catch misspelt flags. `ending` marks flags the ending system reads;
+	   `future` marks flags kept for the Witness and Loyalist storylines. */
+	setup.FLAGS = {
+		pDeskInit: 'internal: Prologue tray filled once',
+		pArchive: 'Prologue: how Volkov raised the slip with Zaitsev (tactful | pressed | dropped)',
+		liedToRudin: 'Prologue: told Rudin he never saw the packet (future)',
+		toldRudin: 'Prologue: admitted the routing slip to Rudin (future)',
+		askedRudin: 'Prologue: asked Rudin what is in the packet (future)',
+		a1Init: 'internal: Act I tray filled once',
+		a1Brief: 'Act I: response to the briefing (eager | quiet | questioned)',
+		zaitsevPulled: 'Act I: Zaitsev pulled the card from box twelve',
+		promisedZaitsev: 'Act I: promised to keep Zaitsev out of it (Survivor epilogue; future)',
+		toldBelova: 'Act I: told Belova about the 14 August draft (future)',
+		reportedBelova: 'Act I: reported Belova\'s call to Rudin (Loyalist circumstances)',
+		markovaContact: 'Act I: agreed to meet Lena Markova, introduced by Belova (ending: Witness contact)',
+		markovaRefused: 'Act I: told Markova she had the wrong number (explains the missing contact)',
+		a1Decision: 'Act I: what was done with the packet overnight (filed | kept | copied)',
+		route: 'Act II: route taken at the archive (survivor | witness | loyalist)',
+		insurance: 'Act II: kept the packet as insurance (Survivor route)',
+		pressArranged: 'Act II: arranged to give the packet to Markova (Witness route; future)',
+		a2Intercept: 'internal: intercept delivered once',
+		aideContact: 'Act II: told Sergei he will bring something (Survivor epilogue)',
+		aideRefused: 'Act II: hung up on Sergei (future)',
+		finalDecision: 'Act III: final decision (ending: kept | disclosed | destroyed | surrendered)'
+	};
+}());
+
+
+
 :: helpers.js [script]
 /* Small presentation helpers. Node-safe: references only `setup`. */
 (function () {
@@ -1187,6 +1509,13 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		return ACTS.indexOf(v.act) >= ACTS.indexOf(entry.fromAct);
 	}
 
+	/* Packet 7/С is issued once. After the Act I decision the terminal no longer sends
+	   it to the tray: it is filed, in Volkov's drawer, with Rudin, or gone. */
+	function issuable(docId, v) {
+		if (docId !== 'd4') { return true; }
+		return !(v.flags && v.flags.a1Decision);
+	}
+
 	setup.searchRegistry = function (query, v) {
 		var q = setup.normalizeQuery(query);
 		var entries = setup.registry || [];
@@ -1196,7 +1525,12 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 			if (!match || !existsYet(e, v)) { continue; }
 			if (hasAccess(e, v)) {
 				var found = { status: 'found', lines: e.foundLines.slice() };
-				if (e.docId) { found.docId = e.docId; }
+				if (e.docId && issuable(e.docId, v)) {
+					found.docId = e.docId;
+				} else if (e.docId) {
+					found.lines = found.lines.filter(function (l) { return l.indexOf('ВЫДАНА') === -1; });
+					found.lines.push('ПОВТОРНАЯ ВЫДАЧА НЕ ПРОИЗВОДИТСЯ', 'not issued again: the file has already left the registry');
+				}
 				return found;
 			}
 			return { status: 'restricted', lines: e.restrictedLines.slice() };
@@ -1279,14 +1613,6 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		v.docs[id][field] = value === undefined ? true : value;
 	};
 
-	/* What Volkov holds of Packet 7/С (d4): 'original', 'copy' (a carbon copy made in
-	   Act I while the original went back to box twelve), or 'none'. */
-	setup.packetHeld = function (v) {
-		if (v.kept.indexOf('d4') === -1) { return 'none'; }
-		var d = v.docs.d4;
-		return d && d.copied && !d.held ? 'copy' : 'original';
-	};
-
 	/* SugarCube saves the state as it was when the current passage began, so changes
 	   made by clicking inside a passage (marking a clue, a terminal search) were lost
 	   by a save made before moving on. Called from Config.saves.onSave: overwrite the
@@ -1297,17 +1623,6 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		var st = save && save.state;
 		if (!st || st.delta || !st.history || !st.history[st.index]) { return; }
 		st.history[st.index].variables = JSON.parse(JSON.stringify(variables));
-	};
-
-	/* Exposure overrides everything; otherwise the final decision about the files decides.
-	   A player who never acts on the files is carried along by the institution. */
-	setup.resolveEnding = function (v) {
-		if (v.exposure >= setup.EXPOSURE_THRESHOLD) { return 'scapegoat'; }
-		switch (v.flags.finalDecision) {
-			case 'kept': return 'survivor';
-			case 'handed': return 'witness';
-			default: return 'loyalist';
-		}
 	};
 }());
 
@@ -1492,6 +1807,19 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 				}
 				btn.addClass('marked').attr('aria-pressed', 'true');
 			});
+		}
+	});
+
+	/* <<unavailable "label" "reason">> — a choice Volkov cannot take, shown as plain
+	   text (not a link) with an in-world reason from setup.choiceNotes. */
+	Macro.add('unavailable', {
+		handler: function () {
+			var note = setup.choiceNotes[this.args[1]];
+			if (!note) { return this.error('unknown choice note "' + this.args[1] + '"'); }
+			var el = $('<span class="choice-unavailable"></span>');
+			$('<span class="choice-label"></span>').text(this.args[0]).appendTo(el);
+			$('<span class="choice-why"></span>').text(note).appendTo(el);
+			el.appendTo(this.output);
 		}
 	});
 
@@ -1758,9 +2086,12 @@ The Kremlin Files
 
 In this ending, Volkov gives Packet 7/С to investigators or the press. It explores <strong>democratization</strong> and the transfer of <strong>legitimacy</strong> to new institutions. Doing the right thing costs him his career, and the files change less than he hoped.
 
+<p class="stub-draft">Recorded for this ending: you gave Lena Markova <<if $docs.d4 and $docs.d4.original is "disclosed">>the original Packet 7/С<<else>>your carbon copy of Packet 7/С; the original went through Rudin's shredder<</if>>.</p>
+
 This branch is in development for the final version of the game. The complete prototype route currently leads to <em>The Survivor</em>.
 
-<div class="choices"><<returnlink "← Return to the last decision">>
+<div class="choices"><<link "Load a saved game">><<run UI.saves()>><</link>>
+<<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
 [[Title screen|Start]]</div>
 </div>
 
@@ -1773,9 +2104,18 @@ This branch is in development for the final version of the game. The complete pr
 
 In this ending, Volkov destroys the files as ordered and stays with the Party until the doors are sealed. It explores <strong>institutional collapse from the inside</strong>: a man who sincerely believes he protected the country from chaos, left holding nothing.
 
+<<set _c to setup.loyalistCircumstances(State.variables)>><div class="stub-draft"><p>Recorded for this ending:</p><ul>
+<<if _c.includes("surrenderedEarly")>><li>You handed the packet to Rudin on Tuesday, before anyone ordered you to.</li><<else>><li>On Friday you fed the special correspondence into the shredder, as ordered.</li><</if>>
+<<if _c.includes("copyExisted")>><li>The carbon copy you typed on Monday night went the same way.</li><</if>>
+<<if _c.includes("rudinVouches")>><li>Rudin will vouch for you, for whatever that is now worth.</li><<elseif _c.includes("rudinDistrusts")>><li>Rudin never quite trusted you, and he will say so if asked.</li><</if>>
+<<if _c.includes("reportedBelova")>><li>You reported Irina Belova's call. She knows.</li><</if>>
+<<if _c.includes("zaitsevAlly")>><li>Zaitsev still nods to you when you pass in the street.</li><</if>>
+</ul></div>
+
 This branch is in development for the final version of the game. The complete prototype route currently leads to <em>The Survivor</em>.
 
-<div class="choices"><<returnlink "← Return to the last decision">>
+<div class="choices"><<link "Load a saved game">><<run UI.saves()>><</link>>
+<<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
 [[Title screen|Start]]</div>
 </div>
 
@@ -1786,12 +2126,26 @@ This branch is in development for the final version of the game. The complete pr
 <h1>The Scapegoat</h1>
 <span class="stub-flag">Branch in development · final version</span>
 
-Your exposure reached <<print $exposure>> (the threshold is <<print setup.EXPOSURE_THRESHOLD>>). Too many small risks added up: the questions, the calls, the copies, the trust placed in the wrong people. In this ending Volkov is named in the investigation of the coup's organisers. It explores what happens to <strong>individuals when authoritarian structures collapse</strong>: relatively innocent intentions, real consequences.
+Too many small risks added up: the questions, the calls, the copies, the trust placed in the wrong people. In this ending Volkov is named in the investigation of the coup's organisers. It explores what happens to <strong>individuals when authoritarian structures collapse</strong>: relatively innocent intentions, real consequences.
 
 This branch is in development for the final version of the game. To reach <em>The Survivor</em>, play again and take fewer risks.
 
 <div class="choices">[[Title screen|Start]]
-<<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Prologue_Bulletin">><</link>></div>
+<<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>></div>
+</div>
+
+
+:: Ending_Unresolved [error]
+<div class="stub-card">
+<span class="ru-name" lang="ru">Ошибка в деле</span>
+<h1>The file does not add up</h1>
+<span class="stub-flag">Saved game inconsistent</span>
+
+This game's record of what happened to Packet 7/С does not match any decision you could have made. This usually means the saved game was edited or damaged. No ending has been chosen for you.
+
+<div class="choices"><<link "Return to Rudin's order and decide again">><<goto "A3_Order">><</link>>
+<<link "Load a saved game">><<run UI.saves()>><</link>>
+[[Title screen|Start]]</div>
 </div>
 
 
@@ -2522,6 +2876,18 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 	color: var(--red);
 }
 .choices a:hover, .choices .link-internal:hover { transform: translateX(4px); }
+/* A choice that is not open: plain text with the reason, no link */
+.choice-unavailable {
+	display: block;
+	padding: 9px 16px 9px 40px;
+	border-left: 6px solid #7d6a4d;
+	background: rgba(255,255,255,0.04);
+	color: #cbbd9f;
+	font-family: var(--serif);
+	line-height: 1.4;
+}
+.choice-unavailable .choice-label { display: block; text-decoration: line-through; text-decoration-thickness: 1px; }
+.choice-unavailable .choice-why { display: block; font-style: italic; font-size: 0.92em; margin-top: 2px; }
 .choice-hint { display: block; font: 13px var(--narrow); color: var(--ink-soft); letter-spacing: 0.04em; margin-top: 2px; }
 
 .continue { margin-top: 1.6em; }
@@ -2562,6 +2928,10 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 }
 .stub-card h1, .ending-card h1 { font: 700 26px var(--narrow); letter-spacing: 0.08em; margin: 0 0 4px; }
 .stub-card .ru-name, .ending-card .ru-name { display: block; font: 700 18px var(--narrow); color: var(--red); letter-spacing: 0.1em; }
+.stub-draft { font-size: 0.95em; border-left: 3px solid var(--brass); padding-left: 0.8em; margin: 1em 0; }
+.stub-draft ul { margin: 0.3em 0 0; padding-left: 1.2em; }
+.placeholder-note { margin-top: 1.4em; padding: 10px 14px; border: 1px dashed #7d6a4d; font-size: 0.95em; color: #e3d6bb; }
+.placeholder-note .stub-flag { margin: 0 0.5em 0.4em 0; border-color: #7d6a4d; }
 .stub-flag {
 	display: inline-block;
 	border: 2px dashed var(--ink-soft);
