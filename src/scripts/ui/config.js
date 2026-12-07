@@ -12,6 +12,38 @@
 	/* Blank lines become paragraphs; layout passages use the `nobr` tag. */
 	Config.cleanupWikifierOutput = true;
 
+	/* Save what the player did inside the current passage too (clues marked,
+	   files retrieved at the terminal); see setup.commitStateToSave. */
+	Config.saves.onSave = function (save) {
+		setup.commitStateToSave(save, State.variables);
+	};
+
+	/* Re-draw one of the desk's side panels without leaving the passage. */
+	setup.refreshPanel = function (selector) {
+		var el = $(selector);
+		var name = el.attr('data-passage');
+		if (name && Story.has(name)) {
+			el.empty().wiki(Story.get(name).processText().trim());
+		}
+	};
+
+	/* Accessibility: the passage area is not a live region (it would re-read the
+	   whole page on every move). Instead, focus moves to the new passage text, so
+	   keyboard and screen-reader users continue reading from its start. */
+	$(document).on(':passagedisplay', function () {
+		/* A Russian term inside a link label is part of the link, not a separate
+		   tab stop (the link itself shows the tooltip when focused). */
+		$('#passages a .ru[tabindex], #passages button .ru[tabindex]').removeAttr('tabindex');
+		var main = document.getElementById('passages');
+		if (main && typeof main.focus === 'function') {
+			main.focus({ preventScroll: true });
+		}
+	});
+	$(document).on('click', '.skip-link', function (ev) {
+		ev.preventDefault();
+		document.getElementById('passages').focus();
+	});
+
 	$(document).on(':passagestart', function (ev) {
 		var v = State.variables;
 		var tags = ev.passage.tags;

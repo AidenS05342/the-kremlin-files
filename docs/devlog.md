@@ -16,3 +16,12 @@
 - Fixed: Back links on academic pages (SugarCube 2.30 expression syntax) with a regression test; documents overflowing on phone screens.
 - Verified: 28 automated tests pass; full playthrough Title → Survivor with no errors; Scapegoat reached by high exposure; save/Continue; 390 px phone layout; reduced motion; text contrast ≥ 6:1.
 - Survivor route ≈ 3,400 words, about 15–20 minutes of play.
+
+## 2026-12-07 — final development, Phase 1: corrections and stabilization
+- New branch `final-development`; `main` stays the published version.
+- Carbon-copy route made consistent: Act II, Act III and the Survivor epilogue now distinguish the original Packet 7/С from a carbon copy (`setup.packetHeld`).
+- Russian: new glossary entries for ГКЧП and «пакет семь-эс»; «Спасибо» glossed; Russian text marked `lang="ru"` (macro output, documents, bulletins, panels, terminal).
+- Registry: corrected record count for 14.08.91; the Union Treaty clue is now in the Prologue circular, so the existing Union Treaty record can be found; the in-tray updates as soon as the terminal issues a file.
+- Saves: confirmed in the browser that clues marked and files retrieved inside a passage were lost by an immediate save; fixed with `Config.saves.onSave`.
+- Accessibility: skip link, focus moves to the story text on each new passage (instead of a live region), terminal results announced once per search.
+- 42 automated tests pass (31 earlier + 11 new); three Act I branches played through to the Survivor and Scapegoat endings in the browser; desktop and phone layouts checked.

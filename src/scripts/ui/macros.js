@@ -13,18 +13,23 @@
 	}
 	setup.toast = toast;
 
-	/* <<ru "id" ["display text"]>> — Russian term with tooltip; records it in the Dictionary. */
+	/* <<ru "id" ["display text"]>> — Russian term with tooltip; records it in the Dictionary.
+	   Cyrillic display text is marked lang="ru" so screen readers pronounce it in Russian;
+	   the translation is given to screen readers as hidden text (the visual tooltip is
+	   hidden from them). Inside a link label the term is not separately focusable. */
 	Macro.add('ru', {
 		handler: function () {
 			var id = this.args[0];
 			var g = setup.glossary[id];
 			if (!g) { return this.error('unknown glossary id "' + id + '"'); }
 			pushOnce(State.variables.glossary, id);
-			var tip = g.ru + ' · ' + g.translit + ' · ' + g.en;
-			$('<span class="ru" tabindex="0"></span>')
-				.attr({ 'data-tip': tip, 'aria-label': (this.args[1] || g.ru) + ' (' + g.translit + ': ' + g.en + ')' })
-				.text(this.args[1] || g.ru)
-				.appendTo(this.output);
+			var shown = this.args[1] || g.ru;
+			var term = $('<span class="ru"></span>').attr('data-tip', g.ru + ' · ' + g.translit + ' · ' + g.en);
+			if ($(this.output).closest('a, button').length === 0) { term.attr('tabindex', '0'); }
+			var word = $('<span></span>').text(shown).appendTo(term);
+			if (/[Ѐ-ӿ]/.test(shown)) { word.attr('lang', 'ru'); }
+			$('<span class="sr-only"></span>').text(' (' + g.translit + ': ' + g.en + ')').appendTo(term);
+			term.appendTo(this.output);
 		}
 	});
 

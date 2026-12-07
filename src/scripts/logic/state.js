@@ -69,6 +69,26 @@
 		v.docs[id][field] = value === undefined ? true : value;
 	};
 
+	/* What Volkov holds of Packet 7/С (d4): 'original', 'copy' (a carbon copy made in
+	   Act I while the original went back to box twelve), or 'none'. */
+	setup.packetHeld = function (v) {
+		if (v.kept.indexOf('d4') === -1) { return 'none'; }
+		var d = v.docs.d4;
+		return d && d.copied && !d.held ? 'copy' : 'original';
+	};
+
+	/* SugarCube saves the state as it was when the current passage began, so changes
+	   made by clicking inside a passage (marking a clue, a terminal search) were lost
+	   by a save made before moving on. Called from Config.saves.onSave: overwrite the
+	   saved moment's variables with a copy of the live ones. With one history state
+	   (Config.history.maxStates = 1) the save holds a single, plain moment; anything
+	   else is left alone. Story variables are plain data, so a JSON copy is exact. */
+	setup.commitStateToSave = function (save, variables) {
+		var st = save && save.state;
+		if (!st || st.delta || !st.history || !st.history[st.index]) { return; }
+		st.history[st.index].variables = JSON.parse(JSON.stringify(variables));
+	};
+
 	/* Exposure overrides everything; otherwise the final decision about the files decides.
 	   A player who never acts on the files is carried along by the institution. */
 	setup.resolveEnding = function (v) {

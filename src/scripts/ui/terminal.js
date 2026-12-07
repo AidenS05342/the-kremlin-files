@@ -11,6 +11,7 @@
 		queue = queue.then(function () {
 			return new Promise(function (resolve) {
 				var line = $('<div class="term-line"></div>').addClass(cls || '').appendTo(out);
+				if (setup.lineLang(text)) { line.attr('lang', setup.lineLang(text)); }
 				out.scrollTop(out.prop('scrollHeight'));
 				if (reduced()) { line.text(text); resolve(); return; }
 				var i = 0;
@@ -39,10 +40,12 @@
 			result.lines.forEach(function (l) {
 				typeLine(out, l, result.status === 'found' ? '' : 'term-warn');
 			});
+			var doc = null;
 			if (result.status === 'found' && result.docId) {
-				var doc = setup.documents[result.docId];
+				doc = setup.documents[result.docId];
 				if (v.tray.indexOf(result.docId) === -1 && v.kept.indexOf(result.docId) === -1) {
 					v.tray.push(result.docId);
+					setup.refreshPanel('#tray');
 				}
 				queue = queue.then(function () {
 					$('<button type="button" class="term-open"></button>')
@@ -52,6 +55,15 @@
 					out.scrollTop(out.prop('scrollHeight'));
 				});
 			}
+			/* Screen readers hear the finished result once, not each typed character. */
+			queue = queue.then(function () {
+				var sr = $('#term-sr').empty();
+				result.lines.forEach(function (l) {
+					var p = $('<p></p>').text(l).appendTo(sr);
+					if (setup.lineLang(l)) { p.attr('lang', setup.lineLang(l)); }
+				});
+				if (doc) { $('<p></p>').text('Open button available: ' + doc.title + '.').appendTo(sr); }
+			});
 		}
 	};
 

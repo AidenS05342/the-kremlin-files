@@ -145,3 +145,46 @@ test('macro expressions use backticks, not bare parentheses (SugarCube 2.30)', (
   const bad = [...passages.values()].filter((p) => /<<(goto|include|link|button)\s+\(/.test(p.text)).map((p) => p.name);
   assert.deepEqual(bad, []);
 });
+
+// ---- Phase 1 stabilization (December 2026) ----
+test('every clue is placed in at least one passage', () => {
+  const placed = new Set(macroArgs(allText, 'clue'));
+  const unplaced = Object.keys(setup.clues).filter((id) => !placed.has(id));
+  assert.deepEqual(unplaced, []);
+});
+
+test('ГКЧП has its own glossary entry and is not glossed as "state of emergency"', () => {
+  assert.ok(setup.glossary.gkchp, 'gkchp glossary entry');
+  assert.equal(setup.glossary.gkchp.ru, 'ГКЧП');
+  assert.match(setup.glossary.gkchp.en, /State Committee/);
+  assert.doesNotMatch(allText, /<<ru\s+"chp"\s+"ГКЧП">>/);
+});
+
+test('Russian in dialogue and choice labels is glossed with <<ru>>', () => {
+  // The packet code 7/С is an identifier, not a Russian word.
+  const strip = (s) => s.replace(/<<ru\s+(?:"[^"]*"|'[^']*')(?:\s+(?:"[^"]*"|'[^']*'))?>>/g, '').replace(/\d+\/С/g, '');
+  const bad = [];
+  for (const p of passages.values()) {
+    for (const m of p.text.matchAll(/<p class="say">([\s\S]*?)<\/p>/g)) {
+      if (/[А-Яа-яЁё]/.test(strip(m[1]))) bad.push(`${p.name}: say "${m[1].slice(0, 40)}"`);
+    }
+    for (const m of p.text.matchAll(/<<link\s+"((?:[^"\\]|\\.)*)"/g)) {
+      if (/[А-Яа-яЁё]/.test(strip(m[1]))) bad.push(`${p.name}: link "${m[1].slice(0, 40)}"`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('passages that mention Packet 7/С after Act I distinguish the original from a carbon copy', () => {
+  for (const name of ['A2_Archive', 'A3_Order', 'Epilogue_Survivor']) {
+    const p = passages.get(name);
+    assert.match(p.text, /setup\.packetHeld\(State\.variables\) is "copy"/, `${name} must branch on the carbon copy`);
+    assert.match(p.text, /carbon copy/i, `${name} must mention the carbon copy`);
+  }
+});
+
+test('the desk has a skip link to the story text', () => {
+  const ui = passages.get('StoryInterface').text;
+  assert.match(ui, /class="skip-link"/);
+  assert.doesNotMatch(ui, /id="passages"[^>]*aria-live/, 'the passage area should not be a live region');
+});

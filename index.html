@@ -216,7 +216,40 @@ a, .link-internal, button {
 	transition: opacity 0.15s;
 	z-index: 50;
 }
-.ru:hover::after, .ru:focus::after, .ru:focus-visible::after { opacity: 1; }
+/* Hide the visual tooltip from screen readers (they get the .sr-only gloss instead).
+   Browsers without alt-text support for `content` ignore the second line. */
+.ru::after { content: attr(data-tip) / ""; }
+.ru:hover::after, .ru:focus::after, .ru:focus-visible::after,
+a:focus-visible .ru::after { opacity: 1; }
+
+/* Text for screen readers only */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Skip link: off-screen until focused with the keyboard */
+.skip-link {
+	position: absolute;
+	left: 8px;
+	top: -100px;
+	z-index: 200;
+	background: #14100b;
+	color: var(--cream);
+	font: 700 16px/1.2 var(--narrow);
+	padding: 10px 14px;
+	border-radius: 3px;
+	text-decoration: none;
+}
+.skip-link:focus, .skip-link:focus-visible { top: 8px; }
+#passages:focus { outline: none; }
 
 /* Historical-note stamp */
 .note-stamp, .stamp-inline {
@@ -1055,7 +1088,9 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 	setup.glossary = {
 		'sekretno':          { ru: 'секретно', translit: 'sekretno', en: 'secret' },
 		'sov-sekretno':      { ru: 'совершенно секретно', translit: 'sovershenno sekretno', en: 'top secret' },
-		'tsk-kpss':          { ru: 'ЦК КПСС', translit: 'Tse-Ka Ka-Pe-Es-Es', en: 'Central Committee of the Communist Party of the Soviet Union' },
+		'tsk-kpss':          { ru: 'ЦК КПСС', translit: 'TsK KPSS, said “tse-ka ka-pe-es-es”', en: 'Central Committee of the Communist Party of the Soviet Union' },
+		'gkchp':             { ru: 'ГКЧП', translit: 'GKChP, said “ge-ka-che-pe”', en: 'State Committee on the State of Emergency (in full: Gosudarstvenny komitet po chrezvychaynomu polozheniyu)' },
+		'paket-sem-es':      { ru: 'пакет семь-эс', translit: 'paket sem-es', en: 'packet seven-S (how “Packet 7/С” is read aloud)' },
 		'obshchy-otdel':     { ru: 'Общий отдел', translit: 'Obshchiy otdel', en: 'General Department' },
 		'tovarishch':        { ru: 'товарищ', translit: 'tovarishch', en: 'comrade' },
 		'referent':          { ru: 'референт', translit: 'referent', en: 'senior aide; analyst' },
@@ -1065,7 +1100,7 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 		'papka':             { ru: 'папка', translit: 'papka', en: 'folder' },
 		'vertushka':         { ru: 'вертушка', translit: 'vertushka', en: 'government phone line (lit. “the turntable”)' },
 		'gazeta':            { ru: 'газета', translit: 'gazeta', en: 'newspaper' },
-		'srochno':           { ru: 'срочно', translit: 'srochno', en: 'urgent' },
+		'srochno':           { ru: 'срочно', translit: 'srochno', en: 'urgently, urgent' },
 		'vkhodyashchie':     { ru: 'входящие', translit: 'vkhodyashchiye', en: 'incoming (in-tray)' },
 		'da':                { ru: 'да', translit: 'da', en: 'yes' },
 		'net':               { ru: 'нет', translit: 'net', en: 'no' },
@@ -1277,7 +1312,7 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 			keys: ['14.08.91', '14.08.1991', '14 августа'],
 			fromAct: 'act1',
 			foundLines: [
-				'ЗА 14.08.91 — ОГРАНИЧЕННЫЙ РАЗДЕЛ: 2 ЗАПИСИ',
+				'ЗА 14.08.91 — ОГРАНИЧЕННЫЙ РАЗДЕЛ: 1 ЗАПИСЬ',
 				'0417/с → ПАКЕТ 7/С',
 				'(search the packet number to open the record)'
 			],
@@ -1501,6 +1536,13 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 		return !!(t && v.trust[t.who] >= t.min);
 	}
 
+	/* Language of a terminal output line: 'ru' for all-Russian lines, otherwise null
+	   (mixed lines keep the page language). Used for screen-reader pronunciation. */
+	setup.lineLang = function (text) {
+		var s = String(text || '');
+		return /[Ѐ-ӿ]/.test(s) && !/[a-z]/i.test(s) ? 'ru' : null;
+	};
+
 	var ACTS = ['prologue', 'act1', 'act2', 'act3', 'epilogue'];
 
 	/* A record with `fromAct` is not registered yet before that act. */
@@ -1598,6 +1640,26 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 		v.docs[id][field] = value === undefined ? true : value;
 	};
 
+	/* What Volkov holds of Packet 7/С (d4): 'original', 'copy' (a carbon copy made in
+	   Act I while the original went back to box twelve), or 'none'. */
+	setup.packetHeld = function (v) {
+		if (v.kept.indexOf('d4') === -1) { return 'none'; }
+		var d = v.docs.d4;
+		return d && d.copied && !d.held ? 'copy' : 'original';
+	};
+
+	/* SugarCube saves the state as it was when the current passage began, so changes
+	   made by clicking inside a passage (marking a clue, a terminal search) were lost
+	   by a save made before moving on. Called from Config.saves.onSave: overwrite the
+	   saved moment's variables with a copy of the live ones. With one history state
+	   (Config.history.maxStates = 1) the save holds a single, plain moment; anything
+	   else is left alone. Story variables are plain data, so a JSON copy is exact. */
+	setup.commitStateToSave = function (save, variables) {
+		var st = save && save.state;
+		if (!st || st.delta || !st.history || !st.history[st.index]) { return; }
+		st.history[st.index].variables = JSON.parse(JSON.stringify(variables));
+	};
+
 	/* Exposure overrides everything; otherwise the final decision about the files decides.
 	   A player who never acts on the files is carried along by the institution. */
 	setup.resolveEnding = function (v) {
@@ -1623,6 +1685,38 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 	Config.saves.slots = 6;
 	/* Blank lines become paragraphs; layout passages use the `nobr` tag. */
 	Config.cleanupWikifierOutput = true;
+
+	/* Save what the player did inside the current passage too (clues marked,
+	   files retrieved at the terminal); see setup.commitStateToSave. */
+	Config.saves.onSave = function (save) {
+		setup.commitStateToSave(save, State.variables);
+	};
+
+	/* Re-draw one of the desk's side panels without leaving the passage. */
+	setup.refreshPanel = function (selector) {
+		var el = $(selector);
+		var name = el.attr('data-passage');
+		if (name && Story.has(name)) {
+			el.empty().wiki(Story.get(name).processText().trim());
+		}
+	};
+
+	/* Accessibility: the passage area is not a live region (it would re-read the
+	   whole page on every move). Instead, focus moves to the new passage text, so
+	   keyboard and screen-reader users continue reading from its start. */
+	$(document).on(':passagedisplay', function () {
+		/* A Russian term inside a link label is part of the link, not a separate
+		   tab stop (the link itself shows the tooltip when focused). */
+		$('#passages a .ru[tabindex], #passages button .ru[tabindex]').removeAttr('tabindex');
+		var main = document.getElementById('passages');
+		if (main && typeof main.focus === 'function') {
+			main.focus({ preventScroll: true });
+		}
+	});
+	$(document).on('click', '.skip-link', function (ev) {
+		ev.preventDefault();
+		document.getElementById('passages').focus();
+	});
 
 	$(document).on(':passagestart', function (ev) {
 		var v = State.variables;
@@ -1666,18 +1760,23 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 	}
 	setup.toast = toast;
 
-	/* <<ru "id" ["display text"]>> — Russian term with tooltip; records it in the Dictionary. */
+	/* <<ru "id" ["display text"]>> — Russian term with tooltip; records it in the Dictionary.
+	   Cyrillic display text is marked lang="ru" so screen readers pronounce it in Russian;
+	   the translation is given to screen readers as hidden text (the visual tooltip is
+	   hidden from them). Inside a link label the term is not separately focusable. */
 	Macro.add('ru', {
 		handler: function () {
 			var id = this.args[0];
 			var g = setup.glossary[id];
 			if (!g) { return this.error('unknown glossary id "' + id + '"'); }
 			pushOnce(State.variables.glossary, id);
-			var tip = g.ru + ' · ' + g.translit + ' · ' + g.en;
-			$('<span class="ru" tabindex="0"></span>')
-				.attr({ 'data-tip': tip, 'aria-label': (this.args[1] || g.ru) + ' (' + g.translit + ': ' + g.en + ')' })
-				.text(this.args[1] || g.ru)
-				.appendTo(this.output);
+			var shown = this.args[1] || g.ru;
+			var term = $('<span class="ru"></span>').attr('data-tip', g.ru + ' · ' + g.translit + ' · ' + g.en);
+			if ($(this.output).closest('a, button').length === 0) { term.attr('tabindex', '0'); }
+			var word = $('<span></span>').text(shown).appendTo(term);
+			if (/[Ѐ-ӿ]/.test(shown)) { word.attr('lang', 'ru'); }
+			$('<span class="sr-only"></span>').text(' (' + g.translit + ': ' + g.en + ')').appendTo(term);
+			term.appendTo(this.output);
 		}
 	});
 
@@ -1760,6 +1859,7 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 		queue = queue.then(function () {
 			return new Promise(function (resolve) {
 				var line = $('<div class="term-line"></div>').addClass(cls || '').appendTo(out);
+				if (setup.lineLang(text)) { line.attr('lang', setup.lineLang(text)); }
 				out.scrollTop(out.prop('scrollHeight'));
 				if (reduced()) { line.text(text); resolve(); return; }
 				var i = 0;
@@ -1788,10 +1888,12 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 			result.lines.forEach(function (l) {
 				typeLine(out, l, result.status === 'found' ? '' : 'term-warn');
 			});
+			var doc = null;
 			if (result.status === 'found' && result.docId) {
-				var doc = setup.documents[result.docId];
+				doc = setup.documents[result.docId];
 				if (v.tray.indexOf(result.docId) === -1 && v.kept.indexOf(result.docId) === -1) {
 					v.tray.push(result.docId);
+					setup.refreshPanel('#tray');
 				}
 				queue = queue.then(function () {
 					$('<button type="button" class="term-open"></button>')
@@ -1801,6 +1903,15 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 					out.scrollTop(out.prop('scrollHeight'));
 				});
 			}
+			/* Screen readers hear the finished result once, not each typed character. */
+			queue = queue.then(function () {
+				var sr = $('#term-sr').empty();
+				result.lines.forEach(function (l) {
+					var p = $('<p></p>').text(l).appendTo(sr);
+					if (setup.lineLang(l)) { p.attr('lang', setup.lineLang(l)); }
+				});
+				if (doc) { $('<p></p>').text('Open button available: ' + doc.title + '.').appendTo(sr); }
+			});
 		}
 	};
 
@@ -1869,7 +1980,7 @@ The game&#39;s prologue takes place on 12 August. Its acts follow 19, 20–21 an
 
 &lt;h2&gt;Fact and fiction&lt;/h2&gt;
 
-The protagonist, Andrei Nikolaevich Volkov, and his colleagues Rudin, Belova and Zaitsev are fictional, as is the journalist Lena Markova (although &lt;em&gt;Moscow News&lt;/em&gt; was a real newspaper). So are Packet 7/С, every document in the player&#39;s tray and every conversation. Real people appear only through their documented public actions. Everything marked with the red stamp &lt;span class=&quot;stamp-inline&quot;&gt;ИСТОРИЧЕСКАЯ СПРАВКА&lt;/span&gt; is documented history and opens a note with its sources. The registry terminal is a plausible reconstruction and is labelled as one.
+The protagonist, Andrei Nikolaevich Volkov, and his colleagues Rudin, Belova and Zaitsev are fictional, as is the journalist Lena Markova (although &lt;em&gt;Moscow News&lt;/em&gt; was a real newspaper). So are Packet 7/С, every document in the player&#39;s tray and every conversation. Real people appear only through their documented public actions. Everything marked with the red stamp &lt;span class=&quot;stamp-inline&quot; lang=&quot;ru&quot;&gt;ИСТОРИЧЕСКАЯ СПРАВКА&lt;/span&gt; is documented history and opens a note with its sources. The registry terminal is a plausible reconstruction and is labelled as one.
 
 &lt;h2&gt;How Russian is used&lt;/h2&gt;
 
@@ -1933,12 +2044,12 @@ All visual elements (the desk, telephone, terminal, stamps and paper) are drawn 
 
 &lt;div class=&quot;academic-nav&quot;&gt;&lt;&lt;link &quot;← Back&quot;&gt;&gt;&lt;&lt;goto `$backTo or &quot;Start&quot;`&gt;&gt;&lt;&lt;/link&gt;&gt; [[About this project|About]] [[Bibliography|Bibliography]] [[Title screen|Start]]&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="Act1_Bulletin" tags="bulletin" position="475,100" size="100,100">&lt;div class=&quot;bulletin-sheet&quot;&gt;
-&lt;div class=&quot;bulletin-head&quot;&gt;&lt;span&gt;РАДИО · 06:00&lt;/span&gt;&lt;span&gt;ДЕЙСТВИЕ I · ACT I&lt;/span&gt;&lt;/div&gt;
-&lt;div class=&quot;bulletin-date&quot;&gt;&lt;&lt;ru &quot;ponedelnik&quot; &quot;ПОНЕДЕЛЬНИК&quot;&gt;&gt;, 19 АВГУСТА 1991&lt;/div&gt;
+&lt;div class=&quot;bulletin-head&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;РАДИО · 06:00&lt;/span&gt;&lt;span&gt;&lt;span lang=&quot;ru&quot;&gt;ДЕЙСТВИЕ I&lt;/span&gt; · ACT I&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;bulletin-date&quot; lang=&quot;ru&quot;&gt;&lt;&lt;ru &quot;ponedelnik&quot; &quot;ПОНЕДЕЛЬНИК&quot;&gt;&gt;, 19 АВГУСТА 1991&lt;/div&gt;
 
 The radio wakes you, not the alarm. An announcer reads slowly, as if from a document he has never seen before: Vice President Yanayev has assumed the duties of the President, &quot;in connection with Mikhail Sergeyevich Gorbachev&#39;s inability, for health reasons, to perform his duties.&quot; &lt;&lt;note &quot;gorbachev-foros&quot;&gt;&gt;
 
-A State Committee on the State of Emergency (&lt;&lt;ru &quot;chp&quot; &quot;ГКЧП&quot;&gt;&gt;) has been formed. A state of emergency is declared in certain areas for six months. &lt;&lt;note &quot;gkchp-announcement&quot;&gt;&gt;
+A State Committee on the State of Emergency (&lt;&lt;ru &quot;gkchp&quot;&gt;&gt;) has been formed. A state of emergency is declared in certain areas for six months. &lt;&lt;note &quot;gkchp-announcement&quot;&gt;&gt;
 
 Your wife turns on the television. There is no news. There is &lt;em&gt;Swan Lake&lt;/em&gt;. &lt;&lt;note &quot;swan-lake&quot;&gt;&gt;
 
@@ -1990,7 +2101,7 @@ He pulls out a thin grey &lt;&lt;ru &quot;papka&quot;&gt;&gt; and puts it in you
 
 &lt;p class=&quot;say&quot;&gt;I did not give you this, Andrei Nikolaevich. In 1953 I did not see anything either. That is why I am sixty-one years old.&lt;/p&gt;
 
-&lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;“Спасибо, Pyotr Fomich.” (thank him)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;zaitsev&quot;, 1)&gt;&gt;&lt;&lt;goto &quot;A1_Desk&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;“&lt;&lt;ru &#39;spasibo&#39; &#39;Спасибо&#39;&gt;&gt;, Pyotr Fomich.” (thank him)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;zaitsev&quot;, 1)&gt;&gt;&lt;&lt;goto &quot;A1_Desk&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“Whatever happens, your name stays out of it. I promise.”&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;zaitsev&quot;, 1); setup.addPull(State.variables, &quot;survival&quot;, 1)&gt;&gt;&lt;&lt;set $flags.promisedZaitsev to true&gt;&gt;&lt;&lt;goto &quot;A1_Desk&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="8" name="A1_Call_Belova" tags="scene phone" position="975,100" size="100,100">&lt;&lt;set $phone to null&gt;&gt;
 &lt;div class=&quot;scene-body&quot;&gt;&lt;div class=&quot;call&quot;&gt;
@@ -2046,8 +2157,8 @@ On the way home your trolleybus is diverted. Two streets away, people are carryi
 
 &lt;div class=&quot;continue&quot;&gt;&lt;&lt;link &quot;Tuesday, 20 August →&quot;&gt;&gt;&lt;&lt;set $act to &quot;act2&quot;&gt;&gt;&lt;&lt;set $date to &quot;20 АВГ 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;08:00&quot;&gt;&gt;&lt;&lt;goto &quot;Act2_Bulletin&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="13" name="Act2_Bulletin" tags="bulletin" position="350,225" size="100,100">&lt;div class=&quot;bulletin-sheet&quot;&gt;
-&lt;div class=&quot;bulletin-head&quot;&gt;&lt;span&gt;«ЭХО МОСКВЫ» · RADIO&lt;/span&gt;&lt;span&gt;ДЕЙСТВИЕ II · ACT II&lt;/span&gt;&lt;/div&gt;
-&lt;div class=&quot;bulletin-date&quot;&gt;ВТОРНИК, 20 АВГУСТА 1991&lt;/div&gt;
+&lt;div class=&quot;bulletin-head&quot;&gt;&lt;span&gt;&lt;span lang=&quot;ru&quot;&gt;«ЭХО МОСКВЫ»&lt;/span&gt; · RADIO&lt;/span&gt;&lt;span&gt;&lt;span lang=&quot;ru&quot;&gt;ДЕЙСТВИЕ II&lt;/span&gt; · ACT II&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;bulletin-date&quot; lang=&quot;ru&quot;&gt;ВТОРНИК, 20 АВГУСТА 1991&lt;/div&gt;
 
 Overnight the barricades around the Russian parliament grew. Trolleybuses, concrete blocks, park benches, anything that could be dragged. By afternoon tens of thousands of people are standing in the rain around the &lt;&lt;ru &quot;bely-dom&quot;&gt;&gt;. &lt;&lt;note &quot;white-house-defense&quot;&gt;&gt;
 
@@ -2066,9 +2177,9 @@ Zaitsev has made tea for two. He has never made tea for you before.
 
 &lt;p class=&quot;say&quot;&gt;Whatever happens at the White House tonight, the people who win will need to know where everything is. Keep your papers dry.&lt;/p&gt;
 
-&lt;&lt;if $kept.includes(&quot;d4&quot;)&gt;&gt;Packet 7/С is in your desk drawer upstairs.&lt;&lt;else&gt;&gt;Packet 7/С is back in box twelve, a few metres from where you are sitting. Zaitsev glances at the cabinet, then at you.&lt;&lt;/if&gt;&gt;
+&lt;&lt;if setup.packetHeld(State.variables) is &quot;copy&quot;&gt;&gt;Your carbon copy of Packet 7/С is locked in your desk drawer upstairs. The original is back in box twelve, a few metres from where you are sitting.&lt;&lt;elseif $kept.includes(&quot;d4&quot;)&gt;&gt;Packet 7/С is in your desk drawer upstairs.&lt;&lt;else&gt;&gt;Packet 7/С is back in box twelve, a few metres from where you are sitting. Zaitsev glances at the cabinet, then at you.&lt;&lt;/if&gt;&gt;
 
-&lt;div class=&quot;choices&quot;&gt;&lt;&lt;if $kept.includes(&quot;d4&quot;)&gt;&gt;&lt;&lt;link &quot;Keep the file as insurance. Say nothing to anyone.&quot;&gt;&gt;&lt;&lt;run setup.addPull(State.variables, &quot;survival&quot;, 2)&gt;&gt;&lt;&lt;set $flags.insurance to true&gt;&gt;&lt;&lt;goto &quot;A2_Intercept&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;link &quot;Take the file back out of box twelve and keep it.&quot;&gt;&gt;&lt;&lt;run setup.addPull(State.variables, &quot;survival&quot;, 2); setup.addExposure(State.variables, 1); setup.setDoc(State.variables, &quot;d4&quot;, &quot;held&quot;); State.variables.tray.delete(&quot;d4&quot;); State.variables.kept.pushUnique(&quot;d4&quot;)&gt;&gt;&lt;&lt;set $flags.insurance to true&gt;&gt;&lt;&lt;goto &quot;A2_Intercept&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;choices&quot;&gt;&lt;&lt;if $kept.includes(&quot;d4&quot;)&gt;&gt;&lt;&lt;link `setup.packetHeld(State.variables) is &quot;copy&quot; ? &quot;Keep the carbon copy as insurance. Say nothing to anyone.&quot; : &quot;Keep the file as insurance. Say nothing to anyone.&quot;`&gt;&gt;&lt;&lt;run setup.addPull(State.variables, &quot;survival&quot;, 2)&gt;&gt;&lt;&lt;set $flags.insurance to true&gt;&gt;&lt;&lt;goto &quot;A2_Intercept&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;link &quot;Take the file back out of box twelve and keep it.&quot;&gt;&gt;&lt;&lt;run setup.addPull(State.variables, &quot;survival&quot;, 2); setup.addExposure(State.variables, 1); setup.setDoc(State.variables, &quot;d4&quot;, &quot;held&quot;); State.variables.tray.delete(&quot;d4&quot;); State.variables.kept.pushUnique(&quot;d4&quot;)&gt;&gt;&lt;&lt;set $flags.insurance to true&gt;&gt;&lt;&lt;goto &quot;A2_Intercept&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;link &quot;Take the file to the press. Let the country see it.&quot;&gt;&gt;&lt;&lt;goto &quot;Stub_Witness&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;Give the file to Rudin and let the Party deal with it.&quot;&gt;&gt;&lt;&lt;goto &quot;Stub_Loyalist&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="15" name="A2_Intercept" tags="scene" position="600,225" size="100,100">&lt;&lt;if not $flags.a2Intercept&gt;&gt;&lt;&lt;set $flags.a2Intercept to true&gt;&gt;&lt;&lt;run State.variables.tray.pushUnique(&quot;d5&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;
@@ -2103,8 +2214,8 @@ Your wife sits up beside you in the dark until dawn. Neither of you says anythin
 
 &lt;div class=&quot;continue&quot;&gt;&lt;&lt;link &quot;Wednesday, 21 August →&quot;&gt;&gt;&lt;&lt;goto &quot;A2_Collapse&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="18" name="A2_Collapse" tags="bulletin" position="975,225" size="100,100">&lt;div class=&quot;bulletin-sheet&quot;&gt;
-&lt;div class=&quot;bulletin-head&quot;&gt;&lt;span&gt;ТАСС · 21.08.91&lt;/span&gt;&lt;span&gt;ДЕЙСТВИЕ II · ACT II&lt;/span&gt;&lt;/div&gt;
-&lt;div class=&quot;bulletin-date&quot;&gt;СРЕДА, 21 АВГУСТА 1991&lt;/div&gt;
+&lt;div class=&quot;bulletin-head&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;ТАСС · 21.08.91&lt;/span&gt;&lt;span&gt;&lt;span lang=&quot;ru&quot;&gt;ДЕЙСТВИЕ II&lt;/span&gt; · ACT II&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;bulletin-date&quot; lang=&quot;ru&quot;&gt;СРЕДА, 21 АВГУСТА 1991&lt;/div&gt;
 
 There is no storm. In the morning the armoured columns begin to leave Moscow. By evening the State Committee has fallen apart. Several of its members fly to Crimea to see Gorbachev, and Gorbachev flies back to Moscow in the early hours of the next day. &lt;&lt;note &quot;coup-collapse&quot;&gt;&gt;
 
@@ -2126,9 +2237,9 @@ Rudin comes into your office without knocking. His tie is gone. He is carrying a
 
 &lt;p class=&quot;say&quot;&gt;We did nothing wrong. But they will not see it that way.&lt;/p&gt;
 
-&lt;&lt;if $kept.includes(&quot;d4&quot;)&gt;&gt;Packet 7/С is in your drawer. Your briefcase is under the desk.&lt;&lt;else&gt;&gt;Packet 7/С is in box twelve, and box twelve is about to be emptied.&lt;&lt;/if&gt;&gt;
+&lt;&lt;if setup.packetHeld(State.variables) is &quot;copy&quot;&gt;&gt;Your carbon copy of Packet 7/С is in your drawer. The original is in box twelve, and box twelve is about to be emptied. Your briefcase is under the desk.&lt;&lt;elseif $kept.includes(&quot;d4&quot;)&gt;&gt;Packet 7/С is in your drawer. Your briefcase is under the desk.&lt;&lt;else&gt;&gt;Packet 7/С is in box twelve, and box twelve is about to be emptied.&lt;&lt;/if&gt;&gt;
 
-&lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Slip Packet 7/С into your briefcase. Shred everything else.&quot;&gt;&gt;&lt;&lt;run setup.addExposure(State.variables, 1); setup.setDoc(State.variables, &quot;d4&quot;, &quot;held&quot;); State.variables.tray.delete(&quot;d4&quot;); State.variables.kept.pushUnique(&quot;d4&quot;)&gt;&gt;&lt;&lt;set $flags.finalDecision to &quot;kept&quot;&gt;&gt;&lt;&lt;set $time to &quot;16:30&quot;&gt;&gt;&lt;&lt;goto &quot;A3_Exit&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;div class=&quot;choices&quot;&gt;&lt;&lt;link `setup.packetHeld(State.variables) is &quot;copy&quot; ? &quot;Slip the carbon copy of Packet 7/С into your briefcase. Shred everything else.&quot; : &quot;Slip Packet 7/С into your briefcase. Shred everything else.&quot;`&gt;&gt;&lt;&lt;run setup.addExposure(State.variables, 1); if (setup.packetHeld(State.variables) !== &quot;copy&quot;) { setup.setDoc(State.variables, &quot;d4&quot;, &quot;held&quot;); } State.variables.tray.delete(&quot;d4&quot;); State.variables.kept.pushUnique(&quot;d4&quot;)&gt;&gt;&lt;&lt;set $flags.finalDecision to &quot;kept&quot;&gt;&gt;&lt;&lt;set $time to &quot;16:30&quot;&gt;&gt;&lt;&lt;goto &quot;A3_Exit&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;Feed Packet 7/С into the shredder yourself.&quot;&gt;&gt;&lt;&lt;goto &quot;Stub_Loyalist&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if $flags.markovaContact&gt;&gt;
 &lt;&lt;link &quot;Phone Lena Markova and tell her you are coming with the file.&quot;&gt;&gt;&lt;&lt;goto &quot;Stub_Witness&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="20" name="A3_Exit" tags="scene" position="1225,225" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
@@ -2144,9 +2255,9 @@ Your briefcase feels as heavy as a person. A policeman at the door looks at ever
 
 &lt;div class=&quot;continue&quot;&gt;&lt;&lt;link &quot;December 1991 →&quot;&gt;&gt;&lt;&lt;set $act to &quot;epilogue&quot;&gt;&gt;&lt;&lt;set $date to &quot;25 ДЕК 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;19:30&quot;&gt;&gt;&lt;&lt;goto &quot;Epilogue_Survivor&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="21" name="D1_Circular" tags="document" position="100,350" size="100,100">&lt;div class=&quot;doc&quot;&gt;
-&lt;span class=&quot;stamp stamp--violet&quot;&gt;ВХ. № 3311 · 12.08.91&lt;/span&gt;
-&lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;Circular · for internal use&lt;/span&gt;&lt;/div&gt;
-&lt;div class=&quot;doc-meta&quot;&gt;&lt;span&gt;№ 112-ц&lt;/span&gt;&lt;span&gt;09.08.1991&lt;/span&gt;&lt;span&gt;Copy 14 of 40&lt;/span&gt;&lt;/div&gt;
+&lt;span class=&quot;stamp stamp--violet&quot; lang=&quot;ru&quot;&gt;ВХ. № 3311 · 12.08.91&lt;/span&gt;
+&lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot; lang=&quot;ru&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;Circular · for internal use&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;doc-meta&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;№ 112-ц&lt;/span&gt;&lt;span&gt;09.08.1991&lt;/span&gt;&lt;span&gt;Copy 14 of 40&lt;/span&gt;&lt;/div&gt;
 &lt;p class=&quot;doc-title&quot;&gt;On the procedure for registering correspondence during the summer leave period&lt;/p&gt;
 
 1. During the leave period (August), all incoming correspondence is to be registered on the day of receipt without exception.
@@ -2157,27 +2268,29 @@ Your briefcase feels as heavy as a person. A policeman at the door looks at ever
 
 4. Heads of sectors will ensure that the duty officer&#39;s telephone is answered at all times.
 
+5. Correspondence concerning the signing of the &lt;&lt;clue &quot;union-treaty&quot;&gt;&gt;Union Treaty on 20 August&lt;&lt;/clue&gt;&gt; is to be registered under a single heading and passed to the head of sector on the day of receipt.
+
 &lt;p class=&quot;doc-sign&quot;&gt;Head of the General Department&lt;br&gt;(signature)&lt;/p&gt;
 &lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional document created for this game.&lt;/em&gt; Point 3 matters: under the rules, nothing delivered by courier may bypass the registry.&lt;/div&gt;
 &lt;&lt;returnlink&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="22" name="D2_RoutingSlip" tags="document" position="225,350" size="100,100">&lt;div class=&quot;doc&quot;&gt;
 &lt;span class=&quot;stamp stamp--red&quot;&gt;&lt;&lt;ru &quot;sekretno&quot; &quot;СЕКРЕТНО&quot;&gt;&gt;&lt;/span&gt;
-&lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;Сопроводительный лист · routing slip&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot; lang=&quot;ru&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Сопроводительный лист&lt;/span&gt; · routing slip&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;routing-slip&quot;&gt;&lt;table&gt;
-&lt;tr&gt;&lt;th&gt;Пакет · packet&lt;/th&gt;&lt;td&gt;&lt;&lt;clue &quot;packet-7s&quot;&gt;&gt;№ 7/С&lt;&lt;/clue&gt;&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;th&gt;Отправитель · sender&lt;/th&gt;&lt;td&gt;&lt;span class=&quot;redacted&quot;&gt;████████████&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;th&gt;Получатель · recipient&lt;/th&gt;&lt;td&gt;т. Рудину Г. И. — лично (personally)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;th&gt;Доставка · delivery&lt;/th&gt;&lt;td&gt;&lt;&lt;clue &quot;by-hand&quot;&gt;&gt;&lt;&lt;ru &quot;narochnym&quot;&gt;&gt;&lt;&lt;/clue&gt;&gt; · 12.08.91 · 08:50&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;th&gt;Рег. № · reg. no.&lt;/th&gt;&lt;td&gt;— &lt;em&gt;none&lt;/em&gt; —&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;th&gt;Указание · instruction&lt;/th&gt;&lt;td&gt;НЕ РЕГИСТРИРОВАТЬ. ВСКРЫТЬ ЛИЧНО.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;&lt;span lang=&quot;ru&quot;&gt;Пакет&lt;/span&gt; · packet&lt;/th&gt;&lt;td&gt;&lt;&lt;clue &quot;packet-7s&quot;&gt;&gt;№ 7/С&lt;&lt;/clue&gt;&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;&lt;span lang=&quot;ru&quot;&gt;Отправитель&lt;/span&gt; · sender&lt;/th&gt;&lt;td&gt;&lt;span class=&quot;redacted&quot;&gt;████████████&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;&lt;span lang=&quot;ru&quot;&gt;Получатель&lt;/span&gt; · recipient&lt;/th&gt;&lt;td&gt;&lt;span lang=&quot;ru&quot;&gt;т. Рудину Г. И. — лично&lt;/span&gt; (personally)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;&lt;span lang=&quot;ru&quot;&gt;Доставка&lt;/span&gt; · delivery&lt;/th&gt;&lt;td&gt;&lt;&lt;clue &quot;by-hand&quot;&gt;&gt;&lt;&lt;ru &quot;narochnym&quot;&gt;&gt;&lt;&lt;/clue&gt;&gt; · 12.08.91 · 08:50&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;&lt;span lang=&quot;ru&quot;&gt;Рег. №&lt;/span&gt; · reg. no.&lt;/th&gt;&lt;td&gt;— &lt;em&gt;none&lt;/em&gt; —&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;&lt;span lang=&quot;ru&quot;&gt;Указание&lt;/span&gt; · instruction&lt;/th&gt;&lt;td lang=&quot;ru&quot;&gt;НЕ РЕГИСТРИРОВАТЬ. ВСКРЫТЬ ЛИЧНО.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;&lt;/div&gt;
 &lt;p class=&quot;doc-translation&quot;&gt;“Do not register. To be opened personally.”&lt;/p&gt;
-&lt;p class=&quot;doc-sign&quot;&gt;Received: &lt;span class=&quot;margin-note&quot;&gt;Г. Рудин&lt;/span&gt;&lt;/p&gt;
+&lt;p class=&quot;doc-sign&quot;&gt;Received: &lt;span class=&quot;margin-note&quot; lang=&quot;ru&quot;&gt;Г. Рудин&lt;/span&gt;&lt;/p&gt;
 &lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional document created for this game.&lt;/em&gt; Click the underlined phrases to record them in your notebook.&lt;/div&gt;
 &lt;&lt;returnlink&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="23" name="D3_Telegram" tags="document" position="350,350" size="100,100">&lt;div class=&quot;doc&quot;&gt;
 &lt;span class=&quot;stamp stamp--red&quot;&gt;&lt;&lt;ru &quot;sov-sekretno&quot; &quot;СОВ. СЕКРЕТНО&quot;&gt;&gt;&lt;/span&gt;
-&lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot;&gt;ЦК КПСС · Секретариат&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;&lt;&lt;clue &quot;cipher-telegram&quot;&gt;&gt;&lt;&lt;ru &quot;shifrotelegramma&quot; &quot;Шифротелеграмма&quot;&gt;&gt;&lt;&lt;/clue&gt;&gt; · проект (draft)&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot; lang=&quot;ru&quot;&gt;ЦК КПСС · Секретариат&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;&lt;&lt;clue &quot;cipher-telegram&quot;&gt;&gt;&lt;&lt;ru &quot;shifrotelegramma&quot; &quot;Шифротелеграмма&quot;&gt;&gt;&lt;&lt;/clue&gt;&gt; · &lt;span lang=&quot;ru&quot;&gt;проект&lt;/span&gt; (draft)&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;doc-meta&quot;&gt;&lt;span&gt;To: first secretaries of republican Central Committees, kraikoms and &lt;&lt;ru &quot;obkom&quot; &quot;obkoms&quot;&gt;&gt;&lt;/span&gt;&lt;span&gt;Copies: 1&lt;/span&gt;&lt;/div&gt;
 &lt;p class=&quot;doc-title&quot;&gt;On measures in connection with the state of emergency&lt;/p&gt;
 
@@ -2188,18 +2301,18 @@ Ensure that Communists in the soviets, the economy and the law-enforcement bodie
 &lt;p class=&quot;doc-sign&quot;&gt;Secretariat of the Central Committee&lt;/p&gt;
 
 &lt;div class=&quot;routing-slip&quot;&gt;&lt;table&gt;
-&lt;tr&gt;&lt;th&gt;Рег. № · reg. no.&lt;/th&gt;&lt;td&gt;0417/с&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;th&gt;Дата регистрации · registered&lt;/th&gt;&lt;td&gt;&lt;&lt;clue &quot;reg-date-14&quot;&gt;&gt;14.08.91&lt;&lt;/clue&gt;&gt;&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;th&gt;К пакету · filed with&lt;/th&gt;&lt;td&gt;&lt;&lt;clue &quot;packet-7s&quot;&gt;&gt;№ 7/С&lt;&lt;/clue&gt;&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;&lt;span lang=&quot;ru&quot;&gt;Рег. №&lt;/span&gt; · reg. no.&lt;/th&gt;&lt;td&gt;0417/с&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;&lt;span lang=&quot;ru&quot;&gt;Дата регистрации&lt;/span&gt; · registered&lt;/th&gt;&lt;td&gt;&lt;&lt;clue &quot;reg-date-14&quot;&gt;&gt;14.08.91&lt;&lt;/clue&gt;&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;th&gt;&lt;span lang=&quot;ru&quot;&gt;К пакету&lt;/span&gt; · filed with&lt;/th&gt;&lt;td&gt;&lt;&lt;clue &quot;packet-7s&quot;&gt;&gt;№ 7/С&lt;&lt;/clue&gt;&gt;&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;&lt;/div&gt;
-&lt;p class=&quot;margin-note&quot;&gt;Отправить 19.08 в 07:00. — Р.&lt;/p&gt;
+&lt;p class=&quot;margin-note&quot; lang=&quot;ru&quot;&gt;Отправить 19.08 в 07:00. — Р.&lt;/p&gt;
 &lt;p class=&quot;doc-translation&quot;&gt;Handwritten: “Send 19.08 at 07:00. — R.” This draft was registered on 14 August, five days before the State Committee announced itself.&lt;/p&gt;
 &lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional document created for this game&lt;/em&gt;, modeled on a real episode: &lt;&lt;note &quot;secretariat-telegram&quot;&gt;&gt;&lt;/div&gt;
 &lt;&lt;returnlink&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="24" name="D4_List" tags="document" position="475,350" size="100,100">&lt;div class=&quot;doc&quot;&gt;
 &lt;span class=&quot;stamp stamp--red&quot;&gt;&lt;&lt;ru &quot;sov-sekretno&quot; &quot;СОВ. СЕКРЕТНО&quot;&gt;&gt;&lt;/span&gt;
-&lt;span class=&quot;stamp stamp--violet&quot;&gt;ПАКЕТ 7/С&lt;/span&gt;
-&lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot;&gt;Перечень мероприятий&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;List of measures · prepared 14.08.91 · copy 2&lt;/span&gt;&lt;/div&gt;
+&lt;span class=&quot;stamp stamp--violet&quot; lang=&quot;ru&quot;&gt;ПАКЕТ 7/С&lt;/span&gt;
+&lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot; lang=&quot;ru&quot;&gt;Перечень мероприятий&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;List of measures · prepared 14.08.91 · copy 2&lt;/span&gt;&lt;/div&gt;
 &lt;p class=&quot;doc-title&quot;&gt;Measures for the first day (“Day X”)&lt;/p&gt;
 
 1. From 06:00, broadcast the Appeal and the Committee&#39;s statements on all central radio and television channels. Replace scheduled programming.
@@ -2212,13 +2325,13 @@ Ensure that Communists in the soviets, the economy and the law-enforcement bodie
 
 5. Persons requiring “special attention” are listed in Appendix 2. &lt;span class=&quot;redacted&quot;&gt;████████ ████████████ ██████ ███████████&lt;/span&gt;
 
-&lt;p class=&quot;margin-note&quot;&gt;Г.И. — список №2 уничтожить после исполнения.&lt;/p&gt;
+&lt;p class=&quot;margin-note&quot; lang=&quot;ru&quot;&gt;Г.И. — список №2 уничтожить после исполнения.&lt;/p&gt;
 &lt;p class=&quot;doc-translation&quot;&gt;Handwritten: “G.I. — destroy list no. 2 after execution.” G.I. are Rudin&#39;s initials.&lt;/p&gt;
 &lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional document created for this game.&lt;/em&gt; It is modeled on the kinds of measures the State Committee actually carried out on 19 August: the broadcasts, the newspaper ban and Gorbachev&#39;s isolation. No such list from the Central Committee&#39;s General Department is known to exist.&lt;/div&gt;
 &lt;&lt;returnlink&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="25" name="D5_Intercept" tags="document" position="600,350" size="100,100">&lt;div class=&quot;doc&quot;&gt;
 &lt;span class=&quot;stamp stamp--red&quot;&gt;&lt;&lt;ru &quot;sekretno&quot; &quot;СЕКРЕТНО&quot;&gt;&gt;&lt;/span&gt;
-&lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot;&gt;Стенограмма · transcript&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;Telephone conversation · 20.08.91 · 14:22 · city line&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Стенограмма&lt;/span&gt; · transcript&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;Telephone conversation · 20.08.91 · 14:22 · city line&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;doc-meta&quot;&gt;&lt;span&gt;Subscriber A: male, unidentified (White House)&lt;/span&gt;&lt;span&gt;Subscriber B: male, unidentified&lt;/span&gt;&lt;/div&gt;
 
 &lt;p&gt;&lt;strong&gt;A:&lt;/strong&gt; …and when it&#39;s over, who runs the ministries? Not us. We don&#39;t know where anything is.&lt;/p&gt;
@@ -2235,7 +2348,7 @@ Ensure that Communists in the soviets, the economy and the law-enforcement bodie
 &lt;h1&gt;The Survivor&lt;/h1&gt;
 &lt;p class=&quot;lead-date&quot;&gt;&lt;strong&gt;Moscow · 25 December 1991&lt;/strong&gt;&lt;/p&gt;
 
-Your new office is in a ministry of the Russian Federation, two kilometres from Staraya Ploshchad. The desk is larger. The phone is the same model. Sergei kept his word: the government did remember who helped, and you helped it find the files. Packet 7/С is in your safe. You have never shown it to anyone, and everyone who matters knows you have it.
+Your new office is in a ministry of the Russian Federation, two kilometres from Staraya Ploshchad. The desk is larger. The phone is the same model. Sergei kept his word: the government did remember who helped, and you helped it find the files. &lt;&lt;if setup.packetHeld(State.variables) is &quot;copy&quot;&gt;&gt;Your carbon copy of Packet 7/С is in your safe; the original went through Rudin&#39;s shredder in August. You have never shown the copy to anyone, and everyone who matters knows you have it.&lt;&lt;else&gt;&gt;Packet 7/С is in your safe. You have never shown it to anyone, and everyone who matters knows you have it.&lt;&lt;/if&gt;&gt;
 
 &lt;&lt;if $trust.belova gte 1&gt;&gt;Irina Belova no longer returns your calls. You heard she is writing for one of the new papers.&lt;&lt;else&gt;&gt;You have not thought about Irina Belova in weeks.&lt;&lt;/if&gt;&gt; &lt;&lt;if $trust.rudin gte 1&gt;&gt;Rudin telephoned in November. He needs a small favour, a signature on a pension document. You have not decided yet.&lt;&lt;else&gt;&gt;Rudin, they say, is unemployed and gives interviews to anyone who will listen.&lt;&lt;/if&gt;&gt; &lt;&lt;if $flags.promisedZaitsev&gt;&gt;Zaitsev&#39;s name never came up. You kept that promise, at least.&lt;&lt;else&gt;&gt;Zaitsev retired in October. He sent you a postcard with no message on it.&lt;&lt;/if&gt;&gt;
 
@@ -2248,8 +2361,8 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 &lt;div class=&quot;choices&quot;&gt;[[About this project|About]]
 &lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="27" name="Prologue_Bulletin" tags="bulletin" position="850,350" size="100,100">&lt;div class=&quot;bulletin-sheet&quot;&gt;
-&lt;div class=&quot;bulletin-head&quot;&gt;&lt;span&gt;ТАСС · ТЕЛЕТАЙП&lt;/span&gt;&lt;span&gt;ПРОЛОГ · PROLOGUE&lt;/span&gt;&lt;/div&gt;
-&lt;div class=&quot;bulletin-date&quot;&gt;12 &lt;&lt;ru &quot;avgust&quot; &quot;АВГУСТА&quot;&gt;&gt; 1991&lt;/div&gt;
+&lt;div class=&quot;bulletin-head&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;ТАСС · ТЕЛЕТАЙП&lt;/span&gt;&lt;span&gt;&lt;span lang=&quot;ru&quot;&gt;ПРОЛОГ&lt;/span&gt; · PROLOGUE&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;bulletin-date&quot; lang=&quot;ru&quot;&gt;12 &lt;&lt;ru &quot;avgust&quot; &quot;АВГУСТА&quot;&gt;&gt; 1991&lt;/div&gt;
 
 MOSCOW. Monday. A hot, quiet week in the capital. President Gorbachev is on holiday in Crimea. &lt;&lt;note &quot;gorbachev-foros&quot;&gt;&gt;
 
@@ -2279,7 +2392,7 @@ Two items are waiting in your &lt;&lt;ru &quot;vkhodyashchie&quot;&gt;&gt;. Open
 
 The &lt;&lt;ru &quot;arkhiv&quot;&gt;&gt; smells of dust and machine oil. Zaitsev takes the routing slip without looking up, then looks up very slowly.
 
-&lt;p class=&quot;say&quot;&gt;Пакет семь-эс. By courier. &quot;Do not register.&quot; Signed for by Comrade Rudin personally.&lt;/p&gt;
+&lt;p class=&quot;say&quot;&gt;&lt;&lt;ru &quot;paket-sem-es&quot; &quot;Пакет семь-эс&quot;&gt;&gt;. By courier. &quot;Do not register.&quot; Signed for by Comrade Rudin personally.&lt;/p&gt;
 
 He turns the slip over, as if something might be written on the back.
 
@@ -2354,14 +2467,15 @@ At home your wife is watching the news with the sound low. Your daughter is at t
 You go to bed early. The week passes. Nothing happens, and then the weekend passes too.
 
 &lt;div class=&quot;continue&quot;&gt;&lt;&lt;link &quot;Monday, 19 August →&quot;&gt;&gt;&lt;&lt;set $act to &quot;act1&quot;&gt;&gt;&lt;&lt;set $date to &quot;19 АВГ 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;06:00&quot;&gt;&gt;&lt;&lt;goto &quot;Act1_Bulletin&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="35" name="StoryInit" tags="" position="600,475" size="100,100">&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;</tw-passagedata><tw-passagedata pid="36" name="StoryInterface" tags="" position="725,475" size="100,100">&lt;div id=&quot;desk&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="35" name="StoryInit" tags="" position="600,475" size="100,100">&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;</tw-passagedata><tw-passagedata pid="36" name="StoryInterface" tags="" position="725,475" size="100,100">&lt;a class=&quot;skip-link&quot; href=&quot;#passages&quot;&gt;Skip to story&lt;/a&gt;
+&lt;div id=&quot;desk&quot;&gt;
 	&lt;header id=&quot;desk-header&quot; data-passage=&quot;PanelCalendar&quot;&gt;&lt;/header&gt;
 	&lt;aside id=&quot;tray&quot; aria-label=&quot;In-tray and kept files&quot; data-passage=&quot;PanelTray&quot;&gt;&lt;/aside&gt;
-	&lt;main id=&quot;passages&quot; aria-live=&quot;polite&quot;&gt;&lt;/main&gt;
+	&lt;main id=&quot;passages&quot; tabindex=&quot;-1&quot;&gt;&lt;/main&gt;
 	&lt;aside id=&quot;instruments&quot; aria-label=&quot;Telephone and registry terminal&quot; data-passage=&quot;PanelPhone&quot;&gt;&lt;/aside&gt;
 	&lt;nav id=&quot;desk-bar&quot; aria-label=&quot;Desk drawer&quot; data-passage=&quot;PanelBar&quot;&gt;&lt;/nav&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="37" name="PanelCalendar" tags="panel nobr" position="850,475" size="100,100">&lt;div class=&quot;calendar&quot; aria-label=&quot;Date&quot;&gt;&lt;span class=&quot;cal-month&quot;&gt;$date&lt;/span&gt;&lt;/div&gt;
-&lt;div class=&quot;org&quot;&gt;&lt;span class=&quot;org-ru&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;org-en&quot;&gt;CPSU Central Committee · General Department&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="37" name="PanelCalendar" tags="panel nobr" position="850,475" size="100,100">&lt;div class=&quot;calendar&quot; aria-label=&quot;Date&quot;&gt;&lt;span class=&quot;cal-month&quot; lang=&quot;ru&quot;&gt;$date&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;org&quot;&gt;&lt;span class=&quot;org-ru&quot; lang=&quot;ru&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;org-en&quot;&gt;CPSU Central Committee · General Department&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;clock&quot; aria-label=&quot;Time&quot;&gt;$time&lt;/div&gt;</tw-passagedata><tw-passagedata pid="38" name="PanelTray" tags="panel nobr" position="975,475" size="100,100">&lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Входящие&lt;/span&gt; In-tray&lt;/h2&gt;
 &lt;&lt;if $tray.length is 0&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Empty.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;tray-list&quot;&gt;&lt;&lt;for _id range $tray&gt;&gt;&lt;&lt;capture _id&gt;&gt;&lt;li class=&quot;tray-item&quot; @data-class=&quot;setup.documents[_id].classification&quot;&gt;&lt;&lt;link setup.documents[_id].title setup.documents[_id].passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if $docs[_id] and $docs[_id].seen&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;read&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;
 &lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Ящик стола&lt;/span&gt; Desk drawer&lt;/h2&gt;
@@ -2430,10 +2544,11 @@ This branch is in development for the final version of the game. To reach &lt;em
 &lt;&lt;link &quot;Start a new game&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Prologue_Bulletin&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="47" name="Terminal" tags="terminal side nobr" position="850,600" size="100,100">&lt;div class=&quot;term-wrap&quot;&gt;
 &lt;div class=&quot;term-bezel&quot;&gt;&lt;div class=&quot;term-crt&quot;&gt;
-&lt;div class=&quot;term-boot&quot;&gt;ЕС-1841 · АСУ «ДЕЛОПРОИЗВОДСТВО» · ЦК КПСС&lt;br&gt;registry control system · General Department · terminal 3&lt;/div&gt;
-&lt;div class=&quot;term-help&quot;&gt;ВВЕДИТЕ: ПОИСК &amp;lt;номер | ключ&amp;gt; — enter a registration number or key&lt;/div&gt;
-&lt;div id=&quot;term-output&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
-&lt;form id=&quot;term-form&quot; autocomplete=&quot;off&quot;&gt;&lt;label for=&quot;term-input&quot;&gt;&amp;gt; ПОИСК&lt;/label&gt;&lt;input id=&quot;term-input&quot; type=&quot;text&quot; spellcheck=&quot;false&quot; aria-label=&quot;Registry search&quot;&gt;&lt;button type=&quot;submit&quot; class=&quot;term-enter&quot;&gt;ВВОД&lt;/button&gt;&lt;/form&gt;
+&lt;div class=&quot;term-boot&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;ЕС-1841 · АСУ «ДЕЛОПРОИЗВОДСТВО» · ЦК КПСС&lt;/span&gt;&lt;br&gt;registry control system · General Department · terminal 3&lt;/div&gt;
+&lt;div class=&quot;term-help&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;ВВЕДИТЕ: ПОИСК &amp;lt;номер | ключ&amp;gt;&lt;/span&gt; — enter a registration number or key&lt;/div&gt;
+&lt;div id=&quot;term-output&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;term-sr&quot; class=&quot;sr-only&quot; role=&quot;status&quot;&gt;&lt;/div&gt;
+&lt;form id=&quot;term-form&quot; autocomplete=&quot;off&quot;&gt;&lt;label for=&quot;term-input&quot; lang=&quot;ru&quot;&gt;&amp;gt; ПОИСК&lt;/label&gt;&lt;input id=&quot;term-input&quot; type=&quot;text&quot; spellcheck=&quot;false&quot; aria-label=&quot;Registry search&quot;&gt;&lt;button type=&quot;submit&quot; class=&quot;term-enter&quot; lang=&quot;ru&quot;&gt;ВВОД&lt;/button&gt;&lt;/form&gt;
 &lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;term-cards&quot;&gt;
 &lt;h2 class=&quot;term-cards-title&quot;&gt;&lt;&lt;ru &quot;kartoteka&quot;&gt;&gt; · your card index&lt;/h2&gt;
@@ -2452,7 +2567,7 @@ This branch is in development for the final version of the game. To reach &lt;em
 [[About this project|About]]
 [[Bibliography|Bibliography]]
 &lt;/div&gt;
-&lt;p class=&quot;fiction-notice&quot;&gt;Andrei Volkov, his colleagues, and the files he investigates are fictional. The events of August 1991 are real: anything stamped &lt;span class=&quot;stamp-inline&quot;&gt;ИСТОРИЧЕСКАЯ СПРАВКА&lt;/span&gt; opens a historical note with its sources.&lt;/p&gt;
+&lt;p class=&quot;fiction-notice&quot;&gt;Andrei Volkov, his colleagues, and the files he investigates are fictional. The events of August 1991 are real: anything stamped &lt;span class=&quot;stamp-inline&quot; lang=&quot;ru&quot;&gt;ИСТОРИЧЕСКАЯ СПРАВКА&lt;/span&gt; opens a historical note with its sources.&lt;/p&gt;
 &lt;p class=&quot;title-credit&quot;&gt;A Digital Humanities project · University of Tennessee · Prototype, November 2026&lt;/p&gt;
 &lt;/div&gt;</tw-passagedata></tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">

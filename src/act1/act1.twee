@@ -1,11 +1,11 @@
 :: Act1_Bulletin [bulletin]
 <div class="bulletin-sheet">
-<div class="bulletin-head"><span>РАДИО · 06:00</span><span>ДЕЙСТВИЕ I · ACT I</span></div>
-<div class="bulletin-date"><<ru "ponedelnik" "ПОНЕДЕЛЬНИК">>, 19 АВГУСТА 1991</div>
+<div class="bulletin-head"><span lang="ru">РАДИО · 06:00</span><span><span lang="ru">ДЕЙСТВИЕ I</span> · ACT I</span></div>
+<div class="bulletin-date" lang="ru"><<ru "ponedelnik" "ПОНЕДЕЛЬНИК">>, 19 АВГУСТА 1991</div>
 
 The radio wakes you, not the alarm. An announcer reads slowly, as if from a document he has never seen before: Vice President Yanayev has assumed the duties of the President, "in connection with Mikhail Sergeyevich Gorbachev's inability, for health reasons, to perform his duties." <<note "gorbachev-foros">>
 
-A State Committee on the State of Emergency (<<ru "chp" "ГКЧП">>) has been formed. A state of emergency is declared in certain areas for six months. <<note "gkchp-announcement">>
+A State Committee on the State of Emergency (<<ru "gkchp">>) has been formed. A state of emergency is declared in certain areas for six months. <<note "gkchp-announcement">>
 
 Your wife turns on the television. There is no news. There is <em>Swan Lake</em>. <<note "swan-lake">>
 
@@ -69,7 +69,7 @@ He pulls out a thin grey <<ru "papka">> and puts it in your hands. He does not l
 
 <p class="say">I did not give you this, Andrei Nikolaevich. In 1953 I did not see anything either. That is why I am sixty-one years old.</p>
 
-<div class="choices"><<link "“Спасибо, Pyotr Fomich.” (thank him)">><<run setup.adjustTrust(State.variables, "zaitsev", 1)>><<goto "A1_Desk">><</link>>
+<div class="choices"><<link "“<<ru 'spasibo' 'Спасибо'>>, Pyotr Fomich.” (thank him)">><<run setup.adjustTrust(State.variables, "zaitsev", 1)>><<goto "A1_Desk">><</link>>
 <<link "“Whatever happens, your name stays out of it. I promise.”">><<run setup.adjustTrust(State.variables, "zaitsev", 1); setup.addPull(State.variables, "survival", 1)>><<set $flags.promisedZaitsev to true>><<goto "A1_Desk">><</link>></div>
 </div>
 

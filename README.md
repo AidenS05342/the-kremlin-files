@@ -6,7 +6,7 @@ An interactive historical political mystery set inside the Central Committee of 
 
 Final project for an undergraduate **Digital Humanities** course at the **University of Tennessee**. Built with **Twine 2 / SugarCube 2**.
 
-**Play:** _GitHub Pages URL to be added on publication_
+**Play:** https://aidens05342.github.io/the-kremlin-files/
 
 ## Academic purpose
 
@@ -14,7 +14,7 @@ The game argues that the Soviet collapse was not a single event but a contested 
 
 **Fact and fiction.** Volkov, his colleagues and every document in the game are fictional. The events of August 1991 are real. Anything stamped **ИСТОРИЧЕСКАЯ СПРАВКА** ("historical note") opens a note with its sources. Real historical figures appear only through their documented public actions.
 
-**Russian.** Beginner Russian vocabulary appears throughout. Hover over or tap a dotted word for its translation. Nothing in the story requires knowing Russian.
+**Russian.** Beginner Russian vocabulary appears throughout. Hover over or tap a dotted word for its translation. Nothing in the story requires knowing Russian. Russian text is marked as Russian (`lang="ru"`) so screen readers pronounce it correctly.
 
 ## Prototype status (November 2026)
 
@@ -25,7 +25,7 @@ The game argues that the Soviet collapse was not a single event but a contested 
 | Investigation: mark clues in documents → search the registry terminal → unlock files | More documents, intercepts and vocabulary (target 40–60 words) |
 | Relationships (trust with four characters), loyalty/reform/survival tracking, cumulative exposure | Ambient sound |
 | One complete route through 23 August to the ending ***The Survivor*** (~15–20 min) | Page-level verification of every citation; expanded bibliography |
-| 15 historical notes, 36-word dictionary, About, Bibliography, Credits | Playtesting and timing |
+| 15 historical notes, 38-entry dictionary, About, Bibliography, Credits | Playtesting and timing |
 
 ## How to play locally
 
@@ -41,7 +41,9 @@ Requires [Tweego](https://www.motoslave.net/tweego/) 2.1.1, unpacked into `tools
 
     node --test tests/      # story-graph, cross-reference and game-logic tests (Node 18+, no packages)
 
-The tests check that every link leads to a real passage, that no passage is a dead end, that every Russian word, historical note, clue and document referenced in the story exists, that every note cites a known source, and the game rules (trust limits, clue recording, registry search and ending resolution).
+The tests check that every link leads to a real passage, that no passage is a dead end, that every Russian word, historical note, clue and document referenced in the story exists and every clue is placed in the story, that every note cites a known source, and the game rules (trust limits, clue recording, registry search, Packet 7/С holdings, save contents and ending resolution).
+
+Development of the final version happens on the `final-development` branch; `main` is the published version.
 
 ## Editing in the Twine 2 visual editor
 

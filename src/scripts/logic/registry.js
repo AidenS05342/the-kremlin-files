@@ -26,6 +26,13 @@
 		return !!(t && v.trust[t.who] >= t.min);
 	}
 
+	/* Language of a terminal output line: 'ru' for all-Russian lines, otherwise null
+	   (mixed lines keep the page language). Used for screen-reader pronunciation. */
+	setup.lineLang = function (text) {
+		var s = String(text || '');
+		return /[Ѐ-ӿ]/.test(s) && !/[a-z]/i.test(s) ? 'ru' : null;
+	};
+
 	var ACTS = ['prologue', 'act1', 'act2', 'act3', 'epilogue'];
 
 	/* A record with `fromAct` is not registered yet before that act. */

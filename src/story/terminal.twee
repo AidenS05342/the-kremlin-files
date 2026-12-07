@@ -1,10 +1,11 @@
 :: Terminal [terminal side nobr]
 <div class="term-wrap">
 <div class="term-bezel"><div class="term-crt">
-<div class="term-boot">ЕС-1841 · АСУ «ДЕЛОПРОИЗВОДСТВО» · ЦК КПСС<br>registry control system · General Department · terminal 3</div>
-<div class="term-help">ВВЕДИТЕ: ПОИСК &lt;номер | ключ&gt; — enter a registration number or key</div>
-<div id="term-output" aria-live="polite"></div>
-<form id="term-form" autocomplete="off"><label for="term-input">&gt; ПОИСК</label><input id="term-input" type="text" spellcheck="false" aria-label="Registry search"><button type="submit" class="term-enter">ВВОД</button></form>
+<div class="term-boot"><span lang="ru">ЕС-1841 · АСУ «ДЕЛОПРОИЗВОДСТВО» · ЦК КПСС</span><br>registry control system · General Department · terminal 3</div>
+<div class="term-help"><span lang="ru">ВВЕДИТЕ: ПОИСК &lt;номер | ключ&gt;</span> — enter a registration number or key</div>
+<div id="term-output"></div>
+<div id="term-sr" class="sr-only" role="status"></div>
+<form id="term-form" autocomplete="off"><label for="term-input" lang="ru">&gt; ПОИСК</label><input id="term-input" type="text" spellcheck="false" aria-label="Registry search"><button type="submit" class="term-enter" lang="ru">ВВОД</button></form>
 </div></div>
 <div class="term-cards">
 <h2 class="term-cards-title"><<ru "kartoteka">> · your card index</h2>

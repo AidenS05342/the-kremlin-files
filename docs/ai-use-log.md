@@ -2,7 +2,7 @@
 
 **Student:** Aiden Smith · Digital Humanities, University of Tennessee
 **AI tool:** Claude Code (Anthropic's command-line coding assistant), model Claude Opus 5.5
-**Session dates:** 18 November 2026 (one working session, interrupted once and resumed the same evening); follow-up sessions on 19 and 22 November 2026
+**Session dates:** 18 November 2026 (one working session, interrupted once and resumed the same evening); follow-up sessions on 19 and 22 November 2026; final-development sessions from 7 December 2026
 **Purpose of this log:** to document how AI was used in the project, what the student decided, what the AI generated, and how the output was checked.
 
 > This log is a summary written by the AI at the student's request, based on the session record. The verbatim conversation is the authoritative record. Export it with Claude Code's `/export` command and attach it as an appendix (see "Exporting the full transcript" below).
@@ -44,13 +44,24 @@
     - **Browser testing.** On a local preview server, the AI opened a note with a body, three sources, locators and a "partly verified" label at desktop width (1280 px) and phone width (375 px), and took screenshots. On the phone, the dialog fitted the screen, URLs wrapped, and nothing scrolled sideways. The Saves dialog, which uses the same box and had the same problem, was also checked and is now readable.
     - **Automated tests:** 31 of 31 passed before and after the change.
 
+11. **Project audit and Phase 1 of final development (7 December 2026).** After the classroom presentation, the student asked the AI for a read-only audit of the whole project, then for a first phase of "technical corrections and stabilization" with strict limits: no redesign, no new endings, no audio, images or encryption, no merging, pushing or committing until the student reviews the results.
+    - **Branch.** Work is on a new branch, `final-development`; `main` remains the published version.
+    - **Story consistency.** If the player typed a carbon copy of Packet 7/С in Act I, later scenes still spoke as if Volkov had the original. Act II, Act III and the Survivor epilogue now distinguish the original from the copy, using the existing state. No consequences changed.
+    - **Russian.** The tooltip on ГКЧП wrongly said "state of emergency"; ГКЧП now has its own entry (State Committee on the State of Emergency). «Спасибо» and «Пакет семь-эс» now have tooltips and Dictionary entries. Russian text is marked as Russian for screen readers. «Срочно» is glossed "urgently, urgent", and ЦК КПСС shows a transliteration plus how it is said.
+    - **Registry terminal.** A record count was wrong ("2 records" with one listed). A clue for the Union Treaty existed but appeared nowhere; one procedural sentence was added to the fictional Prologue circular (point 5) to place it. The signing date it mentions, 20 August, is already covered by a verified historical note. Files issued by the terminal now appear in the in-tray immediately.
+    - **Saves.** The audit suspected, and a browser test confirmed, that SugarCube saved the state from the start of the current passage, so a clue marked or a file retrieved just before saving was lost. The fix copies the live state into each save (`Config.saves.onSave`), with unit tests and browser checks of clues, terminal files, document storage and the Dictionary.
+    - **Accessibility.** A "Skip to story" link; focus moves to the new passage instead of the whole passage being re-read as a live region; the terminal announces each finished result once rather than character by character; the visual tooltip is hidden from screen readers, which hear a short translation instead.
+    - **Verification.** 42 of 42 automated tests pass (11 new regression tests). In the browser the AI played the three Act I branches (keep the original, file it and retake it, carbon copy) through to *The Survivor* and to *The Scapegoat*, checked save and reload for each fix, checked keyboard use of the skip link, and checked desktop (1280 px) and phone (390 px) layouts. The rebuilt `index.html` matches the source.
+    - **Known limit, left unchanged:** refreshing the browser tab (rather than loading a save) still resumes from the start of the current passage, because SugarCube's own session copy is only updated when the player moves to a new passage. Changing that would mean altering the save architecture, which this phase ruled out.
+    - **Not done in this phase (by design):** remaining endings and branches, glossary expansion, audio, images, tutorial, and encrypted documents.
+
 ## 3. Software installed or downloaded
 
 - **Tweego 2.1.1** (a Twine compiler), downloaded into the project's `tools/` folder with the student's explicit approval. Nothing else was installed.
 
 ## 4. How AI output was verified
 
-- **Automated tests (31 as of 22 November 2026)**, run with `node --test tests/`. They check that every story link leads to an existing passage, that there are no dead ends, and that every Russian word, historical note, clue and document referenced in the story exists. They check that every historical note cites a source in the bibliography, and they test the game rules: trust limits, clue recording, terminal search and ending selection.
+- **Automated tests (31 as of 22 November 2026; 42 as of 7 December 2026)**, run with `node --test tests/`. They check that every story link leads to an existing passage, that there are no dead ends, and that every Russian word, historical note, clue and document referenced in the story exists. They check that every historical note cites a source in the bibliography, and they test the game rules: trust limits, clue recording, terminal search and ending selection.
 - **Browser playthroughs** on a local preview server, including:
   - the full route from the title screen to *The Survivor*;
   - two Prologue runs (first choice and last choice everywhere), with all scores checked against the plan;
@@ -66,8 +77,9 @@
 ## 5. Historical accuracy: limits and cautions
 
 - The AI wrote the historical notes and bibliography from its own training knowledge, **without consulting library sources during the session**. To respect the student's rule against invented citations:
-  - every source is marked **"awaiting verification"** on the in-game Bibliography page;
-  - every historical note says **"page-level citations pending verification"**;
+  - every source was at first marked **"awaiting verification"** on the in-game Bibliography page;
+  - every historical note at first said **"page-level citations pending verification"**;
+  - both labels were replaced after the verification passes of 19 November (below): sources now carry a checked/unchecked flag, and each note shows its own verification status;
   - details the AI was not confident of were removed, such as a journal page range and the exact minute the Soviet flag was lowered.
 - The in-game registry terminal is labelled in-game as a **reconstruction**. Soviet ES-1841 computers existed, but their use in this specific office is not documented.
 - **Bibliography verification (19 November 2026).** At the student's request, the AI checked every bibliography entry by web search against library catalogue records, publisher listings and the National Security Archive's own pages. The check covered author, title, publisher or venue, and year.

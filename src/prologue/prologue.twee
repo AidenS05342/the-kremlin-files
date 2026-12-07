@@ -1,7 +1,7 @@
 :: Prologue_Bulletin [bulletin]
 <div class="bulletin-sheet">
-<div class="bulletin-head"><span>ТАСС · ТЕЛЕТАЙП</span><span>ПРОЛОГ · PROLOGUE</span></div>
-<div class="bulletin-date">12 <<ru "avgust" "АВГУСТА">> 1991</div>
+<div class="bulletin-head"><span lang="ru">ТАСС · ТЕЛЕТАЙП</span><span><span lang="ru">ПРОЛОГ</span> · PROLOGUE</span></div>
+<div class="bulletin-date" lang="ru">12 <<ru "avgust" "АВГУСТА">> 1991</div>
 
 MOSCOW. Monday. A hot, quiet week in the capital. President Gorbachev is on holiday in Crimea. <<note "gorbachev-foros">>
 
@@ -39,7 +39,7 @@ Two items are waiting in your <<ru "vkhodyashchie">>. Open them from the tray on
 
 The <<ru "arkhiv">> smells of dust and machine oil. Zaitsev takes the routing slip without looking up, then looks up very slowly.
 
-<p class="say">Пакет семь-эс. By courier. "Do not register." Signed for by Comrade Rudin personally.</p>
+<p class="say"><<ru "paket-sem-es" "Пакет семь-эс">>. By courier. "Do not register." Signed for by Comrade Rudin personally.</p>
 
 He turns the slip over, as if something might be written on the back.
 

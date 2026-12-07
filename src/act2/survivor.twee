@@ -1,7 +1,7 @@
 :: Act2_Bulletin [bulletin]
 <div class="bulletin-sheet">
-<div class="bulletin-head"><span>«ЭХО МОСКВЫ» · RADIO</span><span>ДЕЙСТВИЕ II · ACT II</span></div>
-<div class="bulletin-date">ВТОРНИК, 20 АВГУСТА 1991</div>
+<div class="bulletin-head"><span><span lang="ru">«ЭХО МОСКВЫ»</span> · RADIO</span><span><span lang="ru">ДЕЙСТВИЕ II</span> · ACT II</span></div>
+<div class="bulletin-date" lang="ru">ВТОРНИК, 20 АВГУСТА 1991</div>
 
 Overnight the barricades around the Russian parliament grew. Trolleybuses, concrete blocks, park benches, anything that could be dragged. By afternoon tens of thousands of people are standing in the rain around the <<ru "bely-dom">>. <<note "white-house-defense">>
 
@@ -24,9 +24,9 @@ Zaitsev has made tea for two. He has never made tea for you before.
 
 <p class="say">Whatever happens at the White House tonight, the people who win will need to know where everything is. Keep your papers dry.</p>
 
-<<if $kept.includes("d4")>>Packet 7/С is in your desk drawer upstairs.<<else>>Packet 7/С is back in box twelve, a few metres from where you are sitting. Zaitsev glances at the cabinet, then at you.<</if>>
+<<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is locked in your desk drawer upstairs. The original is back in box twelve, a few metres from where you are sitting.<<elseif $kept.includes("d4")>>Packet 7/С is in your desk drawer upstairs.<<else>>Packet 7/С is back in box twelve, a few metres from where you are sitting. Zaitsev glances at the cabinet, then at you.<</if>>
 
-<div class="choices"><<if $kept.includes("d4")>><<link "Keep the file as insurance. Say nothing to anyone.">><<run setup.addPull(State.variables, "survival", 2)>><<set $flags.insurance to true>><<goto "A2_Intercept">><</link>><<else>><<link "Take the file back out of box twelve and keep it.">><<run setup.addPull(State.variables, "survival", 2); setup.addExposure(State.variables, 1); setup.setDoc(State.variables, "d4", "held"); State.variables.tray.delete("d4"); State.variables.kept.pushUnique("d4")>><<set $flags.insurance to true>><<goto "A2_Intercept">><</link>><</if>>
+<div class="choices"><<if $kept.includes("d4")>><<link `setup.packetHeld(State.variables) is "copy" ? "Keep the carbon copy as insurance. Say nothing to anyone." : "Keep the file as insurance. Say nothing to anyone."`>><<run setup.addPull(State.variables, "survival", 2)>><<set $flags.insurance to true>><<goto "A2_Intercept">><</link>><<else>><<link "Take the file back out of box twelve and keep it.">><<run setup.addPull(State.variables, "survival", 2); setup.addExposure(State.variables, 1); setup.setDoc(State.variables, "d4", "held"); State.variables.tray.delete("d4"); State.variables.kept.pushUnique("d4")>><<set $flags.insurance to true>><<goto "A2_Intercept">><</link>><</if>>
 <<link "Take the file to the press. Let the country see it.">><<goto "Stub_Witness">><</link>>
 <<link "Give the file to Rudin and let the Party deal with it.">><<goto "Stub_Loyalist">><</link>></div>
 </div>
@@ -77,8 +77,8 @@ Your wife sits up beside you in the dark until dawn. Neither of you says anythin
 
 :: A2_Collapse [bulletin]
 <div class="bulletin-sheet">
-<div class="bulletin-head"><span>ТАСС · 21.08.91</span><span>ДЕЙСТВИЕ II · ACT II</span></div>
-<div class="bulletin-date">СРЕДА, 21 АВГУСТА 1991</div>
+<div class="bulletin-head"><span lang="ru">ТАСС · 21.08.91</span><span><span lang="ru">ДЕЙСТВИЕ II</span> · ACT II</span></div>
+<div class="bulletin-date" lang="ru">СРЕДА, 21 АВГУСТА 1991</div>
 
 There is no storm. In the morning the armoured columns begin to leave Moscow. By evening the State Committee has fallen apart. Several of its members fly to Crimea to see Gorbachev, and Gorbachev flies back to Moscow in the early hours of the next day. <<note "coup-collapse">>
 

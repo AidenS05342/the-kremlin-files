@@ -1,6 +1,6 @@
 :: PanelCalendar [panel nobr]
-<div class="calendar" aria-label="Date"><span class="cal-month">$date</span></div>
-<div class="org"><span class="org-ru">ЦК КПСС · Общий отдел</span><span class="org-en">CPSU Central Committee · General Department</span></div>
+<div class="calendar" aria-label="Date"><span class="cal-month" lang="ru">$date</span></div>
+<div class="org"><span class="org-ru" lang="ru">ЦК КПСС · Общий отдел</span><span class="org-en">CPSU Central Committee · General Department</span></div>
 <div class="clock" aria-label="Time">$time</div>
 
 

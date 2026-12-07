@@ -167,3 +167,69 @@ test('in the Prologue, Packet 7/С is restricted and the date clue cannot be fou
   assert.equal(setup.searchRegistry('7/С', v).status, 'restricted');
   assert.equal(setup.searchRegistry('telegram', v).status, 'notfound');
 });
+
+// ---- Phase 1 stabilization (December 2026) ----
+test('packetHeld distinguishes the original, a carbon copy and nothing held', () => {
+  const v = setup.newGame();
+  assert.equal(setup.packetHeld(v), 'none');
+  // A1_Evening: "Type a carbon copy first, then file the original."
+  setup.setDoc(v, 'd4', 'copied'); v.kept.push('d4');
+  assert.equal(setup.packetHeld(v), 'copy');
+  // A1_Evening: "Lock it in your desk drawer." / A2: take it back out of box twelve.
+  const w = setup.newGame();
+  setup.setDoc(w, 'd4', 'held'); w.kept.push('d4');
+  assert.equal(setup.packetHeld(w), 'original');
+  // Filed: the original goes back to box twelve.
+  const f = setup.newGame();
+  setup.setDoc(f, 'd4', 'held', false);
+  assert.equal(setup.packetHeld(f), 'none');
+});
+
+test('commitStateToSave writes the live variables into the saved moment', () => {
+  const live = setup.newGame();
+  live.clues.push('packet-7s');
+  live.tray.push('d4');
+  const save = { state: { index: 0, history: [{ title: 'D2_RoutingSlip', variables: setup.newGame() }] } };
+  setup.commitStateToSave(save, live);
+  const saved = save.state.history[0].variables;
+  assert.deepEqual(plain(saved.clues), ['packet-7s']);
+  assert.deepEqual(plain(saved.tray), ['d4']);
+  // A deep copy: later changes to the live state do not leak into the save.
+  live.clues.push('by-hand');
+  assert.equal(saved.clues.length, 1);
+  assert.equal(save.state.history[0].title, 'D2_RoutingSlip');
+});
+
+test('commitStateToSave leaves malformed or delta-encoded saves untouched', () => {
+  const live = setup.newGame();
+  const delta = { state: { index: 0, delta: [{}] } };
+  assert.doesNotThrow(() => setup.commitStateToSave(delta, live));
+  assert.equal(delta.state.history, undefined);
+  assert.doesNotThrow(() => setup.commitStateToSave({}, live));
+});
+
+test('terminal lines are tagged Russian only when they contain no Latin letters', () => {
+  assert.equal(setup.lineLang('ПАКЕТ 7/С · РЕГ. № 0417/с'), 'ru');
+  assert.equal(setup.lineLang('ЗАПИСЬ НЕ НАЙДЕНА'), 'ru');
+  assert.equal(setup.lineLang('(contents: list of measures)'), null);
+  assert.equal(setup.lineLang('КОПИЯ ВЫДАНА В ЛОТОК / copy sent to your tray'), null);
+  assert.equal(setup.lineLang('205-41-07'), null);
+});
+
+test('registry record counts match the records listed', () => {
+  for (const e of setup.registry) {
+    for (const line of e.foundLines) {
+      const m = line.match(/(\d+) ЗАПИС/);
+      if (!m) continue;
+      const listed = e.foundLines.filter((l) => l.includes('→')).length;
+      assert.equal(Number(m[1]), listed, `${e.id}: says ${m[1]} records but lists ${listed}`);
+    }
+  }
+});
+
+test('the Union Treaty record can be found once its clue is known', () => {
+  const v = setup.newGame();
+  setup.markClue(v, 'union-treaty');
+  const key = setup.clues['union-treaty'].registryKey;
+  assert.equal(setup.searchRegistry(key, v).status, 'found');
+});

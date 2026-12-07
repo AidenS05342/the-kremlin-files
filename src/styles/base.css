@@ -90,7 +90,40 @@ a, .link-internal, button {
 	transition: opacity 0.15s;
 	z-index: 50;
 }
-.ru:hover::after, .ru:focus::after, .ru:focus-visible::after { opacity: 1; }
+/* Hide the visual tooltip from screen readers (they get the .sr-only gloss instead).
+   Browsers without alt-text support for `content` ignore the second line. */
+.ru::after { content: attr(data-tip) / ""; }
+.ru:hover::after, .ru:focus::after, .ru:focus-visible::after,
+a:focus-visible .ru::after { opacity: 1; }
+
+/* Text for screen readers only */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Skip link: off-screen until focused with the keyboard */
+.skip-link {
+	position: absolute;
+	left: 8px;
+	top: -100px;
+	z-index: 200;
+	background: #14100b;
+	color: var(--cream);
+	font: 700 16px/1.2 var(--narrow);
+	padding: 10px 14px;
+	border-radius: 3px;
+	text-decoration: none;
+}
+.skip-link:focus, .skip-link:focus-visible { top: 8px; }
+#passages:focus { outline: none; }
 
 /* Historical-note stamp */
 .note-stamp, .stamp-inline {
