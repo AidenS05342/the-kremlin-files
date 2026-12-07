@@ -10,12 +10,24 @@ const { setup } = sim;
 const atOrder = [];
 const unresolved = [];
 const atArchive = [];
+const orderByLeaning = {};
+const seenPassages = new Set();
 const [first, v0] = sim.newGame();
 const result = sim.explore(first, v0, {
   onVisit(name, v, shown) {
     if (name === 'A3_Order') atOrder.push({ v, shown });
     if (name === 'A2_Archive') atArchive.push({ v, shown });
     if (name === setup.ENDING_UNRESOLVED) unresolved.push(v);
+    seenPassages.add(name);
+    if (name === 'A3_Order') {
+      // Which endings can each leaning still reach from Rudin's order?
+      const k = setup.leaningKey(v);
+      const got = (orderByLeaning[k] ||= new Set());
+      for (const c of ['kept', 'disclosed', 'comply', 'surrender', 'gate']) {
+        const w = structuredClone(v);
+        if (setup.decideFinal(w, c)) got.add(setup.resolveEnding(w));
+      }
+    }
   },
 });
 const ends = result.endings;
@@ -71,7 +83,7 @@ test('every end state has a final decision consistent with the documents', () =>
     if (d === 'kept') assert.ok(setup.hasEvidence(e.v), 'kept, but holds nothing');
     if (d === 'disclosed') assert.ok(p.original === 'disclosed' || p.copy === 'disclosed');
     if (d === 'destroyed') assert.ok(p.original === 'destroyed' && p.copy !== 'concealed');
-    if (d === 'surrendered') assert.equal(p.original, 'surrendered');
+    if (d === 'surrendered') assert.ok(p.original === 'surrendered' || p.copy === 'surrendered', 'surrendered, but Rudin has nothing');
     assert.notEqual(p.original, 'tray', 'the packet never stays in the tray to the end');
   }
 });
@@ -80,11 +92,18 @@ test('contact requirements are enforced on every path', () => {
   for (const e of ends) {
     if (e.v.flags.finalDecision === 'disclosed' || e.v.flags.route === 'witness') assert.ok(e.v.flags.markovaContact);
   }
-  const noContact = atArchive.filter(({ v }) => !v.flags.markovaContact);
+  const noContact = atArchive.filter(({ v }) => !v.flags.markovaContact && !setup.belovaCanReconnect(v));
   assert.ok(noContact.length > 0);
   for (const { shown } of noContact) {
-    assert.ok(!shown.choices.some((c) => /Markova/.test(c.label)), 'press link offered without a contact');
+    assert.ok(!shown.choices.some((c) => /Markova|Belova/.test(c.label)), 'press link offered without a contact');
     assert.ok(shown.unavailable.some((u) => /press/.test(u.label)), 'no explanation for the missing press option');
+  }
+  // Belova as intermediary: she, not Markova, is the one Volkov can call.
+  const viaBelova = atArchive.filter(({ v }) => setup.belovaCanReconnect(v));
+  assert.ok(viaBelova.length > 0);
+  for (const { v, shown } of viaBelova) {
+    assert.ok(v.trust.belova >= 2 && v.flags.markovaRefused);
+    assert.ok(shown.choices.some((c) => /Irina Belova/.test(c.label)) && !shown.choices.some((c) => /Phone Lena Markova/.test(c.label)));
   }
 });
 
@@ -161,4 +180,28 @@ test('Markova is reached only through Belova', () => {
     const j = e.path.findIndex((s) => s.endsWith('→ A1_Markova_Ring'));
     assert.ok(i !== -1 && j > i, 'Markova rang without Belova passing on the number');
   }
+});
+
+// ---- Phase 4: alignment and relationships ----
+test('no leaning is tied to one ending: each can still reach several from Rudin\'s order', () => {
+  for (const lean of ['loyalty', 'reform', 'survival', 'torn']) {
+    const got = orderByLeaning[lean];
+    assert.ok(got, `no ${lean} player reached Rudin's order`);
+    for (const e of ['survivor', 'loyalist', 'scapegoat']) assert.ok(got.has(e), `${lean} cannot reach ${e}`);
+  }
+  for (const lean of ['reform', 'survival', 'torn']) assert.ok(orderByLeaning[lean].has('witness'), `${lean} cannot reach witness`);
+});
+
+test('every alignment opportunity and relationship effect occurs on some path', () => {
+  const flags = ['handedPersonally', 'serviceGate', 'askedWhoWrote', 'rudinSigned', 'signedForPacket',
+    'markovaViaBelova', 'rudinProtected', 'rudinNamedYou', 'markovaProtects'];
+  for (const f of flags) assert.ok(ends.some((e) => e.v.flags[f]), `flag ${f} never set`);
+  for (const p of ['A1_Rudin_Access', 'A1_Zaitsev', 'A3_Question', 'A2_Press', 'A2_Rudin']) assert.ok(seenPassages.has(p), `${p} never reached`);
+});
+
+test('players can progress despite damaged relationships', () => {
+  const damaged = ends.filter((e) => e.v.trust.rudin <= -1 && e.v.trust.zaitsev <= 0 && e.v.trust.belova <= -1);
+  assert.ok(damaged.length > 0);
+  const endings = new Set(damaged.map((e) => e.passage));
+  assert.ok(endings.has('Epilogue_Survivor') && endings.has('Stub_Loyalist'), [...endings].join(', '));
 });

@@ -213,5 +213,5 @@ test('loyalist circumstances reflect earlier relationships and decisions', () =>
   v.trust.rudin = 1; v.flags.reportedBelova = true;
   setup.decideRoute(v, 'rudin'); setup.decideFinal(v, 'comply');
   assert.deepEqual([...setup.loyalistCircumstances(v)].sort(),
-    ['copyExisted', 'reportedBelova', 'rudinVouches', 'surrenderedEarly']);
+    ['copyExisted', 'leaning-loyalty', 'reportedBelova', 'rudinProtected', 'rudinVouches', 'surrenderedEarly']);
 });

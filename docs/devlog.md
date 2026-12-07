@@ -43,3 +43,11 @@
 - Exposure threshold kept at 5. Simulation showed that phoning Markova in Act II and disclosing in Act III both raising exposure made the Witness route end mostly in the Scapegoat, so only the disclosure counts.
 - After review: the Survivor no longer needs Sergei (the design asks only that Volkov holds the documents; the epilogue now has a line for keeping them without him); the Loyalist is reached only by shredding or surrendering the packet, and a save with no valid decision goes to a recovery page instead of an ending; the Scapegoat card no longer shows exposure numbers.
 - 86 automated tests pass (38 new), including a path simulation over every combination of story choices; full Survivor playthrough and the new routes checked in the browser.
+
+## 2026-12-07 — final development, Phase 4: alignment and relationships
+- Audit of every alignment, trust and exposure change and every flag (now in `docs/mechanics.md`). Alignment was written in 17 places and read only by one Notebook line; Markova's trust was never read.
+- Fixed a soft lock found by the audit: a player who had not marked both clues and whom Zaitsev did not trust could not reach Packet 7/С. Act I now offers four ways in, the last always available at a cost (signing for the card under his own name, +1 exposure).
+- Alignment (`src/scripts/logic/alignment.js`): a leaning (clear, torn or undecided) colours the Notebook, Act I evening, Zaitsev's advice, the Loyalist card and the Survivor epilogue; a strong motivation opens one Act III opportunity each (carry the packet to Rudin; ask who wrote the list; leave by the service gate). Alignment never chooses the ending.
+- Relationships: Rudin can sign for the card, protect the obedient or name the defiant; Belova shares what she knows and can reconnect Volkov with Markova; Zaitsev's key makes retrieving the packet traceless; Markova protects a source she trusts. The Notebook describes each person in words.
+- The simulator now treats alignment as game state, runs three player models (thorough; no clues and no terminal), and detects states from which no ending can be reached, not only dead ends.
+- 109 automated tests pass (23 new); high- and low-trust scenes, the new opportunities and a full Survivor playthrough checked in the browser.

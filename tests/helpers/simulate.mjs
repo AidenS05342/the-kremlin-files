@@ -4,10 +4,13 @@
 // It does not render HTML or run SugarCube, so it is no substitute for playing in a
 // browser; it explores every combination of story choices to check the ending logic.
 //
-// Player model (deliberately simple and documented):
-//  - follows only links written in story passages (not the desk's side panels);
-//  - reads each document it opens and marks every key phrase in it;
-//  - at the registry terminal, searches every registry key once, then returns.
+// Player models (deliberately simple and documented; see createSimulator):
+//  - all follow only links written in story passages (not the desk's side panels);
+//  - the thorough player reads each document it opens, marks every key phrase and,
+//    at the terminal, searches every registry key once, then returns;
+//  - less attentive players mark no phrases and search only the packet number, or
+//    never open the terminal at all.
+import { createHash } from 'node:crypto';
 import { parseTwee } from './twee.mjs';
 import { loadSetup } from './load-setup.mjs';
 
@@ -70,7 +73,12 @@ function splitArgs(args) {
     .map((m) => (m[1] ?? m[2]) !== undefined ? { str: m[1] ?? m[2] } : m[3] !== undefined ? { expr: m[3] } : { expr: m[4] });
 }
 
-export function createSimulator() {
+/**
+ * @param model player model: marksClues (mark every key phrase in documents read),
+ *   terminal: 'all' (search every registry key) | 'packet' (only the packet number)
+ *   | 'never' (never open the terminal).
+ */
+export function createSimulator(model = { marksClues: true, terminal: 'all' }) {
   const passages = parseTwee(new URL('../../src', import.meta.url).pathname);
   const setup = loadSetup();
   setup.openManual = () => {}; // browser-only dialog; does not navigate
@@ -81,13 +89,14 @@ export function createSimulator() {
     return trees.get(name);
   };
   const Save = { autosave: { ok: () => false, has: () => false } };
+  const UI = { saves: () => {} }; // browser-only dialogs; they do not navigate
   function run(js, v, temp) {
-    if (!fnCache.has(js)) fnCache.set(js, new Function('State', 'setup', 'temp', 'Save', `return (${js});`));
-    return fnCache.get(js)({ variables: v }, setup, temp, Save);
+    if (!fnCache.has(js)) fnCache.set(js, new Function('State', 'setup', 'temp', 'Save', 'UI', `return (${js});`));
+    return fnCache.get(js)({ variables: v }, setup, temp, Save, UI);
   }
   function stmt(js, v, temp) {
-    if (!fnCache.has('s:' + js)) fnCache.set('s:' + js, new Function('State', 'setup', 'temp', 'Save', js + ';'));
-    return fnCache.get('s:' + js)({ variables: v }, setup, temp, Save);
+    if (!fnCache.has('s:' + js)) fnCache.set('s:' + js, new Function('State', 'setup', 'temp', 'Save', 'UI', js + ';'));
+    return fnCache.get('s:' + js)({ variables: v }, setup, temp, Save, UI);
   }
   const argValue = (a, v, temp) => (a.str !== undefined ? a.str : run(toJS(a.expr), v, temp));
 
@@ -143,10 +152,11 @@ export function createSimulator() {
     if (p.tags.includes('scene')) v.returnTo = name;
     if (p.tags.includes('document')) {
       for (const [id, d] of Object.entries(setup.documents)) if (d.passage === name) setup.setDoc(v, id, 'seen');
-      for (const m of p.text.matchAll(/<<clue\s+"([^"]+)"/g)) setup.markClue(v, m[1]);
+      if (model.marksClues) for (const m of p.text.matchAll(/<<clue\s+"([^"]+)"/g)) setup.markClue(v, m[1]);
     }
     if (p.tags.includes('terminal')) {
-      for (const rec of setup.registry) {
+      const records = model.terminal === 'packet' ? setup.registry.filter((r) => r.id === 'r-7s') : setup.registry;
+      for (const rec of records) {
         const r = setup.searchRegistry(rec.keys[0], v);
         if (r.docId && !v.tray.includes(r.docId) && !v.kept.includes(r.docId)) v.tray.push(r.docId);
       }
@@ -176,35 +186,47 @@ export function createSimulator() {
   /**
    * Explore every combination of story choices from `start` (state `v`, already arrived).
    * Returns { endings: [{passage, v, path}], stuck: [{passage, path}], states }.
-   * States are de-duplicated ignoring variables that no condition reads (`ignore`).
+   * `stuck` lists every state from which no ending can be reached (dead ends and
+   * loops alike). States are de-duplicated ignoring variables no condition reads.
    */
-  function explore(start, v, { ignore = ['pulls', 'glossary', 'notesSeen', 'backTo', 'time', 'date'], limit = 200000, onVisit } = {}) {
+  function explore(start, v, { ignore = ['glossary', 'notesSeen', 'backTo', 'time', 'date'], limit = 3000000, onVisit } = {}) {
+    const nodes = new Map(); // key -> { name, parent, label, children }
     const endings = [];
-    const stuck = [];
-    const seen = new Set();
-    const stack = [{ name: start, v, path: [start] }];
+    const keyOf = (name, state) => createHash('sha1')
+      .update(name + JSON.stringify(state, (k, val) => (ignore.includes(k) ? undefined : val))).digest('base64');
+    const pathOf = (key) => {
+      const out = [];
+      for (let k = key; k; k = nodes.get(k).parent) out.push(nodes.get(k).label);
+      return out.reverse();
+    };
+    const stack = [{ name: start, v, parent: null, label: start }];
     while (stack.length) {
-      const { name, v: state, path } = stack.pop();
-      const key = name + JSON.stringify(state, (k, val) => (ignore.includes(k) ? undefined : val));
-      if (seen.has(key)) continue;
-      seen.add(key);
-      if (seen.size > limit) throw new Error('state limit exceeded');
+      const { name, v: state, parent, label } = stack.pop();
+      const key = keyOf(name, state);
+      if (parent) nodes.get(parent).children.push(key);
+      if (nodes.has(key)) continue;
+      nodes.set(key, { name, parent, label, children: [] });
+      if (nodes.size > limit) throw new Error('state limit exceeded');
       const live = structuredClone(state);
       const shown = view(name, live);
-      const { choices } = shown;
       if (onVisit) onVisit(name, live, shown);
-      if (isEnding(name)) { endings.push({ passage: name, v: live, path }); continue; }
-      let moved = 0;
-      for (const c of choices) {
+      if (isEnding(name)) { endings.push({ passage: name, v: live, key }); continue; }
+      for (const c of shown.choices) {
+        if (model.terminal === 'never' && c.target === 'Terminal') continue;
         const step = take(c, live);
-        if (!step) continue;
-        moved++;
-        if (step[0] === 'Start') continue; // leaving the story for the title screen
-        stack.push({ name: step[0], v: step[1], path: [...path, `${c.label} → ${step[0]}`] });
+        if (!step || step[0] === 'Start') continue; // non-navigating, or leaving for the title
+        stack.push({ name: step[0], v: step[1], parent: key, label: `${c.label} → ${step[0]}` });
       }
-      if (moved === 0) stuck.push({ passage: name, path });
     }
-    return { endings, stuck, states: seen.size };
+    // Which states can still reach an ending? Walk the graph backwards from the endings.
+    const parents = new Map();
+    for (const [k, n] of nodes) for (const c of n.children) (parents.get(c) || parents.set(c, []).get(c)).push(k);
+    const canEnd = new Set(endings.map((e) => e.key));
+    const queue = [...canEnd];
+    while (queue.length) for (const p of parents.get(queue.pop()) || []) if (!canEnd.has(p)) { canEnd.add(p); queue.push(p); }
+    const stuck = [...nodes.keys()].filter((k) => !canEnd.has(k)).map((k) => ({ passage: nodes.get(k).name, path: pathOf(k) }));
+    for (const e of endings) Object.defineProperty(e, 'path', { get: () => pathOf(e.key) });
+    return { endings, stuck, states: nodes.size };
   }
 
   /** A fresh game that has just clicked "New game" on the title screen. */

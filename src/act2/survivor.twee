@@ -18,16 +18,18 @@ At Staraya Ploshchad the corridors are almost silent. Nobody has had any instruc
 <p class="lead">The archive · 20 August · 10:30</p>
 <div class="speaker" data-who="zaitsev"><div class="speaker-portrait"></div><div><span class="speaker-name">Pyotr Fomich Zaitsev</span><span class="speaker-role">Archivist</span></div></div>
 
-Zaitsev has made tea for two. He has never made tea for you before.
+<<set _z to setup.regard(State.variables, "zaitsev")>><<if _z is "warm" or _z is "friendly">>Zaitsev has made tea for two. He has never made tea for you before.<<elseif _z is "neutral">>Zaitsev pours himself a glass of tea and, after a moment, a second one.<<else>>Zaitsev does not offer you tea. He talks to the filing cabinet as much as to you.<</if>>
 
 <p class="say">In 1953, when Beria fell, the men who kept their jobs were not the brave ones or the loyal ones. They were the ones who still had their papers when the new people arrived. In 1964 it was the same. Paper outlives everyone, Andrei Nikolaevich.</p>
 
 <p class="say">Whatever happens at the White House tonight, the people who win will need to know where everything is. Keep your papers dry.</p>
 
-<<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is locked in your desk drawer upstairs. The original is back in box twelve, a few metres from where you are sitting.<<elseif $kept.includes("d4")>>Packet 7/С is in your desk drawer upstairs.<<else>>Packet 7/С is back in box twelve, a few metres from where you are sitting. Zaitsev glances at the cabinet, then at you.<</if>>
+<<set _lean to setup.leaningKey(State.variables)>><<if _lean is "loyalty">><p class="say">You still believe in all this, I think. Good. Somebody should. But the Party is mostly paper too, Andrei Nikolaevich.</p><<elseif _lean is "reform">><p class="say">You ask too many questions for this building. Whoever wins, they will want to read what we kept. Remember who you would rather they were.</p><<elseif _lean is "survival">><p class="say">You and I are the same kind of animal. That is not a compliment.</p><</if>>
+
+<<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is locked in your desk drawer upstairs. The original is back in box twelve, a few metres from where you are sitting.<<elseif $kept.includes("d4")>>Packet 7/С is in your desk drawer upstairs.<<else>>Packet 7/С is back in box twelve, a few metres from where you are sitting. Zaitsev glances at the cabinet, then at you.<<if setup.zaitsevKey(State.variables)>> Then he takes a key from his ring and sets it beside your glass. “If you need anything from box twelve, I did not see you, and the register will not see you either.”<</if>><</if>>
 
 <div class="choices"><<set _route to setup.routeOptions(State.variables)>><<if setup.hasEvidence(State.variables)>><<link `setup.packetHeld(State.variables) is "copy" ? "Keep the carbon copy as insurance. Say nothing to anyone." : "Keep the file as insurance. Say nothing to anyone."`>><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><<else>><<link "Take the file back out of box twelve and keep it.">><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><</if>>
-<<if not _route.press>><<link "Phone Lena Markova. Arrange to get the file to her when it is safe.">><<run setup.decideRoute(State.variables, "press")>><<goto "A2_Press">><</link>><<else>><<unavailable "Take the file to the press. Let the country see it." _route.press>><</if>>
+<<if not _route.press and setup.belovaCanReconnect(State.variables)>><<link "Phone Irina Belova. Ask her to put you back in touch with her journalist.">><<run setup.decideRoute(State.variables, "press")>><<goto "A2_Press">><</link>><<elseif not _route.press>><<link "Phone Lena Markova. Arrange to get the file to her when it is safe.">><<run setup.decideRoute(State.variables, "press")>><<goto "A2_Press">><</link>><<else>><<unavailable "Take the file to the press. Let the country see it." _route.press>><</if>>
 <<link "Give the file to Rudin and let the Party deal with it.">><<run setup.decideRoute(State.variables, "rudin")>><<goto "A2_Rudin">><</link>></div>
 </div>
 
@@ -37,9 +39,11 @@ Zaitsev has made tea for two. He has never made tea for you before.
 <p class="lead">Room 412 · 20 August · 11:10</p>
 <div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
 
-You dial the number Lena Markova gave you on Monday, one hole at a time. She answers on the second ring. You tell her only that you have something.
+<<if $flags.markovaViaBelova>>You call Irina at the number she gave you for emergencies. She is quiet for a long time after you explain. An hour later the city line rings: Lena Markova, the journalist you told she had the wrong number.
 
-<p class="say">Not on this line. When it is over, if it is ever over, I will find you.</p>
+<p class="say">Irina vouches for you. I don't, yet. When it is over, bring me the paper and I will decide what it is worth.</p><<else>>You dial the number Lena Markova gave you on Monday, one hole at a time. She answers on the second ring. You tell her only that you have something.
+
+<p class="say">Not on this line. When it is over, if it is ever over, I will find you.</p><</if>>
 
 <<if setup.packetHeld(State.variables) is "copy">>The carbon copy stays in your drawer, under the spare typewriter ribbons.<<else>>Packet 7/С stays in your drawer, under the spare typewriter ribbons.<</if>>
 

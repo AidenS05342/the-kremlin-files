@@ -12,25 +12,53 @@ Rudin comes into your office without knocking. His tie is gone. He is carrying a
 
 <p class="say">We did nothing wrong. But they will not see it that way.</p>
 
+<<set _stance to setup.rudinStance(State.variables)>><<if _stance is "protects">><p class="say">Your name is on no list, Andrei Nikolaevich. I made sure of it. Help me with this, and it never will be.</p><<elseif _stance is "names">>He looks at your drawer before he looks at you, and he takes a small notebook out of his breast pocket.<<else>>He does not wait to see whether you agree.<</if>><<if $flags.liedToRudin and setup.hasEvidence(State.variables)>> “You told me on the twelfth that you had never seen it,” he says quietly. He does not ask again.<</if>><<if $flags.askedWhoWrote>>
+
+You have asked your question. The answer is still in the room with you.<</if>>
+
 <<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is in your drawer. The original is in box twelve, and box twelve is about to be emptied. Your briefcase is under the desk.<<elseif setup.packetHeld(State.variables) is "original">>Packet 7/С is in your drawer. Your briefcase is under the desk.<<elseif setup.packet(State.variables).original is "surrendered">>Packet 7/С is already in Rudin's safe. You put it there yourself.<<else>>Packet 7/С is in box twelve, and box twelve is about to be emptied.<</if>>
 
-<div class="choices"><<set _final to setup.finalOptions(State.variables)>><<if not _final.kept>><<link `setup.packetHeld(State.variables) is "copy" ? "Slip the carbon copy of Packet 7/С into your briefcase. Shred everything else." : "Slip Packet 7/С into your briefcase. Shred everything else."`>><<run setup.decideFinal(State.variables, "kept")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><<else>><<unavailable "Slip Packet 7/С into your briefcase. Shred everything else." _final.kept>><</if>>
+<div class="choices"><<set _final to setup.finalOptions(State.variables)>><<set _extra to setup.alignmentOptions(State.variables)>><<if _extra.askWhoWrote>><<link "“Before I do anything, Gennady Ivanovich: who wrote this list?”">><<run setup.askWhoWrote(State.variables)>><<goto "A3_Question">><</link>>
+<</if>><<if not _final.kept>><<link `setup.packetHeld(State.variables) is "copy" ? "Slip the carbon copy of Packet 7/С into your briefcase. Shred everything else." : "Slip Packet 7/С into your briefcase. Shred everything else."`>><<run setup.decideFinal(State.variables, "kept")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><<else>><<unavailable "Slip Packet 7/С into your briefcase. Shred everything else." _final.kept>><</if>><<if _extra.serviceGate>>
+<<link "Take the packet and leave by the old service gate, where nobody checks bags.">><<run setup.decideFinal(State.variables, "gate")>><<set $time to "15:10">><<goto "A3_Exit">><</link>><</if>><<if _extra.handToRudin>>
+<<link "Carry Packet 7/С to Rudin yourself, and let him see who brought it.">><<run setup.decideFinal(State.variables, "surrender")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><</if>>
 <<link `setup.packetHeld(State.variables) is "copy" ? "Feed your carbon copy of Packet 7/С into the shredder yourself." : setup.hasEvidence(State.variables) ? "Feed Packet 7/С into the shredder yourself." : "Do as you are told. Carry the boxes to the shredder."`>><<run setup.decideFinal(State.variables, "comply")>><<set $time to "16:30">><<goto "A3_Exit">><</link>>
 <<if not _final.disclosed>><<link "Phone Lena Markova and tell her you are coming with the file.">><<run setup.decideFinal(State.variables, "disclosed")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><<elseif $flags.markovaContact>><<unavailable "Phone Lena Markova and tell her you are coming with the file." _final.disclosed>><<else>><<unavailable "Take the file to the press." _final.disclosed>><</if>></div>
 </div>
 
 
+:: A3_Question [scene conversation]
+<div class="scene-body">
+<p class="lead">Room 412 · 14:10</p>
+<div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
+
+Rudin puts the box down.
+
+<<if setup.rudinStance(State.variables) is "protects">><p class="say">Men far above both of us, Andrei Nikolaevich, who are now very much regretting their handwriting. I wrote one line on it, as you know. That line is why you will help me.</p><<elseif setup.rudinStance(State.variables) is "names">><p class="say">Ask the investigators. I am sure you will.</p>
+
+He writes something in his small notebook, and underlines it.<<else>><p class="say">People who thought they were saving the country. Some of them still think so.</p>
+
+He looks at you for a long moment, as if adding a figure he will need later.<</if>>
+
+<div class="choices">[[Back to the order|A3_Order]]</div>
+</div>
+
+
 :: A3_Exit [scene]
 <div class="scene-body">
-<p class="lead">Entrance 5 · 23 August · late afternoon</p>
+<p class="lead"><<if $flags.serviceGate>>The service gate · 23 August · 15:10<<else>>Entrance 5 · 23 August · late afternoon<</if>></p>
 
-Late in the afternoon the order comes: everyone out. The building is to be sealed. <<note "old-square-sealed">> Staff file down the stairs with their coats over their arms. Some are carrying bags they did not arrive with. Outside, the crowd parts for you, slowly and with contempt.
+<<if $flags.serviceGate>>You do not wait for the order. At ten past three you walk down the back stairs to the old service gate on the lane, the one the boiler men use, where nobody has checked a bag since Brezhnev. <<note "old-square-sealed">> Later that afternoon the building is sealed with everyone else's papers inside it.
 
-<<if $flags.finalDecision is "kept" or $flags.finalDecision is "disclosed">>Your briefcase feels as heavy as a person.<<else>>You carry nothing out but your coat, and your hands feel strangely light.<</if>> A policeman at the door looks at every face.
+Your briefcase feels as heavy as a person. A man in a grey raincoat is smoking by the gate.
 
-<<if setup.resolveEnding(State.variables) is "scapegoat">>He looks at yours for a long time. Then he looks at a list.
+<<if setup.resolveEnding(State.variables) is "scapegoat">>He drops the cigarette when he sees you. He has a list.<<else>>He looks at you, and then back at the lane.<</if>><<else>>Late in the afternoon the order comes: everyone out. The building is to be sealed. <<note "old-square-sealed">> Staff file down the stairs with their coats over their arms. Some are carrying bags they did not arrive with. Outside, the crowd parts for you, slowly and with contempt.
 
-<div class="continue"><<link "Continue →">><<goto `setup.endingPassage(State.variables)`>><</link>></div><<else>>He looks at yours, and then at the next one. The doors close behind you. Someone fixes a wax <<ru "pechat">>, a seal, across the handles. The sign on the door now reads <<ru "zakryto">>.
+<<if $flags.finalDecision is "kept" or $flags.finalDecision is "disclosed">>Your briefcase feels as heavy as a person.<<else>>You carry nothing out but your coat, and your hands feel strangely light.<</if>><<if $flags.rudinProtected>> Rudin walks out a step behind you, close enough to be seen with you.<</if>> A policeman at the door looks at every face.<</if>>
+
+<<if setup.resolveEnding(State.variables) is "scapegoat">><<if not $flags.serviceGate>>He looks at yours for a long time. Then he looks at a list.<</if>>
+
+<div class="continue"><<link "Continue →">><<goto `setup.endingPassage(State.variables)`>><</link>></div><<else>><<if $flags.serviceGate>>That evening, you hear, someone fixed a wax <<ru "pechat">>, a seal, across the doors of Entrance 5. The sign on the door now reads <<ru "zakryto">>.<<else>>He looks at yours, and then at the next one. The doors close behind you. Someone fixes a wax <<ru "pechat">>, a seal, across the handles. The sign on the door now reads <<ru "zakryto">>.<</if>>
 
 <div class="continue"><<link "December 1991 →">><<set $act to "epilogue">><<set $date to "25 ДЕК 1991">><<set $time to "19:30">><<goto `setup.endingPassage(State.variables)`>><</link>></div><</if>>
 </div>

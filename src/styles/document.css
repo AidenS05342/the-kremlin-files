@@ -109,6 +109,9 @@
 /* Notebook & dictionary */
 .notebook { background: repeating-linear-gradient(var(--paper) 0 27px, #c8d3de 27px 28px); font-family: var(--serif); }
 .state-of-mind { font-style: italic; color: var(--ink-soft); }
+.notebook-head { font: 700 14px var(--narrow); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin: 1.2em 0 0.4em; }
+.people-notes { margin: 0; padding-left: 1.2em; font-style: italic; }
+.people-notes li { margin-bottom: 0.3em; }
 /* New-game briefing: a personnel file */
 .briefing { margin-top: 4vh; }
 .briefing-head { font: 700 15px var(--narrow); letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin: 1.4em 0 0.5em; }

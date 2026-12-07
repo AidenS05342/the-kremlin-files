@@ -122,7 +122,9 @@
 	/* ---- Act II, archive: which way Volkov turns (the route) ----
 	   Returns null for each available option, or a reason key (setup.choiceNotes). */
 	setup.routeOptions = function (v) {
-		return { insurance: null, press: contactProblem(v), rudin: null };
+		/* Only here, in Act II, can Belova put Volkov back in touch with Markova. */
+		var press = setup.belovaCanReconnect(v) ? null : contactProblem(v);
+		return { insurance: null, press: press, rudin: null };
 	};
 
 	setup.decideRoute = function (v, choice) {
@@ -131,9 +133,10 @@
 		if (blocked) { return false; }
 		if (choice === 'insurance' || choice === 'press') {
 			if (!setup.hasEvidence(v)) {
-				/* He goes down to box twelve and takes the original back out. */
+				/* He goes down to box twelve and takes the original back out: signed for,
+				   unless Zaitsev trusts him enough to lend him the key. */
 				setup.movePacket(v, 'original', 'concealed');
-				setup.addExposure(v, 1);
+				if (!setup.zaitsevKey(v)) { setup.addExposure(v, 1); }
 			}
 		}
 		if (choice === 'insurance') {
@@ -144,6 +147,13 @@
 			/* A short call; Markova cuts it off before anything is said on the line.
 			   The risk comes in Act III, when the file leaves the building. */
 			setup.addPull(v, 'reform', 2);
+			if (!v.flags.markovaContact) {
+				/* Belova puts them back in touch; Markova agrees for Irina's sake. */
+				v.flags.markovaContact = true;
+				v.flags.markovaViaBelova = true;
+			} else {
+				setup.adjustTrust(v, 'markova', 1);
+			}
 			v.flags.pressArranged = true;
 			v.flags.route = 'witness';
 		} else {
@@ -170,26 +180,51 @@
 		};
 	};
 
+	/* kept | disclosed | comply are always considered (setup.finalOptions says which
+	   are open); surrender (loyalty) and gate (survival) are opportunities opened by a
+	   strong motivation (setup.alignmentOptions). */
 	setup.decideFinal = function (v, choice) {
-		var blocked = setup.finalOptions(v)[choice];
+		var extra = { surrender: 'handToRudin', gate: 'serviceGate' }[choice];
+		var blocked = extra ? (setup.alignmentOptions(v)[extra] ? null : 'notOpen') : setup.finalOptions(v)[choice];
 		if (blocked === undefined) { throw new Error('decideFinal: unknown choice "' + choice + '"'); }
 		if (blocked) { return false; }
 		var p = setup.packet(v);
 		/* Rudin empties box twelve into the shredder whatever Volkov does. */
 		if (p.original === 'registry' || p.original === 'tray') { setup.movePacket(v, 'original', 'destroyed'); }
-		if (choice === 'kept') {
-			setup.addExposure(v, 1);
+		if (choice === 'kept' || choice === 'gate') {
+			/* Past the policeman at Entrance 5 with a briefcase, or out by the service gate. */
+			if (choice === 'gate') { v.flags.serviceGate = true; } else { setup.addExposure(v, 1); }
 			v.flags.finalDecision = 'kept';
 		} else if (choice === 'disclosed') {
-			setup.addExposure(v, 1);
+			/* A journalist who trusts him (>= 2) protects her source; otherwise his
+			   name travels with the file. */
+			if (v.trust.markova >= 2) { v.flags.markovaProtects = true; } else { setup.addExposure(v, 1); }
 			if (p.original === 'concealed') { setup.movePacket(v, 'original', 'disclosed'); }
 			if (p.copy === 'concealed') { setup.movePacket(v, 'copy', 'disclosed'); }
 			v.flags.finalDecision = 'disclosed';
+		} else if (choice === 'surrender') {
+			setup.addPull(v, 'loyalty', 1);
+			setup.adjustTrust(v, 'rudin', 1);
+			if (p.original === 'concealed') { setup.movePacket(v, 'original', 'surrendered'); }
+			if (p.copy === 'concealed') { setup.movePacket(v, 'copy', 'surrendered'); setup.addExposure(v, 1); }
+			v.flags.handedPersonally = true;
+			v.flags.finalDecision = 'surrendered';
 		} else {
 			setup.addPull(v, 'loyalty', 1);
 			if (p.original === 'concealed') { setup.movePacket(v, 'original', 'destroyed'); }
 			if (p.copy === 'concealed') { setup.movePacket(v, 'copy', 'destroyed'); }
 			v.flags.finalDecision = p.original === 'surrendered' ? 'surrendered' : 'destroyed';
+		}
+		/* Rudin's regard decides what he does about Volkov's name (setup.rudinStance;
+		   recomputed after surrender, which raises his trust). */
+		var stance = setup.rudinStance(v);
+		var defied = v.flags.finalDecision === 'kept' || v.flags.finalDecision === 'disclosed';
+		if (!defied && stance === 'protects' && v.exposure > 0) {
+			setup.addExposure(v, -1);
+			v.flags.rudinProtected = true;
+		} else if (defied && stance === 'names') {
+			setup.addExposure(v, 1);
+			v.flags.rudinNamedYou = true;
 		}
 		return true;
 	};
@@ -207,7 +242,7 @@
 			return p.original === 'disclosed' || p.copy === 'disclosed' ? null : 'disclosedNothing';
 		}
 		if (d === 'destroyed') { return p.original === 'destroyed' && p.copy !== 'concealed' ? null : 'notDestroyed'; }
-		if (d === 'surrendered') { return p.original === 'surrendered' ? null : 'notSurrendered'; }
+		if (d === 'surrendered') { return p.original === 'surrendered' || p.copy === 'surrendered' ? null : 'notSurrendered'; }
 		return 'unknownDecision';
 	};
 
@@ -232,7 +267,9 @@
 	   Keys for the ending text (written in the Loyalist narrative phase). */
 	setup.loyalistCircumstances = function (v) {
 		var out = [];
-		out.push(v.flags.finalDecision === 'surrendered' ? 'surrenderedEarly' : 'shreddedHimself');
+		out.push(v.flags.handedPersonally ? 'handedPersonally' : v.flags.finalDecision === 'surrendered' ? 'surrenderedEarly' : 'shreddedHimself');
+		if (v.flags.rudinProtected) { out.push('rudinProtected'); }
+		out.push('leaning-' + setup.leaningKey(v));
 		if (v.trust.rudin >= 2) { out.push('rudinVouches'); } else if (v.trust.rudin <= -1) { out.push('rudinDistrusts'); }
 		if (v.flags.reportedBelova) { out.push('reportedBelova'); }
 		if (v.trust.zaitsev >= 2) { out.push('zaitsevAlly'); }
@@ -264,6 +301,15 @@
 		a2Intercept: 'internal: intercept delivered once',
 		aideContact: 'Act II: told Sergei he will bring something (Survivor epilogue)',
 		aideRefused: 'Act II: hung up on Sergei (future)',
-		finalDecision: 'Act III: final decision (ending: kept | disclosed | destroyed | surrendered)'
+		finalDecision: 'Act III: final decision (ending: kept | disclosed | destroyed | surrendered)',
+		rudinSigned: 'Act I: Rudin signed Volkov\'s request for the restricted card (future: Rudin knows he read it)',
+		signedForPacket: 'Act I: Volkov signed for the card under his own name (+1 exposure; future: the investigators\' register)',
+		markovaViaBelova: 'Act II: Belova put Volkov back in touch with Markova (Witness circumstances)',
+		askedWhoWrote: 'Act III: asked Rudin who wrote the list (reform opportunity; Witness circumstances)',
+		handedPersonally: 'Act III: carried the packet to Rudin in person (loyalty opportunity; Loyalist circumstances)',
+		serviceGate: 'Act III: left by the service gate with the packet (survival opportunity)',
+		rudinProtected: 'Act III: Rudin kept Volkov\'s name off his list (Loyalist circumstances)',
+		rudinNamedYou: 'Act III: Rudin wrote Volkov\'s name down (future: Scapegoat circumstances)',
+		markovaProtects: 'Act III: Markova trusted Volkov enough to protect her source (Witness circumstances)'
 	};
 }());

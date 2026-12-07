@@ -296,3 +296,25 @@ test('the invalid-state page offers a way back', () => {
   assert.ok(p && !p.tags.includes('ending') && !p.tags.includes('stub'));
   assert.ok(linksOf(p.text).includes('A3_Order'));
 });
+
+// ---- Phase 4 ----
+test('no passage shows trust, alignment or exposure as numbers', () => {
+  // SugarCube prints a variable through <<print>> or as a bare $variable in the text.
+  const shows = (text) => /<<print\s[^>]*(\$trust|\$pulls|\$exposure|EXPOSURE_THRESHOLD)/.test(text)
+    || /\$(trust|pulls|exposure)\b/.test(text.replace(/<<[^>]*>>/g, ''));
+  assert.equal(shows('Exposure: $exposure'), true, 'self-check');
+  assert.equal(shows('<<if $exposure gte 5>>x<</if>>'), false, 'self-check');
+  assert.deepEqual([...passages.values()].filter((p) => shows(p.text)).map((p) => p.name), []);
+});
+
+test('Act I always offers a way to the packet that needs no clue and no ally', () => {
+  const desk = passages.get('A1_Desk').text;
+  assert.match(desk, /setup\.signForPacket\(State\.variables\)/);
+  assert.match(desk, /_access\.sign/);
+});
+
+test('the Notebook describes people and state of mind in words', () => {
+  const nb = passages.get('Notebook').text;
+  assert.match(nb, /setup\.peopleNotes\(State\.variables\)/);
+  assert.match(nb, /setup\.stateOfMind\(State\.variables\)/);
+});

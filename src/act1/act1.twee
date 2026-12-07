@@ -27,7 +27,7 @@ Rudin stands. He looks rested, almost happy.
 
 <p class="say">Comrades. The State Committee has acted to save the country from chaos. It is our duty to support it. Today our sector will process outgoing <<ru "shifrotelegramma" "cipher telegrams">> to the regional Party committees, the <<ru "obkom" "obkoms">>. <<ru "srochno" "Urgently">>. Volkov, the draft is in your tray. Check it, register it, and send it down to the cipher room.</p>
 
-His eyes rest on you for a moment longer than on anyone else.
+His eyes rest on you for a moment longer than on anyone else.<<if $flags.askedRudin>> Last Monday you asked him what was in a packet. He has not forgotten.<<elseif $flags.liedToRudin>> Last Monday you told him you had never seen a packet. He seems to be deciding whether he believed you.<</if>>
 
 <div class="choices"><<link "“Understood, Gennady Ivanovich. It will be done at once.” (comply eagerly)">><<run setup.adjustTrust(State.variables, "rudin", 1); setup.addPull(State.variables, "loyalty", 2)>><<set $flags.a1Brief to "eager">><<set $time to "10:15">><<goto "A1_Desk">><</link>>
 <<link "Nod, and say nothing. (comply quietly)">><<run setup.addPull(State.variables, "survival", 1)>><<set $flags.a1Brief to "quiet">><<set $time to "10:15">><<goto "A1_Desk">><</link>>
@@ -45,10 +45,12 @@ His eyes rest on you for a moment longer than on anyone else.
 
 <div class="choices">[[Read the draft telegram|D3_Telegram]]</div><<elseif not ($docs.d4 and $docs.d4.seen)>>The registration stamp on the draft is still in front of you: 14 August. Five days before anyone in this building "learned" of the emergency. The draft was filed with Packet 7/С, the packet that was never supposed to be registered.
 
-You need to know what else is in Packet 7/С. You can try the registry with what you know, which is the packet number and the date. <<if $trust.zaitsev gte 1 and not $flags.zaitsevPulled>>Or you could ask Zaitsev, who knows where every card in this building is kept.<</if>>
+You need to know what else is in Packet 7/С. You can try the registry with what you know, which is the packet number and the date. <<set _access to setup.packetAccess(State.variables)>><<if _access.zaitsev>>Or you could ask Zaitsev, who knows where every card in this building is kept. <</if>><<if _access.rudin>>Rudin trusts you; he might sign for the card himself. <</if>><<if _access.sign>>Failing all else, a referent may sign for a restricted card in his own name, and his name stays in the register.<</if>>
 
-<div class="choices">[[Search the registry terminal|Terminal]]<<if $trust.zaitsev gte 1 and not $flags.zaitsevPulled>>
-<<link "Go down to the archive and ask Zaitsev to pull the card">><<goto "A1_Zaitsev">><</link>><</if>><<if $tray.includes("d4")>>
+<div class="choices"><<if not $tray.includes("d4")>>[[Search the registry terminal|Terminal]]<</if>><<if _access.zaitsev>>
+<<link "Go down to the archive and ask Zaitsev to pull the card">><<goto "A1_Zaitsev">><</link>><</if>><<if _access.rudin>>
+<<link "Ask Rudin to sign for the restricted card">><<goto "A1_Rudin_Access">><</link>><</if>><<if _access.sign>>
+<<link "Sign for the restricted card under your own name">><<run setup.signForPacket(State.variables)>><<goto "A1_Desk">><</link>><</if>><<if $tray.includes("d4")>>
 [[Open Packet 7/С|D4_List]]<</if>></div><<else>>You sit with the list in front of you for a long time. Then, at 13:40, the city line rings. Not the internal phone: the outside line, which almost never rings.
 <<set $time to "13:40">><<set $phone to {passage: "A1_Call_Belova", from: "City line · outside call"}>>
 <div class="choices">[[Answer the phone|A1_Call_Belova]]</div><</if>>
@@ -74,6 +76,22 @@ He pulls out a thin grey <<ru "papka">> and puts it in your hands. He does not l
 </div>
 
 
+:: A1_Rudin_Access [scene conversation]
+<<run setup.takePacketWithRudin(State.variables)>>
+<div class="scene-body">
+<p class="lead">Rudin's office · 19 August · 11:40</p>
+<div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
+
+Rudin signs the request without reading it, the way he signs everything you bring him.
+
+<p class="say">Box twelve? Of course. Check the registration and bring it straight back to me, Andrei Nikolaevich. Today of all days, I need people I can rely on.</p>
+
+Zaitsev reads the signature twice before he unlocks the cabinet. The grey folder is in your tray by noon.
+
+<div class="choices">[[Return to your desk|A1_Desk]]</div>
+</div>
+
+
 :: A1_Call_Belova [scene phone]
 <<set $phone to null>>
 <div class="scene-body"><div class="call">
@@ -84,6 +102,7 @@ Traffic noise, and under it something like a crowd.
 
 <p class="say">Andrei? It's Irina. I'm at the <<ru "bely-dom">>. There are thousands of people here, building barricades out of trolleybuses. Yeltsin came out an hour ago and climbed onto a <<ru "tank">>. He read an appeal: he called it a <<ru "putch">>, a coup, and said it's illegal. <<note "yeltsin-tank">></p>
 
+<<if $trust.belova gte 1>><p class="say">I'll tell you something, Andrei, and you didn't hear it from me. People from the Russian government are already writing down who signed what this week. Names, dates, departments.</p><</if>>
 <p class="say">What's happening inside? Everyone here is asking whether the Party planned this. Did it?</p>
 
 You look at the list on your desk.
@@ -113,7 +132,7 @@ The afternoon crawls. The cipher room has sent up the confirmation: the telegram
 
 <p class="say"><<ru "zdravstvuyte">>. My name is Lena Markova. I work, or worked until this morning, for <em>Moscow News</em>. The Committee has shut us down, along with most of the papers in the city. We're printing anyway. <<note "press-suspended">></p>
 
-<p class="say">Irina says you are an honest man in a dishonest building. If there is paper that shows this was planned in advance, people need to see it. Not today. But soon.</p>
+<p class="say">Irina says you are an honest man in a dishonest building.<<if $flags.toldBelova>> She says you told her about a draft dated the fourteenth.<</if>> If there is paper that shows this was planned in advance, people need to see it. Not today. But soon.</p>
 
 <div class="choices"><<link "“I'll meet you. Not this week. I'll call.” (agree)">><<run setup.adjustTrust(State.variables, "markova", 1); setup.addExposure(State.variables, 1)>><<set $flags.markovaContact to true>><<goto "A1_Evening">><</link>>
 <<link "“You have the wrong number.” (refuse)">><<run setup.addPull(State.variables, "survival", 1)>><<set $flags.markovaRefused to true>><<goto "A1_Evening">><</link>></div>
@@ -127,7 +146,7 @@ The afternoon crawls. The cipher room has sent up the confirmation: the telegram
 
 The building is half empty. Outside, the evening has the strange quiet of a city that is waiting for something. Packet 7/С is on your desk: the list, the draft, the date. In the morning it will have to be somewhere. (A carbon <<ru "kopiya">> would take ten minutes on the typewriter.)
 
-By the rules in the circular, it should go back to the registry. By the rules of this building, it should go back to Rudin. By the rules of survival, it should go somewhere nobody else knows about.
+By the rules in the circular, it should go back to the registry. By the rules of this building, it should go back to Rudin. By the rules of survival, it should go somewhere nobody else knows about.<<set _lean to setup.leaningKey(State.variables)>><<if _lean is "loyalty">> You have spent your whole life keeping the rules. It is hard to imagine stopping tonight.<<elseif _lean is "reform">> You keep thinking of the crowd Irina described, and of what they would make of this list.<<elseif _lean is "survival">> You think of your wife, and of your daughter at the dacha, and of how a name gets onto a list.<<elseif _lean is "torn">> Every rule you know points somewhere different tonight.<</if>>
 
 <div class="choices"><<link "File it back in the registry, as procedure requires.">><<run setup.decideFiling(State.variables, "filed")>><<goto "A1_End">><</link>>
 <<link "Lock it in your desk drawer.">><<run setup.decideFiling(State.variables, "kept")>><<goto "A1_End">><</link>>
