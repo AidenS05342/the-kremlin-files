@@ -1,0 +1,18 @@
+:: D8_DutyLog [document]
+<div class="doc">
+<div class="doc-header"><span class="doc-org" lang="ru">ЦК КПСС · Общий отдел · Сектор 4</span><span class="doc-sub"><<ru "zhurnal" "Журнал">> <<ru "dezhurny" "дежурного">> · duty officer's log (extract)</span></div>
+<div class="doc-meta"><span>Copied to the deputy head of sector each morning</span></div>
+<div class="routing-slip"><table>
+<tr><th>19.08 · 07:05</th><td>Radio: statement of the State Committee on the State of Emergency. Staff recalled from leave by telephone.</td></tr>
+<tr><th>19.08 · 09:30</th><td>Meeting of the sector. G. I. Rudin presiding.</td></tr>
+<tr><th>19.08 · 13:41</th><td>City line, room 412: incoming call from a public telephone. Caller did not give a name. Taken by referent Volkov.</td></tr>
+<<if $flags.reportedBelova>><tr><th>19.08 · 13:55</th><td>Referent Volkov reported the above call to G. I. Rudin.</td></tr><</if>>
+<tr><th>19.08 · 16:05</th><td>Cipher room: <<ru "telefonogramma">> confirming dispatch of the telegrams to the regional committees.</td></tr>
+<<if $flags.markovaContact or $flags.markovaRefused>><tr><th>19.08 · 16:21</th><td>City line, room 412: incoming call, female voice, asked for “Andrei Nikolaevich”. <<if $flags.markovaRefused>>Under one minute.<<else>>Four minutes.<</if>></td></tr><</if>>
+<tr><th>19.08 · 23:10</th><td>Sector closed. Present at close: 3.</td></tr>
+<tr><th>20.08 · 09:10</th><td>Present: 9. On leave or absent: 14.</td></tr>
+</table></div>
+<p class="doc-translation">Every call on the city line is written down here, with the time and the room, by someone whose job is to write things down.</p>
+<div class="doc-footer"><em>Fictional document created for this game.</em> The State Committee's broadcast is historical; the log and its entries are invented.</div>
+<<returnlink>>
+</div>

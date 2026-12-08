@@ -16,7 +16,7 @@ You put on your best suit and go to work. It does not occur to you not to.
 
 
 :: A1_Briefing [scene conversation]
-<<if not $flags.a1Init>><<set $flags.a1Init to true>><<run State.variables.tray.indexOf("d3") === -1 && State.variables.tray.push("d3")>><</if>>
+<<if not $flags.a1Init>><<set $flags.a1Init to true>><<run State.variables.tray.pushUnique("d3"); State.variables.tray.pushUnique("d7"); State.variables.tray.pushUnique("d6")>><</if>>
 <div class="scene-body">
 <p class="lead">Sector meeting room · 09:30</p>
 <div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector · twenty-six years in the apparatus</span></div></div>
@@ -25,7 +25,7 @@ Every chair is full, though half the department was on holiday on Friday. No one
 
 Rudin stands. He looks rested, almost happy.
 
-<p class="say">Comrades. The State Committee has acted to save the country from chaos. It is our duty to support it. Today our sector will process outgoing <<ru "shifrotelegramma" "cipher telegrams">> to the regional Party committees, the <<ru "obkom" "obkoms">>. <<ru "srochno" "Urgently">>. Volkov, the draft is in your tray. Check it, register it, and send it down to the cipher room.</p>
+<p class="say"><<ru "tovarishch" "Comrades">>. The State Committee has acted to save the country from chaos. It is our duty to support it. Today our sector will process outgoing <<ru "shifrotelegramma" "cipher telegrams">> to the regional Party committees, the <<ru "obkom" "obkoms">>. <<ru "srochno" "Urgently">>. Volkov, the draft is in your tray. Check it, register it, and send it down to the cipher room.</p>
 
 His eyes rest on you for a moment longer than on anyone else.<<if $flags.askedRudin>> Last Monday you asked him what was in a packet. He has not forgotten.<<elseif $flags.liedToRudin>> Last Monday you told him you had never seen a packet. He seems to be deciding whether he believed you.<</if>>
 
@@ -41,7 +41,7 @@ His eyes rest on you for a moment longer than on anyone else.<<if $flags.askedRu
 
 <<if $flags.a1Brief is "questioned">>Nobody in the meeting room looked at you as you left. Rudin said only, "We will discuss the law another time, Andrei Nikolaevich." <</if>>Your colleagues move through the corridor in pairs, speaking quietly. Somebody has closed every window on the floor.
 
-<<if not ($docs.d3 and $docs.d3.seen)>>Rudin's draft telegram is waiting in your tray.
+<<if not ($docs.d3 and $docs.d3.seen)>>Rudin's draft telegram is waiting in your tray. Beside it someone has left two other papers: Rudin's instruction to the sector for the emergency period, still warm from the copier, and the archive's access list for box twelve, which is sent round to every referent at the start of each month. You can read them later; the telegram cannot wait.
 
 <div class="choices">[[Read the draft telegram|D3_Telegram]]</div><<elseif not ($docs.d4 and $docs.d4.seen)>>The registration stamp on the draft is still in front of you: 14 August. Five days before anyone in this building "learned" of the emergency. The draft was filed with Packet 7/С, the packet that was never supposed to be registered.
 
@@ -98,9 +98,9 @@ Zaitsev reads the signature twice before he unlocks the cabinet. The grey folder
 <span class="call-header">☎ City line · 13:41</span>
 <div class="speaker" data-who="belova"><div class="speaker-portrait"></div><div><span class="speaker-name">Irina Sergeyevna Belova</span><span class="speaker-role">Calling from a pay phone</span></div></div>
 
-Traffic noise, and under it something like a crowd.
+You lift the receiver: “<<ru "slushayu" "Слушаю">>.” Traffic noise, and under it something like a crowd.
 
-<p class="say">Andrei? It's Irina. I'm at the <<ru "bely-dom">>. There are thousands of people here, building barricades out of trolleybuses. Yeltsin came out an hour ago and climbed onto a <<ru "tank">>. He read an appeal: he called it a <<ru "putch">>, a coup, and said it's illegal. <<note "yeltsin-tank">></p>
+<p class="say"><<ru "allo" "Алло">>? Andrei? It's Irina. I'm at the <<ru "bely-dom">>. There are thousands of people here, building barricades out of trolleybuses. Yeltsin came out an hour ago and climbed onto a <<ru "tank">>. He read an appeal: he called it a <<ru "putch">>, a coup, and said it's illegal. <<note "yeltsin-tank">></p>
 
 <<if $trust.belova gte 1>><p class="say">I'll tell you something, Andrei, and you didn't hear it from me. People from the Russian government are already writing down who signed what this week. Names, dates, departments.</p><</if>>
 <p class="say">What's happening inside? Everyone here is asking whether the Party planned this. Did it?</p>
@@ -129,6 +129,8 @@ The afternoon crawls. The cipher room has sent up the confirmation: the telegram
 <div class="scene-body"><div class="call">
 <span class="call-header">☎ City line · 16:21</span>
 <div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
+
+You lift the receiver: “<<ru "slushayu" "Слушаю">>.”
 
 <p class="say"><<ru "zdravstvuyte">>. My name is Lena Markova. I work, or worked until this morning, for <em>Moscow News</em>. The Committee has shut us down, along with most of the papers in the city. We're printing anyway. <<note "press-suspended">></p>
 

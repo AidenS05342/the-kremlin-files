@@ -192,3 +192,13 @@ No record appears unless the player's own decision created it (tests check a cle
 - **Exhaustive coverage of the sequence.** Because the two Scapegoat passages read the game only through `setup.scapegoatCircumstances` (enforced by a test), two Scapegoat states with the same circumstance list produce the same questioning and epilogue. The path tests therefore play every distinct list reached (13,738 thorough, 11,972 inattentive, out of 260,160 and 185,644 Scapegoat states) through all four answers to the epilogue: about 55,000 playthroughs in about 5 seconds.
 - **Compact bookkeeping** from Phase 6 is retained.
 - **Narrative-only state, identified but not excluded.** These flags are read only by text and circumstance functions, never by a condition that offers or withholds a choice or changes trust, exposure or the packet: `witnessMotive`, `showedMarkova`, `gaveRegister`, `rudinAnswer`, `rudinPledge`, `savedIndex`, `fedIndex`, `signedAct`, `refusedAct`, `shreddedOriginal`, `pArchive`, `a1Brief`, `scapegoatAnswer`. (Their mechanical effects are applied when they are set.) Excluding them from de-duplication would merge states that differ only in later text; it was not needed this phase, so they remain part of the state key and every narrative combination is still explored.
+
+## 11. Documents and Russian (Phases 8–9)
+
+No mechanics changed. The additions are reading material, two optional conversations and vocabulary.
+
+- **Optional documents** (`setup.documents` d6–d9), delivered to the in-tray by `pushUnique` (once, on every route): d6 access list for box twelve and d7 Rudin's instruction for the emergency period (A1_Briefing), d8 the duty officer's log (A2_Archive), d9 the memorandum on the safekeeping of documents (A3_Order). No story passage links to them and nothing reads whether they were read; no clues; every one has a way back. d8's entries are conditional on what happened (Belova's call reported, Markova's call taken or refused).
+- **Packet 7/С** (D4_List) has an inventory of contents (Appendix 2 "not in the packet") and a short "Why this packet matters".
+- **Clarification scenes** with no state change: P_Box_Twelve (from P_Terminal_Hint) and A2_Archive_Ask (from A2_Archive). Each returns to its scene with identical variables.
+- **Glossary**: 57 entries (13 new); a `stress` field on 49 of them.
+- **Simulation**: the two clarification scenes add 38,474 states (thorough: 2,293,925) and 24,602 (inattentive: 1,510,025), about 1.7%; the ending counts are identical to Phase 7, and no state is stuck.

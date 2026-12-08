@@ -24,7 +24,9 @@
 			if (!g) { return this.error('unknown glossary id "' + id + '"'); }
 			pushOnce(State.variables.glossary, id);
 			var shown = this.args[1] || g.ru;
-			var term = $('<span class="ru"></span>').attr('data-tip', g.ru + ' · ' + g.translit + ' · ' + g.en);
+			/* The tooltip shows the stressed form (an acute accent on the stressed vowel) where
+			   the glossary gives one. */
+			var term = $('<span class="ru"></span>').attr('data-tip', (g.stress || g.ru) + ' · ' + g.translit + ' · ' + g.en);
 			if ($(this.output).closest('a, button').length === 0) { term.attr('tabindex', '0'); }
 			var word = $('<span></span>').text(shown).appendTo(term);
 			if (/[Ѐ-ӿ]/.test(shown)) { word.attr('lang', 'ru'); }

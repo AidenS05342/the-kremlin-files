@@ -196,7 +196,7 @@ test('every alignment opportunity and relationship effect occurs on some path', 
   const flags = ['handedPersonally', 'serviceGate', 'askedWhoWrote', 'rudinSigned', 'signedForPacket',
     'markovaViaBelova', 'rudinProtected', 'rudinNamedYou', 'markovaProtects'];
   for (const f of flags) assert.ok(ends.some((e) => e.v.flags[f]), `flag ${f} never set`);
-  for (const p of ['A1_Rudin_Access', 'A1_Zaitsev', 'A3_Question', 'A2_Press', 'A2_Rudin', 'A2_Meeting', 'A2_Meeting_Paper', 'A2_Meeting_End', 'A3_Call_Markova', 'A2_Rudin_Margin', 'A2_Rudin_End', 'A3_Shredder', 'A3_Act']) assert.ok(seenPassages.has(p), `${p} never reached`);
+  for (const p of ['A1_Rudin_Access', 'A1_Zaitsev', 'A3_Question', 'A2_Press', 'A2_Rudin', 'A2_Meeting', 'A2_Meeting_Paper', 'A2_Meeting_End', 'A3_Call_Markova', 'A2_Rudin_Margin', 'A2_Rudin_End', 'A3_Shredder', 'A3_Act', 'P_Box_Twelve', 'A2_Archive_Ask']) assert.ok(seenPassages.has(p), `${p} never reached`);
 });
 
 test('players can progress despite damaged relationships', () => {
@@ -347,4 +347,11 @@ test('the Scapegoat is reached from every route and every final decision, in eve
   }
   const routes = new Set(scapegoatEnds.map((e) => e.v.flags.route));
   assert.deepEqual([...routes].sort(), ['loyalist', 'survivor', 'witness']);
+});
+
+// ---- Phases 8–9: optional documents ----
+test('all four endings are reached without opening the optional documents', () => {
+  const reached = new Set(ends.filter((e) => ['d6', 'd7', 'd8', 'd9'].every((d) => !(e.v.docs[d] && e.v.docs[d].seen))).map((e) => e.passage));
+  assert.deepEqual([...reached].sort(), Object.values(setup.ENDINGS).sort());
+  assert.ok(ends.every((e) => ['d6', 'd7', 'd8', 'd9'].every((d) => e.v.tray.includes(d))), 'and every one of them was delivered to the tray');
 });

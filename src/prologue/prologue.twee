@@ -70,10 +70,30 @@ He nods toward the grey cabinet in the corner: the new registry computer, which 
 
 The terminal is on the right of your desk. Try searching for the packet number from the slip, or skip it for now.
 
-<div class="choices">[[Use the registry terminal|Terminal]]
+<div class="choices"><<link "“What is box twelve, Pyotr Fomich?” (ask)">><<goto "P_Box_Twelve">><</link>>
+[[Use the registry terminal|Terminal]]
 <<link "Go up to the canteen for lunch">><<set $time to "13:10">><<goto "P_Corridor">><</link>></div>
 </div>
 
+
+
+:: P_Box_Twelve [scene conversation]
+<div class="scene-body">
+<p class="lead">The archive · 11:40</p>
+<div class="speaker" data-who="zaitsev"><div class="speaker-portrait"></div><div><span class="speaker-name">Pyotr Fomich Zaitsev</span><span class="speaker-role">Archivist</span></div></div>
+
+Zaitsev looks at the grey cabinet in the corner as if it might be listening.
+
+<p class="say">Box twelve is the restricted section. Everything marked secret, or worse, has a card there: what it is, when it came, where it went. The papers themselves go where they are sent. The cards stay with me.</p>
+
+<p class="say">Nobody takes a card out of box twelve without signing for it. A head of sector may. A referent may, for his registration work, one card at a time. I may not, on my own signature: I only keep them. And every signature stays in the register, Andrei Nikolaevich, long after the man who wrote it has been forgotten. Longer than the paper, sometimes.</p>
+
+He taps the routing slip in your hand.
+
+<p class="say">This one has no card. That is what should worry you.</p>
+
+<div class="choices">[[Back to the archive|P_Terminal_Hint]]</div>
+</div>
 
 :: P_Corridor [scene conversation]
 <div class="scene-body">
@@ -110,6 +130,8 @@ The afternoon goes the way afternoons do: stamps, numbers, signatures. The court
 <div class="scene-body"><div class="call">
 <span class="call-header">☎ Internal line · 18:41</span>
 <div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector · your superior</span></div></div>
+
+You pick up: “<<ru "slushayu" "Слушаю">>.”
 
 <p class="say">Andrei Nikolaevich. Still at your desk. Good, good, a conscientious man.</p>
 

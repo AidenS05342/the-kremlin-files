@@ -11,8 +11,8 @@
 :: Dictionary [side nobr]
 <div class="sheet dictionary">
 <h1><span lang="ru">Словарь</span> · Dictionary</h1>
-<p>Russian words you have met so far. Hover or tap any dotted word in the game to see its meaning.</p>
-<<if $glossary.length is 0>><p>No words yet.</p><<else>><dl class="dict"><<for _g range setup.sortedGlossary(State.variables)>><dt lang="ru"><<print setup.glossary[_g].ru>></dt><dd><em><<print setup.glossary[_g].translit>></em> — <<print setup.glossary[_g].en>></dd><</for>></dl><</if>>
+<p>Russian words you have met so far. Hover or tap any dotted word in the game to see its meaning. An accent mark (as in <span lang="ru">до́пуск</span>) shows which syllable is stressed; it is not written in ordinary Russian.</p>
+<<if $glossary.length is 0>><p>No words yet.</p><<else>><dl class="dict"><<for _g range setup.sortedGlossary(State.variables)>><dt lang="ru"><<print setup.glossary[_g].ru>></dt><dd><em><<print setup.glossary[_g].translit>></em><<if setup.glossary[_g].stress>> · <span lang="ru" class="dict-stress" title="stressed syllable marked"><<print setup.glossary[_g].stress>></span><</if>> — <<print setup.glossary[_g].en>></dd><</for>></dl><</if>>
 <<returnlink>>
 </div>
 

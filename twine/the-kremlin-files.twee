@@ -141,7 +141,7 @@ You put on your best suit and go to work. It does not occur to you not to.
 
 
 :: A1_Briefing [scene conversation]
-<<if not $flags.a1Init>><<set $flags.a1Init to true>><<run State.variables.tray.indexOf("d3") === -1 && State.variables.tray.push("d3")>><</if>>
+<<if not $flags.a1Init>><<set $flags.a1Init to true>><<run State.variables.tray.pushUnique("d3"); State.variables.tray.pushUnique("d7"); State.variables.tray.pushUnique("d6")>><</if>>
 <div class="scene-body">
 <p class="lead">Sector meeting room · 09:30</p>
 <div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector · twenty-six years in the apparatus</span></div></div>
@@ -150,7 +150,7 @@ Every chair is full, though half the department was on holiday on Friday. No one
 
 Rudin stands. He looks rested, almost happy.
 
-<p class="say">Comrades. The State Committee has acted to save the country from chaos. It is our duty to support it. Today our sector will process outgoing <<ru "shifrotelegramma" "cipher telegrams">> to the regional Party committees, the <<ru "obkom" "obkoms">>. <<ru "srochno" "Urgently">>. Volkov, the draft is in your tray. Check it, register it, and send it down to the cipher room.</p>
+<p class="say"><<ru "tovarishch" "Comrades">>. The State Committee has acted to save the country from chaos. It is our duty to support it. Today our sector will process outgoing <<ru "shifrotelegramma" "cipher telegrams">> to the regional Party committees, the <<ru "obkom" "obkoms">>. <<ru "srochno" "Urgently">>. Volkov, the draft is in your tray. Check it, register it, and send it down to the cipher room.</p>
 
 His eyes rest on you for a moment longer than on anyone else.<<if $flags.askedRudin>> Last Monday you asked him what was in a packet. He has not forgotten.<<elseif $flags.liedToRudin>> Last Monday you told him you had never seen a packet. He seems to be deciding whether he believed you.<</if>>
 
@@ -166,7 +166,7 @@ His eyes rest on you for a moment longer than on anyone else.<<if $flags.askedRu
 
 <<if $flags.a1Brief is "questioned">>Nobody in the meeting room looked at you as you left. Rudin said only, "We will discuss the law another time, Andrei Nikolaevich." <</if>>Your colleagues move through the corridor in pairs, speaking quietly. Somebody has closed every window on the floor.
 
-<<if not ($docs.d3 and $docs.d3.seen)>>Rudin's draft telegram is waiting in your tray.
+<<if not ($docs.d3 and $docs.d3.seen)>>Rudin's draft telegram is waiting in your tray. Beside it someone has left two other papers: Rudin's instruction to the sector for the emergency period, still warm from the copier, and the archive's access list for box twelve, which is sent round to every referent at the start of each month. You can read them later; the telegram cannot wait.
 
 <div class="choices">[[Read the draft telegram|D3_Telegram]]</div><<elseif not ($docs.d4 and $docs.d4.seen)>>The registration stamp on the draft is still in front of you: 14 August. Five days before anyone in this building "learned" of the emergency. The draft was filed with Packet 7/С, the packet that was never supposed to be registered.
 
@@ -223,9 +223,9 @@ Zaitsev reads the signature twice before he unlocks the cabinet. The grey folder
 <span class="call-header">☎ City line · 13:41</span>
 <div class="speaker" data-who="belova"><div class="speaker-portrait"></div><div><span class="speaker-name">Irina Sergeyevna Belova</span><span class="speaker-role">Calling from a pay phone</span></div></div>
 
-Traffic noise, and under it something like a crowd.
+You lift the receiver: “<<ru "slushayu" "Слушаю">>.” Traffic noise, and under it something like a crowd.
 
-<p class="say">Andrei? It's Irina. I'm at the <<ru "bely-dom">>. There are thousands of people here, building barricades out of trolleybuses. Yeltsin came out an hour ago and climbed onto a <<ru "tank">>. He read an appeal: he called it a <<ru "putch">>, a coup, and said it's illegal. <<note "yeltsin-tank">></p>
+<p class="say"><<ru "allo" "Алло">>? Andrei? It's Irina. I'm at the <<ru "bely-dom">>. There are thousands of people here, building barricades out of trolleybuses. Yeltsin came out an hour ago and climbed onto a <<ru "tank">>. He read an appeal: he called it a <<ru "putch">>, a coup, and said it's illegal. <<note "yeltsin-tank">></p>
 
 <<if $trust.belova gte 1>><p class="say">I'll tell you something, Andrei, and you didn't hear it from me. People from the Russian government are already writing down who signed what this week. Names, dates, departments.</p><</if>>
 <p class="say">What's happening inside? Everyone here is asking whether the Party planned this. Did it?</p>
@@ -254,6 +254,8 @@ The afternoon crawls. The cipher room has sent up the confirmation: the telegram
 <div class="scene-body"><div class="call">
 <span class="call-header">☎ City line · 16:21</span>
 <div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
+
+You lift the receiver: “<<ru "slushayu" "Слушаю">>.”
 
 <p class="say"><<ru "zdravstvuyte">>. My name is Lena Markova. I work, or worked until this morning, for <em>Moscow News</em>. The Committee has shut us down, along with most of the papers in the city. We're printing anyway. <<note "press-suspended">></p>
 
@@ -377,9 +379,12 @@ At Staraya Ploshchad the corridors are almost silent. Nobody has had any instruc
 
 
 :: A2_Archive [scene conversation]
+<<run State.variables.tray.pushUnique("d8")>>
 <div class="scene-body">
 <p class="lead">The archive · 20 August · 10:30</p>
 <div class="speaker" data-who="zaitsev"><div class="speaker-portrait"></div><div><span class="speaker-name">Pyotr Fomich Zaitsev</span><span class="speaker-role">Archivist</span></div></div>
+
+This morning a copy of the duty officer's log went round the sector to be initialled. It is in your tray.
 
 <<set _z to setup.regard(State.variables, "zaitsev")>><<if _z is "warm" or _z is "friendly">>Zaitsev has made tea for two. He has never made tea for you before.<<elseif _z is "neutral">>Zaitsev pours himself a glass of tea and, after a moment, a second one.<<else>>Zaitsev does not offer you tea. He talks to the filing cabinet as much as to you.<</if>>
 
@@ -391,9 +396,27 @@ At Staraya Ploshchad the corridors are almost silent. Nobody has had any instruc
 
 <<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is locked in your desk drawer upstairs. The original is back in box twelve, a few metres from where you are sitting.<<elseif $kept.includes("d4")>>Packet 7/С is in your desk drawer upstairs.<<else>>Packet 7/С is back in box twelve, a few metres from where you are sitting. Zaitsev glances at the cabinet, then at you.<<if setup.zaitsevKey(State.variables)>> Then he takes a key from his ring and sets it beside your glass. “If you need anything from box twelve, I did not see you, and the register will not see you either.”<</if>><</if>>
 
-<div class="choices"><<set _route to setup.routeOptions(State.variables)>><<if setup.hasEvidence(State.variables)>><<link `setup.packetHeld(State.variables) is "copy" ? "Keep the carbon copy as insurance. Say nothing to anyone." : "Keep the file as insurance. Say nothing to anyone."`>><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><<else>><<link "Take the file back out of box twelve and keep it.">><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><</if>>
+<div class="choices"><<link "“Why does everyone want box twelve this week, Pyotr Fomich?” (ask)">><<goto "A2_Archive_Ask">><</link>>
+<<set _route to setup.routeOptions(State.variables)>><<if setup.hasEvidence(State.variables)>><<link `setup.packetHeld(State.variables) is "copy" ? "Keep the carbon copy as insurance. Say nothing to anyone." : "Keep the file as insurance. Say nothing to anyone."`>><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><<else>><<link "Take the file back out of box twelve and keep it.">><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><</if>>
 <<if not _route.press and setup.belovaCanReconnect(State.variables)>><<link "Phone Irina Belova. Ask her to put you back in touch with her journalist.">><<run setup.decideRoute(State.variables, "press")>><<goto "A2_Press">><</link>><<elseif not _route.press>><<link "Phone Lena Markova. Arrange to get the file to her when it is safe.">><<run setup.decideRoute(State.variables, "press")>><<goto "A2_Press">><</link>><<else>><<unavailable "Take the file to the press. Let the country see it." _route.press>><</if>>
 <<link "Give the file to Rudin and let the Party deal with it.">><<run setup.decideRoute(State.variables, "rudin")>><<goto "A2_Rudin">><</link>></div>
+</div>
+
+
+:: A2_Archive_Ask [scene conversation]
+<div class="scene-body">
+<p class="lead">The archive · 20 August · 10:45</p>
+<div class="speaker" data-who="zaitsev"><div class="speaker-portrait"></div><div><span class="speaker-name">Pyotr Fomich Zaitsev</span><span class="speaker-role">Archivist</span></div></div>
+
+Zaitsev turns his glass round on its saucer before he answers.
+
+<p class="say">On Monday a paper like that was an order. Nobody looks twice at an order. If the Committee falls, the same paper is evidence, and everyone looks at evidence. Who wrote it. Who signed for it. Who kept it, and why.</p>
+
+<p class="say">Comrade Rudin wants it back because it was addressed to him personally. The people across the river want it because it shows the Party was ready before Monday. And the men who wrote it would like it never to have existed. That is three kinds of people looking for one grey folder.</p>
+
+<p class="say">And remember the difference between an original and a <<ru "kopiya">>. The original has a registration number and somebody's hand on it; you cannot argue with handwriting. A copy has only the word of the man who typed it, and this week nobody's word is worth very much.</p>
+
+<div class="choices">[[Back|A2_Archive]]</div>
 </div>
 
 
@@ -555,7 +578,7 @@ Markova looks at your briefcase.
 
 <p class="say">This is your typing. I believe you typed it. That is not the same thing as believing it.</p><<if $flags.toldBelova>> She reads the date again. <p class="say">But it is what Irina described to me on Monday. That is something.</p><</if>><<else>>She reads the list once, quickly, and the margin note twice. She does not touch the paper with her fingers; she turns the pages with the edge of her newspaper.
 
-<p class="say">This is a document. God help us both.</p><</if>>
+<p class="say">This is a <<ru "dokument" "document">>. God help us both.</p><</if>>
 
 When you close the briefcase, the man on the next bench folds his newspaper and walks away towards the metro, without hurrying. He may be nobody. This week, nobody is nobody.<<else>>She looks at the briefcase, then at you.
 
@@ -624,13 +647,13 @@ He is not, quite, looking at you.<<else>><p class="say">It needs a witness. You 
 
 
 :: A3_Order [scene conversation]
-<<run setup.rudinReturnsPacket(State.variables)>>
+<<run setup.rudinReturnsPacket(State.variables); State.variables.tray.pushUnique("d9")>>
 <div class="scene-body">
 <p class="lead">Room 412 · Friday, 23 August · 14:00</p>
 
 Today Yeltsin signed a decree suspending the Russian Communist Party. <<note "cpsu-suspended">> A crowd has gathered outside on Staraya Ploshchad, and it keeps growing, chanting. Someone has painted something on the wall by Entrance 5 that you choose not to read.
 
-Rudin comes into your office without knocking. His tie is gone. He is carrying an empty cardboard box.
+Yesterday's memorandum from the head of the department is still in your tray: keep every document, destroy nothing without a formal record, remove nothing from the building. Rudin comes into your office without knocking. His tie is gone. He is carrying an empty cardboard box.
 
 <div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
 
@@ -796,6 +819,13 @@ Ensure that Communists in the soviets, the economy and the law-enforcement bodie
 <span class="stamp stamp--red"><<ru "sov-sekretno" "СОВ. СЕКРЕТНО">></span>
 <span class="stamp stamp--violet" lang="ru">ПАКЕТ 7/С</span>
 <div class="doc-header"><span class="doc-org" lang="ru">Перечень мероприятий</span><span class="doc-sub">List of measures · prepared 14.08.91 · copy 2</span></div>
+<div class="routing-slip"><table>
+<tr><th colspan="2"><<ru "opis" "Опись">> вложений · inventory of the packet</th></tr>
+<tr><th>1</th><td>List of measures for the first day · 2 sheets</td></tr>
+<tr><th>2</th><td>Draft cipher telegram to the regional committees, reg. 0417/с · 1 sheet</td></tr>
+<tr><th>3</th><td>Appendix 1: publications permitted to appear · 1 sheet</td></tr>
+<tr><th>4</th><td>Appendix 2: persons requiring “special attention” · <em>not in the packet</em></td></tr>
+</table></div>
 <p class="doc-title">Measures for the first day (“Day X”)</p>
 
 1. From 06:00, broadcast the Appeal and the Committee's statements on all central radio and television channels. Replace scheduled programming.
@@ -810,7 +840,7 @@ Ensure that Communists in the soviets, the economy and the law-enforcement bodie
 
 <p class="margin-note" lang="ru">Г.И. — список №2 уничтожить после исполнения.</p>
 <p class="doc-translation">Handwritten: “G.I. — destroy list no. 2 after execution.” G.I. are Rudin's initials.</p>
-<div class="doc-footer"><em>Fictional document created for this game.</em> It is modeled on the kinds of measures the State Committee actually carried out on 19 August: the broadcasts, the newspaper ban and Gorbachev's isolation. No such list from the Central Committee's General Department is known to exist.</div>
+<div class="doc-footer"><strong>Why this packet matters.</strong> It is dated five days before the State Committee announced itself, and it carries the Party's own telegram to the regions and Rudin's initials. Whoever holds it can show that the apparatus was ready in advance. The original, with its registration number and handwriting, is hard to deny; a carbon copy is only as good as the word of the person who typed it.<br><em>Fictional document created for this game.</em> It is modeled on the kinds of measures the State Committee actually carried out on 19 August: the broadcasts, the newspaper ban and Gorbachev's isolation. No such list from the Central Committee's General Department is known to exist.</div>
 <<returnlink>>
 </div>
 
@@ -829,6 +859,94 @@ Ensure that Communists in the soviets, the economy and the law-enforcement bodie
 <p><strong>B:</strong> That we'll remember who helped.</p>
 
 <div class="doc-footer"><em>Fictional document created for this game.</em></div>
+<<returnlink>>
+</div>
+
+
+:: D6_AccessList [document]
+<div class="doc">
+<span class="stamp stamp--red"><<ru "sekretno" "СЕКРЕТНО">></span>
+<div class="doc-header"><span class="doc-org" lang="ru">ЦК КПСС · Общий отдел · Архив</span><span class="doc-sub"><<ru "dopusk" "Список допуска">> · access list</span></div>
+<div class="doc-meta"><span>Restricted section of the <<ru "kartoteka">>, box twelve</span><span>In force from 01.08.91</span></div>
+<p class="doc-title">Persons permitted to receive cards from box twelve</p>
+
+Box twelve holds the registration cards and enclosures of correspondence marked <<ru "sekretno" "СЕКРЕТНО">> or higher. Cards are issued <<ru "pod-raspisku">>, against signature, and every issue is entered in the restricted register with the date, the card number and the name of the person who signed.
+
+1. <<ru "zaveduyushchy" "Head">> of the General Department, and his deputies.
+
+2. Heads of <<ru "sektor" "sectors">> and their deputies, for correspondence addressed to their sector. <span class="margin-note" lang="ru">Рудин Г. И.</span>
+
+3. The archivist, for the purposes of storage and checking only. Cards may not be issued on the archivist's signature alone.
+
+4. <<ru "referent" "Referents">> of the General Department, in the course of their registration duties, one card at a time, to be returned the same day.
+
+<p class="doc-sign">Archivist: <span class="margin-note" lang="ru">П. Зайцев</span></p>
+<div class="doc-footer"><em>Fictional document created for this game.</em> This is why a referent like Volkov can see restricted papers at all: registering them is his job. It is also why every request leaves his name behind.</div>
+<<returnlink>>
+</div>
+
+
+:: D7_Instruction [document]
+<div class="doc">
+<span class="stamp stamp--violet" lang="ru">19.08.91 · 08:40</span>
+<div class="doc-header"><span class="doc-org" lang="ru">ЦК КПСС · Общий отдел · Сектор 4</span><span class="doc-sub"><<ru "rasporyazhenie" "Распоряжение">> по сектору · instruction to the sector</span></div>
+<div class="doc-meta"><span>To all staff of the sector</span><span>To be read and signed</span></div>
+<p class="doc-title">On work during the period of the state of emergency</p>
+
+1. All outgoing correspondence of the sector passes through the deputy head of sector personally, without exception.
+
+2. Typists and referents are to account for <<ru "kopirka">>, carbon paper, at the end of each day. Used sheets are to be handed in, not thrown away.
+
+3. Copies of correspondence marked <<ru "sekretno" "СЕКРЕТНО">> or higher may be made only with written permission. Unauthorised copies are a breach of the rules for secret documents.
+
+4. Conversations on the city line concerning the work of the sector are not permitted.
+
+5. Staff are to remain at their posts until further notice and to keep to their instructions. <<ru "srochno" "Urgent">> matters are to be referred to me.
+
+<p class="doc-sign">Deputy head of sector <span class="margin-note" lang="ru">Г. Рудин</span></p>
+<p class="doc-translation">A column of signatures runs down the back: the staff who have read it. There is a space for yours.</p>
+<div class="doc-footer"><em>Fictional document created for this game.</em> Point 3 is why a carbon copy is dangerous to its typist. A copy of a secret paper made without permission is itself a breach, whatever it shows.</div>
+<<returnlink>>
+</div>
+
+
+:: D8_DutyLog [document]
+<div class="doc">
+<div class="doc-header"><span class="doc-org" lang="ru">ЦК КПСС · Общий отдел · Сектор 4</span><span class="doc-sub"><<ru "zhurnal" "Журнал">> <<ru "dezhurny" "дежурного">> · duty officer's log (extract)</span></div>
+<div class="doc-meta"><span>Copied to the deputy head of sector each morning</span></div>
+<div class="routing-slip"><table>
+<tr><th>19.08 · 07:05</th><td>Radio: statement of the State Committee on the State of Emergency. Staff recalled from leave by telephone.</td></tr>
+<tr><th>19.08 · 09:30</th><td>Meeting of the sector. G. I. Rudin presiding.</td></tr>
+<tr><th>19.08 · 13:41</th><td>City line, room 412: incoming call from a public telephone. Caller did not give a name. Taken by referent Volkov.</td></tr>
+<<if $flags.reportedBelova>><tr><th>19.08 · 13:55</th><td>Referent Volkov reported the above call to G. I. Rudin.</td></tr><</if>>
+<tr><th>19.08 · 16:05</th><td>Cipher room: <<ru "telefonogramma">> confirming dispatch of the telegrams to the regional committees.</td></tr>
+<<if $flags.markovaContact or $flags.markovaRefused>><tr><th>19.08 · 16:21</th><td>City line, room 412: incoming call, female voice, asked for “Andrei Nikolaevich”. <<if $flags.markovaRefused>>Under one minute.<<else>>Four minutes.<</if>></td></tr><</if>>
+<tr><th>19.08 · 23:10</th><td>Sector closed. Present at close: 3.</td></tr>
+<tr><th>20.08 · 09:10</th><td>Present: 9. On leave or absent: 14.</td></tr>
+</table></div>
+<p class="doc-translation">Every call on the city line is written down here, with the time and the room, by someone whose job is to write things down.</p>
+<div class="doc-footer"><em>Fictional document created for this game.</em> The State Committee's broadcast is historical; the log and its entries are invented.</div>
+<<returnlink>>
+</div>
+
+
+:: D9_Memo [document]
+<div class="doc">
+<span class="stamp stamp--violet" lang="ru">ВХ. № 3402 · 22.08.91</span>
+<div class="doc-header"><span class="doc-org" lang="ru">ЦК КПСС · Общий отдел</span><span class="doc-sub"><<ru "sluzhebnaya-zapiska" "Служебная записка">> · internal memorandum</span></div>
+<div class="doc-meta"><span>To heads of sectors</span><span>22.08.1991</span></div>
+<p class="doc-title">On the safekeeping of documents</p>
+
+In connection with the situation that has arisen, heads of sectors are to ensure the safekeeping of all documents of their sectors.
+
+Documents, including drafts and enclosures, may be destroyed only on the basis of an <<ru "akt">>, a formal record of destruction, approved by the head of the department.
+
+Documents are not to be removed from the building.
+
+<p class="doc-sign"><<ru "zaveduyushchy" "Head">> of the General Department<br>(signature)</p>
+<p class="margin-note" lang="ru">Ознакомлен. Г. Р.</p>
+<p class="doc-translation">Handwritten: “Read. G. R.” The next morning's order from Rudin, to shred everything in the next hour, does not mention it.</p>
+<div class="doc-footer"><em>Fictional document created for this game.</em> It shows authority coming apart: on 22 August the department says keep everything; on 23 August the sector is told to destroy it. The game makes no claim about what was actually kept or destroyed in the Central Committee in those days; see the historical note on the sealing of Old Square. <<note "old-square-sealed">></div>
 <<returnlink>>
 </div>
 
@@ -1054,8 +1172,28 @@ He nods toward the grey cabinet in the corner: the new registry computer, which 
 
 The terminal is on the right of your desk. Try searching for the packet number from the slip, or skip it for now.
 
-<div class="choices">[[Use the registry terminal|Terminal]]
+<div class="choices"><<link "“What is box twelve, Pyotr Fomich?” (ask)">><<goto "P_Box_Twelve">><</link>>
+[[Use the registry terminal|Terminal]]
 <<link "Go up to the canteen for lunch">><<set $time to "13:10">><<goto "P_Corridor">><</link>></div>
+</div>
+
+
+:: P_Box_Twelve [scene conversation]
+<div class="scene-body">
+<p class="lead">The archive · 11:40</p>
+<div class="speaker" data-who="zaitsev"><div class="speaker-portrait"></div><div><span class="speaker-name">Pyotr Fomich Zaitsev</span><span class="speaker-role">Archivist</span></div></div>
+
+Zaitsev looks at the grey cabinet in the corner as if it might be listening.
+
+<p class="say">Box twelve is the restricted section. Everything marked secret, or worse, has a card there: what it is, when it came, where it went. The papers themselves go where they are sent. The cards stay with me.</p>
+
+<p class="say">Nobody takes a card out of box twelve without signing for it. A head of sector may. A referent may, for his registration work, one card at a time. I may not, on my own signature: I only keep them. And every signature stays in the register, Andrei Nikolaevich, long after the man who wrote it has been forgotten. Longer than the paper, sometimes.</p>
+
+He taps the routing slip in your hand.
+
+<p class="say">This one has no card. That is what should worry you.</p>
+
+<div class="choices">[[Back to the archive|P_Terminal_Hint]]</div>
 </div>
 
 
@@ -1094,6 +1232,8 @@ The afternoon goes the way afternoons do: stamps, numbers, signatures. The court
 <div class="scene-body"><div class="call">
 <span class="call-header">☎ Internal line · 18:41</span>
 <div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector · your superior</span></div></div>
+
+You pick up: “<<ru "slushayu" "Слушаю">>.”
 
 <p class="say">Andrei Nikolaevich. Still at your desk. Good, good, a conscientious man.</p>
 
@@ -1161,61 +1301,94 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		d2: { title: 'Routing slip — Packet 7/С', ru: 'Сопроводительный лист', classification: 'secret', passage: 'D2_RoutingSlip', date: '12.08.91' },
 		d3: { title: 'Draft cipher telegram to regional committees', ru: 'Шифротелеграмма (проект)', classification: 'top-secret', passage: 'D3_Telegram', date: '14.08.91' },
 		d4: { title: 'Packet 7/С — List of measures', ru: 'Перечень мероприятий', classification: 'top-secret', passage: 'D4_List', date: '14.08.91' },
-		d5: { title: 'Transcript of an intercepted call', ru: 'Стенограмма', classification: 'secret', passage: 'D5_Intercept', date: '20.08.91' }
+		d5: { title: 'Transcript of an intercepted call', ru: 'Стенограмма', classification: 'secret', passage: 'D5_Intercept', date: '20.08.91' },
+		/* Phase 8: optional documents. They arrive in the in-tray; none is needed to reach an ending. */
+		d6: { title: 'Access list — restricted section, box twelve', ru: 'Список допуска', classification: 'secret', passage: 'D6_AccessList', date: '01.08.91' },
+		d7: { title: 'Rudin’s instruction for the emergency period', ru: 'Распоряжение по сектору', classification: 'routine', passage: 'D7_Instruction', date: '19.08.91' },
+		d8: { title: 'Duty officer’s log, 19–20 August', ru: 'Журнал дежурного', classification: 'routine', passage: 'D8_DutyLog', date: '20.08.91' },
+		d9: { title: 'Memorandum on the safekeeping of documents', ru: 'Служебная записка', classification: 'routine', passage: 'D9_Memo', date: '22.08.91' }
 	};
 }());
 
 
 
 :: glossary.js [script]
-/* Beginner Russian vocabulary. Used by the <<ru "id">> macro and the Dictionary. */
+/* Beginner Russian vocabulary. Used by the <<ru "id">> macro and the Dictionary.
+ *
+ * `stress` (optional) is the word with an acute accent on the stressed vowel; it is
+ * shown in tooltips and the Dictionary. It is given only where the stress is standard
+ * and certain; abbreviations (ГКЧП, ЦК КПСС) and one-syllable words have none.
+ *
+ * To verify later (Phase 8–9, not yet checked against a dictionary or a native speaker):
+ *  - transliteration is not fully consistent: -ий is written "iy" in some entries
+ *    (Obshchiy, vkhodyashchiye, rasporyazheniye) and "y" in others (dezhurny,
+ *    zaveduyushchy); choose one system (e.g. a simplified BGN/PCGN) and apply it;
+ *  - 'zaveduyushchy': "head" is the usual English rendering of заведующий in the Party
+ *    apparatus; confirm against a scholarly glossary of CPSU titles;
+ *  - 'telefonogramma': the gloss describes the general Soviet office practice; confirm;
+ *  - 'paket-sem-es': the spoken form of 7/С (“семь-эс”) is a reconstruction.
+ */
 (function () {
 	'use strict';
 	setup.glossary = {
-		'sekretno':          { ru: 'секретно', translit: 'sekretno', en: 'secret' },
-		'sov-sekretno':      { ru: 'совершенно секретно', translit: 'sovershenno sekretno', en: 'top secret' },
+		'sekretno':          { ru: 'секретно', translit: 'sekretno', en: 'secret', stress: 'секре́тно' },
+		'sov-sekretno':      { ru: 'совершенно секретно', translit: 'sovershenno sekretno', en: 'top secret', stress: 'соверше́нно секре́тно' },
 		'tsk-kpss':          { ru: 'ЦК КПСС', translit: 'TsK KPSS, said “tse-ka ka-pe-es-es”', en: 'Central Committee of the Communist Party of the Soviet Union' },
 		'gkchp':             { ru: 'ГКЧП', translit: 'GKChP, said “ge-ka-che-pe”', en: 'State Committee on the State of Emergency (in full: Gosudarstvenny komitet po chrezvychaynomu polozheniyu)' },
-		'paket-sem-es':      { ru: 'пакет семь-эс', translit: 'paket sem-es', en: 'packet seven-S (how “Packet 7/С” is read aloud)' },
-		'obshchy-otdel':     { ru: 'Общий отдел', translit: 'Obshchiy otdel', en: 'General Department' },
-		'tovarishch':        { ru: 'товарищ', translit: 'tovarishch', en: 'comrade' },
-		'referent':          { ru: 'референт', translit: 'referent', en: 'senior aide; analyst' },
-		'arkhiv':            { ru: 'архив', translit: 'arkhiv', en: 'archive' },
-		'kartoteka':         { ru: 'картотека', translit: 'kartoteka', en: 'card index' },
-		'dokument':          { ru: 'документ', translit: 'dokument', en: 'document' },
-		'papka':             { ru: 'папка', translit: 'papka', en: 'folder' },
-		'vertushka':         { ru: 'вертушка', translit: 'vertushka', en: 'government phone line (lit. “the turntable”)' },
-		'gazeta':            { ru: 'газета', translit: 'gazeta', en: 'newspaper' },
-		'srochno':           { ru: 'срочно', translit: 'srochno', en: 'urgently, urgent' },
-		'vkhodyashchie':     { ru: 'входящие', translit: 'vkhodyashchiye', en: 'incoming (in-tray)' },
+		'paket-sem-es':      { ru: 'пакет семь-эс', translit: 'paket sem-es', en: 'packet seven-S (how “Packet 7/С” is read aloud)', stress: 'паке́т се́мь-э́с' },
+		'obshchy-otdel':     { ru: 'Общий отдел', translit: 'Obshchiy otdel', en: 'General Department', stress: 'О́бщий отде́л' },
+		'tovarishch':        { ru: 'товарищ', translit: 'tovarishch', en: 'comrade', stress: 'това́рищ' },
+		'referent':          { ru: 'референт', translit: 'referent', en: 'senior aide; analyst', stress: 'рефере́нт' },
+		'arkhiv':            { ru: 'архив', translit: 'arkhiv', en: 'archive', stress: 'архи́в' },
+		'kartoteka':         { ru: 'картотека', translit: 'kartoteka', en: 'card index', stress: 'картоте́ка' },
+		'dokument':          { ru: 'документ', translit: 'dokument', en: 'document', stress: 'докуме́нт' },
+		'papka':             { ru: 'папка', translit: 'papka', en: 'folder', stress: 'па́пка' },
+		'vertushka':         { ru: 'вертушка', translit: 'vertushka', en: 'government phone line (lit. “the turntable”)', stress: 'верту́шка' },
+		'gazeta':            { ru: 'газета', translit: 'gazeta', en: 'newspaper', stress: 'газе́та' },
+		'srochno':           { ru: 'срочно', translit: 'srochno', en: 'urgently, urgent', stress: 'сро́чно' },
+		'vkhodyashchie':     { ru: 'входящие', translit: 'vkhodyashchiye', en: 'incoming (in-tray)', stress: 'входя́щие' },
 		'da':                { ru: 'да', translit: 'da', en: 'yes' },
 		'net':               { ru: 'нет', translit: 'net', en: 'no' },
-		'spasibo':           { ru: 'спасибо', translit: 'spasibo', en: 'thank you' },
-		'zdravstvuyte':      { ru: 'здравствуйте', translit: 'zdravstvuyte', en: 'hello (formal)' },
-		'do-svidaniya':      { ru: 'до свидания', translit: 'do svidaniya', en: 'goodbye' },
-		'avgust':            { ru: 'август', translit: 'avgust', en: 'August' },
-		'ponedelnik':        { ru: 'понедельник', translit: 'ponedelnik', en: 'Monday' },
-		'chp':               { ru: 'чрезвычайное положение', translit: 'chrezvychaynoye polozheniye', en: 'state of emergency' },
-		'dostup-ogranichen': { ru: 'доступ ограничен', translit: 'dostup ogranichen', en: 'access restricted' },
-		'zapis-ne-naidena':  { ru: 'запись не найдена', translit: 'zapis ne naydena', en: 'record not found' },
+		'spasibo':           { ru: 'спасибо', translit: 'spasibo', en: 'thank you', stress: 'спаси́бо' },
+		'zdravstvuyte':      { ru: 'здравствуйте', translit: 'zdravstvuyte', en: 'hello (formal)', stress: 'здра́вствуйте' },
+		'do-svidaniya':      { ru: 'до свидания', translit: 'do svidaniya', en: 'goodbye', stress: 'до свида́ния' },
+		'avgust':            { ru: 'август', translit: 'avgust', en: 'August', stress: 'а́вгуст' },
+		'ponedelnik':        { ru: 'понедельник', translit: 'ponedelnik', en: 'Monday', stress: 'понеде́льник' },
+		'chp':               { ru: 'чрезвычайное положение', translit: 'chrezvychaynoye polozheniye', en: 'state of emergency', stress: 'чрезвыча́йное положе́ние' },
+		'dostup-ogranichen': { ru: 'доступ ограничен', translit: 'dostup ogranichen', en: 'access restricted', stress: 'до́ступ ограни́чен' },
+		'zapis-ne-naidena':  { ru: 'запись не найдена', translit: 'zapis ne naydena', en: 'record not found', stress: 'за́пись не на́йдена' },
 		'putch':             { ru: 'путч', translit: 'putch', en: 'putsch, coup' },
-		'bely-dom':          { ru: 'Белый дом', translit: 'Bely dom', en: 'the White House (Russian parliament building)' },
+		'bely-dom':          { ru: 'Белый дом', translit: 'Bely dom', en: 'the White House (Russian parliament building)', stress: 'Бе́лый до́м' },
 		'tank':              { ru: 'танк', translit: 'tank', en: 'tank' },
-		'prikaz':            { ru: 'приказ', translit: 'prikaz', en: 'order, directive' },
-		'narochnym':         { ru: 'нарочным', translit: 'narochnym', en: 'by courier (outside normal channels)' },
-		'shifrotelegramma':  { ru: 'шифротелеграмма', translit: 'shifrotelegramma', en: 'cipher telegram' },
-		'pechat':            { ru: 'печать', translit: 'pechat', en: 'seal, stamp; also “the press”' },
-		'obkom':             { ru: 'обком', translit: 'obkom', en: 'regional Party committee' },
-		'kopiya':            { ru: 'копия', translit: 'kopiya', en: 'copy' },
+		'prikaz':            { ru: 'приказ', translit: 'prikaz', en: 'order, directive', stress: 'прика́з' },
+		'narochnym':         { ru: 'нарочным', translit: 'narochnym', en: 'by courier (outside normal channels)', stress: 'на́рочным' },
+		'shifrotelegramma':  { ru: 'шифротелеграмма', translit: 'shifrotelegramma', en: 'cipher telegram', stress: 'шифротелегра́мма' },
+		'pechat':            { ru: 'печать', translit: 'pechat', en: 'seal, stamp; also “the press”', stress: 'печа́ть' },
+		'obkom':             { ru: 'обком', translit: 'obkom', en: 'regional Party committee', stress: 'обко́м' },
+		'kopiya':            { ru: 'копия', translit: 'kopiya', en: 'copy', stress: 'ко́пия' },
 		'chay':              { ru: 'чай', translit: 'chay', en: 'tea' },
-		'dacha':             { ru: 'дача', translit: 'dacha', en: 'country house' },
-		'zakryto':           { ru: 'закрыто', translit: 'zakryto', en: 'closed' },
-		'podlinnik':         { ru: 'подлинник', translit: 'podlinnik', en: 'the original (of a document)' },
-		'istochnik':         { ru: 'источник', translit: 'istochnik', en: 'source (of information)' },
+		'dacha':             { ru: 'дача', translit: 'dacha', en: 'country house', stress: 'да́ча' },
+		'zakryto':           { ru: 'закрыто', translit: 'zakryto', en: 'closed', stress: 'закры́то' },
+		'podlinnik':         { ru: 'подлинник', translit: 'podlinnik', en: 'the original (of a document)', stress: 'по́длинник' },
+		'istochnik':         { ru: 'источник', translit: 'istochnik', en: 'source (of information)', stress: 'исто́чник' },
 		'akt':               { ru: 'акт', translit: 'akt', en: 'formal record, certificate (e.g. of documents destroyed)' },
-		'partbilet':         { ru: 'партбилет', translit: 'partbilet', en: 'Party membership card' },
-		'sledovatel':        { ru: 'следователь', translit: 'sledovatel', en: 'investigator (who questions witnesses)' },
-		'protokol':          { ru: 'протокол', translit: 'protokol', en: 'formal record of an interview' }
+		'partbilet':         { ru: 'партбилет', translit: 'partbilet', en: 'Party membership card', stress: 'партбиле́т' },
+		'sledovatel':        { ru: 'следователь', translit: 'sledovatel', en: 'investigator (who questions witnesses)', stress: 'сле́дователь' },
+		'protokol':          { ru: 'протокол', translit: 'protokol', en: 'formal record of an interview', stress: 'протоко́л' },
+		/* Phase 8–9: documents, desk and telephone. */
+		'dopusk':            { ru: 'допуск', translit: 'dopusk', en: 'clearance; permission to see restricted papers', stress: 'до́пуск' },
+		'opis':              { ru: 'опись', translit: 'opis', en: 'inventory (of a file’s contents)', stress: 'о́пись' },
+		'pod-raspisku':      { ru: 'под расписку', translit: 'pod raspisku', en: 'against signature (signed for on receipt)', stress: 'под распи́ску' },
+		'kopirka':           { ru: 'копирка', translit: 'kopirka', en: 'carbon paper', stress: 'копи́рка' },
+		'rasporyazhenie':    { ru: 'распоряжение', translit: 'rasporyazheniye', en: 'instruction, standing order (from a superior)', stress: 'распоряже́ние' },
+		'dezhurny':          { ru: 'дежурный', translit: 'dezhurny', en: 'duty officer', stress: 'дежу́рный' },
+		'zhurnal':           { ru: 'журнал', translit: 'zhurnal', en: 'logbook, register (also: magazine)', stress: 'журна́л' },
+		'telefonogramma':    { ru: 'телефонограмма', translit: 'telefonogramma', en: 'telephone message, dictated and written down as an official record', stress: 'телефоногра́мма' },
+		'sluzhebnaya-zapiska': { ru: 'служебная записка', translit: 'sluzhebnaya zapiska', en: 'internal memorandum', stress: 'служе́бная запи́ска' },
+		'sektor':            { ru: 'сектор', translit: 'sektor', en: 'sector (a subdivision of a department)', stress: 'се́ктор' },
+		'zaveduyushchy':     { ru: 'заведующий', translit: 'zaveduyushchy', en: 'head (of a department or sector in the Party apparatus)', stress: 'заве́дующий' },
+		'allo':              { ru: 'алло', translit: 'allo', en: 'hello? (answering or checking a telephone line)', stress: 'алло́' },
+		'slushayu':          { ru: 'слушаю', translit: 'slushayu', en: '“I’m listening”: the usual way to answer an office telephone', stress: 'слу́шаю' }
 	};
 }());
 
@@ -2727,7 +2900,9 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 			if (!g) { return this.error('unknown glossary id "' + id + '"'); }
 			pushOnce(State.variables.glossary, id);
 			var shown = this.args[1] || g.ru;
-			var term = $('<span class="ru"></span>').attr('data-tip', g.ru + ' · ' + g.translit + ' · ' + g.en);
+			/* The tooltip shows the stressed form (an acute accent on the stressed vowel) where
+			   the glossary gives one. */
+			var term = $('<span class="ru"></span>').attr('data-tip', (g.stress || g.ru) + ' · ' + g.translit + ' · ' + g.en);
 			if ($(this.output).closest('a, button').length === 0) { term.attr('tabindex', '0'); }
 			var word = $('<span></span>').text(shown).appendTo(term);
 			if (/[Ѐ-ӿ]/.test(shown)) { word.attr('lang', 'ru'); }
@@ -2856,6 +3031,9 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 			if (!query) { return; }
 			var v = State.variables;
 			var result = setup.searchRegistry(query, v);
+			/* The terminal's two error messages are Dictionary words: record them when shown. */
+			var word = result.status === 'notfound' ? 'zapis-ne-naidena' : result.status === 'restricted' ? 'dostup-ogranichen' : null;
+			if (word && v.glossary.indexOf(word) === -1) { v.glossary.push(word); }
 			typeLine(out, '> ПОИСК ' + query.toUpperCase(), 'term-echo');
 			result.lines.forEach(function (l) {
 				typeLine(out, l, result.status === 'found' ? '' : 'term-warn');
@@ -2947,6 +3125,7 @@ The Kremlin Files
 <h2 class="briefing-head">Moscow · August 1991</h2>
 <p>The Soviet Union is fifteen republics ruled from Moscow by the Communist Party, and it is changing faster than anyone can follow. Mikhail Gorbachev's reforms have loosened the Party's grip. Several republics want to leave. A new Union Treaty, to be signed on 20 August, would give them far more power. Some in the leadership call it reform; others call it the end of the state.</p>
 <p>In this building, power travels on paper. Orders, reports and decrees all pass through your department, and every one of them is supposed to be logged. When a document moves outside the rules, it usually means something.</p>
+<p>Abroad, people say “the Kremlin” when they mean the Soviet leadership. Its files, the paper record of who ordered what and when, pass through departments like yours. The most sensitive are restricted: kept in a locked section and issued only against a signature. Registering them is your job, which is why you are one of the few people who see them, and why your name follows every one you touch.</p>
 <h2 class="briefing-head">Your task</h2>
 <p>Read what crosses your desk. Notice what does not add up, check it against the registry, and decide what to do with what you find: file it, keep it, pass it on, or keep quiet. Your colleagues will notice. Your choices change whom you can trust, how much attention you draw to yourself, and how your story ends.</p>
 <p>You do not need to know Soviet history or Russian. Russian words come with translations, and anything marked with the red stamp <span class="stamp-inline" lang="ru">ИСТОРИЧЕСКАЯ СПРАВКА</span> explains the real events, with sources.</p>
@@ -3044,8 +3223,8 @@ The Kremlin Files
 :: Dictionary [side nobr]
 <div class="sheet dictionary">
 <h1><span lang="ru">Словарь</span> · Dictionary</h1>
-<p>Russian words you have met so far. Hover or tap any dotted word in the game to see its meaning.</p>
-<<if $glossary.length is 0>><p>No words yet.</p><<else>><dl class="dict"><<for _g range setup.sortedGlossary(State.variables)>><dt lang="ru"><<print setup.glossary[_g].ru>></dt><dd><em><<print setup.glossary[_g].translit>></em> — <<print setup.glossary[_g].en>></dd><</for>></dl><</if>>
+<p>Russian words you have met so far. Hover or tap any dotted word in the game to see its meaning. An accent mark (as in <span lang="ru">до́пуск</span>) shows which syllable is stressed; it is not written in ordinary Russian.</p>
+<<if $glossary.length is 0>><p>No words yet.</p><<else>><dl class="dict"><<for _g range setup.sortedGlossary(State.variables)>><dt lang="ru"><<print setup.glossary[_g].ru>></dt><dd><em><<print setup.glossary[_g].translit>></em><<if setup.glossary[_g].stress>> · <span lang="ru" class="dict-stress" title="stressed syllable marked"><<print setup.glossary[_g].stress>></span><</if>> — <<print setup.glossary[_g].en>></dd><</for>></dl><</if>>
 <<returnlink>>
 </div>
 

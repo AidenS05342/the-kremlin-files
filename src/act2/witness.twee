@@ -98,7 +98,7 @@ Markova looks at your briefcase.
 
 <p class="say">This is your typing. I believe you typed it. That is not the same thing as believing it.</p><<if $flags.toldBelova>> She reads the date again. <p class="say">But it is what Irina described to me on Monday. That is something.</p><</if>><<else>>She reads the list once, quickly, and the margin note twice. She does not touch the paper with her fingers; she turns the pages with the edge of her newspaper.
 
-<p class="say">This is a document. God help us both.</p><</if>>
+<p class="say">This is a <<ru "dokument" "document">>. God help us both.</p><</if>>
 
 When you close the briefcase, the man on the next bench folds his newspaper and walks away towards the metro, without hurrying. He may be nobody. This week, nobody is nobody.<<else>>She looks at the briefcase, then at you.
 

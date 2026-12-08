@@ -14,9 +14,12 @@ At Staraya Ploshchad the corridors are almost silent. Nobody has had any instruc
 
 
 :: A2_Archive [scene conversation]
+<<run State.variables.tray.pushUnique("d8")>>
 <div class="scene-body">
 <p class="lead">The archive · 20 August · 10:30</p>
 <div class="speaker" data-who="zaitsev"><div class="speaker-portrait"></div><div><span class="speaker-name">Pyotr Fomich Zaitsev</span><span class="speaker-role">Archivist</span></div></div>
+
+This morning a copy of the duty officer's log went round the sector to be initialled. It is in your tray.
 
 <<set _z to setup.regard(State.variables, "zaitsev")>><<if _z is "warm" or _z is "friendly">>Zaitsev has made tea for two. He has never made tea for you before.<<elseif _z is "neutral">>Zaitsev pours himself a glass of tea and, after a moment, a second one.<<else>>Zaitsev does not offer you tea. He talks to the filing cabinet as much as to you.<</if>>
 
@@ -28,11 +31,29 @@ At Staraya Ploshchad the corridors are almost silent. Nobody has had any instruc
 
 <<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is locked in your desk drawer upstairs. The original is back in box twelve, a few metres from where you are sitting.<<elseif $kept.includes("d4")>>Packet 7/С is in your desk drawer upstairs.<<else>>Packet 7/С is back in box twelve, a few metres from where you are sitting. Zaitsev glances at the cabinet, then at you.<<if setup.zaitsevKey(State.variables)>> Then he takes a key from his ring and sets it beside your glass. “If you need anything from box twelve, I did not see you, and the register will not see you either.”<</if>><</if>>
 
-<div class="choices"><<set _route to setup.routeOptions(State.variables)>><<if setup.hasEvidence(State.variables)>><<link `setup.packetHeld(State.variables) is "copy" ? "Keep the carbon copy as insurance. Say nothing to anyone." : "Keep the file as insurance. Say nothing to anyone."`>><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><<else>><<link "Take the file back out of box twelve and keep it.">><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><</if>>
+<div class="choices"><<link "“Why does everyone want box twelve this week, Pyotr Fomich?” (ask)">><<goto "A2_Archive_Ask">><</link>>
+<<set _route to setup.routeOptions(State.variables)>><<if setup.hasEvidence(State.variables)>><<link `setup.packetHeld(State.variables) is "copy" ? "Keep the carbon copy as insurance. Say nothing to anyone." : "Keep the file as insurance. Say nothing to anyone."`>><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><<else>><<link "Take the file back out of box twelve and keep it.">><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><</if>>
 <<if not _route.press and setup.belovaCanReconnect(State.variables)>><<link "Phone Irina Belova. Ask her to put you back in touch with her journalist.">><<run setup.decideRoute(State.variables, "press")>><<goto "A2_Press">><</link>><<elseif not _route.press>><<link "Phone Lena Markova. Arrange to get the file to her when it is safe.">><<run setup.decideRoute(State.variables, "press")>><<goto "A2_Press">><</link>><<else>><<unavailable "Take the file to the press. Let the country see it." _route.press>><</if>>
 <<link "Give the file to Rudin and let the Party deal with it.">><<run setup.decideRoute(State.variables, "rudin")>><<goto "A2_Rudin">><</link>></div>
 </div>
 
+
+
+:: A2_Archive_Ask [scene conversation]
+<div class="scene-body">
+<p class="lead">The archive · 20 August · 10:45</p>
+<div class="speaker" data-who="zaitsev"><div class="speaker-portrait"></div><div><span class="speaker-name">Pyotr Fomich Zaitsev</span><span class="speaker-role">Archivist</span></div></div>
+
+Zaitsev turns his glass round on its saucer before he answers.
+
+<p class="say">On Monday a paper like that was an order. Nobody looks twice at an order. If the Committee falls, the same paper is evidence, and everyone looks at evidence. Who wrote it. Who signed for it. Who kept it, and why.</p>
+
+<p class="say">Comrade Rudin wants it back because it was addressed to him personally. The people across the river want it because it shows the Party was ready before Monday. And the men who wrote it would like it never to have existed. That is three kinds of people looking for one grey folder.</p>
+
+<p class="say">And remember the difference between an original and a <<ru "kopiya">>. The original has a registration number and somebody's hand on it; you cannot argue with handwriting. A copy has only the word of the man who typed it, and this week nobody's word is worth very much.</p>
+
+<div class="choices">[[Back|A2_Archive]]</div>
+</div>
 
 :: A2_Intercept [scene]
 <<if not $flags.a2Intercept>><<set $flags.a2Intercept to true>><<run State.variables.tray.pushUnique("d5")>><</if>>

@@ -133,7 +133,7 @@ test('A2_Meeting_Paper: opening the briefcase or keeping it shut', () => {
   assert.equal(shown.exposure, v.exposure + 1);
   assert.equal(shown.trust.markova, v.trust.markova + 1);
   assert.equal(shut.exposure, v.exposure);
-  assert.match(sim.render(n1, shown), /This is a document/);
+  assert.match(sim.render(n1, shown), /This is a .*God help us both/);
   assert.match(sim.render(n1, shown), /walks away towards the metro/);
   assert.match(sim.render(n2, shut), /a rumour with a registration number/);
   const copy = go('A2_Meeting_Paper', go('A2_Meeting', onPress({ copy: true, extra: (x) => { x.flags.toldBelova = true; } }), /Say nothing/)[1], /Open the briefcase/)[1];
