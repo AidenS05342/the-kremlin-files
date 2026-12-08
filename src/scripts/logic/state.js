@@ -32,6 +32,14 @@
 		};
 	};
 
+	/* Start a new game in place: every variable is cleared first, so nothing created
+	   during an earlier game in the same browser session (such as $cipher, which a new
+	   game does not have) carries over. Object.assign alone overwrites but never removes. */
+	setup.startNewGame = function (v) {
+		Object.keys(v).forEach(function (k) { delete v[k]; });
+		return Object.assign(v, setup.newGame());
+	};
+
 	setup.adjustTrust = function (v, who, delta) {
 		if (!Object.prototype.hasOwnProperty.call(v.trust, who)) {
 			throw new Error('adjustTrust: unknown character "' + who + '"');

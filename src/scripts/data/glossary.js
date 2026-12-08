@@ -4,14 +4,24 @@
  * shown in tooltips and the Dictionary. It is given only where the stress is standard
  * and certain; abbreviations (ГКЧП, ЦК КПСС) and one-syllable words have none.
  *
- * To verify later (Phase 8–9, not yet checked against a dictionary or a native speaker):
- *  - transliteration is not fully consistent: -ий is written "iy" in some entries
- *    (Obshchiy, vkhodyashchiye, rasporyazheniye) and "y" in others (dezhurny,
- *    zaveduyushchy); choose one system (e.g. a simplified BGN/PCGN) and apply it;
- *  - 'zaveduyushchy': "head" is the usual English rendering of заведующий in the Party
- *    apparatus; confirm against a scholarly glossary of CPSU titles;
- *  - 'telefonogramma': the gloss describes the general Soviet office practice; confirm;
- *  - 'paket-sem-es': the spoken form of 7/С (“семь-эс”) is a reconstruction.
+ * Review of 8 December 2026 (Phase 17; by the AI assistant, NOT by a native speaker):
+ *  - Cyrillic spelling, stress marks and English glosses of all 57 entries reviewed; no
+ *    errors found. Native-speaker review is still recommended before publication.
+ *  - Transliteration system (simplified, learner-friendly): -ий → "iy", -ый → "y",
+ *    е after a vowel → "ye", й → "y" (Obshchiy, zaveduyushchiy; dezhurny, Bely;
+ *    vkhodyashchiye, chrezvychaynoye). Applied throughout; "zaveduyushchy" corrected.
+ *    The Bibliography uses Library of Congress romanization, as scholarly citations do.
+ *  - 'zaveduyushchy': "head" is the standard English rendering of заведующий (отделом,
+ *    сектором) in scholarship on the Party apparatus.
+ *  - 'telefonogramma': the gloss matches the standard dictionary sense (a message given
+ *    by telephone and written down by the recipient as an official document).
+ *  - 'paket-sem-es': the spoken form of 7/С is a reconstruction. In official speech a
+ *    slash in an index is usually read "дробь" ("семь дробь эс"); the shorter colloquial
+ *    form is kept in dialogue and marked as unverified.
+ *  - Unused entries: 'da', 'net' and 'do-svidaniya' are never shown in the story, so the
+ *    Dictionary (which lists only words met) never displays them. Kept, harmlessly.
+ *  - Synthesized pronunciation was removed after manual testing (December 2026): the
+ *    device voices mispronounced words. The Dictionary keeps stress marks instead.
  */
 (function () {
 	'use strict';
@@ -71,7 +81,7 @@
 		'telefonogramma':    { ru: 'телефонограмма', translit: 'telefonogramma', en: 'telephone message, dictated and written down as an official record', stress: 'телефоногра́мма' },
 		'sluzhebnaya-zapiska': { ru: 'служебная записка', translit: 'sluzhebnaya zapiska', en: 'internal memorandum', stress: 'служе́бная запи́ска' },
 		'sektor':            { ru: 'сектор', translit: 'sektor', en: 'sector (a subdivision of a department)', stress: 'се́ктор' },
-		'zaveduyushchy':     { ru: 'заведующий', translit: 'zaveduyushchy', en: 'head (of a department or sector in the Party apparatus)', stress: 'заве́дующий' },
+		'zaveduyushchy':     { ru: 'заведующий', translit: 'zaveduyushchiy', en: 'head (of a department or sector in the Party apparatus)', stress: 'заве́дующий' },
 		'allo':              { ru: 'алло', translit: 'allo', en: 'hello? (answering or checking a telephone line)', stress: 'алло́' },
 		'slushayu':          { ru: 'слушаю', translit: 'slushayu', en: '“I’m listening”: the usual way to answer an office telephone', stress: 'слу́шаю' }
 	};

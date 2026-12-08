@@ -1,19 +1,23 @@
 :: About [academic]
 <div class="academic-page">
 <h1>About This Project</h1>
-<p class="subtitle">The Kremlin Files · a Digital Humanities project · University of Tennessee</p>
+<p class="subtitle">The Kremlin Files · Aiden Smith · Digital Humanities 200 · Professor Hilary Havens · University of Tennessee, Knoxville · Fall 2026</p>
 
 <h2>Purpose</h2>
 
 <em>The Kremlin Files</em> is an interactive historical mystery about the collapse of the Soviet Union. Its argument is that the collapse was not a single event but a contested political transition, full of competing interests, institutional instability and real uncertainty about the future. The player experiences that transition from inside one of the institutions that was collapsing: the apparatus of the Communist Party's Central Committee on Staraya Ploshchad in Moscow.
 
+<h2>Research question</h2>
+
+How do ordinary officials inside an authoritarian institution decide what to do when its authority suddenly becomes uncertain, and how do paperwork, procedure and personal incentives shape who is later held accountable? The game does not answer this with a single moral. It lets the player test answers, and shows what each one costs.
+
 <h2>Historical background</h2>
 
 By 1991, Mikhail Gorbachev's reforms had loosened the Communist Party's monopoly on power. Competitive elections had brought new leaders to prominence, above all Boris Yeltsin, elected President of the Russian republic in June 1991. Several republics were pressing for independence, and Gorbachev had negotiated a new Union Treaty that would turn the USSR into a looser federation of sovereign republics. It was due to be signed on 20 August 1991.
 
-On 19 August, the day before the signing, a group of senior officials, including the vice president, the head of the KGB, the defence minister and the interior minister, declared a State Committee on the State of Emergency. They isolated Gorbachev at his holiday home in Crimea, banned most newspapers and sent troops into Moscow. Tens of thousands of people gathered to defend the Russian parliament building, the "White House," where Yeltsin denounced the coup. Within three days it had collapsed. In its aftermath, Yeltsin suspended the Communist Party of the Russian republic, Party buildings were sealed, and by the end of December 1991 the Soviet Union no longer existed.
+On 19 August, the day before the signing, a group of senior officials, including the vice president, the head of the KGB, the defence minister and the interior minister, declared a State Committee on the State of Emergency. They isolated Gorbachev at his holiday home in Crimea, stopped eleven democratic Moscow newspapers from appearing and sent troops into Moscow. Tens of thousands of people gathered to defend the Russian parliament building, the "White House," where Yeltsin denounced the coup. Within three days it had collapsed. In its aftermath, Yeltsin suspended the Communist Party of the Russian republic, the Party's buildings in Moscow were closed, and on 26 December 1991, the day after Gorbachev resigned as president, the Soviet Union was formally dissolved.
 
-The game's prologue takes place on 12 August. Its acts follow 19, 20–21 and 23 August, and its epilogue is set on 25 December 1991, the day Gorbachev resigned.
+The game's prologue takes place on 12 August. Its acts follow 19, 20–21 and 23 August, and its epilogue is set on 25 December 1991, the day Gorbachev resigned and the eve of the Soviet Union's formal dissolution.
 
 <h2>Political science concepts</h2>
 
@@ -31,11 +35,23 @@ The game's prologue takes place on 12 August. Its acts follow 19, 20–21 and 23
 
 <div class="concept"><h3>Regime change</h3>
 <p>The replacement of the fundamental rules and institutions of a political system, not merely of its leaders. A regime can change while many of the people who ran it remain in power.</p>
-<p class="tie">In the game: the suspension of the Party, the sealing of Staraya Ploshchad and the end of the USSR. Ending: <em>The Survivor</em>, which shows regime change without elite turnover.</p></div>
+<p class="tie">In the game: the suspension of the Party, the closing of Staraya Ploshchad and the end of the USSR. Ending: <em>The Survivor</em>, which shows regime change without elite turnover.</p></div>
 
 <div class="concept"><h3>Institutional collapse</h3>
 <p>The loss of an institution's capacity to enforce its rules and command compliance. Steven Solnick describes the Soviet case as a kind of "bank run," in which officials at every level stopped obeying the hierarchy and seized what they could, so the institutions emptied out from within.</p>
 <p class="tie">In the game: the packet that bypasses the registry, the papers burning in office sinks, the order to shred everything. Ending: <em>The Loyalist</em>, who stays loyal to an institution that no longer exists.</p></div>
+
+<h2>Why interactive fiction</h2>
+
+A textbook tells the story of August 1991 from the outside, with the ending already known. Interactive fiction puts the player inside it, before the ending is known, with incomplete information and real constraints. Branching choices make visible what political scientists mean by contingency: the same week could have gone, for one official, in several directions. Because the player must decide what to do with each document, the game also makes the work of a historian part of play: reading sources, checking them against a register, and judging what they prove.
+
+<h2>Agency, incentives and evidence</h2>
+
+Volkov's choices are shaped by incentives the institution creates. Loyalty is rewarded until the institution falls; candour is dangerous while it stands; caution protects his family but leaves others exposed. What he holds and signs matters as much as what he believes. Every document he keeps, copies, hands over or shreds changes the record that investigators, journalists and colleagues will later read, so documentary evidence decides who is held accountable, and accountability does not always fall on those who gave the orders. The game's mechanics (loyalty, reform and survival; trust; exposure; possession of documents) are a simple model of those pressures, not a measurement of them.
+
+<h2>Political science and digital humanities</h2>
+
+The project joins the two fields. Political science supplies the concepts below and the question of how institutions collapse; digital humanities supplies the method: a born-digital, open-source narrative that is itself an argument, built on cited primary and scholarly sources, with its sources, mechanics and limitations documented in the repository.
 
 <h2>Educational objectives</h2>
 
@@ -49,15 +65,19 @@ The game's prologue takes place on 12 August. Its acts follow 19, 20–21 and 23
 
 <h2>Fact and fiction</h2>
 
-The protagonist, Andrei Nikolaevich Volkov, and his colleagues Rudin, Belova and Zaitsev are fictional, as is the journalist Lena Markova (although <em>Moscow News</em> was a real newspaper). So are Packet 7/С, every document in the player's tray and every conversation. Real people appear only through their documented public actions. Everything marked with the red stamp <span class="stamp-inline" lang="ru">ИСТОРИЧЕСКАЯ СПРАВКА</span> is documented history and opens a note with its sources. The registry terminal is a plausible reconstruction and is labelled as one.
+The protagonist, Andrei Nikolaevich Volkov, and his colleagues Rudin, Belova and Zaitsev are fictional, as is the journalist Lena Markova (although <em>Moscow News</em> was a real newspaper). So are Packet 7/С, every document in the player's tray and every conversation. Real people appear only through their documented public actions. Everything marked with the red stamp <span class="stamp-inline" lang="ru">ИСТОРИЧЕСКАЯ СПРАВКА</span> is documented history and opens a note with its sources. The registry terminal is a plausible reconstruction and is labelled as one. The training exercise, the coded entry in the duty officer's log and the note on the reverse of that sheet are fictional, and say so. The character portraits are original illustrations of fictional people, and the sounds are synthesized reconstructions, not recordings.
 
 <h2>How Russian is used</h2>
 
 Russian words appear with a dotted underline. Hover over one, or tap it, to see the Cyrillic, a transliteration and the English meaning. Each word you meet is added to the Dictionary in the desk drawer. Nothing in the story requires knowing Russian.
 
+<h2>Limits of the reconstruction</h2>
+
+The game is an argument made with fiction, not a historical record. Its institution is real but its people and papers are invented; it compresses a week into a few scenes; and its mechanics simplify motives into three pulls. The historical notes are limited by the sources consulted: several are marked "partly verified" and say exactly what remains unconfirmed, and no page numbers in the scholarly books have been confirmed. The Russian vocabulary has not been reviewed by a native speaker. Players should treat the red-stamped notes, not the story, as the history.
+
 <h2>Project status</h2>
 
-This is the <strong>final-development version</strong> (December 2026), which grew out of a prototype presented in November. The Prologue and Act I are fully playable and branching, and all four endings, <em>The Survivor</em>, <em>The Witness</em>, <em>The Loyalist</em> and <em>The Scapegoat</em>, are complete; each can be reached from more than one route. Still planned: more documents and vocabulary, ambient sound, an endings gallery, playtesting for length, and page-level verification of every citation.
+This is the <strong>final submission version</strong> (December 2026), which grew out of a prototype presented in November. The whole story is playable, from the Prologue to all four endings, <em>The Survivor</em>, <em>The Witness</em>, <em>The Loyalist</em> and <em>The Scapegoat</em>, each reachable from more than one route. It includes an optional training exercise, optional synthesized sound, an optional coded document and an archive of the endings you have reached. Further work would include playtesting with more players, native-speaker review of the Russian, and page-level verification of every citation.
 
 <h2>Built with</h2>
 

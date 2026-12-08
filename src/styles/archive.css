@@ -100,3 +100,19 @@
 #ui-dialog-body .archive-summary { color: var(--ink); }
 #ui-dialog-body .archive-concept { color: var(--ink-soft); }
 #ui-dialog-body .archive-warning { color: var(--ink); }
+
+/* The decoding field keeps dark ink on light paper in every state. SugarCube's own rule
+   (input:not(:disabled):focus / :hover → background #333) is more specific than
+   `.decoder-form input` and turned the field dark grey under dark text; these selectors
+   outrank it. Keyboard focus keeps a clear outline. */
+.decoder .decoder-form input,
+.decoder .decoder-form input:not(:disabled):hover,
+.decoder .decoder-form input:not(:disabled):focus,
+.decoder .decoder-form input:not(:disabled):active {
+	background-color: #fffdf6;
+	color: var(--ink);
+	border-color: var(--ink-soft);
+}
+.decoder .decoder-form input:not(:disabled):focus { border-color: var(--ink); }
+.decoder .decoder-form input:focus-visible { outline: 3px solid var(--violet-ink); outline-offset: 2px; }
+.decoder .decoder-form input:disabled { background-color: #efe6cf; color: var(--ink); opacity: 1; -webkit-text-fill-color: var(--ink); }

@@ -46,6 +46,8 @@
 	padding: 2px 4px;
 }
 #term-input:focus { outline: none; border-bottom-color: var(--phosphor); }
+/* Keyboard focus is shown clearly (the border change alone was too subtle). */
+#term-input:focus-visible { outline: 2px solid var(--phosphor); outline-offset: 3px; }
 .term-enter, .term-open {
 	background: transparent;
 	border: 1px solid var(--phosphor);

@@ -27,5 +27,5 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 
 <div class="choices"><<link "Archive of outcomes">><<run setup.openGallery()>><</link>>
 [[About this project|About]]
-<<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
+<<link "Play again from the beginning">><<run setup.startNewGame(State.variables)>><<goto "Start">><</link>></div>
 </div>

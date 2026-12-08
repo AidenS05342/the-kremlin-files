@@ -93,6 +93,7 @@ var saveAs=saveAs||navigator.msSaveBlob&&navigator.msSaveBlob.bind(navigator)||f
 <style id="style-ui" type="text/css">#ui-dialog-body.settings [id|=setting-body]>div:first-child{display:table;width:100%}#ui-dialog-body.settings [id|=setting-label]{display:table-cell;padding:.4em 2em .4em 0}#ui-dialog-body.settings [id|=setting-label]+div{display:table-cell;min-width:8em;text-align:right;vertical-align:middle;white-space:nowrap}#ui-dialog-body.list{padding:0}#ui-dialog-body.list ul{margin:0;padding:0;list-style:none;border:1px solid transparent}#ui-dialog-body.list li{margin:0}#ui-dialog-body.list li:not(:first-child){border-top:1px solid #444}#ui-dialog-body.list li a{display:block;padding:.25em .75em;border:1px solid transparent;color:#eee;text-decoration:none}#ui-dialog-body.list li a:hover{background-color:#333;border-color:#eee}#ui-dialog-body.saves{padding:0 0 1px}#ui-dialog-body.saves>:not(:first-child){border-top:1px solid #444}#ui-dialog-body.saves table{border-spacing:0;width:100%}#ui-dialog-body.saves tr:not(:first-child){border-top:1px solid #444}#ui-dialog-body.saves td{padding:.33em .33em}#ui-dialog-body.saves td:first-child{min-width:1.5em;text-align:center}#ui-dialog-body.saves td:nth-child(3){line-height:1.2}#ui-dialog-body.saves td:last-child{text-align:right}#ui-dialog-body.saves .empty{color:#999;speak:none;text-align:center;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}#ui-dialog-body.saves .datestamp{font-size:75%;margin-left:1em}#ui-dialog-body.saves ul.buttons li{padding:.4em}#ui-dialog-body.saves ul.buttons>li+li>button{margin-left:.2em}#ui-dialog-body.saves ul.buttons li:last-child{float:right}#ui-dialog-body.settings div[id|=header-body]{margin:1em 0}#ui-dialog-body.settings div[id|=header-body]:first-child{margin-top:0}#ui-dialog-body.settings div[id|=header-body]:not(:first-child){border-top:1px solid #444;padding-top:1em}#ui-dialog-body.settings div[id|=header-body]>*{margin:0}#ui-dialog-body.settings h2[id|=header-heading]{font-size:1.375em}#ui-dialog-body.settings p[id|=header-desc],#ui-dialog-body.settings p[id|=setting-desc]{font-size:87.5%;margin:0 0 0 .5em}#ui-dialog-body.settings div[id|=setting-body]+div[id|=setting-body]{margin:1em 0}#ui-dialog-body.settings [id|=setting-control]{white-space:nowrap}#ui-dialog-body.settings button[id|=setting-control]{color:#eee;background-color:transparent;border:1px solid #444;padding:.4em}#ui-dialog-body.settings button[id|=setting-control]:hover{background-color:#333;border-color:#eee}#ui-dialog-body.settings button[id|=setting-control].enabled{background-color:#282;border-color:#4a4}#ui-dialog-body.settings button[id|=setting-control].enabled:hover{background-color:#4a4;border-color:#6c6}#ui-dialog-body.settings input[type=range][id|=setting-control]{max-width:35vw}#ui-dialog-body.list a,#ui-dialog-body.settings span[id|=setting-input]{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}#ui-dialog-body.saves button[id=saves-clear]:before,#ui-dialog-body.saves button[id=saves-export]:before,#ui-dialog-body.saves button[id=saves-import]:before,#ui-dialog-body.settings button[id|=setting-control].enabled:after,#ui-dialog-body.settings button[id|=setting-control]:after{font-family:tme-fa-icons;font-style:normal;font-weight:400;font-variant:normal;text-transform:none;line-height:1;speak:none}#ui-dialog-body.saves button[id=saves-export]:before{content:"\e829\00a0"}#ui-dialog-body.saves button[id=saves-import]:before{content:"\e82a\00a0"}#ui-dialog-body.saves button[id=saves-clear]:before{content:"\e827\00a0"}#ui-dialog-body.settings button[id|=setting-control]:after{content:"\00a0\00a0\e830"}#ui-dialog-body.settings button[id|=setting-control].enabled:after{content:"\00a0\00a0\e831"}</style>
 <style id="style-ui-bar" type="text/css">#story{margin-left:20em;-o-transition:margin-left .2s ease-in;transition:margin-left .2s ease-in}#ui-bar.stowed~#story{margin-left:4.5em}@media screen and (max-width:1136px){#story{margin-left:19em}#ui-bar.stowed~#story{margin-left:3.5em}}@media screen and (max-width:768px){#story{margin-left:3.5em}}#ui-bar{position:fixed;z-index:50;top:0;left:0;width:17.5em;height:100%;margin:0;padding:0;-o-transition:left .2s ease-in;transition:left .2s ease-in}#ui-bar.stowed{left:-15.5em}#ui-bar-body{height:90%;height:calc(100% - 2.5em);margin:2.5em 0;padding:0 1.5em}#ui-bar.stowed #ui-bar-body,#ui-bar.stowed #ui-bar-history{visibility:hidden;-o-transition:visibility .2s step-end;transition:visibility .2s step-end}#ui-bar{background-color:#222;border-right:1px solid #444;text-align:center}#ui-bar-tray{position:absolute;top:.2em;left:0;right:0}#ui-bar a{text-decoration:none}#ui-bar hr{border-color:#444}#ui-bar-history [id|=history],#ui-bar-toggle{font-size:1.2em;line-height:inherit;color:#eee;background-color:transparent;border:1px solid #444}#ui-bar-toggle{display:block;position:absolute;top:0;right:0;border-right:none;padding:.3em .45em .25em}#ui-bar.stowed #ui-bar-toggle{padding:.3em .35em .25em .55em}#ui-bar-toggle:hover{background-color:#444;border-color:#eee}#ui-bar-history{margin:0 auto}#ui-bar-history [id|=history]{padding:.2em .45em .35em}#ui-bar-history #history-jumpto{padding:.2em .665em .35em}#ui-bar-history [id|=history]:not(:first-child){margin-left:1.2em}#ui-bar-history [id|=history]:hover{background-color:#444;border-color:#eee}#ui-bar-history [id|=history]:disabled{color:#444;background-color:transparent;border-color:#444}#ui-bar-body{line-height:1.5;overflow:auto}#ui-bar-body>:not(:first-child){margin-top:2em}#story-title{margin:0;font-size:162.5%}#story-author{margin-top:2em;font-weight:700}#menu ul{margin:1em 0 0;padding:0;list-style:none;border:1px solid #444}#menu ul:empty{display:none}#menu li{margin:0}#menu li:not(:first-child){border-top:1px solid #444}#menu li a{display:block;padding:.25em .75em;border:1px solid transparent;color:#eee;text-transform:uppercase}#menu li a:hover{background-color:#444;border-color:#eee}#menu a,#ui-bar-history [id|=history],#ui-bar-toggle{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}#menu-core li[id|=menu-item] a:before,#ui-bar-history [id|=history],#ui-bar-toggle:before{font-family:tme-fa-icons;font-style:normal;font-weight:400;font-variant:normal;text-transform:none;line-height:1;speak:none}#ui-bar-toggle:before{content:"\e81d"}#ui-bar.stowed #ui-bar-toggle:before{content:"\e81e"}#menu-item-saves a:before{content:"\e82b\00a0"}#menu-item-settings a:before{content:"\e82d\00a0"}#menu-item-restart a:before{content:"\e82c\00a0"}#menu-item-share a:before{content:"\e82f\00a0"}</style>
 <style id="style-ui-debug" type="text/css">#debug-bar{background-color:#222;border-left:1px solid #444;border-top:1px solid #444;bottom:0;margin:0;max-height:75%;padding:.5em;position:fixed;right:0;z-index:99900}#debug-bar>div:not([id])+div{margin-top:.5em}#debug-bar>div>label{margin-right:.5em}#debug-bar>div>input[type=text]{min-width:0;width:8em}#debug-bar>div>select{width:15em}#debug-bar-toggle{color:#eee;background-color:#222;border:1px solid #444;height:101%;height:calc(100% + 1px);left:-2em;left:calc(-2em - 1px);position:absolute;top:-1px;width:2em}#debug-bar-toggle:hover{background-color:#333;border-color:#eee}#debug-bar-hint{bottom:.175em;font-size:4.5em;opacity:.33;pointer-events:none;position:fixed;right:.6em;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;white-space:nowrap}#debug-bar-watch{background-color:#222;border-left:1px solid #444;border-top:1px solid #444;bottom:102%;bottom:calc(100% + 1px);font-size:.9em;left:-1px;max-height:650%;max-height:65vh;position:absolute;overflow-x:hidden;overflow-y:scroll;right:0;z-index:99800}#debug-bar-watch[hidden]{display:none}#debug-bar-watch div{color:#999;font-style:italic;margin:1em auto;text-align:center}#debug-bar-watch table{width:100%}#debug-bar-watch tr:nth-child(2n){background-color:rgba(127,127,127,.15)}#debug-bar-watch td{padding:.2em 0}#debug-bar-watch td:first-child+td{padding:.2em .3em .2em .1em}#debug-bar-watch .watch-delete{background-color:transparent;border:none;color:#c00}#debug-bar-watch-all,#debug-bar-watch-none{margin-left:.5em}#debug-bar-views-toggle,#debug-bar-watch-toggle{color:#eee;background-color:transparent;border:1px solid #444;margin-right:1em;padding:.4em}#debug-bar-views-toggle:hover,#debug-bar-watch-toggle:hover{background-color:#333;border-color:#eee}#debug-bar-watch:not([hidden])~div #debug-bar-watch-toggle,html[data-debug-view] #debug-bar-views-toggle{background-color:#282;border-color:#4a4}#debug-bar-watch:not([hidden])~div #debug-bar-watch-toggle:hover,html[data-debug-view] #debug-bar-views-toggle:hover{background-color:#4a4;border-color:#6c6}#debug-bar-hint:after,#debug-bar-toggle:before,#debug-bar-views-toggle:after,#debug-bar-watch .watch-delete:before,#debug-bar-watch-add:before,#debug-bar-watch-all:before,#debug-bar-watch-none:before,#debug-bar-watch-toggle:after{font-family:tme-fa-icons;font-style:normal;font-weight:400;font-variant:normal;text-transform:none;line-height:1;speak:none}#debug-bar-toggle:before{content:"\e838"}#debug-bar-hint:after{content:"\e838\202f\e822"}#debug-bar-watch .watch-delete:before{content:"\e804"}#debug-bar-watch-add:before{content:"\e805"}#debug-bar-watch-all:before{content:"\e83a"}#debug-bar-watch-none:before{content:"\e827"}#debug-bar-views-toggle:after,#debug-bar-watch-toggle:after{content:"\00a0\00a0\e830"}#debug-bar-watch:not([hidden])~div #debug-bar-watch-toggle:after,html[data-debug-view] #debug-bar-views-toggle:after{content:"\00a0\00a0\e831"}html[data-debug-view] .debug{padding:.25em;background-color:#234}html[data-debug-view] .debug[title]{cursor:help}html[data-debug-view] .debug.block{display:inline-block;vertical-align:middle}html[data-debug-view] .debug.invalid{text-decoration:line-through}html[data-debug-view] .debug.hidden,html[data-debug-view] .debug.hidden .debug{background-color:#555}html:not([data-debug-view]) .debug.hidden{display:none}html[data-debug-view] .debug[data-name][data-type].nonvoid:after,html[data-debug-view] .debug[data-name][data-type]:before{background-color:rgba(0,0,0,.25);font-family:monospace,monospace;white-space:pre}html[data-debug-view] .debug[data-name][data-type]:before{content:attr(data-name)}html[data-debug-view] .debug[data-name][data-type|=macro]:before{content:"<<" attr(data-name) ">>"}html[data-debug-view] .debug[data-name][data-type|=macro].nonvoid:after{content:"<</" attr(data-name) ">>"}html[data-debug-view] .debug[data-name][data-type|=html]:before{content:"<" attr(data-name) ">"}html[data-debug-view] .debug[data-name][data-type|=html].nonvoid:after{content:"</" attr(data-name) ">"}html[data-debug-view] .debug[data-name][data-type]:not(:empty):before{margin-right:.25em}html[data-debug-view] .debug[data-name][data-type].nonvoid:not(:empty):after{margin-left:.25em}html[data-debug-view] .debug[data-name][data-type|=special],html[data-debug-view] .debug[data-name][data-type|=special]:before{display:block}</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpolygon fill=%22%23a3201a%22 points=%2250,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38%22/%3E%3C/svg%3E">
 </head>
 <body>
 	<div id="init-screen">
@@ -120,6 +121,8 @@ var saveAs=saveAs||navigator.msSaveBlob&&navigator.msSaveBlob.bind(navigator)||f
 .concept .tie { font-size: 15px; color: var(--ink-soft); }
 .bib { padding-left: 0; list-style: none; }
 .bib li { padding-left: 2em; text-indent: -2em; margin-bottom: 0.8em; }
+/* Long URLs and DOIs wrap on narrow screens instead of running off the page. */
+.bib li, .bib a, .note-sources li, .note-sources a { overflow-wrap: anywhere; }
 .unverified { font: 700 11px var(--narrow); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--ink-soft); padding: 0 4px; margin-left: 6px; text-indent: 0; display: inline-block; }
 .academic-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--paper-edge); font: 700 16px var(--narrow); letter-spacing: 0.06em; }
 @media (max-width: 600px) { .academic-page { padding: 26px 18px; } }
@@ -226,6 +229,22 @@ var saveAs=saveAs||navigator.msSaveBlob&&navigator.msSaveBlob.bind(navigator)||f
 #ui-dialog-body .archive-summary { color: var(--ink); }
 #ui-dialog-body .archive-concept { color: var(--ink-soft); }
 #ui-dialog-body .archive-warning { color: var(--ink); }
+
+/* The decoding field keeps dark ink on light paper in every state. SugarCube's own rule
+   (input:not(:disabled):focus / :hover → background #333) is more specific than
+   `.decoder-form input` and turned the field dark grey under dark text; these selectors
+   outrank it. Keyboard focus keeps a clear outline. */
+.decoder .decoder-form input,
+.decoder .decoder-form input:not(:disabled):hover,
+.decoder .decoder-form input:not(:disabled):focus,
+.decoder .decoder-form input:not(:disabled):active {
+	background-color: #fffdf6;
+	color: var(--ink);
+	border-color: var(--ink-soft);
+}
+.decoder .decoder-form input:not(:disabled):focus { border-color: var(--ink); }
+.decoder .decoder-form input:focus-visible { outline: 3px solid var(--violet-ink); outline-offset: 2px; }
+.decoder .decoder-form input:disabled { background-color: #efe6cf; color: var(--ink); opacity: 1; -webkit-text-fill-color: var(--ink); }
 /* twine-user-stylesheet #3: "base.css" */
 /* ===== The Kremlin Files — base tokens and resets ===== */
 @import url('https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans+Narrow:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Marck+Script&display=swap');
@@ -705,6 +724,8 @@ html[data-kind~="title"] body {
 }
 .tray-item[data-class="top-secret"]::before { content: 'СОВ. СЕКРЕТНО'; }
 .tray-seen { display: block; font-size: 12px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.08em; }
+/* Unread documents say so in words (not colour alone). */
+.tray-new { display: block; font-size: 12px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 0.08em; }
 
 /* Telephone */
 .phone { text-align: center; }
@@ -1108,16 +1129,6 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 	.dict dd { margin-bottom: 8px; }
 }
 
-/* Pronunciation buttons in the Dictionary (shown only when they can work) */
-.say-btn {
-	margin-left: 0.4em; padding: 0 0.45em; min-width: 28px; min-height: 28px;
-	font: 700 13px var(--narrow); line-height: 1;
-	background: var(--paper-shade); color: var(--ink); border: 1px solid var(--ink-soft); border-radius: 3px; cursor: pointer;
-}
-.say-btn:hover { background: var(--paper); }
-.say-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-.say-none { margin-left: 0.4em; font: italic 12px var(--serif); color: var(--ink-soft); font-weight: 400; }
-.dict-voice { font-size: 0.92em; font-style: italic; border-left: 3px solid var(--brass); padding-left: 0.6em; }
 .dict-stress { font-style: normal; }
 
 /* Character portraits (Phase 12): original illustrations, presented as file photographs */
@@ -1212,6 +1223,8 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 	padding: 2px 4px;
 }
 #term-input:focus { outline: none; border-bottom-color: var(--phosphor); }
+/* Keyboard focus is shown clearly (the border change alone was too subtle). */
+#term-input:focus-visible { outline: 2px solid var(--phosphor); outline-offset: 3px; }
 .term-enter, .term-open {
 	background: transparent;
 	border: 1px solid var(--phosphor);
@@ -1442,10 +1455,68 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 .tut-card--after { margin-top: 18px; }
 /* Asides inside the dark conversation scene use the scene's light text, not the card's ink. */
 .scene-body .tut-aside { color: #d9ccb0; }
+/* twine-user-stylesheet #11: "z-compact.css" */
+/* ===== Compact layout for phones (final corrections, December 2026) =====
+   Loaded last (the file name sorts last), so these rules refine the earlier ones without
+   raising their specificity. Only phones are affected (up to 600 px wide, or landscape
+   screens up to 500 px tall and 950 px wide); the desktop and tablet layouts are unchanged. Body text stays at 16 px, and touch targets stay at least 44 px
+   tall for choices (36–40 px for the desk-bar links, note stamps and small buttons; the
+   desk-bar links were 17 px before). Zooming is never disabled. */
+
+/* Note stamps that wrap onto adjacent lines must not overlap (all widths). */
+.note-stamp { margin-top: 3px; margin-bottom: 3px; }
+
+/* Phones in portrait (≤ 600 px wide) and in landscape (short screens up to 950 px wide). */
+@media (max-width: 600px), (max-height: 500px) and (max-width: 950px) {
+	/* The story column and paper */
+	#passages { padding: 12px 10px 20px; }
+	.doc, .sheet { padding: 22px 14px 18px; }
+	.doc { font-size: 15px; line-height: 1.55; }
+	.doc::before { left: 24px; }
+	.academic-page { padding: 20px 14px; }
+	.stub-card, .ending-card { padding: 20px 14px; }
+	.briefing { margin-top: 1vh; }
+	.scene-body p { margin-bottom: 0.85em; }
+
+	/* Choices: a little tighter, still comfortable to tap */
+	.choices { margin-top: 1.1em; gap: 8px; }
+	.choices a, .choices .link-internal { padding: 10px 12px 10px 30px; min-height: 44px; box-sizing: border-box; }
+	.choices a::before, .choices .link-internal::before { left: 12px; }
+
+	/* Title screen */
+	.title-screen { padding: 4vh 12px 28px; }
+	.title-star { width: 46px; height: 46px; margin-bottom: 12px; }
+	.title-main { margin: 14px 0 6px; }
+	.title-actions { margin: 20px auto 20px; gap: 8px; }
+	.title-actions a, .title-actions .link-internal { padding: 10px 14px; min-height: 44px; font-size: 16px; }
+	.title-recommend { margin-top: 16px; padding: 10px 12px 12px; }
+	.fiction-notice { padding: 10px 12px; }
+
+	/* Desk furniture below the story */
+	#tray, #instruments { padding: 10px 12px; }
+	.phone-svg { width: 76px; }
+	#desk-bar { padding: 4px 8px; }
+	.bar-list { gap: 0 12px; }
+	.bar-list a, .bar-list .link-internal, .bar-list .bar-off { display: inline-block; padding: 9px 2px; }
+
+	/* Training cards, decoder and dialogs */
+	.tut-card { padding: 12px 12px 10px; margin-bottom: 16px; }
+	.decoder { padding: 10px 10px; }
+	#ui-dialog-body { padding: 0.8em; }
+
+	/* Small controls get comfortable touch targets. */
+	.note-stamp { min-height: 40px; justify-content: center; }
+	.decoder button, .term-chip, .term-enter, .return-link, .tut-controls button { min-height: 40px; }
+}
+
+@media (max-width: 380px) {
+	.doc, .sheet { padding: 18px 12px 16px; }
+	.title-screen { padding-top: 3vh; }
+	.tut-steps { font-size: 13px; }
+}
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "audio-cues.js" */
 /*
- * Audio: which sound belongs to which moment, which Russian voice may be used, and which
- * terms may be pronounced. Node-safe (references only `setup`), so the rules are tested
+ * Audio: which sound belongs to which moment. Node-safe (references only `setup`), so the rules are tested
  * without a browser. Playback is in src/scripts/ui/audio.js (a different file name: Tweego names script
  * passages by file name, so two files called audio.js would overwrite each other); documentation in
  * docs/audio.md.
@@ -1463,9 +1534,8 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		audioMaster: true,
 		audioAmbient: false,
 		audioEffects: true,
-		audioPronounce: true,
 		audioMasterVolume: 70,
-		audioAmbientVolume: 35,
+		audioAmbientVolume: 50,
 		audioEffectsVolume: 60
 	};
 
@@ -1487,32 +1557,6 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 	/* A pending call rings (a few times at most). */
 	setup.audioShouldRing = function (v) {
 		return !!(v && v.phone && v.phone.passage);
-	};
-
-	/* Pronunciation uses the browser's own speech synthesis. Only a voice whose language
-	   is Russian may be used; there is no fallback to another language. Prefers ru-RU and
-	   a voice installed on the device. Returns null if there is none. */
-	setup.pickRussianVoice = function (voices) {
-		var ru = (voices || []).filter(function (x) { return x && /^ru(-|_|$)/i.test(x.lang || ''); });
-		if (!ru.length) { return null; }
-		ru.sort(function (a, b) {
-			var sa = (/^ru[-_]RU$/i.test(a.lang) ? 2 : 0) + (a.localService ? 1 : 0);
-			var sb = (/^ru[-_]RU$/i.test(b.lang) ? 2 : 0) + (b.localService ? 1 : 0);
-			return sb - sa;
-		});
-		return ru[0];
-	};
-
-	/* Terms that are not pronounced: abbreviations read letter by letter (the glossary
-	   already spells out how they are said) and the reconstructed spoken form of 7/С. */
-	setup.AUDIO_NOT_PRONOUNCED = {
-		'tsk-kpss': 'abbreviation, read letter by letter (see the transliteration)',
-		'gkchp': 'abbreviation, read letter by letter (see the transliteration)',
-		'paket-sem-es': 'a reconstructed spoken form, not verified'
-	};
-
-	setup.pronounceable = function (id) {
-		return !!setup.glossary && !!setup.glossary[id] && !setup.AUDIO_NOT_PRONOUNCED[id];
 	};
 }());
 /* twine-user-script #2: "choice-notes.js" */
@@ -1564,14 +1608,24 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
  * shown in tooltips and the Dictionary. It is given only where the stress is standard
  * and certain; abbreviations (ГКЧП, ЦК КПСС) and one-syllable words have none.
  *
- * To verify later (Phase 8–9, not yet checked against a dictionary or a native speaker):
- *  - transliteration is not fully consistent: -ий is written "iy" in some entries
- *    (Obshchiy, vkhodyashchiye, rasporyazheniye) and "y" in others (dezhurny,
- *    zaveduyushchy); choose one system (e.g. a simplified BGN/PCGN) and apply it;
- *  - 'zaveduyushchy': "head" is the usual English rendering of заведующий in the Party
- *    apparatus; confirm against a scholarly glossary of CPSU titles;
- *  - 'telefonogramma': the gloss describes the general Soviet office practice; confirm;
- *  - 'paket-sem-es': the spoken form of 7/С (“семь-эс”) is a reconstruction.
+ * Review of 8 December 2026 (Phase 17; by the AI assistant, NOT by a native speaker):
+ *  - Cyrillic spelling, stress marks and English glosses of all 57 entries reviewed; no
+ *    errors found. Native-speaker review is still recommended before publication.
+ *  - Transliteration system (simplified, learner-friendly): -ий → "iy", -ый → "y",
+ *    е after a vowel → "ye", й → "y" (Obshchiy, zaveduyushchiy; dezhurny, Bely;
+ *    vkhodyashchiye, chrezvychaynoye). Applied throughout; "zaveduyushchy" corrected.
+ *    The Bibliography uses Library of Congress romanization, as scholarly citations do.
+ *  - 'zaveduyushchy': "head" is the standard English rendering of заведующий (отделом,
+ *    сектором) in scholarship on the Party apparatus.
+ *  - 'telefonogramma': the gloss matches the standard dictionary sense (a message given
+ *    by telephone and written down by the recipient as an official document).
+ *  - 'paket-sem-es': the spoken form of 7/С is a reconstruction. In official speech a
+ *    slash in an index is usually read "дробь" ("семь дробь эс"); the shorter colloquial
+ *    form is kept in dialogue and marked as unverified.
+ *  - Unused entries: 'da', 'net' and 'do-svidaniya' are never shown in the story, so the
+ *    Dictionary (which lists only words met) never displays them. Kept, harmlessly.
+ *  - Synthesized pronunciation was removed after manual testing (December 2026): the
+ *    device voices mispronounced words. The Dictionary keeps stress marks instead.
  */
 (function () {
 	'use strict';
@@ -1631,7 +1685,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		'telefonogramma':    { ru: 'телефонограмма', translit: 'telefonogramma', en: 'telephone message, dictated and written down as an official record', stress: 'телефоногра́мма' },
 		'sluzhebnaya-zapiska': { ru: 'служебная записка', translit: 'sluzhebnaya zapiska', en: 'internal memorandum', stress: 'служе́бная запи́ска' },
 		'sektor':            { ru: 'сектор', translit: 'sektor', en: 'sector (a subdivision of a department)', stress: 'се́ктор' },
-		'zaveduyushchy':     { ru: 'заведующий', translit: 'zaveduyushchy', en: 'head (of a department or sector in the Party apparatus)', stress: 'заве́дующий' },
+		'zaveduyushchy':     { ru: 'заведующий', translit: 'zaveduyushchiy', en: 'head (of a department or sector in the Party apparatus)', stress: 'заве́дующий' },
 		'allo':              { ru: 'алло', translit: 'allo', en: 'hello? (answering or checking a telephone line)', stress: 'алло́' },
 		'slushayu':          { ru: 'слушаю', translit: 'slushayu', en: '“I’m listening”: the usual way to answer an office telephone', stress: 'слу́шаю' }
 	};
@@ -1640,8 +1694,8 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 /*
  * Historical notes (ИСТОРИЧЕСКАЯ СПРАВКА).
  *
- * Verification pass of 19 November 2026: every claim below was checked against
- * the sources listed. `locators` gives a document identifier, section or entry
+ * Verification pass of 19 November 2026, re-audited 8 December 2026 (docs/source-audit.md):
+ * every claim below was checked against the sources listed. `locators` gives a document identifier, section or entry
  * where one could be confirmed. NO PAGE NUMBERS in the books have been
  * confirmed; the books remain listed as general scholarly support only.
  *
@@ -1655,22 +1709,22 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 	setup.notes = {
 		'union-treaty': {
 			title: 'The New Union Treaty', date: 'August 1991',
-			body: 'Gorbachev negotiated a new treaty to hold the USSR together as a looser federation of sovereign republics, transferring substantial powers to them. Several republics, including the three Baltic states, Georgia and Moldova, refused to take part in the process. The signing was scheduled for 20 August 1991. Hardliners in the leadership saw the treaty as the end of the centralized Soviet state; the coup was launched the day before it could be signed.',
-			sources: ['encRusHist', 'bigencGkchp', 'plokhy2014'],
-			locators: { encRusHist: 'entry “Union Treaty”', bigencGkchp: 'motive: to prevent the signing of the new Union Treaty' },
+			body: 'Gorbachev negotiated a new treaty to hold the USSR together as a looser federation of sovereign republics, transferring substantial powers to them. Several republics, including the three Baltic states, Armenia and Georgia, would not sign it. The signing was scheduled for 20 August 1991. Hardliners in the leadership saw the treaty as the end of the centralized Soviet state; the coup was launched the day before it could be signed.',
+			sources: ['encRusHist', 'nsarchive', 'plokhy2014'],
+			locators: { encRusHist: 'entry “Union Treaty”: the republics that would not sign; signing set for 20 August; the coup’s organizers wanted to forestall it', nsarchive: 'introduction: the coup pre-empted the scheduled 20 August signing' },
 			status: 'verified'
 		},
 		'gorbachev-foros': {
 			title: 'Gorbachev at Foros', date: '18–22 August 1991',
-			body: 'On 18 August a group of officials from Moscow arrived at Gorbachev’s holiday dacha at Foros, in Crimea, and demanded that he either declare a state of emergency or resign in favour of Vice President Yanayev. By the account of Gorbachev and his aides, he refused; one of the visitors, General Valentin Varennikov, later disputed this. Gorbachev was kept isolated at Foros until the coup collapsed, and flew back to Moscow in the early hours of 22 August.',
+			body: 'On 18 August a group of officials from Moscow arrived at Gorbachev’s holiday dacha at Foros, in Crimea, and demanded that he either declare a state of emergency or resign in favour of Vice President Yanayev. By the account of Gorbachev and his aides, he refused; one of the visitors, General Valentin Varennikov, later disputed this. That evening every telephone line at the dacha, including the secure line, was cut, according to the diary of Gorbachev’s adviser Anatoly Chernyaev, who was there. Gorbachev was kept isolated at Foros until the coup collapsed, and flew back to Moscow in the early hours of 22 August.',
 			sources: ['britannicaCoup', 'forosAccount', 'plokhy2014'],
-			locators: { britannicaCoup: 'the 18 August visit and its demands', forosAccount: 'eyewitness account of the visit (Baklanov, Boldin, Shenin, Varennikov)' },
+			locators: { britannicaCoup: 'the 18 August visit and its demands', forosAccount: 'Chernyaev’s diary: the visit (Baklanov, Boldin, Shenin, Varennikov) and the cut telephone lines, 18 August' },
 			status: 'partial',
-			remaining: 'The exact moment and extent of the cut to the dacha’s communications is reported in reference summaries but was not confirmed in a scholarly source during this check.'
+			remaining: 'Varennikov’s later dispute of Gorbachev’s account is reported in reference works; his own published statements were not checked. The cut lines are confirmed by one eyewitness diary (a primary source), not by a scholarly study.'
 		},
 		'gkchp-announcement': {
 			title: 'The State Committee on the State of Emergency (ГКЧП)', date: '19 August 1991',
-			body: 'On the morning of 19 August, Soviet radio and television announced that Vice President Gennady Yanayev had assumed the president’s duties because Gorbachev was unable to perform them for health reasons, and that a State Committee on the State of Emergency had been formed. Its eight members included KGB chairman Vladimir Kryuchkov, Defense Minister Dmitry Yazov, Interior Minister Boris Pugo, and Prime Minister Valentin Pavlov. A state of emergency was declared in parts of the country for six months, and troops and tanks moved into Moscow that morning.',
+			body: 'On the morning of 19 August, Soviet radio and television announced that Vice President Gennady Yanayev had assumed the president’s duties because Gorbachev was unable to perform them for health reasons, and that a State Committee on the State of Emergency had been formed. Its eight members included KGB chairman Vladimir Kryuchkov, Defence Minister Dmitry Yazov, Interior Minister Boris Pugo, and Prime Minister Valentin Pavlov. A state of emergency was declared in parts of the country for six months, and troops and tanks moved into Moscow that morning.',
 			sources: ['gkchpAppeal1991', 'bigencGkchp', 'britannicaCoup', 'npr2021'],
 			locators: { bigencGkchp: 'announcement by radio and television on the morning of 19 August; “health” justification in the preamble of the GKChP statement', britannicaCoup: 'eight-member committee and its members', npr2021: 'tanks and troops entering Moscow on the morning of 19 August' },
 			status: 'verified'
@@ -1691,17 +1745,17 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		},
 		'press-suspended': {
 			title: 'Newspapers suspended', date: '19 August 1991',
-			body: 'The emergency committee’s Resolution No. 2 limited the press to a list of nine loyal newspapers and suspended the rest, including the reformist weekly <em>Moscow News</em>. Journalists from banned papers responded by producing a jointly published paper, <em>Obshchaya gazeta</em> (“Common Newspaper”), distributed by hand during the coup.',
-			sources: ['gkchpResolution2', 'nation2021', 'dunlop1993'],
-			locators: { gkchpResolution2: 'Resolution No. 2 of 19 August 1991 (title and adoption)', nation2021: 'origin of <em>Obshchaya gazeta</em> as a joint publication of banned papers' },
+			body: 'On 19 August the emergency committee’s Resolution No. 2 restricted which central and Moscow newspapers could appear; eleven democratic Moscow papers, among them the reformist weekly <em>Moscow News</em>, were stopped. Their journalists responded with a jointly produced paper, <em>Obshchaya gazeta</em> (“Common Newspaper”), registered by the Russian press ministry on 20 August, printed in Leningrad and handed out in Moscow.',
+			sources: ['gkchpResolution2', 'kommersantVictory1991', 'yaroshevsky2016', 'nation2021', 'dunlop1993'],
+			locators: { gkchpResolution2: 'Resolution No. 2 of 19 August 1991 (title and adoption), from the indictment', kommersantVictory1991: 'the eleven banned papers; registration on 20 August', yaroshevsky2016: 'eleven papers banned; journalists of <em>Moscow News</em> and <em>Kommersant</em> prepare the paper; printed by <em>Chas pik</em> in Leningrad', nation2021: '<em>Obshchaya gazeta</em> as a joint publication of the banned papers' },
 			status: 'partial',
-			remaining: 'The figure of nine permitted newspapers comes from contemporary and later press reporting; the full text of Resolution No. 2 and its list was not seen during this check. Sources also disagree on whether <em>Obshchaya gazeta</em> first appeared on 19 or 20 August.'
+			remaining: 'The full text of Resolution No. 2, with its list of permitted papers, was not seen; an earlier version of this note gave a number of permitted papers that could not be confirmed and has been removed. Accounts differ on the first appearance of <em>Obshchaya gazeta</em>: one later account says the first day of the coup, while contemporary reporting gives registration on 20 August and distribution from the night of 20–21 August.'
 		},
 		'secretariat-telegram': {
 			title: 'The Party apparatus and the coup', date: '19 August 1991',
 			body: 'On the morning of 19 August a telegram in the name of the Central Committee Secretariat was sent to the Party leaders of the republics, territories and regions, as Central Committee Secretary Oleg Shenin later acknowledged. Contemporary reports also describe the Secretariat sending republican leaders documents in support of the emergency committee. A recent study of the Central Committee building during the coup finds that most of the Secretariat had not known of the plot in advance but did nothing to oppose it. The draft telegram in this game is fictional; it is modeled on this episode.',
 			sources: ['sheninInterview', 'puchenkov2019', 'dunlop1993'],
-			locators: { sheninInterview: 'Shenin on the telegram sent in the Secretariat’s name on the morning of 19 August', puchenkov2019: 'abstract: Secretariat largely unaware of the plot but passive during it' },
+			locators: { sheninInterview: 'Shenin’s statements (reported 1994) on the telegram sent in the Secretariat’s name on the morning of 19 August', puchenkov2019: 'article summary in the St Petersburg University repository: Secretariat largely unaware of the plot but passive during it' },
 			status: 'partial',
 			remaining: 'The exact wording of the 19 August telegram, and how directly it instructed support for the committee, has not been confirmed; check the documents published from the 1992 Constitutional Court case on the CPSU.'
 		},
@@ -1714,7 +1768,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		},
 		'three-deaths': {
 			title: 'Three deaths on the Garden Ring', date: 'Night of 20–21 August 1991',
-			body: 'In the early hours of 21 August, three young men, Dmitry Komar, Vladimir Usov and Ilya Krichevsky, were killed in a confrontation with armored vehicles in the underpass where the Garden Ring crosses Novy Arbat, near the White House. They were posthumously made Heroes of the Soviet Union by decree of the Soviet president and were buried at Vagankovo Cemetery on 24 August.',
+			body: 'In the early hours of 21 August, three young men, Dmitry Komar, Vladimir Usov and Ilya Krichevsky, were killed in a confrontation with armoured vehicles in the underpass where the Garden Ring crosses Novy Arbat, near the White House. They were posthumously made Heroes of the Soviet Union by decree of the Soviet president and were buried at Vagankovo Cemetery on 24 August.',
 			sources: ['kommersantFuneral1991', 'tassMemorial', 'plokhy2014'],
 			locators: { kommersantFuneral1991: 'funeral at Vagankovo on 24 August; posthumous Hero title', tassMemorial: 'memorial at the junction of Novy Arbat and the Garden Ring' },
 			status: 'verified'
@@ -1729,32 +1783,32 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		'cpsu-suspended': {
 			title: 'The Communist Party suspended', date: '23 August 1991',
 			body: 'On 23 August Yeltsin signed Decree No. 79 suspending the activity of the Communist Party of the RSFSR, the Russian branch of the Soviet Communist Party, pending an investigation of its role in the coup. On 6 November 1991, Decree No. 169 ended the activity of the CPSU and the Communist Party of the RSFSR on Russian territory.',
-			sources: ['decree79', 'decree169', 'bigencGkchp'],
+			sources: ['decree79', 'decree169'],
 			locators: { decree79: 'Decree No. 79 of 23 August 1991', decree169: 'Decree No. 169 of 6 November 1991; <em>Vedomosti</em> 1991, no. 45, art. 1537' },
 			status: 'verified'
 		},
 		'old-square-sealed': {
-			title: 'Old Square sealed', date: '23–24 August 1991',
-			body: 'After the coup failed, the Russian authorities ordered Communist Party buildings sealed. The Central Committee complex on Staraya Ploshchad (Old Square) was closed and its archives sealed, ending the Central Committee’s ability to meet there.',
-			sources: ['puchenkov2019', 'remnick1993'],
-			locators: { puchenkov2019: 'the coup as seen from the Central Committee building' },
+			title: 'Old Square closed', date: '21–23 August 1991',
+			body: 'As the coup collapsed, the new authorities moved against the Party’s buildings. On 21 August Moscow’s city government under Mayor Gavriil Popov took over the property of the Moscow city Party committee and sealed its building. Crowds then blockaded the entrances of the Central Committee complex on Staraya Ploshchad (Old Square); police told the staff to take their personal belongings and go home. After Yeltsin suspended the Russian Communist Party on 23 August, Russian deputies began a search of the Central Committee building.',
+			sources: ['kommersantParty1991', 'decree79', 'puchenkov2019'],
+			locators: { kommersantParty1991: 'the Moscow city committee building sealed on 21 August; the blockade of the Central Committee; staff sent home by the police; the search by Russian deputies', decree79: 'Decree No. 79 of 23 August 1991' },
 			status: 'partial',
-			remaining: 'Contemporary press reports confirm the order to seal Party buildings, but the exact date and authority for sealing the Old Square complex, the crowds outside, and reports of officials destroying documents were not confirmed in a citable source during this check. These details appear in the game as fiction.'
+			remaining: 'The contemporary report dates the blockade “22 August” but places it on the day of Yeltsin’s decree, 23 August; the exact date and authority for formally sealing the Central Committee complex itself, and any destruction of documents there, were not confirmed in a citable source. Those details appear in the game only as fiction.'
 		},
 		'gorbachev-resignation': {
 			title: 'The end of the USSR', date: 'August–December 1991',
-			body: 'On 24 August Gorbachev resigned as General Secretary and called on the Central Committee to dissolve itself, saying the Secretariat and Politburo had not spoken out against the coup. On 8 December the leaders of Russia, Ukraine and Belarus declared that the USSR had ceased to exist and founded the Commonwealth of Independent States. On 25 December Gorbachev resigned as Soviet president in a televised address, and shortly afterwards the Soviet flag over the Kremlin was lowered.',
-			sources: ['gorbachevStatement1991', 'belovezha1991', 'gorbachevResignation1991', 'brown1996'],
-			locators: { gorbachevStatement1991: 'statement of 24 August 1991 (<em>Krasnaia zvezda</em>, 27 August 1991)', belovezha1991: 'agreement signed at Viskuli, 8 December 1991' },
+			body: 'On 24 August Gorbachev resigned as General Secretary and called on the Central Committee to dissolve itself, saying the Secretariat and Politburo had not spoken out against the coup. On 8 December the leaders of Russia, Ukraine and Belarus declared that the USSR had ceased to exist and founded the Commonwealth of Independent States. On 25 December Gorbachev resigned as Soviet president in a televised address, and shortly afterwards the Soviet flag over the Kremlin was lowered. The formal end came the next day: on 26 December the Council of the Republics of the USSR Supreme Soviet declared that, with the creation of the Commonwealth of Independent States, the USSR had ceased to exist as a state and a subject of international law.',
+			sources: ['gorbachevStatement1991', 'belovezha1991', 'gorbachevResignation1991', 'declaration142', 'brown1996'],
+			locators: { gorbachevStatement1991: 'statement of 24 August 1991 (<em>Krasnaia zvezda</em>, 27 August 1991)', belovezha1991: 'agreement signed at Viskuli, 8 December 1991', declaration142: 'Declaration No. 142-N of 26 December 1991, text' },
 			status: 'verified'
 		},
 		'nomenklatura': {
-			title: 'From nomenklatura to new elite', date: '1990s',
-			body: 'The nomenklatura was the Soviet system of appointments to leading posts, and the class of officials who held them. Sociologists Olga Kryshtanovskaya and Stephen White argued that much of post-Soviet Russia’s political and business elite had come from the old nomenklatura. Their research is a key source for the idea of regime change without elite turnover.',
-			sources: ['kryshtanovskaya1996', 'solnick1998'],
-			locators: { kryshtanovskaya1996: 'article, pp. 711–33 (whole article)' },
+			title: 'From nomenklatura to new elite', date: '1990s–2000s',
+			body: 'In the Soviet Union, appointments to leading posts were made from the nomenklatura, the Communist Party’s list of politically reliable people. After the Soviet collapse, the sociologist Olga Kryshtanovskaya, who studied the Russian elite at the Institute of Sociology of the Russian Academy of Sciences, found that about a third of those in Russia’s elite in 2003 had already belonged to the elite before the collapse. Continuity of this kind is what political scientists mean by regime change without elite turnover.',
+			sources: ['britannicaNomenklatura', 'medetsky2003', 'solnick1998'],
+			locators: { britannicaNomenklatura: 'appointments made by use of the nomenklatura, “a list of politically reliable people”', medetsky2003: 'Kryshtanovskaya’s finding that a third of the 2003 elite (3,000 people) had been in the elite before the Soviet collapse' },
 			status: 'partial',
-			remaining: 'The article’s overall argument is confirmed by later scholarship that cites it, but its specific percentages were not seen; quote figures only after reading the article itself (DOI 10.1080/09668139608412377).'
+			remaining: 'The figure comes from a newspaper report of Kryshtanovskaya’s research, not from her published studies, which are not publicly accessible; her joint work with Stephen White (1996) is listed in the bibliography but was not read. The last sentence is an interpretation, not a finding of the sources.'
 		},
 		'office-computers': {
 			title: 'The registry terminal', date: 'Late 1980s',
@@ -1916,8 +1970,10 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 /*
  * Bibliography (Chicago notes-bibliography style). `verified: true` means the
  * author, title, publisher/venue and year were checked against library catalog,
- * publisher or archive records (19 November 2026). `verified: false` entries are
- * marked visibly on the Bibliography page.
+ * publisher or archive records (19 November 2026; re-audited 8 December 2026, see
+ * docs/source-audit.md, which also records which online sources could be opened and
+ * what they were checked for). `verified: false` entries are marked visibly on the
+ * Bibliography page.
  */
 (function () {
 	'use strict';
@@ -1953,7 +2009,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		},
 		kryshtanovskaya1996: {
 			type: 'scholarly', verified: true,
-			chicago: 'Kryshtanovskaya, Olga, and Stephen White. “From Soviet <em>Nomenklatura</em> to Russian Elite.” <em>Europe-Asia Studies</em> 48, no. 5 (1996): 711–33. https://doi.org/10.1080/09668139608412377.'
+			chicago: 'Kryshtanovskaya, Olga, and Stephen White. “From Soviet <em>Nomenklatura</em> to Russian Élite.” <em>Europe-Asia Studies</em> 48, no. 5 (1996): 711–33. (Subscription only; not publicly accessible, and not relied on for any claim in the game.)'
 		},
 		remnick1993: {
 			type: 'scholarly', verified: true,
@@ -1979,11 +2035,11 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		},
 		gkchpResolution2: {
 			type: 'primary', verified: true,
-			chicago: 'State Committee on the State of Emergency in the USSR (GKChP). Resolution No. 2, “On Limiting the List of Central, Moscow City and Regional Socio-Political Publications” [Об ограничении перечня выпускаемых центральных, московских городских и областных общественно-политических изданий], 19 August 1991. Discussed in “Dokumenty GKChP gotovilis’ v KGB,” <em>Novaya gazeta</em>, 15 August 2011. https://novayagazeta.ru/articles/2011/08/15/45468-dokumenty-gkchp-gotovilis-v-kgb-2.'
+			chicago: 'State Committee on the State of Emergency in the USSR (GKChP). Resolution No. 2, “On Limiting the List of Central, Moscow City and Regional Socio-Political Publications” [Об ограничении перечня выпускаемых центральных, московских городских и областных общественно-политических изданий], 19 August 1991. Discussed in Andrei Kolesnikov, “Dokumenty GKChP gotovilis’ v KGB – 2,” <em>Novaya gazeta</em>, 15 August 2011 (excerpts from the indictment in the GKChP case). https://novayagazeta.ru/articles/2011/08/15/45468-dokumenty-gkchp-gotovilis-v-kgb-2.'
 		},
 		moscowCurfew1991: {
 			type: 'primary', verified: true,
-			chicago: 'Order introducing a curfew in Moscow from 23:00 to 05:00, effective 20 August 1991. Reproduced in <em>Kommersant</em>’s archive of August 1991 documents. https://www.kommersant.ru/doc/597.'
+			chicago: 'Military Commandant of Moscow. Order No. 2, “On Maintaining the State of Emergency in Moscow” [О поддержании режима чрезвычайного положения в г. Москве], August 1991, point 7 (curfew from 23:00 to 5:00 from 20 August). Reprinted in <em>Kommersant-Vlast’</em>, 25 August 1991. https://www.kommersant.ru/doc/597.'
 		},
 		decree79: {
 			type: 'primary', verified: true,
@@ -1993,37 +2049,61 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 			type: 'primary', verified: true,
 			chicago: 'Decree of the President of the RSFSR No. 169, “On the Activity of the CPSU and the CP RSFSR” [О деятельности КПСС и КП РСФСР], 6 November 1991. <em>Vedomosti S’’ezda narodnykh deputatov i Verkhovnogo Soveta RSFSR</em>, 1991, no. 45, art. 1537.'
 		},
+		declaration142: {
+			type: 'primary', verified: true,
+			chicago: 'Council of the Republics of the Supreme Soviet of the USSR. Declaration No. 142-N “in connection with the creation of the Commonwealth of Independent States” [Декларация Совета Республик Верховного Совета СССР в связи с созданием Содружества Независимых Государств], 26 December 1991. <em>Vedomosti Verkhovnogo Soveta SSSR</em>, 1991, no. 52. Text at Russian Wikisource: https://ru.wikisource.org/wiki/Декларация_Совета_Республик_ВС_СССР_от_26.12.1991_№_142-Н.'
+		},
 		gorbachevStatement1991: {
 			type: 'primary', verified: true,
 			chicago: 'Gorbachev, Mikhail. Statement on resigning as General Secretary of the CPSU, 24 August 1991. <em>Krasnaia zvezda</em>, 27 August 1991. English translation in <em>Seventeen Moments in Soviet History</em>, “Gorbachev Resigns from the Communist Party.” https://soviethistory.msu.edu/1991/august-coup/august-coup-texts/gorbachev-resigns-from-the-communist-party/.'
 		},
 		kommersantFuneral1991: {
 			type: 'primary', verified: true,
-			chicago: '“Kak ikh khoronili” [How They Were Buried]. <em>Kommersant</em>, August 1991. https://www.kommersant.ru/doc/590.'
+			chicago: '“Kak ikh khoronili” [How They Were Buried]. <em>Kommersant-Vlast’</em>, 25 August 1991. https://www.kommersant.ru/doc/590.'
 		},
 		sheninInterview: {
 			type: 'primary', verified: true,
-			chicago: 'Shenin, Oleg. Interview on the events of August 1991. <em>Kommersant</em>. https://www.kommersant.ru/doc/71453.'
+			chicago: '“Sledstvie/prigovory” [Investigation/Verdicts]. Report of statements by Oleg Shenin on the events of August 1991. <em>Kommersant</em>, 17 February 1994. https://www.kommersant.ru/doc/71453.'
 		},
 		forosAccount: {
 			type: 'primary', verified: true,
-			chicago: '“Three Days in Foros.” <em>Foreign Policy</em>, 20 June 2011. https://foreignpolicy.com/2011/06/20/three-days-in-foros/.'
+			chicago: 'Chernyaev, Anatoly. “Three Days in Foros.” Diary excerpt, translated by Anna Melyakova, edited by Svetlana Savranskaya. <em>Foreign Policy</em>, 20 June 2011. https://foreignpolicy.com/2011/06/20/three-days-in-foros/.'
 		},
 		puchenkov2019: {
-			type: 'scholarly', verified: false,
-			chicago: 'Puchenkov, Aleksandr S. “The August Coup in 1991: A View from the Central Committee Building and Eyewitness Accounts.” <em>Modern History of Russia</em> (<em>Noveishaia istoriia Rossii</em>), 2019, 454–84. https://dspace.spbu.ru/handle/11701/15745.'
+			type: 'scholarly', verified: true,
+			chicago: 'Puchenkov, Aleksandr S. “The August Coup in 1991: A View from the Central Committee Building and Eyewitness Accounts.” <em>Modern History of Russia</em> (<em>Noveishaia istoriia Rossii</em>) 9, no. 2 (2019): 454–84. https://doi.org/10.21638/11701/spbu24.2019.210.'
+		},
+		kommersantParty1991: {
+			type: 'primary', verified: true,
+			chicago: '“Rossiia, pokhozhe, nikogda ne pridet k kommunizmu” [Russia, It Seems, Will Never Arrive at Communism]. <em>Kommersant-Vlast’</em>, 25 August 1991. https://www.kommersant.ru/doc/564.'
+		},
+		kommersantVictory1991: {
+			type: 'primary', verified: true,
+			chicago: '“My pobedili!” [We Have Won!]. Statement of the editors of the newspapers banned during the coup. <em>Kommersant-Vlast’</em>, 25 August 1991. https://www.kommersant.ru/doc/559.'
+		},
+		yaroshevsky2016: {
+			type: 'reference', verified: true,
+			chicago: 'Yaroshevsky, Vitaly. “Protiv tankov vyshla gazeta” [A Newspaper Came Out Against the Tanks]. <em>Novaya gazeta</em>, 19 August 2016. https://novayagazeta.ru/articles/2016/08/19/69599-protiv-tankov-vyshla-gazeta.'
+		},
+		medetsky2003: {
+			type: 'reference', verified: true,
+			chicago: 'Medetsky, Anatoly. “A Researcher Walks on a Razor’s Edge.” <em>The Moscow Times</em>, 13 October 2003. https://www.themoscowtimes.com/2003/10/13/a-researcher-walks-on-a-razors-edge-a235308.'
+		},
+		britannicaNomenklatura: {
+			type: 'reference', verified: true,
+			chicago: '“Nomenklatura.” <em>Encyclopaedia Britannica</em>. https://www.britannica.com/topic/nomenklatura. Accessed 8 December 2026.'
 		},
 		britannicaCoup: {
 			type: 'reference', verified: true,
-			chicago: '“1991 Soviet Coup Attempt.” <em>Encyclopaedia Britannica</em>. https://www.britannica.com/topic/Soviet-Coup-of-1991. Accessed 19 November 2026.'
+			chicago: '“1991 Soviet Coup Attempt.” <em>Encyclopaedia Britannica</em>. https://www.britannica.com/topic/1991-Soviet-coup-attempt. Accessed 8 December 2026.'
 		},
 		bigencGkchp: {
 			type: 'reference', verified: true,
-			chicago: '“Gosudarstvennyi komitet po chrezvychainomu polozheniiu” [State Committee on the State of Emergency]. <em>Bol’shaia rossiiskaia entsiklopediia</em> (electronic version). https://bigenc.ru/c/gosudarstvennyi-komitet-po-chrezvychainomu-polozheniiu-5f32f7. Accessed 19 November 2026.'
+			chicago: '“Gosudarstvennyi komitet po chrezvychainomu polozheniiu” [State Committee on the State of Emergency]. <em>Bol’shaia rossiiskaia entsiklopediia</em> (electronic version). The publisher’s site no longer serves the article; archived copy of 13 December 2024: https://web.archive.org/web/20241213120510/https://bigenc.ru/c/gosudarstvennyi-komitet-po-chrezvychainomu-polozheniiu-5f32f7. Accessed 8 December 2026.'
 		},
 		encRusHist: {
 			type: 'reference', verified: true,
-			chicago: 'Millar, James R., ed. <em>Encyclopedia of Russian History</em>. New York: Macmillan Reference USA, 2004. Entries “Union Treaty” and “August 1991 Putsch,” via Encyclopedia.com. Accessed 19 November 2026.'
+			chicago: 'Millar, James R., ed. <em>Encyclopedia of Russian History</em>. New York: Macmillan Reference USA, 2004. Entries “Union Treaty” and “August 1991 Putsch,” via Encyclopedia.com: https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/union-treaty and https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/august-1991-putsch. Accessed 8 December 2026.'
 		},
 		npr2021: {
 			type: 'reference', verified: true,
@@ -2035,7 +2115,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		},
 		tassMemorial: {
 			type: 'reference', verified: true,
-			chicago: '“Gorbachev Sends Wreath to Memorial to Democracy Defenders in August 1991 ‘Putsch.’” TASS. https://tass.com/society/895350.'
+			chicago: '“Gorbachev Sends Wreath to Memorial to Democracy Defenders in August 1991 ‘Putsch.’” TASS, 22 August [2016]. https://tass.com/society/895350.'
 		},
 		nsarchive: {
 			type: 'primary', verified: true,
@@ -2606,6 +2686,25 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 			.sort(function (a, b) { return plain(a).localeCompare(plain(b)); });
 	};
 
+	/* A citation as HTML with working links. SugarCube's automatic linking took the
+	   closing full stop of each Chicago citation into the address ("…/doc/590."), which
+	   many sites answer with “not found”; and its markup processing re-links text inside
+	   an explicit <a>. So URLs are turned into anchors here, with trailing punctuation
+	   left outside the link, and the result is inserted without SugarCube processing
+	   (the <<citation>> macro and the historical-note dialog). */
+	setup.citationURLs = function (text) {
+		return (String(text).match(/https?:\/\/[^\s<>"]+/g) || []).map(function (u) { return u.replace(/[.,;:]+$/, ''); });
+	};
+	setup.citationHTML = function (key) {
+		var s = setup.sources[key];
+		if (!s) { return ''; }
+		return s.chicago.replace(/https?:\/\/[^\s<>"]+/g, function (raw) {
+			var url = raw.replace(/[.,;:]+$/, '');
+			var tail = raw.slice(url.length);
+			return '<a class="link-external" href="' + url.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">' + url + '</a>' + tail;
+		});
+	};
+
 	setup.plainTitle = function (noteId) {
 		return setup.notes[noteId].title.replace(/<[^>]+>/g, '');
 	};
@@ -3051,6 +3150,14 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		};
 	};
 
+	/* Start a new game in place: every variable is cleared first, so nothing created
+	   during an earlier game in the same browser session (such as $cipher, which a new
+	   game does not have) carries over. Object.assign alone overwrites but never removes. */
+	setup.startNewGame = function (v) {
+		Object.keys(v).forEach(function (k) { delete v[k]; });
+		return Object.assign(v, setup.newGame());
+	};
+
 	setup.adjustTrust = function (v, who, delta) {
 		if (!Object.prototype.hasOwnProperty.call(v.trust, who)) {
 			throw new Error('adjustTrust: unknown character "' + who + '"');
@@ -3344,13 +3451,13 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 }());
 /* twine-user-script #22: "audio.js" */
 /*
- * Audio (browser only). Optional sound: office ambience, a few effects, and Russian
- * pronunciation in the Dictionary. Documentation: docs/audio.md.
+ * Audio (browser only). Optional sound: office ambience and a few effects.
+ * Documentation: docs/audio.md. (Synthesized Russian pronunciation was removed after
+ * manual testing in December 2026: the device voices mispronounced words.)
  *
  * - Every sound is synthesized here with the Web Audio API. There are no audio files:
  *   nothing to license, nothing to download, nothing for GitHub Pages to serve. The
  *   sounds are reconstructions, not recordings from 1991.
- * - Pronunciation uses the browser's own speech synthesis, only with a Russian voice.
  * - Preferences use SugarCube's Setting API (browser storage), never story variables,
  *   so they do not affect saves, story state or the path simulation.
  * - Nothing plays until the player clicks or presses a key (browser autoplay rules),
@@ -3385,7 +3492,6 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		Setting.addRange('audioAmbientVolume', { label: 'Ambience volume', min: 0, max: 100, step: 10, default: D.audioAmbientVolume, onChange: apply });
 		Setting.addToggle('audioEffects', { label: 'Sound effects (telephone, paper, machines)', default: D.audioEffects, onChange: apply });
 		Setting.addRange('audioEffectsVolume', { label: 'Effects volume', min: 0, max: 100, step: 10, default: D.audioEffectsVolume, onChange: apply });
-		Setting.addToggle('audioPronounce', { label: 'Pronunciation buttons in the Dictionary (synthesized voice)', default: D.audioPronounce, onChange: apply });
 	} catch (e) { /* no settings: defaults apply */ }
 
 	/* ---- Audio context, created on the first click or key press ---- */
@@ -3405,6 +3511,10 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 			bus.ambient.connect(bus.master);
 			bus.sfx = ctx.createGain();
 			bus.sfx.connect(bus.master);
+			/* A level meter on the output, read-only, for checking loudness (docs/audio.md). */
+			bus.meter = ctx.createAnalyser();
+			bus.meter.fftSize = 2048;
+			bus.master.connect(bus.meter);
 			note('init', ctx.state);
 		} catch (e) { ctx = null; }
 		return ctx;
@@ -3416,15 +3526,13 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		try { applyNow(); } catch (e) { note('error', String(e)); }
 	}
 	function applyNow() {
-		if (!ctx) { refreshSayButtons(); return; }
+		if (!ctx) { return; }
 		var t = ctx.currentTime;
 		bus.master.gain.setTargetAtTime(s('audioMaster') ? vol(s('audioMasterVolume')) : 0, t, 0.05);
-		bus.ambient.gain.setTargetAtTime(vol(s('audioAmbientVolume')) * 0.5, t, 0.3);
+		bus.ambient.gain.setTargetAtTime(vol(s('audioAmbientVolume')), t, 0.3);
 		bus.sfx.gain.setTargetAtTime(vol(s('audioEffectsVolume')), t, 0.05);
 		if (s('audioMaster') && s('audioAmbient')) { startAmbient(); } else { stopAmbient(); }
 		if (!s('audioMaster') || !s('audioEffects')) { stopEffects(); }
-		if (!s('audioMaster') || !s('audioPronounce')) { stopSpeech(); }
-		refreshSayButtons();
 	}
 
 	/* ---- Building blocks ---- */
@@ -3528,30 +3636,40 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 	}
 	function stopEffects() { Object.keys(active).forEach(stop); }
 
-	/* ---- Ambience: room tone, mains hum (50 Hz), and a wall clock ---- */
+	/* ---- Ambience: room tone, mains hum (50 Hz and its harmonics), and a wall clock ----
+	   Tuned in December 2026 after manual testing found it inaudible: the room tone was
+	   filtered below 380 Hz and the hum was a pure 50/100 Hz tone, both largely below what
+	   laptop and phone speakers reproduce, and the whole bus was halved. The room tone is
+	   now 120–1200 Hz, the hum carries audible harmonics, and the clock ticks louder; at the
+	   default settings the ambience sits a few decibels under the sound effects. */
 	function startAmbient() {
 		if (ambient || !ensure()) { return; }
 		try {
 			var room = ctx.createBufferSource(); room.buffer = noiseBuffer(4, true); room.loop = true;
-			var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380;
+			var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 120;
+			var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1200;
 			var roomGain = ctx.createGain(); roomGain.gain.value = 0.25;
-			room.connect(lp); lp.connect(roomGain); roomGain.connect(bus.ambient);
-			var hum = ctx.createOscillator(); hum.frequency.value = 50;
-			var hum2 = ctx.createOscillator(); hum2.frequency.value = 100;
-			var humGain = ctx.createGain(); humGain.gain.value = 0.012;
-			hum.connect(humGain); hum2.connect(humGain); humGain.connect(bus.ambient);
+			room.connect(hp); hp.connect(lp); lp.connect(roomGain); roomGain.connect(bus.ambient);
+			var humGain = ctx.createGain(); humGain.gain.value = 1;
+			humGain.connect(bus.ambient);
+			var hums = [[50, 0.010], [100, 0.010], [150, 0.006], [200, 0.004]].map(function (h) {
+				var o = ctx.createOscillator(); o.frequency.value = h[0];
+				var g = ctx.createGain(); g.gain.value = h[1];
+				o.connect(g); g.connect(humGain);
+				return o;
+			});
 			/* Two seconds of tick-tock, looped. */
 			var len = ctx.sampleRate * 2;
 			var tb = ctx.createBuffer(1, len, ctx.sampleRate);
 			var d = tb.getChannelData(0);
 			[0, ctx.sampleRate].forEach(function (start, n) {
-				for (var i = 0; i < 300; i++) { d[start + i] = (Math.random() * 2 - 1) * Math.exp(-i / 60) * (n ? 0.22 : 0.3); }
+				for (var i = 0; i < 900; i++) { d[start + i] = (Math.random() * 2 - 1) * Math.exp(-i / 150) * (n ? 0.22 : 0.3); }
 			});
 			var tick = ctx.createBufferSource(); tick.buffer = tb; tick.loop = true;
 			var tf = ctx.createBiquadFilter(); tf.type = 'bandpass'; tf.frequency.value = 2400;
-			var tg = ctx.createGain(); tg.gain.value = 0.35;
+			var tg = ctx.createGain(); tg.gain.value = 0.6;
 			tick.connect(tf); tf.connect(tg); tg.connect(bus.ambient);
-			var srcs = [room, hum, hum2, tick];
+			var srcs = [room, tick].concat(hums);
 			srcs.forEach(function (x) { x.start(); });
 			ambient = { stop: function () { srcs.forEach(function (x) { try { x.stop(); } catch (e) {} }); } };
 			note('play', 'ambient');
@@ -3561,50 +3679,16 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		if (ambient) { ambient.stop(); ambient = null; note('stop', 'ambient'); }
 	}
 
-	/* ---- Pronunciation (browser speech synthesis, Russian voices only) ---- */
-	var synth = window.speechSynthesis || null;
-	function russianVoice() {
-		try { return synth ? setup.pickRussianVoice(synth.getVoices()) : null; } catch (e) { return null; }
+	/* Output level of the last ~40 ms (RMS and peak, in dBFS), for checking loudness. */
+	function level() {
+		if (!ctx || !bus.meter) { return null; }
+		var a = new Float32Array(bus.meter.fftSize);
+		bus.meter.getFloatTimeDomainData(a);
+		var sum = 0, peak = 0;
+		for (var i = 0; i < a.length; i++) { sum += a[i] * a[i]; peak = Math.max(peak, Math.abs(a[i])); }
+		var db = function (x) { return x > 0 ? Math.round(20 * Math.log10(x) * 10) / 10 : -Infinity; };
+		return { rms: db(Math.sqrt(sum / a.length)), peak: db(peak) };
 	}
-	function stopSpeech() { try { if (synth) { synth.cancel(); } } catch (e) {} }
-	function speak(id) {
-		var g = setup.glossary[id];
-		var voice = russianVoice();
-		if (!g || !voice || !setup.pronounceable(id) || !s('audioMaster') || !s('audioPronounce')) { return false; }
-		try {
-			stopSpeech(); // one word at a time
-			var u = new window.SpeechSynthesisUtterance(g.ru);
-			u.voice = voice;
-			u.lang = voice.lang;
-			u.rate = 0.85;
-			u.volume = vol(s('audioMasterVolume'));
-			synth.speak(u);
-			note('speak', id);
-			return true;
-		} catch (e) { return false; }
-	}
-
-	/* The Dictionary's pronunciation buttons are shown only when they can work; otherwise
-	   a note says why (no Russian voice on this device, or the setting is off). */
-	function refreshSayButtons() {
-		try { refreshSayButtonsNow(); } catch (e) { note('error', String(e)); }
-	}
-	function refreshSayButtonsNow() {
-		var status = $('.dict-voice');
-		if (!status.length) { return; }
-		var voice = russianVoice();
-		var on = s('audioMaster') && s('audioPronounce');
-		$('.say-btn').prop('hidden', !(voice && on));
-		if (!synth) { status.text('Pronunciation is not available: this browser has no speech synthesis.'); }
-		else if (!on) { status.text('Pronunciation is turned off in Sound settings.'); }
-		else if (!voice) { status.text('Pronunciation is not available: this device has no Russian voice installed. (The game will not use a voice for another language.)'); }
-		else { status.text('Pronunciation: ▶ plays a computer-synthesized Russian voice (“' + voice.name + '”, ' + voice.lang + '), not a recording of a native speaker. Synthesized voices can stress words wrongly; the marked stress in the Dictionary is the reference.'); }
-	}
-	if (synth && typeof synth.addEventListener === 'function') { synth.addEventListener('voiceschanged', refreshSayButtons); }
-	$(document).on('click', '.say-btn', function (ev) {
-		ev.preventDefault();
-		try { ensure(); speak($(this).attr('data-term')); } catch (e) { note('error', String(e)); }
-	});
 
 	/* ---- Hooks ---- */
 	/* Unlock on the first click or key press (autoplay rules), then apply settings. */
@@ -3621,7 +3705,6 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 	$(document).on(':passageinit', function () {
 		try {
 			Object.keys(active).forEach(function (cue) { if (cue !== 'ring') { stop(cue); } });
-			stopSpeech();
 		} catch (e) { note('error', String(e)); }
 	});
 	$(document).on(':passagedisplay', function (ev) {
@@ -3635,7 +3718,6 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 			}
 			var cue = setup.audioCueFor(ev.passage.title, ev.passage.tags, v);
 			if (cue) { play(cue); }
-			refreshSayButtons();
 		} catch (e) { note('error', String(e)); }
 	});
 
@@ -3643,9 +3725,8 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		play: play,
 		stop: stop,
 		stopEffects: stopEffects,
-		speak: speak,
 		apply: apply,
-		russianVoice: russianVoice,
+		level: level,
 		state: function () { return { context: ctx ? ctx.state : 'none', ambient: !!ambient, active: Object.keys(active), log: log.slice() }; },
 		openSettings: function () { try { UI.settings(); } catch (e) {} }
 	};
@@ -3734,12 +3815,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 	});
 }());
 
-/* Favicon: a red star, drawn inline (no image file needed). */
-(function () {
-	'use strict';
-	var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon fill="%23a3201a" points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38"/></svg>';
-	$('<link rel="icon" type="image/svg+xml">').attr('href', 'data:image/svg+xml,' + svg).appendTo('head');
-}());
+/* Favicon: a red star, drawn inline, is added to <head> at build time (scripts/head.html). */
 /* twine-user-script #24: "decoder.js" */
 /* The decoding slip under the duty officer's log (Phase 15; browser only). Rules and text:
    src/scripts/logic/cipher.js. <<decoder>> draws a form: the player types the decoded line,
@@ -3907,12 +3983,18 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 			if (!g) { return this.error('unknown glossary id "' + id + '"'); }
 			pushOnce(State.variables.glossary, id);
 			var shown = this.args[1] || g.ru;
+			/* Only Russian text is annotated. When the passage shows the term in English
+			   (e.g. “Urgent” for срочно), it is plain text: a dotted underline always means
+			   Russian. The term is still added to the Dictionary. */
+			if (!/[Ѐ-ӿ]/.test(shown)) {
+				$(this.output).append(document.createTextNode(shown));
+				return;
+			}
 			/* The tooltip shows the stressed form (an acute accent on the stressed vowel) where
 			   the glossary gives one. */
 			var term = $('<span class="ru"></span>').attr('data-tip', (g.stress || g.ru) + ' · ' + g.translit + ' · ' + g.en);
 			if ($(this.output).closest('a, button').length === 0) { term.attr('tabindex', '0'); }
-			var word = $('<span></span>').text(shown).appendTo(term);
-			if (/[Ѐ-ӿ]/.test(shown)) { word.attr('lang', 'ru'); }
+			$('<span lang="ru"></span>').text(shown).appendTo(term);
 			$('<span class="sr-only"></span>').text(' (' + g.translit + ': ' + g.en + ')').appendTo(term);
 			term.appendTo(this.output);
 		}
@@ -3931,7 +4013,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		if (n.sources && n.sources.length) {
 			html += '<h3>Sources</h3><ul class="note-sources">' + n.sources.map(function (key) {
 				var loc = n.locators && n.locators[key];
-				return '<li>' + setup.sources[key].chicago + (loc ? ' <span class="note-loc">— ' + loc + '</span>' : '') + '</li>';
+				return '<li>' + setup.citationHTML(key) + (loc ? ' <span class="note-loc">— ' + loc + '</span>' : '') + '</li>';
 			}).join('') + '</ul>';
 		}
 		html += '<p class="note-flag note-flag--' + n.status + '">' + STATUS[n.status] + (n.status === 'verified' ? '' : (n.remaining || '')) + '</p>';
@@ -3969,6 +4051,14 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 				}
 				btn.addClass('marked').attr('aria-pressed', 'true');
 			});
+		}
+	});
+
+	/* <<citation key>>: a bibliography entry with working links, inserted as HTML without
+	   SugarCube's automatic linking (see setup.citationHTML). */
+	Macro.add('citation', {
+		handler: function () {
+			$('<span class="citation"></span>').html(setup.citationHTML(this.args[0])).appendTo(this.output);
 		}
 	});
 
@@ -4204,7 +4294,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 			stash = null;
 			session('del');
 			if (dest === 'new') {
-				Object.assign(State.variables, setup.newGame());
+				setup.startNewGame(State.variables);
 				Engine.play('Briefing');
 			} else if (dest === 'continue' && Save.autosave.ok() && Save.autosave.has()) {
 				Save.autosave.load();
@@ -4454,19 +4544,23 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 }());
 </script><tw-passagedata pid="1" name="About" tags="academic" position="100,100" size="100,100">&lt;div class=&quot;academic-page&quot;&gt;
 &lt;h1&gt;About This Project&lt;/h1&gt;
-&lt;p class=&quot;subtitle&quot;&gt;The Kremlin Files · a Digital Humanities project · University of Tennessee&lt;/p&gt;
+&lt;p class=&quot;subtitle&quot;&gt;The Kremlin Files · Aiden Smith · Digital Humanities 200 · Professor Hilary Havens · University of Tennessee, Knoxville · Fall 2026&lt;/p&gt;
 
 &lt;h2&gt;Purpose&lt;/h2&gt;
 
 &lt;em&gt;The Kremlin Files&lt;/em&gt; is an interactive historical mystery about the collapse of the Soviet Union. Its argument is that the collapse was not a single event but a contested political transition, full of competing interests, institutional instability and real uncertainty about the future. The player experiences that transition from inside one of the institutions that was collapsing: the apparatus of the Communist Party&#39;s Central Committee on Staraya Ploshchad in Moscow.
 
+&lt;h2&gt;Research question&lt;/h2&gt;
+
+How do ordinary officials inside an authoritarian institution decide what to do when its authority suddenly becomes uncertain, and how do paperwork, procedure and personal incentives shape who is later held accountable? The game does not answer this with a single moral. It lets the player test answers, and shows what each one costs.
+
 &lt;h2&gt;Historical background&lt;/h2&gt;
 
 By 1991, Mikhail Gorbachev&#39;s reforms had loosened the Communist Party&#39;s monopoly on power. Competitive elections had brought new leaders to prominence, above all Boris Yeltsin, elected President of the Russian republic in June 1991. Several republics were pressing for independence, and Gorbachev had negotiated a new Union Treaty that would turn the USSR into a looser federation of sovereign republics. It was due to be signed on 20 August 1991.
 
-On 19 August, the day before the signing, a group of senior officials, including the vice president, the head of the KGB, the defence minister and the interior minister, declared a State Committee on the State of Emergency. They isolated Gorbachev at his holiday home in Crimea, banned most newspapers and sent troops into Moscow. Tens of thousands of people gathered to defend the Russian parliament building, the &quot;White House,&quot; where Yeltsin denounced the coup. Within three days it had collapsed. In its aftermath, Yeltsin suspended the Communist Party of the Russian republic, Party buildings were sealed, and by the end of December 1991 the Soviet Union no longer existed.
+On 19 August, the day before the signing, a group of senior officials, including the vice president, the head of the KGB, the defence minister and the interior minister, declared a State Committee on the State of Emergency. They isolated Gorbachev at his holiday home in Crimea, stopped eleven democratic Moscow newspapers from appearing and sent troops into Moscow. Tens of thousands of people gathered to defend the Russian parliament building, the &quot;White House,&quot; where Yeltsin denounced the coup. Within three days it had collapsed. In its aftermath, Yeltsin suspended the Communist Party of the Russian republic, the Party&#39;s buildings in Moscow were closed, and on 26 December 1991, the day after Gorbachev resigned as president, the Soviet Union was formally dissolved.
 
-The game&#39;s prologue takes place on 12 August. Its acts follow 19, 20–21 and 23 August, and its epilogue is set on 25 December 1991, the day Gorbachev resigned.
+The game&#39;s prologue takes place on 12 August. Its acts follow 19, 20–21 and 23 August, and its epilogue is set on 25 December 1991, the day Gorbachev resigned and the eve of the Soviet Union&#39;s formal dissolution.
 
 &lt;h2&gt;Political science concepts&lt;/h2&gt;
 
@@ -4484,11 +4578,23 @@ The game&#39;s prologue takes place on 12 August. Its acts follow 19, 20–21 an
 
 &lt;div class=&quot;concept&quot;&gt;&lt;h3&gt;Regime change&lt;/h3&gt;
 &lt;p&gt;The replacement of the fundamental rules and institutions of a political system, not merely of its leaders. A regime can change while many of the people who ran it remain in power.&lt;/p&gt;
-&lt;p class=&quot;tie&quot;&gt;In the game: the suspension of the Party, the sealing of Staraya Ploshchad and the end of the USSR. Ending: &lt;em&gt;The Survivor&lt;/em&gt;, which shows regime change without elite turnover.&lt;/p&gt;&lt;/div&gt;
+&lt;p class=&quot;tie&quot;&gt;In the game: the suspension of the Party, the closing of Staraya Ploshchad and the end of the USSR. Ending: &lt;em&gt;The Survivor&lt;/em&gt;, which shows regime change without elite turnover.&lt;/p&gt;&lt;/div&gt;
 
 &lt;div class=&quot;concept&quot;&gt;&lt;h3&gt;Institutional collapse&lt;/h3&gt;
 &lt;p&gt;The loss of an institution&#39;s capacity to enforce its rules and command compliance. Steven Solnick describes the Soviet case as a kind of &quot;bank run,&quot; in which officials at every level stopped obeying the hierarchy and seized what they could, so the institutions emptied out from within.&lt;/p&gt;
 &lt;p class=&quot;tie&quot;&gt;In the game: the packet that bypasses the registry, the papers burning in office sinks, the order to shred everything. Ending: &lt;em&gt;The Loyalist&lt;/em&gt;, who stays loyal to an institution that no longer exists.&lt;/p&gt;&lt;/div&gt;
+
+&lt;h2&gt;Why interactive fiction&lt;/h2&gt;
+
+A textbook tells the story of August 1991 from the outside, with the ending already known. Interactive fiction puts the player inside it, before the ending is known, with incomplete information and real constraints. Branching choices make visible what political scientists mean by contingency: the same week could have gone, for one official, in several directions. Because the player must decide what to do with each document, the game also makes the work of a historian part of play: reading sources, checking them against a register, and judging what they prove.
+
+&lt;h2&gt;Agency, incentives and evidence&lt;/h2&gt;
+
+Volkov&#39;s choices are shaped by incentives the institution creates. Loyalty is rewarded until the institution falls; candour is dangerous while it stands; caution protects his family but leaves others exposed. What he holds and signs matters as much as what he believes. Every document he keeps, copies, hands over or shreds changes the record that investigators, journalists and colleagues will later read, so documentary evidence decides who is held accountable, and accountability does not always fall on those who gave the orders. The game&#39;s mechanics (loyalty, reform and survival; trust; exposure; possession of documents) are a simple model of those pressures, not a measurement of them.
+
+&lt;h2&gt;Political science and digital humanities&lt;/h2&gt;
+
+The project joins the two fields. Political science supplies the concepts below and the question of how institutions collapse; digital humanities supplies the method: a born-digital, open-source narrative that is itself an argument, built on cited primary and scholarly sources, with its sources, mechanics and limitations documented in the repository.
 
 &lt;h2&gt;Educational objectives&lt;/h2&gt;
 
@@ -4502,15 +4608,19 @@ The game&#39;s prologue takes place on 12 August. Its acts follow 19, 20–21 an
 
 &lt;h2&gt;Fact and fiction&lt;/h2&gt;
 
-The protagonist, Andrei Nikolaevich Volkov, and his colleagues Rudin, Belova and Zaitsev are fictional, as is the journalist Lena Markova (although &lt;em&gt;Moscow News&lt;/em&gt; was a real newspaper). So are Packet 7/С, every document in the player&#39;s tray and every conversation. Real people appear only through their documented public actions. Everything marked with the red stamp &lt;span class=&quot;stamp-inline&quot; lang=&quot;ru&quot;&gt;ИСТОРИЧЕСКАЯ СПРАВКА&lt;/span&gt; is documented history and opens a note with its sources. The registry terminal is a plausible reconstruction and is labelled as one.
+The protagonist, Andrei Nikolaevich Volkov, and his colleagues Rudin, Belova and Zaitsev are fictional, as is the journalist Lena Markova (although &lt;em&gt;Moscow News&lt;/em&gt; was a real newspaper). So are Packet 7/С, every document in the player&#39;s tray and every conversation. Real people appear only through their documented public actions. Everything marked with the red stamp &lt;span class=&quot;stamp-inline&quot; lang=&quot;ru&quot;&gt;ИСТОРИЧЕСКАЯ СПРАВКА&lt;/span&gt; is documented history and opens a note with its sources. The registry terminal is a plausible reconstruction and is labelled as one. The training exercise, the coded entry in the duty officer&#39;s log and the note on the reverse of that sheet are fictional, and say so. The character portraits are original illustrations of fictional people, and the sounds are synthesized reconstructions, not recordings.
 
 &lt;h2&gt;How Russian is used&lt;/h2&gt;
 
 Russian words appear with a dotted underline. Hover over one, or tap it, to see the Cyrillic, a transliteration and the English meaning. Each word you meet is added to the Dictionary in the desk drawer. Nothing in the story requires knowing Russian.
 
+&lt;h2&gt;Limits of the reconstruction&lt;/h2&gt;
+
+The game is an argument made with fiction, not a historical record. Its institution is real but its people and papers are invented; it compresses a week into a few scenes; and its mechanics simplify motives into three pulls. The historical notes are limited by the sources consulted: several are marked &quot;partly verified&quot; and say exactly what remains unconfirmed, and no page numbers in the scholarly books have been confirmed. The Russian vocabulary has not been reviewed by a native speaker. Players should treat the red-stamped notes, not the story, as the history.
+
 &lt;h2&gt;Project status&lt;/h2&gt;
 
-This is the &lt;strong&gt;final-development version&lt;/strong&gt; (December 2026), which grew out of a prototype presented in November. The Prologue and Act I are fully playable and branching, and all four endings, &lt;em&gt;The Survivor&lt;/em&gt;, &lt;em&gt;The Witness&lt;/em&gt;, &lt;em&gt;The Loyalist&lt;/em&gt; and &lt;em&gt;The Scapegoat&lt;/em&gt;, are complete; each can be reached from more than one route. Still planned: more documents and vocabulary, ambient sound, an endings gallery, playtesting for length, and page-level verification of every citation.
+This is the &lt;strong&gt;final submission version&lt;/strong&gt; (December 2026), which grew out of a prototype presented in November. The whole story is playable, from the Prologue to all four endings, &lt;em&gt;The Survivor&lt;/em&gt;, &lt;em&gt;The Witness&lt;/em&gt;, &lt;em&gt;The Loyalist&lt;/em&gt; and &lt;em&gt;The Scapegoat&lt;/em&gt;, each reachable from more than one route. It includes an optional training exercise, optional synthesized sound, an optional coded document and an archive of the endings you have reached. Further work would include playtesting with more players, native-speaker review of the Russian, and page-level verification of every citation.
 
 &lt;h2&gt;Built with&lt;/h2&gt;
 
@@ -4519,31 +4629,31 @@ Twine 2 story format SugarCube 2, compiled with Tweego. Source code and developm
 &lt;div class=&quot;academic-nav&quot;&gt;&lt;&lt;link &quot;← Back&quot;&gt;&gt;&lt;&lt;goto `$backTo or &quot;Start&quot;`&gt;&gt;&lt;&lt;/link&gt;&gt; [[Bibliography|Bibliography]] [[Credits|Credits]] [[Title screen|Start]]&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="2" name="Bibliography" tags="academic" position="225,100" size="100,100">&lt;div class=&quot;academic-page&quot;&gt;
 &lt;h1&gt;Bibliography&lt;/h1&gt;
-&lt;p class=&quot;subtitle&quot;&gt;Preliminary · Chicago notes-bibliography style&lt;/p&gt;
+&lt;p class=&quot;subtitle&quot;&gt;Chicago notes-bibliography style&lt;/p&gt;
 
-Each entry&#39;s author, title, publisher and year have been checked against library catalogue, publisher or archive records (November 2026). Any entry marked &lt;span class=&quot;unverified&quot;&gt;awaiting verification&lt;/span&gt; has not yet been checked. 
+Each entry&#39;s author, title, publisher and year have been checked against library catalogue, publisher or archive records (November 2026, re-checked December 2026). Online sources were last opened in December 2026; a few sites refuse automated access, and those were checked by their catalogue details only. Any entry marked &lt;span class=&quot;unverified&quot;&gt;awaiting verification&lt;/span&gt; has not yet been checked.
 
 &lt;h2&gt;Scholarly and journalistic sources&lt;/h2&gt;
-&lt;ul class=&quot;bib&quot;&gt;&lt;&lt;for _k range setup.sourcesByType(&quot;scholarly&quot;)&gt;&gt;&lt;li&gt;&lt;&lt;print setup.sources[_k].chicago&gt;&gt;&lt;&lt;if not setup.sources[_k].verified&gt;&gt;&lt;span class=&quot;unverified&quot;&gt;awaiting verification&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;
+&lt;ul class=&quot;bib&quot;&gt;&lt;&lt;for _k range setup.sourcesByType(&quot;scholarly&quot;)&gt;&gt;&lt;li&gt;&lt;&lt;citation _k&gt;&gt;&lt;&lt;if not setup.sources[_k].verified&gt;&gt;&lt;span class=&quot;unverified&quot;&gt;awaiting verification&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;
 
 &lt;h2&gt;Primary sources&lt;/h2&gt;
-&lt;ul class=&quot;bib&quot;&gt;&lt;&lt;for _k range setup.sourcesByType(&quot;primary&quot;)&gt;&gt;&lt;li&gt;&lt;&lt;print setup.sources[_k].chicago&gt;&gt;&lt;&lt;if not setup.sources[_k].verified&gt;&gt;&lt;span class=&quot;unverified&quot;&gt;awaiting verification&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;
+&lt;ul class=&quot;bib&quot;&gt;&lt;&lt;for _k range setup.sourcesByType(&quot;primary&quot;)&gt;&gt;&lt;li&gt;&lt;&lt;citation _k&gt;&gt;&lt;&lt;if not setup.sources[_k].verified&gt;&gt;&lt;span class=&quot;unverified&quot;&gt;awaiting verification&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;
 
 &lt;h2&gt;Reference works and journalism&lt;/h2&gt;
-&lt;ul class=&quot;bib&quot;&gt;&lt;&lt;for _k range setup.sourcesByType(&quot;reference&quot;)&gt;&gt;&lt;li&gt;&lt;&lt;print setup.sources[_k].chicago&gt;&gt;&lt;&lt;if not setup.sources[_k].verified&gt;&gt;&lt;span class=&quot;unverified&quot;&gt;awaiting verification&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;
+&lt;ul class=&quot;bib&quot;&gt;&lt;&lt;for _k range setup.sourcesByType(&quot;reference&quot;)&gt;&gt;&lt;li&gt;&lt;&lt;citation _k&gt;&gt;&lt;&lt;if not setup.sources[_k].verified&gt;&gt;&lt;span class=&quot;unverified&quot;&gt;awaiting verification&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;
 
 &lt;h2&gt;Verification of the historical notes&lt;/h2&gt;
 
-Each historical note in the game shows its verification status. Claims were checked in November 2026 against the primary documents, reference works and reporting listed here. Notes marked &quot;partly verified&quot; state exactly what remains to be checked. No page numbers in the scholarly books have yet been confirmed; those books are cited as general support.
+Each historical note in the game shows its verification status. Claims were checked in November 2026, and re-checked in December 2026, against the primary documents, reference works and reporting listed here. Notes marked &quot;partly verified&quot; state exactly what remains to be checked. No page numbers in the scholarly books have yet been confirmed; those books are cited as general support.
 
 &lt;div class=&quot;academic-nav&quot;&gt;&lt;&lt;link &quot;← Back&quot;&gt;&gt;&lt;&lt;goto `$backTo or &quot;Start&quot;`&gt;&gt;&lt;&lt;/link&gt;&gt; [[About this project|About]] [[Credits|Credits]] [[Title screen|Start]]&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Credits" tags="academic" position="350,100" size="100,100">&lt;div class=&quot;academic-page&quot;&gt;
 &lt;h1&gt;Credits&lt;/h1&gt;
-&lt;p class=&quot;subtitle&quot;&gt;The Kremlin Files · final-development version, December 2026&lt;/p&gt;
+&lt;p class=&quot;subtitle&quot;&gt;The Kremlin Files · final version, December 2026&lt;/p&gt;
 
 &lt;h2&gt;Project&lt;/h2&gt;
 
-Concept, historical research direction and design decisions: Aiden Smith, Digital Humanities, University of Tennessee. Developed with the assistance of Claude, an AI model by Anthropic, in Claude Code. An AI use log documents that collaboration.
+Concept, historical research direction and design decisions: Aiden Smith. Final project for Digital Humanities 200 (Professor Hilary Havens), University of Tennessee, Knoxville, Fall 2026. Developed with the assistance of Claude, an AI model by Anthropic, in Claude Code. An AI use log documents that collaboration.
 
 &lt;h2&gt;Software&lt;/h2&gt;
 
@@ -4571,8 +4681,6 @@ The character portraits are original stylized illustrations, drawn as vector gra
 &lt;h2&gt;Sound&lt;/h2&gt;
 
 All sound is optional and is synthesized in the browser by the game&#39;s own code: office ambience (room tone, a wall clock, a 50-hertz electrical hum), the telephone bell, the receiver, paper, a typewriter, a desk drawer, the shredder and the terminal&#39;s beep. These are reconstructions made for this game, not recordings, and none comes from 1991 or from a sound library. There are no audio files.
-
-Russian pronunciation in the Dictionary uses the speech-synthesis voice already installed on the player&#39;s own device, if it has a Russian one. It is computer-generated and has not been checked by a native speaker.
 
 &lt;h2&gt;The coded entry and the archive&lt;/h2&gt;
 
@@ -5002,7 +5110,7 @@ He is not, quite, looking at you.&lt;&lt;else&gt;&gt;&lt;p class=&quot;say&quot;
 &lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;Room 412 · Friday, 23 August · 14:00&lt;/p&gt;
 
-Today Yeltsin signed a decree suspending the Russian Communist Party. &lt;&lt;note &quot;cpsu-suspended&quot;&gt;&gt; A crowd has gathered outside on Staraya Ploshchad, and it keeps growing, chanting. Someone has painted something on the wall by Entrance 5 that you choose not to read.
+Across town, Yeltsin is about to suspend the Russian Communist Party; he will sign the decree before the day is out. &lt;&lt;note &quot;cpsu-suspended&quot;&gt;&gt; A crowd has gathered outside on Staraya Ploshchad, and it keeps growing, chanting. Someone has painted something on the wall by Entrance 5 that you choose not to read.
 
 Yesterday&#39;s memorandum from the head of the department is still in your tray: keep every document, destroy nothing without a formal record, remove nothing from the building. Rudin comes into your office without knocking. His tie is gone. He is carrying an empty cardboard box.
 
@@ -5245,7 +5353,7 @@ Box twelve holds the registration cards and enclosures of correspondence marked 
 &lt;p&gt;I have carried out neither. The pages are where they were, and both calls are written down, with the times. I do not know which of them had the right to give the order, or whether either did. A duty officer is not asked to know. He is asked to write it down, and that I have done.&lt;/p&gt;
 &lt;p&gt;The line on the front is in the circular&#39;s reference so that the copy which goes upstairs in the morning says nothing about this page. The circular says incoming calls are registered without exception. I have registered them.&lt;/p&gt;
 &lt;p class=&quot;doc-sign&quot;&gt;Duty officer, sector 4&lt;br&gt;(initials illegible)&lt;/p&gt;
-&lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional document created for this game.&lt;/em&gt; The night officer, both calls and the reference code are invented; the game makes no claim about any real instruction given in the building in August 1991. What did happen to the Central Committee&#39;s papers after the coup failed is in the historical note: &lt;&lt;note &quot;old-square-sealed&quot;&gt;&gt;&lt;/div&gt;
+&lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional document created for this game.&lt;/em&gt; The night officer, both calls and the reference code are invented; the game makes no claim about any real instruction given in the building in August 1991. What did happen at the Central Committee building after the coup failed is in the historical note: &lt;&lt;note &quot;old-square-sealed&quot;&gt;&gt;&lt;/div&gt;
 &lt;&lt;returnlink&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="43" name="D9_Memo" tags="document" position="350,600" size="100,100">&lt;div class=&quot;doc&quot;&gt;
 &lt;span class=&quot;stamp stamp--violet&quot; lang=&quot;ru&quot;&gt;ВХ. № 3402 · 22.08.91&lt;/span&gt;
@@ -5290,7 +5398,7 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Archive of outcomes&quot;&gt;&gt;&lt;&lt;run setup.openGallery()&gt;&gt;&lt;&lt;/link&gt;&gt;
 [[About this project|About]]
-&lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
+&lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run setup.startNewGame(State.variables)&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="45" name="Scapegoat_Questioning" tags="ending scene conversation" position="600,600" size="100,100">&lt;&lt;set _s to setup.scapegoatCircumstances(State.variables)&gt;&gt;
 &lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;A borrowed office · Moscow · 16 September 1991&lt;/p&gt;
@@ -5325,7 +5433,7 @@ He uncaps his pen over a fresh &lt;&lt;ru &quot;protokol&quot;&gt;&gt;, the reco
 &lt;h1&gt;The Scapegoat&lt;/h1&gt;
 &lt;p class=&quot;lead-date&quot;&gt;&lt;strong&gt;Moscow · 25 December 1991&lt;/strong&gt;&lt;/p&gt;&lt;&lt;set _s to setup.scapegoatCircumstances(State.variables)&gt;&gt;
 
-&lt;&lt;if _s.includes(&quot;answer-account&quot;)&gt;&gt;You told the investigator everything, from the routing slip on the twelfth. It took four hours. Your account is the most complete thing in the file, and the file now rests on it.&lt;&lt;if _s.includes(&quot;promisedZaitsev&quot;)&gt;&gt; Zaitsev&#39;s name is in it. You had promised him it would not be.&lt;&lt;/if&gt;&gt;&lt;&lt;elseif _s.includes(&quot;answer-minimal&quot;)&gt;&gt;You answered what the investigator asked, and nothing else. The file has stayed thin, and your name has stayed in the middle of it.&lt;&lt;elseif _s.includes(&quot;answer-instructions&quot;)&gt;&gt;You told the investigator you did what you were instructed to do. He wrote it down without looking up. It is, he told you later, what everyone tells him.&lt;&lt;else&gt;&gt;You asked the investigator why it was you in that chair, and not the men who wrote the list. He said it was a fair question, and that it was not his to answer. He has asked you back three times since.&lt;&lt;/if&gt;&gt; You have been questioned four times since September. You have not been charged with anything. Nobody has told you that you will not be.
+&lt;&lt;if _s.includes(&quot;answer-account&quot;)&gt;&gt;You told the investigator everything, from the routing slip on the twelfth. It took four hours. Your account is the most complete thing in the file, and the file now rests on it.&lt;&lt;if _s.includes(&quot;promisedZaitsev&quot;)&gt;&gt; Zaitsev&#39;s name is in it. You had promised him it would not be.&lt;&lt;/if&gt;&gt;&lt;&lt;elseif _s.includes(&quot;answer-minimal&quot;)&gt;&gt;You answered what the investigator asked, and nothing else. The file has stayed thin, and your name has stayed in the middle of it.&lt;&lt;elseif _s.includes(&quot;answer-instructions&quot;)&gt;&gt;You told the investigator you did what you were instructed to do. He wrote it down without looking up. It is, he told you later, what everyone tells him.&lt;&lt;else&gt;&gt;You asked the investigator why it was you in that chair, and not the men who wrote the list. He said it was a fair question, and that it was not his to answer. He has asked you back three times.&lt;&lt;/if&gt;&gt; You have been questioned four times since September. You have not been charged with anything. Nobody has told you that you will not be.
 
 The Party&#39;s activity in Russia was ended by decree in November, &lt;&lt;note &quot;cpsu-suspended&quot;&gt;&gt; and with it your post. The new ministries do not take on men whose names are in files about August, and yours is in one that everybody in Moscow seems to have heard of and nobody has read. You keep the books for a cooperative that repairs refrigerators. It does not ask what you did before.&lt;&lt;if _s.includes(&quot;sergeiCalled&quot;)&gt;&gt; Sergei telephoned for you once, in September. It did not help, and he has not telephoned again.&lt;&lt;elseif _s.includes(&quot;sergeiPromiseBroken&quot;)&gt;&gt; In August you told Sergei you would bring him something. You never did. His people keep their own list of who helped that week, and you are not on it.&lt;&lt;elseif _s.includes(&quot;sergeiRefused&quot;)&gt;&gt; Sergei&#39;s people keep their own list of who helped that week. You are not on it. In August, that was the point.&lt;&lt;/if&gt;&gt;
 
@@ -5347,7 +5455,7 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Archive of outcomes&quot;&gt;&gt;&lt;&lt;run setup.openGallery()&gt;&gt;&lt;&lt;/link&gt;&gt;
 [[About this project|About]]
-&lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
+&lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run setup.startNewGame(State.variables)&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="47" name="Epilogue_Survivor" tags="ending" position="850,600" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
 &lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Уцелевший&lt;/span&gt;
 &lt;h1&gt;The Survivor&lt;/h1&gt;
@@ -5359,7 +5467,7 @@ Your new office is in a ministry of the Russian Federation, two kilometres from 
 
 &lt;&lt;set _lean to setup.leaningKey(State.variables)&gt;&gt;&lt;&lt;if _lean is &quot;loyalty&quot;&gt;&gt;Some mornings you still catch yourself saying “comrade” to the doorman.&lt;&lt;elseif _lean is &quot;reform&quot;&gt;&gt;You tell yourself the files are safer with you than with them. Most days you believe it.&lt;&lt;elseif _lean is &quot;survival&quot;&gt;&gt;Your daughter starts at the new lyceum in January. Nobody there asks what her father did in August.&lt;&lt;/if&gt;&gt;
 
-This evening you watch on television as Gorbachev resigns. Shortly afterwards the red flag over the Kremlin comes down, and the Russian tricolour goes up. The Soviet Union no longer exists. You are still here. &lt;&lt;note &quot;gorbachev-resignation&quot;&gt;&gt;
+This evening you watch on television as Gorbachev resigns. Shortly afterwards the red flag over the Kremlin comes down, and the Russian tricolour goes up. Tomorrow the Soviet Union will formally cease to exist. You are still here. &lt;&lt;note &quot;gorbachev-resignation&quot;&gt;&gt;
 
 &lt;div class=&quot;concept-box&quot;&gt;&lt;h2&gt;What this ending shows&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Regime change without elite turnover.&lt;/strong&gt; The Soviet state collapsed, but many of the people who had run it moved into the institutions that replaced it, often by trading on what they knew and held. Volkov survives because the new order needs the old order&#39;s paperwork. &lt;&lt;note &quot;nomenklatura&quot;&gt;&gt;&lt;/p&gt;
@@ -5367,7 +5475,7 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Archive of outcomes&quot;&gt;&gt;&lt;&lt;run setup.openGallery()&gt;&gt;&lt;&lt;/link&gt;&gt;
 [[About this project|About]]
-&lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
+&lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run setup.startNewGame(State.variables)&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="48" name="Epilogue_Witness" tags="ending" position="975,600" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
 &lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Свидетель&lt;/span&gt;
 &lt;h1&gt;The Witness&lt;/h1&gt;
@@ -5396,7 +5504,7 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Archive of outcomes&quot;&gt;&gt;&lt;&lt;run setup.openGallery()&gt;&gt;&lt;&lt;/link&gt;&gt;
 [[About this project|About]]
-&lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
+&lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run setup.startNewGame(State.variables)&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="49" name="Prologue_Bulletin" tags="bulletin" position="1100,600" size="100,100">&lt;div class=&quot;bulletin-sheet&quot;&gt;
 &lt;div class=&quot;bulletin-head&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;ТАСС · ТЕЛЕТАЙП&lt;/span&gt;&lt;span&gt;&lt;span lang=&quot;ru&quot;&gt;ПРОЛОГ&lt;/span&gt; · PROLOGUE&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;bulletin-date&quot; lang=&quot;ru&quot;&gt;12 &lt;&lt;ru &quot;avgust&quot; &quot;АВГУСТА&quot;&gt;&gt; 1991&lt;/div&gt;
@@ -5578,8 +5686,8 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 &lt;dt&gt;Notebook&lt;/dt&gt;&lt;dd&gt;Every phrase you have marked, with its registry key, and a line on how Volkov is holding up.&lt;/dd&gt;
 &lt;dt&gt;Dictionary&lt;/dt&gt;&lt;dd&gt;Words with a &lt;span class=&quot;demo-ru&quot;&gt;dotted underline&lt;/span&gt; are Russian. Hover, tap or tab to one to see its meaning. Each word you meet is added to the Dictionary.&lt;/dd&gt;
 &lt;dt&gt;Historical notes&lt;/dt&gt;&lt;dd&gt;Click a red &lt;span class=&quot;stamp-inline&quot; lang=&quot;ru&quot;&gt;ИСТОРИЧЕСКАЯ СПРАВКА&lt;/span&gt; stamp to read what really happened, with sources. Notes you open are listed here. Everything without the stamp is fiction.&lt;/dd&gt;
-&lt;dt&gt;Sound&lt;/dt&gt;&lt;dd&gt;Optional. “Sound” on the desk bar (and “Sound settings” on the title screen) turns on office ambience, a few sound effects such as the telephone bell, and pronunciation buttons in the Dictionary, each with its own volume. Nothing plays until you click or press a key, and everything you could hear is also shown as text. Pronunciation uses your device&#39;s Russian speech-synthesis voice, if it has one: it is computer-generated, not a native speaker.&lt;/dd&gt;
-&lt;dt&gt;Save / Load&lt;/dt&gt;&lt;dd&gt;The game saves itself each time a new scene begins, and “Continue” on the title screen returns you there. Use a save slot to keep your exact place, for example before closing the page, or to try a different choice later. Slots can also be saved to a file.&lt;/dd&gt;
+&lt;dt&gt;Sound&lt;/dt&gt;&lt;dd&gt;Optional. “Sound” on the desk bar (and “Sound settings” on the title screen) turns on office ambience (off until you choose it) and a few sound effects such as the telephone bell, each with its own volume. Nothing plays until you click or press a key, and everything you could hear is also shown as text.&lt;/dd&gt;
+&lt;dt&gt;Save / Load&lt;/dt&gt;&lt;dd&gt;The game saves itself each time a new scene begins, and “Continue” on the title screen returns you there. Use a save slot to keep your exact place, for example before closing the page, or to try a different choice later. Slots can also be saved to a file.&lt;br&gt;&lt;strong&gt;Before you refresh or close the page, save to a slot.&lt;/strong&gt; The automatic save is made when a scene begins, so refreshing or closing the page returns you to the start of the current scene: phrases you marked and searches you made in that scene since it began are lost. A save slot keeps them.&lt;/dd&gt;
 &lt;/dl&gt;
 
 &lt;h3&gt;&lt;span lang=&quot;ru&quot;&gt;Решения&lt;/span&gt; · Decisions&lt;/h3&gt;
@@ -5593,9 +5701,9 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 &lt;h3&gt;&lt;span lang=&quot;ru&quot;&gt;Учёба&lt;/span&gt; · Training exercise&lt;/h3&gt;
 &lt;p&gt;Prefer to learn by doing? The training exercise teaches the desk in six short practice lessons, about four minutes. It uses practice files only, never changes your game or your saves, and brings you back here when you finish or leave. Start it with the button below.&lt;/p&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="62" name="PanelCalendar" tags="panel nobr" position="225,850" size="100,100">&lt;&lt;if $tutorial&gt;&gt;&lt;div class=&quot;calendar tut-cal&quot; aria-label=&quot;Training exercise, not a story date&quot;&gt;&lt;span class=&quot;cal-month&quot; lang=&quot;ru&quot;&gt;Учебное занятие&lt;/span&gt;&lt;span class=&quot;tut-cal-en&quot;&gt;Training&lt;/span&gt;&lt;/div&gt;&lt;&lt;else&gt;&gt;&lt;div class=&quot;calendar&quot; aria-label=&quot;Date&quot;&gt;&lt;span class=&quot;cal-month&quot; lang=&quot;ru&quot;&gt;$date&lt;/span&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;
-&lt;div class=&quot;org&quot;&gt;&lt;span class=&quot;org-ru&quot; lang=&quot;ru&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;org-en&quot;&gt;CPSU Central Committee · General Department&lt;/span&gt;&lt;/div&gt;
+&lt;&lt;if $act is &quot;epilogue&quot;&gt;&gt;&lt;div class=&quot;org&quot;&gt;&lt;span class=&quot;org-ru&quot; lang=&quot;ru&quot;&gt;Москва&lt;/span&gt;&lt;span class=&quot;org-en&quot;&gt;Moscow · after the Central Committee&lt;/span&gt;&lt;/div&gt;&lt;&lt;else&gt;&gt;&lt;div class=&quot;org&quot;&gt;&lt;span class=&quot;org-ru&quot; lang=&quot;ru&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;org-en&quot;&gt;CPSU Central Committee · General Department&lt;/span&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;if not $tutorial&gt;&gt;&lt;div class=&quot;clock&quot; aria-label=&quot;Time&quot;&gt;$time&lt;/div&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="63" name="PanelTray" tags="panel nobr" position="350,850" size="100,100">&lt;&lt;if $tutorial&gt;&gt;&lt;&lt;include &quot;Tut_PanelTray&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Входящие&lt;/span&gt; In-tray&lt;/h2&gt;
-&lt;&lt;if $tray.length is 0&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Empty.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;tray-list&quot;&gt;&lt;&lt;for _id range $tray&gt;&gt;&lt;&lt;capture _id&gt;&gt;&lt;li class=&quot;tray-item&quot; @data-class=&quot;setup.documents[_id].classification&quot;&gt;&lt;&lt;link setup.documents[_id].title setup.documents[_id].passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if $docs[_id] and $docs[_id].seen&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;read&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $tray.length is 0&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Empty.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;tray-list&quot;&gt;&lt;&lt;for _id range $tray&gt;&gt;&lt;&lt;capture _id&gt;&gt;&lt;li class=&quot;tray-item&quot; @data-class=&quot;setup.documents[_id].classification&quot;&gt;&lt;&lt;link setup.documents[_id].title setup.documents[_id].passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if $docs[_id] and $docs[_id].seen&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;read&lt;/span&gt;&lt;&lt;else&gt;&gt;&lt;span class=&quot;tray-new&quot;&gt;new · unread&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;
 &lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Ящик стола&lt;/span&gt; Desk drawer&lt;/h2&gt;
 &lt;&lt;if $kept.length is 0&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Nothing kept.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;tray-list kept&quot;&gt;&lt;&lt;for _id range $kept&gt;&gt;&lt;&lt;capture _id&gt;&gt;&lt;li class=&quot;tray-item&quot; @data-class=&quot;setup.documents[_id].classification&quot;&gt;&lt;&lt;link setup.documents[_id].title setup.documents[_id].passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if _id is &quot;d4&quot; and setup.packetHeld(State.variables) is &quot;original&quot; and setup.packet(State.variables).copy is &quot;concealed&quot;&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;original and carbon copy&lt;/span&gt;&lt;&lt;elseif $docs[_id] and $docs[_id].copied&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;carbon copy&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="64" name="PanelPhone" tags="panel nobr" position="475,850" size="100,100">&lt;div @class=&quot;&#39;phone&#39; + ($phone ? &#39; ringing&#39; : &#39;&#39;)&quot;&gt;
 &lt;svg class=&quot;phone-svg&quot; viewBox=&quot;0 0 120 90&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;ph-handset&quot; d=&quot;M10 22c0-8 16-14 50-14s50 6 50 14l-4 10c-1 3-4 4-7 3l-14-4c-3-1-4-3-4-6v-5c-14-3-28-3-42 0v5c0 3-1 5-4 6l-14 4c-3 1-6 0-7-3z&quot;/&gt;&lt;path class=&quot;ph-body&quot; d=&quot;M24 44c4-6 14-8 36-8s32 2 36 8l14 34c1 4-1 7-5 7H15c-4 0-6-3-5-7z&quot;/&gt;&lt;circle class=&quot;ph-dial&quot; cx=&quot;60&quot; cy=&quot;62&quot; r=&quot;17&quot;/&gt;&lt;circle class=&quot;ph-hub&quot; cx=&quot;60&quot; cy=&quot;62&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;
@@ -5624,8 +5732,7 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="67" name="Dictionary" tags="side nobr" position="850,850" size="100,100">&lt;div class=&quot;sheet dictionary&quot;&gt;
 &lt;h1&gt;&lt;span lang=&quot;ru&quot;&gt;Словарь&lt;/span&gt; · Dictionary&lt;/h1&gt;
 &lt;p&gt;Russian words you have met so far. Hover or tap any dotted word in the game to see its meaning. An accent mark (as in &lt;span lang=&quot;ru&quot;&gt;до́пуск&lt;/span&gt;) shows which syllable is stressed; it is not written in ordinary Russian.&lt;/p&gt;
-&lt;p class=&quot;dict-voice&quot; aria-live=&quot;polite&quot;&gt;Pronunciation buttons appear here when sound is on and this device has a Russian voice.&lt;/p&gt;
-&lt;&lt;if $glossary.length is 0&gt;&gt;&lt;p&gt;No words yet.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;dl class=&quot;dict&quot;&gt;&lt;&lt;for _g range setup.sortedGlossary(State.variables)&gt;&gt;&lt;dt&gt;&lt;span lang=&quot;ru&quot;&gt;&lt;&lt;print setup.glossary[_g].ru&gt;&gt;&lt;/span&gt;&lt;&lt;if setup.pronounceable(_g)&gt;&gt; &lt;button type=&quot;button&quot; class=&quot;say-btn&quot; hidden @data-term=&quot;_g&quot; @aria-label=&quot;&#39;Hear “&#39; + setup.glossary[_g].ru + &#39;” (synthesized Russian voice)&#39;&quot;&gt;▶&lt;/button&gt;&lt;&lt;else&gt;&gt; &lt;span class=&quot;say-none&quot; @title=&quot;&#39;No pronunciation: &#39; + setup.AUDIO_NOT_PRONOUNCED[_g]&quot;&gt;no audio&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/dt&gt;&lt;dd&gt;&lt;em&gt;&lt;&lt;print setup.glossary[_g].translit&gt;&gt;&lt;/em&gt;&lt;&lt;if setup.glossary[_g].stress&gt;&gt; · &lt;span lang=&quot;ru&quot; class=&quot;dict-stress&quot; title=&quot;stressed syllable marked&quot;&gt;&lt;&lt;print setup.glossary[_g].stress&gt;&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt; — &lt;&lt;print setup.glossary[_g].en&gt;&gt;&lt;/dd&gt;&lt;&lt;/for&gt;&gt;&lt;/dl&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;if $glossary.length is 0&gt;&gt;&lt;p&gt;No words yet.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;dl class=&quot;dict&quot;&gt;&lt;&lt;for _g range setup.sortedGlossary(State.variables)&gt;&gt;&lt;dt&gt;&lt;span lang=&quot;ru&quot;&gt;&lt;&lt;print setup.glossary[_g].ru&gt;&gt;&lt;/span&gt;&lt;/dt&gt;&lt;dd&gt;&lt;em&gt;&lt;&lt;print setup.glossary[_g].translit&gt;&gt;&lt;/em&gt;&lt;&lt;if setup.glossary[_g].stress&gt;&gt; · &lt;span lang=&quot;ru&quot; class=&quot;dict-stress&quot; title=&quot;stressed syllable marked&quot;&gt;&lt;&lt;print setup.glossary[_g].stress&gt;&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt; — &lt;&lt;print setup.glossary[_g].en&gt;&gt;&lt;/dd&gt;&lt;&lt;/for&gt;&gt;&lt;/dl&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;returnlink&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="68" name="NotesIndex" tags="side nobr" position="975,850" size="100,100">&lt;div class=&quot;sheet notes-index&quot;&gt;
 &lt;h1&gt;&lt;span lang=&quot;ru&quot;&gt;Исторические справки&lt;/span&gt; · Historical notes&lt;/h1&gt;
@@ -5664,7 +5771,7 @@ This game&#39;s record of what happened to Packet 7/С does not match any decisi
 &lt;&lt;if setup.tutorialRecommended()&gt;&gt;&lt;div class=&quot;title-recommend&quot;&gt;&lt;p class=&quot;title-recommend-note&quot;&gt;New to the game? Start with the training exercise: six short practice lessons on the real desk, about four minutes. Nothing in it is saved.&lt;/p&gt;
 &lt;&lt;link &quot;Training exercise · recommended for new players&quot;&gt;&gt;&lt;&lt;run setup.startTutorial()&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;title-actions&quot;&gt;
-&lt;&lt;link &quot;New game&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Briefing&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;New game&quot;&gt;&gt;&lt;&lt;run setup.startNewGame(State.variables)&gt;&gt;&lt;&lt;goto &quot;Briefing&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;if Save.autosave.ok() and Save.autosave.has()&gt;&gt;&lt;&lt;link &quot;Continue&quot;&gt;&gt;&lt;&lt;run Save.autosave.load()&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;if not setup.tutorialRecommended()&gt;&gt;&lt;&lt;link &quot;Training exercise (tutorial)&quot;&gt;&gt;&lt;&lt;run setup.startTutorial()&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;link &quot;How to play&quot;&gt;&gt;&lt;&lt;run setup.openManual()&gt;&gt;&lt;&lt;/link&gt;&gt;
@@ -5674,7 +5781,7 @@ This game&#39;s record of what happened to Packet 7/С does not match any decisi
 [[Bibliography|Bibliography]]
 &lt;/div&gt;
 &lt;p class=&quot;fiction-notice&quot;&gt;Andrei Volkov, his colleagues, and the files he investigates are fictional. The events of August 1991 are real: anything stamped &lt;span class=&quot;stamp-inline&quot; lang=&quot;ru&quot;&gt;ИСТОРИЧЕСКАЯ СПРАВКА&lt;/span&gt; opens a historical note with its sources.&lt;/p&gt;
-&lt;p class=&quot;title-credit&quot;&gt;A Digital Humanities project · University of Tennessee · Final-development version, December 2026&lt;/p&gt;
+&lt;p class=&quot;title-credit&quot;&gt;Digital Humanities 200 · University of Tennessee, Knoxville · Fall 2026 · Final version&lt;/p&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="72" name="Tut_Welcome" tags="tutorial tutorial-cover nobr" position="225,975" size="100,100">&lt;div class=&quot;doc briefing tut-orientation&quot;&gt;
 &lt;span class=&quot;stamp stamp--violet&quot; lang=&quot;ru&quot;&gt;Учебное занятие&lt;/span&gt;
 &lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot;&gt;Personnel orientation&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;Training exercise · practice files only&lt;/span&gt;&lt;/div&gt;
@@ -5823,7 +5930,6 @@ You pick up: “&lt;&lt;ru &quot;slushayu&quot; &quot;Слушаю&quot;&gt;&gt;
 &lt;ol class=&quot;tut-tasks&quot;&gt;&lt;&lt;tuttask &quot;notebook&quot; &quot;Open the Notebook: your marked phrases and how Volkov is holding up.&quot;&gt;&gt;&lt;&lt;tuttask &quot;dictionary&quot; &quot;Open the Dictionary: every Russian word you have met.&quot;&gt;&gt;&lt;/ol&gt;
 &lt;dl class=&quot;tut-map&quot;&gt;
 &lt;dt&gt;Russian words&lt;/dt&gt;&lt;dd&gt;A &lt;span class=&quot;demo-ru&quot;&gt;dotted underline&lt;/span&gt;, as in &lt;&lt;ru &quot;vkhodyashchie&quot;&gt;&gt;: hover, tap or Tab to it for the meaning. No Russian is needed.&lt;/dd&gt;
-&lt;dt&gt;Pronunciation&lt;/dt&gt;&lt;dd&gt;With sound on, ▶ in the Dictionary reads a word in your device&#39;s synthesized Russian voice, if it has one.&lt;/dd&gt;
 &lt;dt&gt;Historical notes&lt;/dt&gt;&lt;dd&gt;The red stamp opens what really happened, with sources; everything else is fiction. Try it: &lt;&lt;note &quot;office-computers&quot;&gt;&gt;&lt;/dd&gt;
 &lt;dt&gt;Sound&lt;/dt&gt;&lt;dd&gt;Optional. Everything you could hear is also shown in words.&lt;/dd&gt;
 &lt;dt&gt;Save / Load&lt;/dt&gt;&lt;dd&gt;The story saves itself at each new scene; six slots keep exact places. Off during training, so your saves stay untouched.&lt;/dd&gt;

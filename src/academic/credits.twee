@@ -1,11 +1,11 @@
 :: Credits [academic]
 <div class="academic-page">
 <h1>Credits</h1>
-<p class="subtitle">The Kremlin Files · final-development version, December 2026</p>
+<p class="subtitle">The Kremlin Files · final version, December 2026</p>
 
 <h2>Project</h2>
 
-Concept, historical research direction and design decisions: Aiden Smith, Digital Humanities, University of Tennessee. Developed with the assistance of Claude, an AI model by Anthropic, in Claude Code. An AI use log documents that collaboration.
+Concept, historical research direction and design decisions: Aiden Smith. Final project for Digital Humanities 200 (Professor Hilary Havens), University of Tennessee, Knoxville, Fall 2026. Developed with the assistance of Claude, an AI model by Anthropic, in Claude Code. An AI use log documents that collaboration.
 
 <h2>Software</h2>
 
@@ -33,8 +33,6 @@ The character portraits are original stylized illustrations, drawn as vector gra
 <h2>Sound</h2>
 
 All sound is optional and is synthesized in the browser by the game's own code: office ambience (room tone, a wall clock, a 50-hertz electrical hum), the telephone bell, the receiver, paper, a typewriter, a desk drawer, the shredder and the terminal's beep. These are reconstructions made for this game, not recordings, and none comes from 1991 or from a sound library. There are no audio files.
-
-Russian pronunciation in the Dictionary uses the speech-synthesis voice already installed on the player's own device, if it has a Russian one. It is computer-generated and has not been checked by a native speaker.
 
 <h2>The coded entry and the archive</h2>
 

@@ -10,7 +10,7 @@ Your new office is in a ministry of the Russian Federation, two kilometres from 
 
 <<set _lean to setup.leaningKey(State.variables)>><<if _lean is "loyalty">>Some mornings you still catch yourself saying “comrade” to the doorman.<<elseif _lean is "reform">>You tell yourself the files are safer with you than with them. Most days you believe it.<<elseif _lean is "survival">>Your daughter starts at the new lyceum in January. Nobody there asks what her father did in August.<</if>>
 
-This evening you watch on television as Gorbachev resigns. Shortly afterwards the red flag over the Kremlin comes down, and the Russian tricolour goes up. The Soviet Union no longer exists. You are still here. <<note "gorbachev-resignation">>
+This evening you watch on television as Gorbachev resigns. Shortly afterwards the red flag over the Kremlin comes down, and the Russian tricolour goes up. Tomorrow the Soviet Union will formally cease to exist. You are still here. <<note "gorbachev-resignation">>
 
 <div class="concept-box"><h2>What this ending shows</h2>
 <p><strong>Regime change without elite turnover.</strong> The Soviet state collapsed, but many of the people who had run it moved into the institutions that replaced it, often by trading on what they knew and held. Volkov survives because the new order needs the old order's paperwork. <<note "nomenklatura">></p>
@@ -18,5 +18,5 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 
 <div class="choices"><<link "Archive of outcomes">><<run setup.openGallery()>><</link>>
 [[About this project|About]]
-<<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
+<<link "Play again from the beginning">><<run setup.startNewGame(State.variables)>><<goto "Start">><</link>></div>
 </div>

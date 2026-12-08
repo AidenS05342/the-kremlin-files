@@ -152,7 +152,7 @@ test('the tutorial is recommended only to first-time players and is never forced
   setup.tutorialRecord('skipped');
   assert.equal(setup.tutorialRecommended(), false, 'declined once: not recommended again');
   // New game never routes through the tutorial.
-  assert.match(text('Start'), /<<link "New game">><<run Object\.assign\(State\.variables, setup\.newGame\(\)\)>><<goto "Briefing">>/);
+  assert.match(text('Start'), /<<link "New game">><<run setup\.startNewGame\(State\.variables\)>><<goto "Briefing">>/);
   assert.ok(sc2);
 });
 

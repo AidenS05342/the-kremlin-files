@@ -7,7 +7,7 @@
 <<if setup.tutorialRecommended()>><div class="title-recommend"><p class="title-recommend-note">New to the game? Start with the training exercise: six short practice lessons on the real desk, about four minutes. Nothing in it is saved.</p>
 <<link "Training exercise · recommended for new players">><<run setup.startTutorial()>><</link>></div><</if>>
 <div class="title-actions">
-<<link "New game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
+<<link "New game">><<run setup.startNewGame(State.variables)>><<goto "Briefing">><</link>>
 <<if Save.autosave.ok() and Save.autosave.has()>><<link "Continue">><<run Save.autosave.load()>><</link>><</if>>
 <<if not setup.tutorialRecommended()>><<link "Training exercise (tutorial)">><<run setup.startTutorial()>><</link>><</if>>
 <<link "How to play">><<run setup.openManual()>><</link>>
@@ -17,5 +17,5 @@
 [[Bibliography|Bibliography]]
 </div>
 <p class="fiction-notice">Andrei Volkov, his colleagues, and the files he investigates are fictional. The events of August 1991 are real: anything stamped <span class="stamp-inline" lang="ru">ИСТОРИЧЕСКАЯ СПРАВКА</span> opens a historical note with its sources.</p>
-<p class="title-credit">A Digital Humanities project · University of Tennessee · Final-development version, December 2026</p>
+<p class="title-credit">Digital Humanities 200 · University of Tennessee, Knoxville · Fall 2026 · Final version</p>
 </div>

@@ -1,82 +1,151 @@
 # The Kremlin Files · Кремлёвские досье
 
-An interactive historical political mystery set inside the Central Committee of the Communist Party of the Soviet Union during the August Coup of 1991. You play Andrei Volkov, a mid-level Party official who finds evidence that "emergency measures" were prepared before the coup, and who has to decide what to do with it as his own institution collapses around him.
+An interactive historical political mystery set inside the Central Committee of the Communist Party of the Soviet Union during the August Coup of 1991. You play Andrei Volkov, a mid-level Party records officer who finds evidence that "emergency measures" were prepared before the coup, and who has to decide what to do with it as his own institution collapses around him.
 
-> **Final development (December 2026).** The whole story is playable: the Prologue, Act I and all four endings, *The Survivor*, *The Witness*, *The Loyalist* and *The Scapegoat*, each reachable from more than one route. Optional sound (office ambience, a few effects, and synthesized Russian pronunciation) is built in, an optional **training exercise** (an interactive tutorial, about four minutes) teaches the desk on practice files, an optional **coded entry** in one document rewards attentive players, and an **Archive of outcomes** records which endings you have reached. Still planned: native-speaker pronunciation recordings, playtesting for length and page-level verification of every citation.
+- **Author:** Aiden Smith
+- **Course:** Digital Humanities 200, final project
+- **Instructor:** Professor Hilary Havens
+- **Institution:** University of Tennessee, Knoxville
+- **Semester:** Fall 2026
+- **Built with:** Twine 2 / SugarCube 2, compiled with Tweego
+- **Play online:** https://aidens05342.github.io/the-kremlin-files/
 
-Final project for an undergraduate **Digital Humanities** course at the **University of Tennessee**. Built with **Twine 2 / SugarCube 2**.
+## Overview
 
-**Play:** https://aidens05342.github.io/the-kremlin-files/
+The game argues that the Soviet collapse was not a single event but a contested political transition, full of competing interests, institutional instability and real uncertainty. The player experiences it from inside one of the institutions that was collapsing, a records desk in the Central Committee's General Department on Staraya Ploshchad in Moscow.
 
-## Academic purpose
+**Historical setting.** The game runs from 12 August 1991 (the prologue) through the coup of 19–21 August and its aftermath to 25 December 1991, the day Gorbachev resigned as Soviet president. The Soviet Union was formally dissolved the next day, 26 December 1991.
 
-The game argues that the Soviet collapse was not a single event but a contested political transition. Its choices pull between **loyalty** (to the Party and state), **reform** and **survival**. Its four endings each illustrate a political science concept: **political legitimacy**, **authoritarianism**, **democratization**, **regime change** and **institutional collapse**. The in-game *About This Project* page explains each concept and where it appears.
+**Research question.** How do ordinary officials inside an authoritarian institution decide what to do when its authority suddenly becomes uncertain? And how do paperwork, procedure and personal incentives shape who is later held accountable?
 
-**Fact and fiction.** Volkov, his colleagues and every document in the game are fictional. The events of August 1991 are real. Anything stamped **ИСТОРИЧЕСКАЯ СПРАВКА** ("historical note") opens a note with its sources. Real historical figures appear only through their documented public actions.
+**Academic objectives.** The player's choices pull between **loyalty**, **reform** and **survival**. The four endings each illustrate political science concepts: **political legitimacy**, **authoritarianism**, **democratization**, **regime change** and **institutional collapse**. The in-game *About This Project* page explains:
+- the research question;
+- why interactive fiction was chosen;
+- how agency, institutional incentives and documentary evidence work in the game;
+- the limits of the reconstruction.
 
-**Russian.** Beginner Russian vocabulary appears throughout. Hover over or tap a dotted word for its translation. Nothing in the story requires knowing Russian. Russian text is marked as Russian (`lang="ru"`) so screen readers pronounce it correctly.
+## Features
 
-## Status (final development, December 2026)
+- **The desk:** an in-tray and desk drawer, a rotary telephone, an ES-1841-style registry terminal, a Notebook and a Russian Dictionary.
+- **Investigation:** mark key phrases in documents, search the registry terminal with them, and unlock restricted files.
+- **Consequences without numbers:** trust with four colleagues, loyalty/reform/survival, cumulative exposure, and possession of documents. All of it is described in words, never as scores.
+- **Four endings:** *The Survivor*, *The Witness*, *The Loyalist* and *The Scapegoat*, each reachable from more than one route; a playthrough takes about 15–20 minutes (an estimate).
+- **History in the game:**
+  - 15 historical notes (red <span lang="ru">ИСТОРИЧЕСКАЯ СПРАВКА</span> stamps), each with sources and a verification status;
+  - 9 in-game documents (4 optional);
+  - a 57-entry Russian dictionary with stress marks;
+  - About, Bibliography and Credits pages.
+- **Onboarding:** a new-game briefing (Volkov's personnel file), *How to play* desk instructions, and an optional **training exercise**: six practice lessons on the real desk, about four minutes, that never touch your game or saves ([`docs/tutorial.md`](docs/tutorial.md)).
+- **Optional extras:**
+  - a **coded entry** in the duty officer's log, solvable with a document already on your desk;
+  - an **Archive of outcomes** recording the endings you have reached ([`docs/secret-and-archive.md`](docs/secret-and-archive.md));
+  - optional synthesized office **sound**: ambience and a few effects ([`docs/audio.md`](docs/audio.md)). Synthesized Russian pronunciation was removed after testing because the device voices mispronounced words; the Dictionary's stress marks are the guide;
+  - **character portraits**, original illustrations ([`docs/images.md`](docs/images.md)).
 
-| Done | Still planned |
-|---|---|
-| Soviet-office desk interface: in-tray, desk drawer, rotary phone, ES-1841-style registry terminal, notebook, dictionary | |
-| Prologue (12 Aug) and Act I (19 Aug), fully playable and branching | Interface polish: the desk header still names the Central Committee's General Department in the September and December passages |
-| Investigation: mark clues in documents → search the registry terminal → unlock files | Verification of the Russian transliteration and the items listed in `src/scripts/data/glossary.js`; an "unread" indicator for new in-tray documents |
-| Relationships (trust with four characters), loyalty/reform/survival tracking, cumulative exposure | Audio verification: listening tests on real speakers and phones; real-device Russian speech synthesis; pronunciation accuracy checked by a Russian speaker |
-| Character portraits: original stylized illustrations (generated by `scripts/make-portraits.mjs`, not photographs) in the personnel file, the Notebook and the conversation headers; Sergei has a "no photograph on file" card. See [`docs/images.md`](docs/images.md) | Optional: replace the portrait illustrations with photographic-style generated portraits, clearly licensed and labelled as reconstructions |
-| Optional sound, synthesized in the browser (no audio files): office ambience, telephone bell and receiver, paper, typewriter, drawer, shredder, terminal; pronunciation buttons in the Dictionary using the device's Russian voice; settings saved in the browser. See [`docs/audio.md`](docs/audio.md) | |
-| All four endings complete: ***The Survivor***, ***The Witness***, ***The Loyalist*** and ***The Scapegoat*** (~15–20 min) | Page-level verification of every citation; expanded bibliography |
-| 15 historical notes, 9 in-game documents (4 of them optional), 57-entry dictionary with stress marks, About, Bibliography, Credits | Playtesting: measure actual first-playthrough time (current pacing figures are estimates) |
-| Onboarding: a new-game briefing (Volkov's personnel file) and *How to play* desk instructions, available from the title screen and the desk bar | |
-| Training exercise (interactive tutorial): six short practice lessons on the real desk (documents, the registry terminal, the telephone, consequences, support tools), recommended to first-time players on the title screen and replayable from *How to play*; runs on a separate, unsaved state and returns the player to their game unchanged. See [`docs/tutorial.md`](docs/tutorial.md) | Tutorial verification still to do with people and devices: human playtesting with first-time players; measured completion time (about 4 minutes is an estimate); Safari and Firefox compatibility (tested in Chromium only); real-device accessibility (a real phone, VoiceOver/TalkBack and NVDA) |
-| Optional coded entry (Phase 15): a line in the duty officer's log written in an invented point/word reference to a circular the player already holds; a decoding slip with feedback and four hints; solving it reveals a fictional note about two contradictory telephoned orders. Changes no choice or ending. Archive of outcomes (Phase 16): sealed case files that open as you reach each ending, kept in the browser apart from saves. See [`docs/secret-and-archive.md`](docs/secret-and-archive.md) | Still to do with people and devices: human playtesting of both features; the puzzle's difficulty and time (2–4 minutes is an estimate); Safari and Firefox compatibility (tested in Chromium only); real-device accessibility (a physical phone, VoiceOver/TalkBack and NVDA) |
+## Playing
 
-## How to play locally
+Play online at the address above, or open `index.html` locally in a modern browser. The `assets/portraits/` folder must sit beside it. Fonts load from Google Fonts when online; without them the game falls back to system fonts.
 
-Open `index.html` in any modern browser. It is a single self-contained file; fonts load from Google Fonts when online.
+The game saves itself at each new scene ("Continue" on the title screen). Six save slots and save files are under "Save / Load".
 
-## How to build
+## Historical and fictional content
+
+- **Fictional:**
+  - the characters (Volkov, Rudin, Belova, Zaitsev, Markova, Sergei);
+  - every document in the tray, including Packet 7/С and its appendices;
+  - the duty officer's log, its coded entry and the note on its reverse;
+  - the training exercise and the four personal outcomes.
+- **Real history:** marked with the red stamp, which opens a note with its sources. Real people appear only through documented public actions.
+- **Reconstructions, labelled as such:** the registry terminal, the portraits (illustrations of fictional people) and the sounds (synthesized).
+- **Source checks:** the historical sources were audited in December 2026 ([`docs/source-audit.md`](docs/source-audit.md)). Notes that are only partly verified say in the game exactly what remains unconfirmed.
+
+## Accessibility
+
+- **Keyboard:** fully playable by keyboard. A skip link leads to the story, focus moves to each new passage, and Escape closes dialogs.
+- **Screen readers:**
+  - Russian text is marked `lang="ru"` and translated for screen readers;
+  - terminal results and puzzle feedback are announced;
+  - portraits have alternative text.
+- **Not colour alone:** state is always given in words or symbols, never colour alone; text contrast was measured.
+- **Reduced motion:** respected.
+- **Nothing required:** no sound, images or Russian are needed to play.
+
+Checked in Chromium with automated layout and accessibility checks at 1440, 1280, 768, 390 and 320 px, and keyboard-only runs. **Not yet tested:** Safari, Firefox, a physical phone, and real screen readers.
+
+## Technical architecture
+
+- **Source:** Twee 3 in `src/`, compiled by Tweego into a single `index.html` (SugarCube 2.30); portrait SVGs are in `assets/portraits/`. There are no runtime dependencies beyond the browser, and no build dependencies beyond Tweego and Node for the tests.
+- **Rules are separate from presentation:**
+  - `src/scripts/logic/` and `src/scripts/data/` hold the game rules and content data; they don't depend on the browser, so the tests run them directly in Node;
+  - `src/scripts/ui/` holds the browser-only code: macros, the terminal, sound, the tutorial, the decoder and the archive.
+- **One ending resolution:** a single decision at the end of Act III picks the ending. How alignment, trust, exposure, documents and the story flags work is in [`docs/mechanics.md`](docs/mechanics.md).
+- **Kept in the browser, apart from saves:** the Archive of outcomes, sound settings and the tutorial record.
+- **Isolated state:** the tutorial runs on a separate, unsaved state.
+
+## Building
 
 Requires [Tweego](https://www.motoslave.net/tweego/) 2.1.1, unpacked into `tools/tweego/` (not committed):
 
-    scripts/build.sh        # compiles src/ → index.html
+    scripts/build.sh        # compiles src/ → index.html, and exports twine/the-kremlin-files.twee
 
-## How to test
+`scripts/head.html` adds the favicon to the page head. The build is reproducible: building twice gives byte-identical output.
 
-    scripts/test.sh         # all tests, one file at a time (Node 20+, no packages; about 3 minutes)
+**Editing in Twine 2.6+:** use **Library → Import** with `twine/the-kremlin-files.twee`. To bring changes back, use **Build → Export as Twee** and copy the passages into the matching files under `src/`.
 
-`scripts/test.sh` runs `node --test --test-concurrency=1 tests/`. The two exhaustive path simulations each hold millions of states in memory (about 2.7 GB and 1.8 GB at peak), so they are run one after the other rather than side by side. This is the standard way to run the suite; plain `node --test tests/` runs the simulations concurrently and needs about 4.5 GB of free memory.
+## Testing
 
-The tests check that every link leads to a real passage, that no passage is a dead end, that every Russian word, historical note, clue and document referenced in the story exists and every clue is placed in the story, that every note cites a known source, and the game rules (trust limits, clue recording, registry search, Packet 7/С holdings, save contents and ending resolution). They also check the onboarding: New game passes through the briefing, *How to play* is offered on the title screen, in the briefing and on the desk bar, the instructions cannot change game state, and neither the briefing nor the instructions reveal plot. `tests/tutorial.test.mjs` checks the training exercise: its entry points, lesson order, practice registry input, hints, skipping, completion and replay, and its isolation. It runs the real tutorial code against a model of SugarCube's state, engine and saves, and checks that replaying it mid-game returns the identical game, with the autosave and save slots untouched and no save possible while it runs. `tests/cipher.test.mjs` checks the coded entry (the key recomputed from the circular's text, answers, feedback, hints, saves, older saves, and that solving changes nothing else), and `tests/gallery.test.mjs` the Archive of outcomes (sealed files reveal nothing, each ending is documented only on its completed screen and only when the game resolves to it, persistence apart from saves, blocked storage, and the training exercise).
+    scripts/test.sh         # all automated tests, one file at a time (Node 20+, no packages; about 5 minutes)
 
-`tests/paths.test.mjs` is a **path simulation**: `tests/helpers/simulate.mjs` reads the real passages and interprets their choices, conditions and variable changes with the real game logic, then tries every combination of story choices (about 2.3 million distinct states; about 105 seconds and 2.7 GB of memory). It checks that all four endings can be reached, that every ending passes through the single ending resolution in Act III, that exposure is judged the same way on every route, that choices needing a document or a contact are only offered when the player has them, and that no route gets stuck. The Scapegoat ending's questioning and epilogue, which come after the ending is decided, are played through for every distinct variation the simulation reaches, with each of Volkov's four answers. It is a logic check, not a browser playthrough. `tests/paths-inattentive.test.mjs` repeats it for a player who marks no clues and never opens the terminal, and both check that no state is cut off from every ending. How alignment, trust, exposure and the story flags work is documented in [`docs/mechanics.md`](docs/mechanics.md).
+The suite (235 tests) checks:
+- **The story graph:** every link leads somewhere, and there are no dead ends.
+- **Cross-references:** every Russian word, note, clue and document exists, and every note cites a known source.
+- **Game rules:** the rules and the ending resolution.
+- **Onboarding:** the briefing and instructions.
+- **Tutorial isolation:** it runs the real tutorial code against a model of SugarCube's state and saves.
+- **Coded entry:** the key is recomputed from the circular's text.
+- **Archive of outcomes.**
 
-Development of the final version happens on the `final-development` branch; `main` is the published version.
+Two **exhaustive path simulations** read the real passages and try every combination of story choices:
+- a thorough player: 2,293,925 distinct states;
+- an inattentive player who marks no clues and never uses the terminal: 1,510,025 states.
 
-## Editing in the Twine 2 visual editor
+They check that all four endings are reachable, that every ending goes through the single resolution, and that no state is stuck. They are logic checks, not browser playthroughs. They need about 3 GB of memory, which is why `scripts/test.sh` runs the test files one at a time.
 
-The story source is standard Twee 3. To open it in Twine 2.6 or later:
+## Known limitations
 
-1. Use the ready-made file **`twine/the-kremlin-files.twee`**. `scripts/build.sh` regenerates it from `src/` on every build.
-2. In Twine: **Library → Import**, and choose that file.
-3. Edit visually. To bring changes back, use **Build → Export as Twee** and copy the passages into the matching files under `src/`.
+- **Refreshing or closing the page** resumes from the start of the current scene. Clues marked and terminal searches made in that scene since it began are lost (a SugarCube session limitation). *How to play* tells players to save to a slot before refreshing or closing; a slot save, or moving to the next scene, keeps them.
+- **The Archive of outcomes and settings are per browser:** another device, or clearing site data, starts them again.
+- **Russian:** vocabulary and transliteration have been reviewed, but not by a native speaker. There is no audio pronunciation (removed after testing); stress marks show which syllable is stressed.
+- **Sources:** some historical notes are only partly verified and say so. No page numbers in the scholarly books have been confirmed ([`docs/source-audit.md`](docs/source-audit.md)).
+- **Estimates, not measurements:** completion times (story about 15–20 minutes, tutorial about 4, puzzle 2–4) have not been measured with players.
+- **Browsers:** tested in Chromium only (desktop and emulated phone widths).
+
+**Possible future work:** playtesting with more players; native-speaker review; page-level citation checks; testing on Safari, Firefox, physical phones and screen readers.
 
 ## Project structure
 
 ```
-src/story/       StoryData, StoryInit, StoryInterface (desk layout), panels, title, side pages, stubs, tutorial (training exercise)
-src/prologue/    Prologue passages          src/act1/  Act I
-src/act2/        Act II (Survivor, Witness and Loyalist routes)    src/act3/  Act III
-src/epilogue/    the four endings                        src/documents/  in-game documents
-src/academic/    About, Bibliography, Credits
-src/scripts/     logic/ (game rules), data/ (glossary, notes, sources, documents, clues, registry), ui/ (macros, terminal, sound, tutorial, decoder, gallery)
-src/styles/      CSS
-tests/           automated tests
+src/story/        desk layout, panels, title, side pages, tutorial
+src/prologue/  src/act1/  src/act2/  src/act3/  src/epilogue/   the story
+src/documents/    in-game documents
+src/academic/     About, Bibliography, Credits
+src/scripts/      logic/ (rules), data/ (content), ui/ (browser code)
+src/styles/       CSS
 assets/portraits/ character portraits (SVG, generated by scripts/make-portraits.mjs)
-docs/            design document, implementation plan, development log, AI use log, mechanics, audio, images, tutorial, secret-and-archive
+scripts/          build, test, head.html, portrait generator
+tests/            automated tests and the path simulator
+twine/            Twine 2 export (generated)
+docs/             design, plan, development log, AI use log, mechanics, audio, images,
+                  tutorial, secret-and-archive, source-audit, release-checklist
 ```
 
-## Credits
+The final version was developed on the `final-development` branch; `main` is the published version.
 
-Concept and design: Aiden Smith. Developed with the assistance of Claude (Anthropic) in Claude Code; see `docs/ai-use-log.md`. SugarCube and Tweego by Thomas Michael Edwards (BSD 2-Clause). Fonts: PT Serif, PT Sans Narrow, PT Mono (ParaType) and Marck Script (Denis Masharov), all under the SIL Open Font License. All visuals are original CSS/SVG.
+## Credits and attribution
+
+- **Concept, design and historical research direction:** Aiden Smith.
+- **AI assistance:** developed with Claude (Anthropic) in Claude Code. Every phase is documented in [`docs/ai-use-log.md`](docs/ai-use-log.md).
+- **Software:** SugarCube 2 and Tweego by Thomas Michael Edwards (BSD 2-Clause); compatible with Twine 2 (GPL-3.0).
+- **Fonts:** PT Serif, PT Sans Narrow and PT Mono (ParaType), and Marck Script (Denis Masharov), all under the SIL Open Font License, served by Google Fonts.
+- **Images:** all visuals are original CSS and SVG. The portraits are original illustrations generated by a script written for this project. No photographs or third-party images are used.
+- **Sound:** synthesized in the browser by the game's own code. There are no audio files.

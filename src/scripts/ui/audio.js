@@ -1,11 +1,11 @@
 /*
- * Audio (browser only). Optional sound: office ambience, a few effects, and Russian
- * pronunciation in the Dictionary. Documentation: docs/audio.md.
+ * Audio (browser only). Optional sound: office ambience and a few effects.
+ * Documentation: docs/audio.md. (Synthesized Russian pronunciation was removed after
+ * manual testing in December 2026: the device voices mispronounced words.)
  *
  * - Every sound is synthesized here with the Web Audio API. There are no audio files:
  *   nothing to license, nothing to download, nothing for GitHub Pages to serve. The
  *   sounds are reconstructions, not recordings from 1991.
- * - Pronunciation uses the browser's own speech synthesis, only with a Russian voice.
  * - Preferences use SugarCube's Setting API (browser storage), never story variables,
  *   so they do not affect saves, story state or the path simulation.
  * - Nothing plays until the player clicks or presses a key (browser autoplay rules),
@@ -40,7 +40,6 @@
 		Setting.addRange('audioAmbientVolume', { label: 'Ambience volume', min: 0, max: 100, step: 10, default: D.audioAmbientVolume, onChange: apply });
 		Setting.addToggle('audioEffects', { label: 'Sound effects (telephone, paper, machines)', default: D.audioEffects, onChange: apply });
 		Setting.addRange('audioEffectsVolume', { label: 'Effects volume', min: 0, max: 100, step: 10, default: D.audioEffectsVolume, onChange: apply });
-		Setting.addToggle('audioPronounce', { label: 'Pronunciation buttons in the Dictionary (synthesized voice)', default: D.audioPronounce, onChange: apply });
 	} catch (e) { /* no settings: defaults apply */ }
 
 	/* ---- Audio context, created on the first click or key press ---- */
@@ -60,6 +59,10 @@
 			bus.ambient.connect(bus.master);
 			bus.sfx = ctx.createGain();
 			bus.sfx.connect(bus.master);
+			/* A level meter on the output, read-only, for checking loudness (docs/audio.md). */
+			bus.meter = ctx.createAnalyser();
+			bus.meter.fftSize = 2048;
+			bus.master.connect(bus.meter);
 			note('init', ctx.state);
 		} catch (e) { ctx = null; }
 		return ctx;
@@ -71,15 +74,13 @@
 		try { applyNow(); } catch (e) { note('error', String(e)); }
 	}
 	function applyNow() {
-		if (!ctx) { refreshSayButtons(); return; }
+		if (!ctx) { return; }
 		var t = ctx.currentTime;
 		bus.master.gain.setTargetAtTime(s('audioMaster') ? vol(s('audioMasterVolume')) : 0, t, 0.05);
-		bus.ambient.gain.setTargetAtTime(vol(s('audioAmbientVolume')) * 0.5, t, 0.3);
+		bus.ambient.gain.setTargetAtTime(vol(s('audioAmbientVolume')), t, 0.3);
 		bus.sfx.gain.setTargetAtTime(vol(s('audioEffectsVolume')), t, 0.05);
 		if (s('audioMaster') && s('audioAmbient')) { startAmbient(); } else { stopAmbient(); }
 		if (!s('audioMaster') || !s('audioEffects')) { stopEffects(); }
-		if (!s('audioMaster') || !s('audioPronounce')) { stopSpeech(); }
-		refreshSayButtons();
 	}
 
 	/* ---- Building blocks ---- */
@@ -183,30 +184,40 @@
 	}
 	function stopEffects() { Object.keys(active).forEach(stop); }
 
-	/* ---- Ambience: room tone, mains hum (50 Hz), and a wall clock ---- */
+	/* ---- Ambience: room tone, mains hum (50 Hz and its harmonics), and a wall clock ----
+	   Tuned in December 2026 after manual testing found it inaudible: the room tone was
+	   filtered below 380 Hz and the hum was a pure 50/100 Hz tone, both largely below what
+	   laptop and phone speakers reproduce, and the whole bus was halved. The room tone is
+	   now 120–1200 Hz, the hum carries audible harmonics, and the clock ticks louder; at the
+	   default settings the ambience sits a few decibels under the sound effects. */
 	function startAmbient() {
 		if (ambient || !ensure()) { return; }
 		try {
 			var room = ctx.createBufferSource(); room.buffer = noiseBuffer(4, true); room.loop = true;
-			var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380;
+			var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 120;
+			var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1200;
 			var roomGain = ctx.createGain(); roomGain.gain.value = 0.25;
-			room.connect(lp); lp.connect(roomGain); roomGain.connect(bus.ambient);
-			var hum = ctx.createOscillator(); hum.frequency.value = 50;
-			var hum2 = ctx.createOscillator(); hum2.frequency.value = 100;
-			var humGain = ctx.createGain(); humGain.gain.value = 0.012;
-			hum.connect(humGain); hum2.connect(humGain); humGain.connect(bus.ambient);
+			room.connect(hp); hp.connect(lp); lp.connect(roomGain); roomGain.connect(bus.ambient);
+			var humGain = ctx.createGain(); humGain.gain.value = 1;
+			humGain.connect(bus.ambient);
+			var hums = [[50, 0.010], [100, 0.010], [150, 0.006], [200, 0.004]].map(function (h) {
+				var o = ctx.createOscillator(); o.frequency.value = h[0];
+				var g = ctx.createGain(); g.gain.value = h[1];
+				o.connect(g); g.connect(humGain);
+				return o;
+			});
 			/* Two seconds of tick-tock, looped. */
 			var len = ctx.sampleRate * 2;
 			var tb = ctx.createBuffer(1, len, ctx.sampleRate);
 			var d = tb.getChannelData(0);
 			[0, ctx.sampleRate].forEach(function (start, n) {
-				for (var i = 0; i < 300; i++) { d[start + i] = (Math.random() * 2 - 1) * Math.exp(-i / 60) * (n ? 0.22 : 0.3); }
+				for (var i = 0; i < 900; i++) { d[start + i] = (Math.random() * 2 - 1) * Math.exp(-i / 150) * (n ? 0.22 : 0.3); }
 			});
 			var tick = ctx.createBufferSource(); tick.buffer = tb; tick.loop = true;
 			var tf = ctx.createBiquadFilter(); tf.type = 'bandpass'; tf.frequency.value = 2400;
-			var tg = ctx.createGain(); tg.gain.value = 0.35;
+			var tg = ctx.createGain(); tg.gain.value = 0.6;
 			tick.connect(tf); tf.connect(tg); tg.connect(bus.ambient);
-			var srcs = [room, hum, hum2, tick];
+			var srcs = [room, tick].concat(hums);
 			srcs.forEach(function (x) { x.start(); });
 			ambient = { stop: function () { srcs.forEach(function (x) { try { x.stop(); } catch (e) {} }); } };
 			note('play', 'ambient');
@@ -216,50 +227,16 @@
 		if (ambient) { ambient.stop(); ambient = null; note('stop', 'ambient'); }
 	}
 
-	/* ---- Pronunciation (browser speech synthesis, Russian voices only) ---- */
-	var synth = window.speechSynthesis || null;
-	function russianVoice() {
-		try { return synth ? setup.pickRussianVoice(synth.getVoices()) : null; } catch (e) { return null; }
+	/* Output level of the last ~40 ms (RMS and peak, in dBFS), for checking loudness. */
+	function level() {
+		if (!ctx || !bus.meter) { return null; }
+		var a = new Float32Array(bus.meter.fftSize);
+		bus.meter.getFloatTimeDomainData(a);
+		var sum = 0, peak = 0;
+		for (var i = 0; i < a.length; i++) { sum += a[i] * a[i]; peak = Math.max(peak, Math.abs(a[i])); }
+		var db = function (x) { return x > 0 ? Math.round(20 * Math.log10(x) * 10) / 10 : -Infinity; };
+		return { rms: db(Math.sqrt(sum / a.length)), peak: db(peak) };
 	}
-	function stopSpeech() { try { if (synth) { synth.cancel(); } } catch (e) {} }
-	function speak(id) {
-		var g = setup.glossary[id];
-		var voice = russianVoice();
-		if (!g || !voice || !setup.pronounceable(id) || !s('audioMaster') || !s('audioPronounce')) { return false; }
-		try {
-			stopSpeech(); // one word at a time
-			var u = new window.SpeechSynthesisUtterance(g.ru);
-			u.voice = voice;
-			u.lang = voice.lang;
-			u.rate = 0.85;
-			u.volume = vol(s('audioMasterVolume'));
-			synth.speak(u);
-			note('speak', id);
-			return true;
-		} catch (e) { return false; }
-	}
-
-	/* The Dictionary's pronunciation buttons are shown only when they can work; otherwise
-	   a note says why (no Russian voice on this device, or the setting is off). */
-	function refreshSayButtons() {
-		try { refreshSayButtonsNow(); } catch (e) { note('error', String(e)); }
-	}
-	function refreshSayButtonsNow() {
-		var status = $('.dict-voice');
-		if (!status.length) { return; }
-		var voice = russianVoice();
-		var on = s('audioMaster') && s('audioPronounce');
-		$('.say-btn').prop('hidden', !(voice && on));
-		if (!synth) { status.text('Pronunciation is not available: this browser has no speech synthesis.'); }
-		else if (!on) { status.text('Pronunciation is turned off in Sound settings.'); }
-		else if (!voice) { status.text('Pronunciation is not available: this device has no Russian voice installed. (The game will not use a voice for another language.)'); }
-		else { status.text('Pronunciation: ▶ plays a computer-synthesized Russian voice (“' + voice.name + '”, ' + voice.lang + '), not a recording of a native speaker. Synthesized voices can stress words wrongly; the marked stress in the Dictionary is the reference.'); }
-	}
-	if (synth && typeof synth.addEventListener === 'function') { synth.addEventListener('voiceschanged', refreshSayButtons); }
-	$(document).on('click', '.say-btn', function (ev) {
-		ev.preventDefault();
-		try { ensure(); speak($(this).attr('data-term')); } catch (e) { note('error', String(e)); }
-	});
 
 	/* ---- Hooks ---- */
 	/* Unlock on the first click or key press (autoplay rules), then apply settings. */
@@ -276,7 +253,6 @@
 	$(document).on(':passageinit', function () {
 		try {
 			Object.keys(active).forEach(function (cue) { if (cue !== 'ring') { stop(cue); } });
-			stopSpeech();
 		} catch (e) { note('error', String(e)); }
 	});
 	$(document).on(':passagedisplay', function (ev) {
@@ -290,7 +266,6 @@
 			}
 			var cue = setup.audioCueFor(ev.passage.title, ev.passage.tags, v);
 			if (cue) { play(cue); }
-			refreshSayButtons();
 		} catch (e) { note('error', String(e)); }
 	});
 
@@ -298,9 +273,8 @@
 		play: play,
 		stop: stop,
 		stopEffects: stopEffects,
-		speak: speak,
 		apply: apply,
-		russianVoice: russianVoice,
+		level: level,
 		state: function () { return { context: ctx ? ctx.state : 'none', ambient: !!ambient, active: Object.keys(active), log: log.slice() }; },
 		openSettings: function () { try { UI.settings(); } catch (e) {} }
 	};

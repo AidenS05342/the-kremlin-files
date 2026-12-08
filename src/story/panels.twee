@@ -1,12 +1,12 @@
 :: PanelCalendar [panel nobr]
 <<if $tutorial>><div class="calendar tut-cal" aria-label="Training exercise, not a story date"><span class="cal-month" lang="ru">Учебное занятие</span><span class="tut-cal-en">Training</span></div><<else>><div class="calendar" aria-label="Date"><span class="cal-month" lang="ru">$date</span></div><</if>>
-<div class="org"><span class="org-ru" lang="ru">ЦК КПСС · Общий отдел</span><span class="org-en">CPSU Central Committee · General Department</span></div>
+<<if $act is "epilogue">><div class="org"><span class="org-ru" lang="ru">Москва</span><span class="org-en">Moscow · after the Central Committee</span></div><<else>><div class="org"><span class="org-ru" lang="ru">ЦК КПСС · Общий отдел</span><span class="org-en">CPSU Central Committee · General Department</span></div><</if>>
 <<if not $tutorial>><div class="clock" aria-label="Time">$time</div><</if>>
 
 
 :: PanelTray [panel nobr]
 <<if $tutorial>><<include "Tut_PanelTray">><<else>><h2 class="panel-title"><span lang="ru">Входящие</span> In-tray</h2>
-<<if $tray.length is 0>><p class="panel-empty">Empty.</p><<else>><ul class="tray-list"><<for _id range $tray>><<capture _id>><li class="tray-item" @data-class="setup.documents[_id].classification"><<link setup.documents[_id].title setup.documents[_id].passage>><</link>><<if $docs[_id] and $docs[_id].seen>><span class="tray-seen">read</span><</if>></li><</capture>><</for>></ul><</if>>
+<<if $tray.length is 0>><p class="panel-empty">Empty.</p><<else>><ul class="tray-list"><<for _id range $tray>><<capture _id>><li class="tray-item" @data-class="setup.documents[_id].classification"><<link setup.documents[_id].title setup.documents[_id].passage>><</link>><<if $docs[_id] and $docs[_id].seen>><span class="tray-seen">read</span><<else>><span class="tray-new">new · unread</span><</if>></li><</capture>><</for>></ul><</if>>
 <h2 class="panel-title"><span lang="ru">Ящик стола</span> Desk drawer</h2>
 <<if $kept.length is 0>><p class="panel-empty">Nothing kept.</p><<else>><ul class="tray-list kept"><<for _id range $kept>><<capture _id>><li class="tray-item" @data-class="setup.documents[_id].classification"><<link setup.documents[_id].title setup.documents[_id].passage>><</link>><<if _id is "d4" and setup.packetHeld(State.variables) is "original" and setup.packet(State.variables).copy is "concealed">><span class="tray-seen">original and carbon copy</span><<elseif $docs[_id] and $docs[_id].copied>><span class="tray-seen">carbon copy</span><</if>></li><</capture>><</for>></ul><</if>><</if>>
 

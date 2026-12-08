@@ -155,3 +155,20 @@ test('narrative isolation: nothing in the story reads the puzzle, and solving it
   for (const key of ['finalDecision']) assert.ok(!(key in (plain.cipher || {})));
   assert.equal(setup.resolveEnding({ ...plain, cipher: { solved: true } }), setup.resolveEnding(plain));
 });
+
+test('a new game in the same browser session starts with the puzzle unsolved (fix, December 2026)', () => {
+  // Object.assign(State.variables, setup.newGame()) overwrote keys but never removed
+  // $cipher, so a puzzle solved in one game appeared solved in the next.
+  const v = { ...setup.newGame(), cipher: { hints: 4, solved: true }, backTo: 'Epilogue_Witness', flags: { finalDecision: 'kept' } };
+  setup.startNewGame(v);
+  assert.equal(setup.cipherSolved(v), false);
+  assert.ok(!('cipher' in v) && !('backTo' in v));
+  assert.deepEqual(JSON.parse(JSON.stringify(v)), JSON.parse(JSON.stringify(setup.newGame())));
+  // Every way of starting a new game uses it (StoryInit runs only on a fresh page).
+  const resets = [...passages.values()].filter((p) => /setup\.newGame\(\)/.test(p.text)).map((p) => p.name);
+  assert.deepEqual(resets, ['StoryInit']);
+  for (const name of ['Start', 'Epilogue_Survivor', 'Epilogue_Witness', 'Epilogue_Loyalist', 'Epilogue_Scapegoat']) {
+    assert.match(text(name), /<<run setup\.startNewGame\(State\.variables\)>>/, name);
+  }
+  assert.match(fs.readFileSync(path.join(ROOT, 'src/scripts/ui/tutorial.js'), 'utf8'), /dest === 'new'\) \{\s*setup\.startNewGame\(State\.variables\);/);
+});

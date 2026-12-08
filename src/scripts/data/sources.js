@@ -1,8 +1,10 @@
 /*
  * Bibliography (Chicago notes-bibliography style). `verified: true` means the
  * author, title, publisher/venue and year were checked against library catalog,
- * publisher or archive records (19 November 2026). `verified: false` entries are
- * marked visibly on the Bibliography page.
+ * publisher or archive records (19 November 2026; re-audited 8 December 2026, see
+ * docs/source-audit.md, which also records which online sources could be opened and
+ * what they were checked for). `verified: false` entries are marked visibly on the
+ * Bibliography page.
  */
 (function () {
 	'use strict';
@@ -38,7 +40,7 @@
 		},
 		kryshtanovskaya1996: {
 			type: 'scholarly', verified: true,
-			chicago: 'Kryshtanovskaya, Olga, and Stephen White. “From Soviet <em>Nomenklatura</em> to Russian Elite.” <em>Europe-Asia Studies</em> 48, no. 5 (1996): 711–33. https://doi.org/10.1080/09668139608412377.'
+			chicago: 'Kryshtanovskaya, Olga, and Stephen White. “From Soviet <em>Nomenklatura</em> to Russian Élite.” <em>Europe-Asia Studies</em> 48, no. 5 (1996): 711–33. (Subscription only; not publicly accessible, and not relied on for any claim in the game.)'
 		},
 		remnick1993: {
 			type: 'scholarly', verified: true,
@@ -64,11 +66,11 @@
 		},
 		gkchpResolution2: {
 			type: 'primary', verified: true,
-			chicago: 'State Committee on the State of Emergency in the USSR (GKChP). Resolution No. 2, “On Limiting the List of Central, Moscow City and Regional Socio-Political Publications” [Об ограничении перечня выпускаемых центральных, московских городских и областных общественно-политических изданий], 19 August 1991. Discussed in “Dokumenty GKChP gotovilis’ v KGB,” <em>Novaya gazeta</em>, 15 August 2011. https://novayagazeta.ru/articles/2011/08/15/45468-dokumenty-gkchp-gotovilis-v-kgb-2.'
+			chicago: 'State Committee on the State of Emergency in the USSR (GKChP). Resolution No. 2, “On Limiting the List of Central, Moscow City and Regional Socio-Political Publications” [Об ограничении перечня выпускаемых центральных, московских городских и областных общественно-политических изданий], 19 August 1991. Discussed in Andrei Kolesnikov, “Dokumenty GKChP gotovilis’ v KGB – 2,” <em>Novaya gazeta</em>, 15 August 2011 (excerpts from the indictment in the GKChP case). https://novayagazeta.ru/articles/2011/08/15/45468-dokumenty-gkchp-gotovilis-v-kgb-2.'
 		},
 		moscowCurfew1991: {
 			type: 'primary', verified: true,
-			chicago: 'Order introducing a curfew in Moscow from 23:00 to 05:00, effective 20 August 1991. Reproduced in <em>Kommersant</em>’s archive of August 1991 documents. https://www.kommersant.ru/doc/597.'
+			chicago: 'Military Commandant of Moscow. Order No. 2, “On Maintaining the State of Emergency in Moscow” [О поддержании режима чрезвычайного положения в г. Москве], August 1991, point 7 (curfew from 23:00 to 5:00 from 20 August). Reprinted in <em>Kommersant-Vlast’</em>, 25 August 1991. https://www.kommersant.ru/doc/597.'
 		},
 		decree79: {
 			type: 'primary', verified: true,
@@ -78,37 +80,61 @@
 			type: 'primary', verified: true,
 			chicago: 'Decree of the President of the RSFSR No. 169, “On the Activity of the CPSU and the CP RSFSR” [О деятельности КПСС и КП РСФСР], 6 November 1991. <em>Vedomosti S’’ezda narodnykh deputatov i Verkhovnogo Soveta RSFSR</em>, 1991, no. 45, art. 1537.'
 		},
+		declaration142: {
+			type: 'primary', verified: true,
+			chicago: 'Council of the Republics of the Supreme Soviet of the USSR. Declaration No. 142-N “in connection with the creation of the Commonwealth of Independent States” [Декларация Совета Республик Верховного Совета СССР в связи с созданием Содружества Независимых Государств], 26 December 1991. <em>Vedomosti Verkhovnogo Soveta SSSR</em>, 1991, no. 52. Text at Russian Wikisource: https://ru.wikisource.org/wiki/Декларация_Совета_Республик_ВС_СССР_от_26.12.1991_№_142-Н.'
+		},
 		gorbachevStatement1991: {
 			type: 'primary', verified: true,
 			chicago: 'Gorbachev, Mikhail. Statement on resigning as General Secretary of the CPSU, 24 August 1991. <em>Krasnaia zvezda</em>, 27 August 1991. English translation in <em>Seventeen Moments in Soviet History</em>, “Gorbachev Resigns from the Communist Party.” https://soviethistory.msu.edu/1991/august-coup/august-coup-texts/gorbachev-resigns-from-the-communist-party/.'
 		},
 		kommersantFuneral1991: {
 			type: 'primary', verified: true,
-			chicago: '“Kak ikh khoronili” [How They Were Buried]. <em>Kommersant</em>, August 1991. https://www.kommersant.ru/doc/590.'
+			chicago: '“Kak ikh khoronili” [How They Were Buried]. <em>Kommersant-Vlast’</em>, 25 August 1991. https://www.kommersant.ru/doc/590.'
 		},
 		sheninInterview: {
 			type: 'primary', verified: true,
-			chicago: 'Shenin, Oleg. Interview on the events of August 1991. <em>Kommersant</em>. https://www.kommersant.ru/doc/71453.'
+			chicago: '“Sledstvie/prigovory” [Investigation/Verdicts]. Report of statements by Oleg Shenin on the events of August 1991. <em>Kommersant</em>, 17 February 1994. https://www.kommersant.ru/doc/71453.'
 		},
 		forosAccount: {
 			type: 'primary', verified: true,
-			chicago: '“Three Days in Foros.” <em>Foreign Policy</em>, 20 June 2011. https://foreignpolicy.com/2011/06/20/three-days-in-foros/.'
+			chicago: 'Chernyaev, Anatoly. “Three Days in Foros.” Diary excerpt, translated by Anna Melyakova, edited by Svetlana Savranskaya. <em>Foreign Policy</em>, 20 June 2011. https://foreignpolicy.com/2011/06/20/three-days-in-foros/.'
 		},
 		puchenkov2019: {
-			type: 'scholarly', verified: false,
-			chicago: 'Puchenkov, Aleksandr S. “The August Coup in 1991: A View from the Central Committee Building and Eyewitness Accounts.” <em>Modern History of Russia</em> (<em>Noveishaia istoriia Rossii</em>), 2019, 454–84. https://dspace.spbu.ru/handle/11701/15745.'
+			type: 'scholarly', verified: true,
+			chicago: 'Puchenkov, Aleksandr S. “The August Coup in 1991: A View from the Central Committee Building and Eyewitness Accounts.” <em>Modern History of Russia</em> (<em>Noveishaia istoriia Rossii</em>) 9, no. 2 (2019): 454–84. https://doi.org/10.21638/11701/spbu24.2019.210.'
+		},
+		kommersantParty1991: {
+			type: 'primary', verified: true,
+			chicago: '“Rossiia, pokhozhe, nikogda ne pridet k kommunizmu” [Russia, It Seems, Will Never Arrive at Communism]. <em>Kommersant-Vlast’</em>, 25 August 1991. https://www.kommersant.ru/doc/564.'
+		},
+		kommersantVictory1991: {
+			type: 'primary', verified: true,
+			chicago: '“My pobedili!” [We Have Won!]. Statement of the editors of the newspapers banned during the coup. <em>Kommersant-Vlast’</em>, 25 August 1991. https://www.kommersant.ru/doc/559.'
+		},
+		yaroshevsky2016: {
+			type: 'reference', verified: true,
+			chicago: 'Yaroshevsky, Vitaly. “Protiv tankov vyshla gazeta” [A Newspaper Came Out Against the Tanks]. <em>Novaya gazeta</em>, 19 August 2016. https://novayagazeta.ru/articles/2016/08/19/69599-protiv-tankov-vyshla-gazeta.'
+		},
+		medetsky2003: {
+			type: 'reference', verified: true,
+			chicago: 'Medetsky, Anatoly. “A Researcher Walks on a Razor’s Edge.” <em>The Moscow Times</em>, 13 October 2003. https://www.themoscowtimes.com/2003/10/13/a-researcher-walks-on-a-razors-edge-a235308.'
+		},
+		britannicaNomenklatura: {
+			type: 'reference', verified: true,
+			chicago: '“Nomenklatura.” <em>Encyclopaedia Britannica</em>. https://www.britannica.com/topic/nomenklatura. Accessed 8 December 2026.'
 		},
 		britannicaCoup: {
 			type: 'reference', verified: true,
-			chicago: '“1991 Soviet Coup Attempt.” <em>Encyclopaedia Britannica</em>. https://www.britannica.com/topic/Soviet-Coup-of-1991. Accessed 19 November 2026.'
+			chicago: '“1991 Soviet Coup Attempt.” <em>Encyclopaedia Britannica</em>. https://www.britannica.com/topic/1991-Soviet-coup-attempt. Accessed 8 December 2026.'
 		},
 		bigencGkchp: {
 			type: 'reference', verified: true,
-			chicago: '“Gosudarstvennyi komitet po chrezvychainomu polozheniiu” [State Committee on the State of Emergency]. <em>Bol’shaia rossiiskaia entsiklopediia</em> (electronic version). https://bigenc.ru/c/gosudarstvennyi-komitet-po-chrezvychainomu-polozheniiu-5f32f7. Accessed 19 November 2026.'
+			chicago: '“Gosudarstvennyi komitet po chrezvychainomu polozheniiu” [State Committee on the State of Emergency]. <em>Bol’shaia rossiiskaia entsiklopediia</em> (electronic version). The publisher’s site no longer serves the article; archived copy of 13 December 2024: https://web.archive.org/web/20241213120510/https://bigenc.ru/c/gosudarstvennyi-komitet-po-chrezvychainomu-polozheniiu-5f32f7. Accessed 8 December 2026.'
 		},
 		encRusHist: {
 			type: 'reference', verified: true,
-			chicago: 'Millar, James R., ed. <em>Encyclopedia of Russian History</em>. New York: Macmillan Reference USA, 2004. Entries “Union Treaty” and “August 1991 Putsch,” via Encyclopedia.com. Accessed 19 November 2026.'
+			chicago: 'Millar, James R., ed. <em>Encyclopedia of Russian History</em>. New York: Macmillan Reference USA, 2004. Entries “Union Treaty” and “August 1991 Putsch,” via Encyclopedia.com: https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/union-treaty and https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/august-1991-putsch. Accessed 8 December 2026.'
 		},
 		npr2021: {
 			type: 'reference', verified: true,
@@ -120,7 +146,7 @@
 		},
 		tassMemorial: {
 			type: 'reference', verified: true,
-			chicago: '“Gorbachev Sends Wreath to Memorial to Democracy Defenders in August 1991 ‘Putsch.’” TASS. https://tass.com/society/895350.'
+			chicago: '“Gorbachev Sends Wreath to Memorial to Democracy Defenders in August 1991 ‘Putsch.’” TASS, 22 August [2016]. https://tass.com/society/895350.'
 		},
 		nsarchive: {
 			type: 'primary', verified: true,

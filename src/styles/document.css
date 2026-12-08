@@ -138,16 +138,6 @@
 	.dict dd { margin-bottom: 8px; }
 }
 
-/* Pronunciation buttons in the Dictionary (shown only when they can work) */
-.say-btn {
-	margin-left: 0.4em; padding: 0 0.45em; min-width: 28px; min-height: 28px;
-	font: 700 13px var(--narrow); line-height: 1;
-	background: var(--paper-shade); color: var(--ink); border: 1px solid var(--ink-soft); border-radius: 3px; cursor: pointer;
-}
-.say-btn:hover { background: var(--paper); }
-.say-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-.say-none { margin-left: 0.4em; font: italic 12px var(--serif); color: var(--ink-soft); font-weight: 400; }
-.dict-voice { font-size: 0.92em; font-style: italic; border-left: 3px solid var(--brass); padding-left: 0.6em; }
 .dict-stress { font-style: normal; }
 
 /* Character portraits (Phase 12): original illustrations, presented as file photographs */

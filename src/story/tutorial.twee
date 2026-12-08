@@ -179,7 +179,6 @@ You pick up: “<<ru "slushayu" "Слушаю">>.”
 <ol class="tut-tasks"><<tuttask "notebook" "Open the Notebook: your marked phrases and how Volkov is holding up.">><<tuttask "dictionary" "Open the Dictionary: every Russian word you have met.">></ol>
 <dl class="tut-map">
 <dt>Russian words</dt><dd>A <span class="demo-ru">dotted underline</span>, as in <<ru "vkhodyashchie">>: hover, tap or Tab to it for the meaning. No Russian is needed.</dd>
-<dt>Pronunciation</dt><dd>With sound on, ▶ in the Dictionary reads a word in your device's synthesized Russian voice, if it has one.</dd>
 <dt>Historical notes</dt><dd>The red stamp opens what really happened, with sources; everything else is fiction. Try it: <<note "office-computers">></dd>
 <dt>Sound</dt><dd>Optional. Everything you could hear is also shown in words.</dd>
 <dt>Save / Load</dt><dd>The story saves itself at each new scene; six slots keep exact places. Off during training, so your saves stay untouched.</dd>

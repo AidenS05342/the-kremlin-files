@@ -106,13 +106,13 @@
     - **A bug the browser check found.** A line break inside a conditional table row split the duty log into two tables; fixed, and a test now catches the pattern.
     - **Verification.** 186 of 186 automated tests pass (13 new) with `scripts/test.sh`. Simulation: 2,293,925 states (thorough) and 1,510,025 (inattentive), +1.7%, none stuck, ending counts unchanged. Browser checks of every new document, tooltips and the Dictionary on desktop and phone, and playthroughs of all four endings, with no script errors. Playtime effects are estimates, not measurements.
 
-19. **Phases 10, 11 and 13 of final development: sound and pronunciation (8 December 2026).** The student asked for optional, accessible audio (ambience, a few effects, Russian pronunciation) with persistent settings, respecting autoplay rules, using only legitimately sourced or original audio, never fabricating licences, never substituting an English voice for Russian, and without affecting the story, the simulation or any ending.
+19. **Phases 10, 11 and 13 of final development: sound and pronunciation (7 December 2026).** The student asked for optional, accessible audio (ambience, a few effects, Russian pronunciation) with persistent settings, respecting autoplay rules, using only legitimately sourced or original audio, never fabricating licences, never substituting an English voice for Russian, and without affecting the story, the simulation or any ending.
     - **Sourcing decision.** No audio encoder was available, and the AI did not download recordings. It synthesized every sound at run time with the Web Audio API, in code written for this project, so there are no audio files and nothing to license. The sounds are documented as reconstructions in `docs/audio.md` and in the Credits.
     - **Pronunciation.** The browser's own speech synthesis, only with a Russian voice; otherwise the buttons are hidden and a note explains why. It is labelled as computer-generated and not verified by a native speaker. Abbreviations and a reconstructed form are excluded.
     - **A failure the browser test caught.** Two script files with the same name overwrote each other in the build, and the missing function stopped the game with an error. The AI renamed the file, wrapped every audio hook so a sound failure cannot affect the story, and added a test against duplicate script names.
-    - **Verification.** 197 of 195 automated tests pass (9 new) with `scripts/test.sh`; the path simulation is unchanged (2,293,925 and 1,510,025 states). In the browser the AI checked the audio context state, settings and persistence, mute, ambience, one-of-each effects, effects stopping on scene change, the telephone bell, the terminal beep, pronunciation with a simulated Russian voice and with only an English voice, keyboard use, phone width, and playthroughs of all four endings. These checks verify playback events and interface state; **no one has listened to the sounds** in this session, so their actual sound quality is unverified.
+    - **Verification.** 195 of 195 automated tests pass (9 new) with `scripts/test.sh`; the path simulation is unchanged (2,293,925 and 1,510,025 states). In the browser the AI checked the audio context state, settings and persistence, mute, ambience, one-of-each effects, effects stopping on scene change, the telephone bell, the terminal beep, pronunciation with a simulated Russian voice and with only an English voice, keyboard use, phone width, and playthroughs of all four endings. These checks verify playback events and interface state; **no one has listened to the sounds** in this session, so their actual sound quality is unverified.
 
-20. **Phase 12 of final development: character portraits (8 December 2026).** The student asked for restrained, period-appropriate portraits resembling personnel-file photographs, honestly sourced and clearly identified as reconstructions, with accessible fallbacks and no effect on the story, the simulation or saves.
+20. **Phase 12 of final development: character portraits (7 December 2026).** The student asked for restrained, period-appropriate portraits resembling personnel-file photographs, honestly sourced and clearly identified as reconstructions, with accessible fallbacks and no effect on the story, the simulation or saves.
     - **Capabilities, reported.** The AI had no image-generation model and did not use photographs or third-party images. It wrote a script that draws original stylized vector portraits and reported that they are flat illustrations rather than the photographic portraits the brief envisaged, which would need external artwork.
     - **Choices.** Only details the story establishes (ages; Markova's raincoat). Sergei, who is never seen, has a "no photograph on file" card rather than an invented face. Portraits appear in the personnel file, the Notebook and the existing conversation frames only.
     - **Verification.** Automated tests (files, relative paths, alternative text, placement, generator reproducibility, no story state). In the browser: every portrait location on desktop and phone width, no horizontal overflow, and a run with all images blocked, in which the game continued with names in the text and silhouettes in the frames. 201 of 201 automated tests pass (6 new); the path simulation is unchanged.
@@ -162,6 +162,75 @@
       - 235 of 235 automated tests pass (16 new). The AI checked that the new tests can fail: with the unlock check bypassed, or any reading accepted, they do.
       - In the browser: the puzzle on a real path (wrong readings, hints, save/reload/load, solving, the reward); all four endings unlocking the archive one by one and persisting through earlier saves, reloads and new games; blocked storage; keyboard-only use; the tutorial unaffected.
       - **Not verified:** the puzzle with real players, other browsers, a real phone and screen readers.
+
+23. **Phases 17–19 of final development: verification, polishing and release preparation (8 December 2026).** The student asked for:
+    - a source audit, without fabricating verification;
+    - a chronology and fiction review, and Russian review without claiming native-speaker approval;
+    - academic improvements to About, proofreading, outstanding interface polish, audio and portrait checks, cross-browser and accessibility checks, save checks and playthroughs;
+    - a submission README and synchronized documentation;
+    - a release build and deployment commands, without committing, merging or pushing before review.
+
+    Major features were excluded.
+    - **How sources were checked.** The AI requested every online source directly and read the text of those that opened. It confirmed two DOIs through Crossref and searched for primary sources on the open notes. It reports the sites that refused automated access as "not opened", not as verified. **Changed because of what the sources said:**
+      - a number in the press note that could not be confirmed (removed);
+      - an unsupported claim about sealed archives (removed);
+      - an incomplete or mislabelled citation (the Foros diary's author; the "interview" that is a 1994 court report);
+      - one chronology error in the story (Yeltsin's decree, signed in the evening, was described as already signed at 14:00).
+    - **What the AI did not do.**
+      - It did not claim that the Russian or the synthesized pronunciation has been checked by a native speaker.
+      - It did not claim that anyone listened to the sounds.
+      - It did not invent the course number or instructor.
+      - It did not change the save system to fix the refresh limitation on release day.
+      - It did not test Safari or Firefox, which were not available.
+      - It did not run an external accessibility library in the page (that request was declined by the tool's safety check); it used its own in-page checks instead.
+    - **Verification.** In Chromium:
+      - four complete playthroughs, one per ending, each with a mid-game tutorial replay;
+      - the archive across reloads, saves and blocked storage;
+      - the puzzle, tutorial, keyboard-only and audio-behaviour runs;
+      - a 17-screen × 5-width layout and accessibility sweep.
+      The complete test suite and both exhaustive simulations were re-run on the final source; the results are in the release report and the development log.
+
+24. **Final documentation corrections (8 December 2026).** At the student's request the AI made four changes:
+    - it added the course details the student supplied;
+    - it narrowed "stopped the independent newspapers" to the eleven papers the sources establish;
+    - it separated Gorbachev's resignation (25 December) from the formal dissolution of the USSR (26 December), after reading the text of Declaration No. 142-N, which it added as a source;
+    - it explained the refresh limitation in *How to play*.
+
+    No features changed.
+
+25. **Final release corrections after manual acceptance testing (8 December 2026).** The student tested the game in Chrome, Safari and on a phone and asked for six corrections:
+    - remove synthesized pronunciation;
+    - fix inaudible ambience;
+    - stop English words getting Russian tooltips;
+    - fix the cipher field's contrast;
+    - re-audit broken source links;
+    - make the phone layout more compact.
+
+    No new features were added.
+    - **How the AI diagnosed them.**
+      - It measured the audio output with a meter it added, instead of guessing; the ambience was 12 dB under the bell and mostly below small speakers' range.
+      - It traced the grey cipher field to a more specific rule in SugarCube's own stylesheet.
+      - It found the twelve English-text tooltips by scanning every `<<ru>>` call.
+      - It re-opened every source URL in a real browser and classified each result (deleted page, redirect, stale title, automated-access block), reading the text of each replacement against its claim.
+    - **What it changed in the history.**
+      - It replaced a deleted encyclopedia article with an archived copy and removed it from two notes the copy does not support.
+      - It corrected the republics named in the Union Treaty note.
+      - It records in `docs/source-audit.md` which sources remain unread (a paywalled article, the books).
+    - **A bug it found while testing:** a solved cipher carried into a new game in the same session. It was fixed with a full reset and covered by a test.
+    - **Verification.**
+      - The complete test suite and both exhaustive simulations were re-run (results in the release report).
+      - Browser checks: input contrast in every state at two widths, audio levels, tap-target sizes, and layout at 320, 390, 430 and 768 px in portrait and landscape.
+      - Regression runs of the endings, tutorial isolation, cipher and archive.
+      - **Not verified:** how the retuned ambience sounds to a listener, and the layout on a physical phone.
+
+26. **Bibliography links after a failed human check (8 December 2026).** The student found that links in the built bibliography still led to "not found" pages, although the AI's previous report had said they worked. The AI's earlier method had been wrong: it opened URLs taken from the data file, not the hyperlinks the game renders.
+    - **What the AI found.** In the built game, 20 of the 21 links included the citation's final full stop in the address.
+    - **What it changed.**
+      - It rendered citations with explicit links, so the historical-note dialogs gained working links too.
+      - It added a regression test.
+      - It clicked every link in the built bibliography and searched each rendered page for the passage that supports the game's claim.
+    - **Paywalled source.** One source, the Kryshtanovskaya and White article, was not publicly accessible, and no abstract was visible. The AI removed its link, stopped relying on it, and rewrote the note on two publicly readable sources it had read.
+    - **Reported plainly.** The table in `docs/source-audit.md` gives, for every link: the final URL, the status, the rendered title, its accessibility and the supporting excerpt.
 
 ## 3. Software installed or downloaded
 

@@ -323,3 +323,36 @@ test('the Notebook describes people and state of mind in words', () => {
   assert.match(nb, /setup\.peopleNotes\(State\.variables\)/);
   assert.match(nb, /setup\.stateOfMind\(State\.variables\)/);
 });
+
+// ---- Final corrections (December 2026) ----
+test('glossary tooltips annotate Russian text only: English display text is plain', () => {
+  const macros = fs.readFileSync(path.join(SRC, 'scripts/ui/macros.js'), 'utf8');
+  const body = macros.slice(macros.indexOf("Macro.add('ru'"), macros.indexOf("Macro.add('note'"));
+  assert.match(body, /pushOnce\(State\.variables\.glossary, id\);[^]*?if \(!\/\[Ѐ-ӿ\]\/\.test\(shown\)\) \{\s*\$\(this\.output\)\.append\(document\.createTextNode\(shown\)\);\s*return;/,
+    'non-Cyrillic display text is plain text, and the term is still added to the Dictionary first');
+  // Every <<ru>> without display text shows the glossary's Cyrillic, so it stays annotated.
+  for (const [id, g] of Object.entries(setup.glossary)) assert.match(g.ru, /[А-Яа-яЁё]/, id);
+});
+
+test('bibliography and note links point at the exact URL, without the citation’s closing punctuation', () => {
+  // SugarCube's automatic linking used to include the Chicago citation's final full stop
+  // in the address ("…/doc/590."), which many sites answer with "not found".
+  let links = 0;
+  for (const key of Object.keys(setup.sources)) {
+    const html = setup.citationHTML(key);
+    const hrefs = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(hrefs.length, (setup.sources[key].chicago.match(/https?:\/\/[^\s<>"]+/g) || []).length, `${key}: every URL is a link`);
+    for (const h of hrefs) {
+      links++;
+      assert.doesNotMatch(h, /[.,;:]$/, `${key}: ${h}`);
+      assert.match(html, new RegExp(`>${h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</a>`), `${key}: link text is the URL itself`);
+    }
+    assert.doesNotMatch(html, /<a [^>]*>[^<]*<a /, `${key}: no nested links`);
+  }
+  assert.ok(links >= 20, `${links} links`);
+  // The Bibliography inserts citations without SugarCube's auto-linking, and so do the notes.
+  const bib = passages.get('Bibliography').text;
+  assert.doesNotMatch(bib, /<<print setup\.sources\[_k\]\.chicago>>/);
+  assert.equal((bib.match(/<<citation _k>>/g) || []).length, 3);
+  assert.match(fs.readFileSync(path.join(SRC, 'scripts/ui/macros.js'), 'utf8'), /setup\.citationHTML\(key\)/);
+});

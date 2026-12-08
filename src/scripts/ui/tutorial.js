@@ -83,7 +83,7 @@
 			stash = null;
 			session('del');
 			if (dest === 'new') {
-				Object.assign(State.variables, setup.newGame());
+				setup.startNewGame(State.variables);
 				Engine.play('Briefing');
 			} else if (dest === 'continue' && Save.autosave.ok() && Save.autosave.has()) {
 				Save.autosave.load();

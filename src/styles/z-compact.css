@@ -1,0 +1,58 @@
+/* ===== Compact layout for phones (final corrections, December 2026) =====
+   Loaded last (the file name sorts last), so these rules refine the earlier ones without
+   raising their specificity. Only phones are affected (up to 600 px wide, or landscape
+   screens up to 500 px tall and 950 px wide); the desktop and tablet layouts are unchanged. Body text stays at 16 px, and touch targets stay at least 44 px
+   tall for choices (36–40 px for the desk-bar links, note stamps and small buttons; the
+   desk-bar links were 17 px before). Zooming is never disabled. */
+
+/* Note stamps that wrap onto adjacent lines must not overlap (all widths). */
+.note-stamp { margin-top: 3px; margin-bottom: 3px; }
+
+/* Phones in portrait (≤ 600 px wide) and in landscape (short screens up to 950 px wide). */
+@media (max-width: 600px), (max-height: 500px) and (max-width: 950px) {
+	/* The story column and paper */
+	#passages { padding: 12px 10px 20px; }
+	.doc, .sheet { padding: 22px 14px 18px; }
+	.doc { font-size: 15px; line-height: 1.55; }
+	.doc::before { left: 24px; }
+	.academic-page { padding: 20px 14px; }
+	.stub-card, .ending-card { padding: 20px 14px; }
+	.briefing { margin-top: 1vh; }
+	.scene-body p { margin-bottom: 0.85em; }
+
+	/* Choices: a little tighter, still comfortable to tap */
+	.choices { margin-top: 1.1em; gap: 8px; }
+	.choices a, .choices .link-internal { padding: 10px 12px 10px 30px; min-height: 44px; box-sizing: border-box; }
+	.choices a::before, .choices .link-internal::before { left: 12px; }
+
+	/* Title screen */
+	.title-screen { padding: 4vh 12px 28px; }
+	.title-star { width: 46px; height: 46px; margin-bottom: 12px; }
+	.title-main { margin: 14px 0 6px; }
+	.title-actions { margin: 20px auto 20px; gap: 8px; }
+	.title-actions a, .title-actions .link-internal { padding: 10px 14px; min-height: 44px; font-size: 16px; }
+	.title-recommend { margin-top: 16px; padding: 10px 12px 12px; }
+	.fiction-notice { padding: 10px 12px; }
+
+	/* Desk furniture below the story */
+	#tray, #instruments { padding: 10px 12px; }
+	.phone-svg { width: 76px; }
+	#desk-bar { padding: 4px 8px; }
+	.bar-list { gap: 0 12px; }
+	.bar-list a, .bar-list .link-internal, .bar-list .bar-off { display: inline-block; padding: 9px 2px; }
+
+	/* Training cards, decoder and dialogs */
+	.tut-card { padding: 12px 12px 10px; margin-bottom: 16px; }
+	.decoder { padding: 10px 10px; }
+	#ui-dialog-body { padding: 0.8em; }
+
+	/* Small controls get comfortable touch targets. */
+	.note-stamp { min-height: 40px; justify-content: center; }
+	.decoder button, .term-chip, .term-enter, .return-link, .tut-controls button { min-height: 40px; }
+}
+
+@media (max-width: 380px) {
+	.doc, .sheet { padding: 18px 12px 16px; }
+	.title-screen { padding-top: 3vh; }
+	.tut-steps { font-size: 13px; }
+}

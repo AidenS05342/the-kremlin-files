@@ -106,6 +106,8 @@
 }
 .tray-item[data-class="top-secret"]::before { content: 'СОВ. СЕКРЕТНО'; }
 .tray-seen { display: block; font-size: 12px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.08em; }
+/* Unread documents say so in words (not colour alone). */
+.tray-new { display: block; font-size: 12px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 0.08em; }
 
 /* Telephone */
 .phone { text-align: center; }

@@ -42,24 +42,20 @@ test('sound cues: few, and each tied to something shown in the text', () => {
   assert.equal(setup.audioShouldRing({ phone: null }), false);
 });
 
-test('pronunciation uses a Russian voice or none: never another language', () => {
-  const en = { name: 'Samantha', lang: 'en-US', localService: true };
-  const ru = { name: 'Milena', lang: 'ru-RU', localService: true };
-  const ruNet = { name: 'Google русский', lang: 'ru-RU', localService: false };
-  const uk = { name: 'Lesya', lang: 'uk-UA', localService: true };
-  assert.equal(setup.pickRussianVoice([en, uk]), null);
-  assert.equal(setup.pickRussianVoice([]), null);
-  assert.equal(setup.pickRussianVoice(undefined), null);
-  assert.equal(setup.pickRussianVoice([en, ruNet, ru]), ru, 'prefers an installed ru-RU voice');
-  assert.equal(setup.pickRussianVoice([en, { name: 'x', lang: 'ru' }]).lang, 'ru');
-  assert.match(engine, /u\.voice = voice/, 'the chosen voice is set explicitly');
-});
-
-test('abbreviations and reconstructed forms are not pronounced; every other term is', () => {
-  const skip = Object.keys(setup.AUDIO_NOT_PRONOUNCED).sort();
-  assert.deepEqual(skip, ['gkchp', 'paket-sem-es', 'tsk-kpss']);
-  for (const id of Object.keys(setup.glossary)) assert.equal(setup.pronounceable(id), !skip.includes(id), id);
-  assert.equal(setup.pronounceable('nonexistent'), false);
+test('synthesized pronunciation is removed (manual testing, December 2026); the Dictionary keeps every translation', () => {
+  // Removed because device voices mispronounced words. Nothing may call speech synthesis,
+  // offer a pronunciation setting or button, or promise pronunciation to the player.
+  const scripts = [];
+  const walk = (dir) => { for (const f of fs.readdirSync(dir, { withFileTypes: true })) f.isDirectory() ? walk(path.join(dir, f.name)) : f.name.endsWith('.js') && scripts.push(fs.readFileSync(path.join(dir, f.name), 'utf8')); };
+  walk(path.join(SRC, 'scripts'));
+  for (const js of scripts) assert.doesNotMatch(js, /speechSynthesis|SpeechSynthesisUtterance|getVoices|audioPronounce/);
+  assert.ok(!('audioPronounce' in setup.AUDIO_DEFAULTS));
+  assert.equal(setup.pronounceable, undefined);
+  assert.equal(setup.pickRussianVoice, undefined);
+  const visible = [...passages.values()].map((p) => p.text).join('\n');
+  assert.doesNotMatch(visible, /say-btn|dict-voice|[Pp]ronunciation/);
+  const d = passages.get('Dictionary').text;
+  for (const field of ['ru', 'translit', 'stress', 'en']) assert.match(d, new RegExp(`setup\\.glossary\\[_g\\]\\.${field}`), `the Dictionary shows ${field}`);
 });
 
 test('sound never changes the story: no story passage calls the audio system, and it writes no story variable', () => {
@@ -69,15 +65,6 @@ test('sound never changes the story: no story passage calls the audio system, an
   assert.doesNotMatch(engine, /State\.variables\.\w+\s*=[^=]|\bv\.\w+(\.\w+)*\s*=[^=]/, 'audio.js assigns no story variable');
   assert.doesNotMatch(fs.readFileSync(path.join(SRC, 'scripts', 'data', 'audio-cues.js'), 'utf8'), /\bv\.\w+(\.\w+)*\s*=[^=]/);
   assert.ok(!('audio' in setup.newGame()), 'no audio state in a new game');
-});
-
-test('the Dictionary offers pronunciation only through labelled, initially hidden buttons', () => {
-  const d = passages.get('Dictionary').text;
-  assert.match(d, /<button type="button" class="say-btn" hidden @data-term="_g" @aria-label=/);
-  assert.match(d, /class="dict-voice" aria-live="polite"/);
-  assert.match(engine, /computer-synthesized Russian voice/);
-  assert.match(engine, /no Russian voice installed/);
-  assert.match(engine, /will not use a voice for another language/);
 });
 
 test('audio is guarded: no context before a gesture, and hooks cannot stop the story', () => {

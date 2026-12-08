@@ -43,6 +43,25 @@
 			.sort(function (a, b) { return plain(a).localeCompare(plain(b)); });
 	};
 
+	/* A citation as HTML with working links. SugarCube's automatic linking took the
+	   closing full stop of each Chicago citation into the address ("…/doc/590."), which
+	   many sites answer with “not found”; and its markup processing re-links text inside
+	   an explicit <a>. So URLs are turned into anchors here, with trailing punctuation
+	   left outside the link, and the result is inserted without SugarCube processing
+	   (the <<citation>> macro and the historical-note dialog). */
+	setup.citationURLs = function (text) {
+		return (String(text).match(/https?:\/\/[^\s<>"]+/g) || []).map(function (u) { return u.replace(/[.,;:]+$/, ''); });
+	};
+	setup.citationHTML = function (key) {
+		var s = setup.sources[key];
+		if (!s) { return ''; }
+		return s.chicago.replace(/https?:\/\/[^\s<>"]+/g, function (raw) {
+			var url = raw.replace(/[.,;:]+$/, '');
+			var tail = raw.slice(url.length);
+			return '<a class="link-external" href="' + url.replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">' + url + '</a>' + tail;
+		});
+	};
+
 	setup.plainTitle = function (noteId) {
 		return setup.notes[noteId].title.replace(/<[^>]+>/g, '');
 	};

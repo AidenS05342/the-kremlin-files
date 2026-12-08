@@ -41,7 +41,7 @@ The real desk panels are used throughout, with short text pointers such as “�
 | 3 | The registry terminal | Opens the **real terminal panel**, which leads to a practice terminal; searches the memo's reference number **УК-17**; answers a question about what the record says | See §3 |
 | 4 | The telephone | The desk phone rings (training line); answers it; picks one of three replies | The officer's reply and “What changed” in words; can try another reply |
 | 5 | Consequences | Introduces loyalty, reform, survival, exposure, trust and documents; makes a practice decision about the memo (file it / keep it / show it) | What changed, in words; the Notebook's state-of-mind line for that choice; the memo really moves to the drawer if kept. Each retry starts from the same clean desk |
-| 6 | Support tools | Opens the **real Notebook and Dictionary** from the desk bar; sees Russian words, pronunciation, historical notes (opens the existing, sourced note on the terminal), sound, and why Save/Load is off | Checklist ticks; “Finish training” appears |
+| 6 | Support tools | Opens the **real Notebook and Dictionary** from the desk bar; sees Russian words, historical notes (opens the existing, sourced note on the terminal), sound, and why Save/Load is off | Checklist ticks; “Finish training” appears |
 | — | Completion | Summary; navigation by origin (see §5) | — |
 
 Nothing in the exercise uses Russian the player must understand. Choice labels are English. Every Russian word has a translation or uses an existing Dictionary entry (the glossary is unchanged at 57 entries). The practice terminal accepts Latin letters.
@@ -155,7 +155,7 @@ Browser (Chromium via Playwright, local server, `index.html` as built), desktop 
    - then `yk 17` / `УК-17` / `UK-17` → found.
    - The index card fills the box.
 7. **Keyboard only.** The whole tutorial, from the title screen to the briefing, with Tab, Shift+Tab, Enter, typing and Escape only.
-8. **Audio disabled.** All four sound settings off: the tutorial completes, the call is shown in words, and the Dictionary explains that pronunciation is off. Also run with sound effects on.
+8. **Audio disabled.** All sound settings off: the tutorial completes and the call is shown in words. Also run with sound effects on. (At the time, the Dictionary also had pronunciation buttons; they were removed in December 2026, see `docs/audio.md`.)
 9. **Leaving and reloading.**
    - Leaving mid-lesson, leaving after a page reload, and restarting then leaving all restored the identical game.
    - Opening the Notebook during lesson 2 returns to the memo. A first draft returned to lesson 1; this was found in the browser and fixed.

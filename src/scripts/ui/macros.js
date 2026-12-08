@@ -24,12 +24,18 @@
 			if (!g) { return this.error('unknown glossary id "' + id + '"'); }
 			pushOnce(State.variables.glossary, id);
 			var shown = this.args[1] || g.ru;
+			/* Only Russian text is annotated. When the passage shows the term in English
+			   (e.g. “Urgent” for срочно), it is plain text: a dotted underline always means
+			   Russian. The term is still added to the Dictionary. */
+			if (!/[Ѐ-ӿ]/.test(shown)) {
+				$(this.output).append(document.createTextNode(shown));
+				return;
+			}
 			/* The tooltip shows the stressed form (an acute accent on the stressed vowel) where
 			   the glossary gives one. */
 			var term = $('<span class="ru"></span>').attr('data-tip', (g.stress || g.ru) + ' · ' + g.translit + ' · ' + g.en);
 			if ($(this.output).closest('a, button').length === 0) { term.attr('tabindex', '0'); }
-			var word = $('<span></span>').text(shown).appendTo(term);
-			if (/[Ѐ-ӿ]/.test(shown)) { word.attr('lang', 'ru'); }
+			$('<span lang="ru"></span>').text(shown).appendTo(term);
 			$('<span class="sr-only"></span>').text(' (' + g.translit + ': ' + g.en + ')').appendTo(term);
 			term.appendTo(this.output);
 		}
@@ -48,7 +54,7 @@
 		if (n.sources && n.sources.length) {
 			html += '<h3>Sources</h3><ul class="note-sources">' + n.sources.map(function (key) {
 				var loc = n.locators && n.locators[key];
-				return '<li>' + setup.sources[key].chicago + (loc ? ' <span class="note-loc">— ' + loc + '</span>' : '') + '</li>';
+				return '<li>' + setup.citationHTML(key) + (loc ? ' <span class="note-loc">— ' + loc + '</span>' : '') + '</li>';
 			}).join('') + '</ul>';
 		}
 		html += '<p class="note-flag note-flag--' + n.status + '">' + STATUS[n.status] + (n.status === 'verified' ? '' : (n.remaining || '')) + '</p>';
@@ -86,6 +92,14 @@
 				}
 				btn.addClass('marked').attr('aria-pressed', 'true');
 			});
+		}
+	});
+
+	/* <<citation key>>: a bibliography entry with working links, inserted as HTML without
+	   SugarCube's automatic linking (see setup.citationHTML). */
+	Macro.add('citation', {
+		handler: function () {
+			$('<span class="citation"></span>').html(setup.citationHTML(this.args[0])).appendTo(this.output);
 		}
 	});
 
