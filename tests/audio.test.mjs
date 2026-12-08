@@ -64,7 +64,8 @@ test('abbreviations and reconstructed forms are not pronounced; every other term
 
 test('sound never changes the story: no story passage calls the audio system, and it writes no story variable', () => {
   const calls = [...passages.values()].filter((p) => /setup\.audio\b/.test(p.text)).map((p) => p.name).sort();
-  assert.deepEqual(calls, ['PanelBar', 'Start'], 'only the Sound links on the title screen and desk bar');
+  // Tut_PanelBar is the desk bar shown during the training exercise (Phase 14).
+  assert.deepEqual(calls, ['PanelBar', 'Start', 'Tut_PanelBar'], 'only the Sound links on the title screen and desk bar');
   assert.doesNotMatch(engine, /State\.variables\.\w+\s*=[^=]|\bv\.\w+(\.\w+)*\s*=[^=]/, 'audio.js assigns no story variable');
   assert.doesNotMatch(fs.readFileSync(path.join(SRC, 'scripts', 'data', 'audio-cues.js'), 'utf8'), /\bv\.\w+(\.\w+)*\s*=[^=]/);
   assert.ok(!('audio' in setup.newGame()), 'no audio state in a new game');

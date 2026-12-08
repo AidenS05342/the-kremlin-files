@@ -202,3 +202,9 @@ No mechanics changed. The additions are reading material, two optional conversat
 - **Clarification scenes** with no state change: P_Box_Twelve (from P_Terminal_Hint) and A2_Archive_Ask (from A2_Archive). Each returns to its scene with identical variables.
 - **Glossary**: 57 entries (13 new); a `stress` field on 49 of them.
 - **Simulation**: the two clarification scenes add 38,474 states (thorough: 2,293,925) and 24,602 (inattentive: 1,510,025), about 1.7%; the ending counts are identical to Phase 7, and no state is stuck.
+
+## 12. The training exercise does not touch these variables (Phase 14)
+
+The interactive tutorial (`docs/tutorial.md`) runs on a separate **training state** (`setup.trainingState`): a new game's variables plus a `tutorial` record. While it runs, the player's own state is kept aside as a save-equivalent copy, and it is put back unchanged afterwards. The tutorial's practice decisions use `setup.addPull` and `setup.addExposure`, so the Notebook's state-of-mind line is the real one, but only on the training state. They never reach the player's `$pulls`, `$exposure`, `$trust`, `$flags`, `$docs`, `$clues` or any ending rule.
+
+`Config.saves.isAllowed` refuses every save while the training state is loaded (`setup.isTraining`: the variables contain `tutorial`) and while the player's game is being restored. Nothing in sections 1–11 changed.

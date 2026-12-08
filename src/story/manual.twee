@@ -16,7 +16,8 @@
 <h2 class="briefing-head">Your task</h2>
 <p>Read what crosses your desk. Notice what does not add up, check it against the registry, and decide what to do with what you find: file it, keep it, pass it on, or keep quiet. Your colleagues will notice. Your choices change whom you can trust, how much attention you draw to yourself, and how your story ends.</p>
 <p>You do not need to know Soviet history or Russian. Russian words come with translations, and anything marked with the red stamp <span class="stamp-inline" lang="ru">ИСТОРИЧЕСКАЯ СПРАВКА</span> explains the real events, with sources.</p>
-<div class="choices briefing-actions"><<link "Read the desk instructions (how to play)">><<run setup.openManual()>><</link>>
+<div class="choices briefing-actions"><<if setup.tutorialRecommended()>><<link "First time? Take the training exercise (about 4 minutes)">><<run setup.startTutorial()>><</link>><</if>>
+<<link "Read the desk instructions (how to play)">><<run setup.openManual()>><</link>>
 <<link "Report for duty →" "Prologue_Bulletin">><</link>></div>
 <div class="doc-footer"><em>Fictional personnel file created for this game.</em> Volkov and his colleagues are invented; the events of August 1991 are real.</div>
 </div>
@@ -58,4 +59,7 @@
 <h3><span lang="ru">Решения</span> · Decisions</h3>
 <p>Choices appear as boxed lines under the text; the note in brackets, such as “(press him)”, tells you how Volkov will say it. A choice cannot be taken back: the browser's Back button does not undo it. What you say and do changes whom you can trust, how much attention you draw, and which ending you reach. There is no single right path.</p>
 <p class="manual-note">The story has four endings. Which one you reach depends on your decisions.</p>
+
+<h3><span lang="ru">Учёба</span> · Training exercise</h3>
+<p>Prefer to learn by doing? The training exercise teaches the desk in six short practice lessons, about four minutes. It uses practice files only, never changes your game or your saves, and brings you back here when you finish or leave. Start it with the button below.</p>
 </div>

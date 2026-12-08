@@ -117,6 +117,32 @@
     - **Choices.** Only details the story establishes (ages; Markova's raincoat). Sergei, who is never seen, has a "no photograph on file" card rather than an invented face. Portraits appear in the personnel file, the Notebook and the existing conversation frames only.
     - **Verification.** Automated tests (files, relative paths, alternative text, placement, generator reproducibility, no story state). In the browser: every portrait location on desktop and phone width, no horizontal overflow, and a run with all images blocked, in which the game continued with names in the text and silhouettes in the frames. 201 of 201 automated tests pass (6 new); the path simulation is unchanged.
 
+21. **Phase 14 of final development: interactive tutorial (8 December 2026).** The student asked for an optional, interactive tutorial that teaches through practice rather than long instructions. It was the professor's main recommendation and a point raised by playtesters. The brief was presented as an in-world training exercise, with no spoilers or invented history and with strict isolation from the player's game, saves and autosave. The student asked for that isolation to be tested explicitly, not assumed, and asked the AI not to commit.
+    - **Architecture the AI chose.** The AI considered running the tutorial on the player's variables and undoing the changes afterwards, and rejected it. Instead, the tutorial swaps in a separate training state and keeps the player's game aside as a save-equivalent copy. It restores the game with SugarCube's own save mechanism, as *Continue* does. Every save is refused while the training state is loaded. Before relying on re-showing a passage, the AI checked with the story simulation that this leaves state unchanged.
+    - **Independent decisions:**
+      - a practice registry that accepts Latin letters and transliteration (`UK-17`), so no Russian is needed;
+      - a practice key phrase separate from the real clues, so the real clue and registry data are unchanged;
+      - only existing glossary words, keeping the dictionary at 57;
+      - a mundane practice memo (typewriter ribbons) whose registry record contradicts it, to teach "what does not add up" without inventing history;
+      - the existing, sourced note on the terminal as the only historical note;
+      - no portrait for the practice caller;
+      - the recommendation shown only to first-time players, with finishing or declining remembered as a browser preference, not story state;
+      - no "new game" option when the tutorial is opened mid-game, so the game in progress cannot be discarded by mistake.
+    - **Bugs found in browser testing:**
+      - "Return to desk" from the Notebook during lesson 2 went back to lesson 1;
+      - on a phone, the question about the registry record was above the terminal;
+      - a low-contrast line in the practice call;
+      - a pointer that stayed visible after its task was done.
+      All four were fixed; the first is now covered by a test.
+    - **Verification.** 18 new automated tests run the real tutorial code against a model of SugarCube's State, Engine and Save. The AI checked that they can fail: with the save guard disabled, 4 fail; with the restore step removed, 5 fail. In Chromium at desktop and phone width, a full replay in the middle of a game left the passage, variables, autosave, save slot and every `localStorage` key byte-for-byte identical. Also checked in the browser:
+      - leaving mid-lesson, reloading mid-tutorial, and restarting;
+      - all three title-screen exits;
+      - wrong searches followed by success;
+      - a keyboard-only run;
+      - a run with all sound off;
+      - layout at phone width.
+      The AI also played one complete path to each of the four endings in the browser, replaying the training halfway through each. 219 of 219 automated tests pass with `scripts/test.sh`. The simulations are unchanged (2,293,925 and 1,510,025 states, none stuck). The full results are in `docs/tutorial.md` §8. **Not verified:** completion time with real players (about four minutes is an estimate), other browsers, a real phone and a real screen reader.
+
 ## 3. Software installed or downloaded
 
 - **Tweego 2.1.1** (a Twine compiler), downloaded into the project's `tools/` folder with the student's explicit approval. Nothing else was installed.

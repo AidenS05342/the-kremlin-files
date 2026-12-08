@@ -82,6 +82,10 @@ export function createSimulator(model = { marksClues: true, terminal: 'all' }) {
   const passages = parseTwee(new URL('../../src', import.meta.url).pathname);
   const setup = loadSetup();
   setup.openManual = () => {}; // browser-only dialog; does not navigate
+  // Browser-only training exercise (Phase 14): it runs on a separate, unsaved state and
+  // returns the player to the same passage, so for the story it is a no-op.
+  setup.startTutorial = () => {};
+  setup.tutorialRecommended = () => true;
   const trees = new Map();
   const fnCache = new Map();
   const tree = (name) => {

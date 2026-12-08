@@ -2,7 +2,7 @@
 
 An interactive historical political mystery set inside the Central Committee of the Communist Party of the Soviet Union during the August Coup of 1991. You play Andrei Volkov, a mid-level Party official who finds evidence that "emergency measures" were prepared before the coup, and who has to decide what to do with it as his own institution collapses around him.
 
-> **Final development (December 2026).** The whole story is playable: the Prologue, Act I and all four endings, *The Survivor*, *The Witness*, *The Loyalist* and *The Scapegoat*, each reachable from more than one route. Optional sound (office ambience, a few effects, and synthesized Russian pronunciation) is built in. Still planned: an endings gallery, native-speaker pronunciation recordings, playtesting for length and page-level verification of every citation.
+> **Final development (December 2026).** The whole story is playable: the Prologue, Act I and all four endings, *The Survivor*, *The Witness*, *The Loyalist* and *The Scapegoat*, each reachable from more than one route. Optional sound (office ambience, a few effects, and synthesized Russian pronunciation) is built in, and an optional **training exercise** (an interactive tutorial, about four minutes) teaches the desk on practice files. Still planned: an endings gallery, native-speaker pronunciation recordings, playtesting for length and page-level verification of every citation.
 
 Final project for an undergraduate **Digital Humanities** course at the **University of Tennessee**. Built with **Twine 2 / SugarCube 2**.
 
@@ -28,7 +28,8 @@ The game argues that the Soviet collapse was not a single event but a contested 
 | Optional sound, synthesized in the browser (no audio files): office ambience, telephone bell and receiver, paper, typewriter, drawer, shredder, terminal; pronunciation buttons in the Dictionary using the device's Russian voice; settings saved in the browser. See [`docs/audio.md`](docs/audio.md) | |
 | All four endings complete: ***The Survivor***, ***The Witness***, ***The Loyalist*** and ***The Scapegoat*** (~15–20 min) | Page-level verification of every citation; expanded bibliography |
 | 15 historical notes, 9 in-game documents (4 of them optional), 57-entry dictionary with stress marks, About, Bibliography, Credits | Playtesting: measure actual first-playthrough time (current pacing figures are estimates) |
-| Onboarding: a new-game briefing (Volkov's personnel file) and *How to play* desk instructions, available from the title screen and the desk bar | Interactive practice mode |
+| Onboarding: a new-game briefing (Volkov's personnel file) and *How to play* desk instructions, available from the title screen and the desk bar | |
+| Training exercise (interactive tutorial): six short practice lessons on the real desk (documents, the registry terminal, the telephone, consequences, support tools), recommended to first-time players on the title screen and replayable from *How to play*; runs on a separate, unsaved state and returns the player to their game unchanged. See [`docs/tutorial.md`](docs/tutorial.md) | Tutorial verification still to do with people and devices: human playtesting with first-time players; measured completion time (about 4 minutes is an estimate); Safari and Firefox compatibility (tested in Chromium only); real-device accessibility (a real phone, VoiceOver/TalkBack and NVDA) |
 
 ## How to play locally
 
@@ -46,7 +47,7 @@ Requires [Tweego](https://www.motoslave.net/tweego/) 2.1.1, unpacked into `tools
 
 `scripts/test.sh` runs `node --test --test-concurrency=1 tests/`. The two exhaustive path simulations each hold millions of states in memory (about 2.7 GB and 1.8 GB at peak), so they are run one after the other rather than side by side. This is the standard way to run the suite; plain `node --test tests/` runs the simulations concurrently and needs about 4.5 GB of free memory.
 
-The tests check that every link leads to a real passage, that no passage is a dead end, that every Russian word, historical note, clue and document referenced in the story exists and every clue is placed in the story, that every note cites a known source, and the game rules (trust limits, clue recording, registry search, Packet 7/С holdings, save contents and ending resolution). They also check the onboarding: New game passes through the briefing, *How to play* is offered on the title screen, in the briefing and on the desk bar, the instructions cannot change game state, and neither the briefing nor the instructions reveal plot.
+The tests check that every link leads to a real passage, that no passage is a dead end, that every Russian word, historical note, clue and document referenced in the story exists and every clue is placed in the story, that every note cites a known source, and the game rules (trust limits, clue recording, registry search, Packet 7/С holdings, save contents and ending resolution). They also check the onboarding: New game passes through the briefing, *How to play* is offered on the title screen, in the briefing and on the desk bar, the instructions cannot change game state, and neither the briefing nor the instructions reveal plot. `tests/tutorial.test.mjs` checks the training exercise: its entry points, lesson order, practice registry input, hints, skipping, completion and replay, and its isolation. It runs the real tutorial code against a model of SugarCube's state, engine and saves, and checks that replaying it mid-game returns the identical game, with the autosave and save slots untouched and no save possible while it runs.
 
 `tests/paths.test.mjs` is a **path simulation**: `tests/helpers/simulate.mjs` reads the real passages and interprets their choices, conditions and variable changes with the real game logic, then tries every combination of story choices (about 2.3 million distinct states; about 105 seconds and 2.7 GB of memory). It checks that all four endings can be reached, that every ending passes through the single ending resolution in Act III, that exposure is judged the same way on every route, that choices needing a document or a contact are only offered when the player has them, and that no route gets stuck. The Scapegoat ending's questioning and epilogue, which come after the ending is decided, are played through for every distinct variation the simulation reaches, with each of Volkov's four answers. It is a logic check, not a browser playthrough. `tests/paths-inattentive.test.mjs` repeats it for a player who marks no clues and never opens the terminal, and both check that no state is cut off from every ending. How alignment, trust, exposure and the story flags work is documented in [`docs/mechanics.md`](docs/mechanics.md).
 
@@ -63,16 +64,16 @@ The story source is standard Twee 3. To open it in Twine 2.6 or later:
 ## Project structure
 
 ```
-src/story/       StoryData, StoryInit, StoryInterface (desk layout), panels, title, side pages, stubs
+src/story/       StoryData, StoryInit, StoryInterface (desk layout), panels, title, side pages, stubs, tutorial (training exercise)
 src/prologue/    Prologue passages          src/act1/  Act I
 src/act2/        Act II (Survivor, Witness and Loyalist routes)    src/act3/  Act III
 src/epilogue/    the four endings                        src/documents/  in-game documents
 src/academic/    About, Bibliography, Credits
-src/scripts/     logic/ (game rules), data/ (glossary, notes, sources, documents, clues, registry), ui/ (macros, terminal)
+src/scripts/     logic/ (game rules), data/ (glossary, notes, sources, documents, clues, registry), ui/ (macros, terminal, sound, tutorial)
 src/styles/      CSS
 tests/           automated tests
 assets/portraits/ character portraits (SVG, generated by scripts/make-portraits.mjs)
-docs/            design document, implementation plan, development log, AI use log, mechanics, audio, images
+docs/            design document, implementation plan, development log, AI use log, mechanics, audio, images, tutorial
 ```
 
 ## Credits

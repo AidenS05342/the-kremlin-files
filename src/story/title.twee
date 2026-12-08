@@ -4,9 +4,12 @@
 <p class="title-kicker"><span lang="ru">Совершенно секретно</span> · Top secret</p>
 <h1 class="title-main"><span class="title-ru" lang="ru">Кремлёвские досье</span><span class="title-en">The Kremlin Files</span></h1>
 <p class="title-sub">Moscow · August 1991 · An interactive political mystery</p>
+<<if setup.tutorialRecommended()>><div class="title-recommend"><p class="title-recommend-note">New to the game? Start with the training exercise: six short practice lessons on the real desk, about four minutes. Nothing in it is saved.</p>
+<<link "Training exercise · recommended for new players">><<run setup.startTutorial()>><</link>></div><</if>>
 <div class="title-actions">
 <<link "New game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
 <<if Save.autosave.ok() and Save.autosave.has()>><<link "Continue">><<run Save.autosave.load()>><</link>><</if>>
+<<if not setup.tutorialRecommended()>><<link "Training exercise (tutorial)">><<run setup.startTutorial()>><</link>><</if>>
 <<link "How to play">><<run setup.openManual()>><</link>>
 <<link "Sound settings">><<run setup.audio.openSettings()>><</link>>
 [[About this project|About]]

@@ -105,3 +105,24 @@
 - Optional final polishing task: replace the illustrations with photographic-style generated portraits (clearly licensed and labelled as reconstructions), at the same paths.
 - 201 automated tests pass (6 new).
 - The duplicate-script-name test caught a second clash (two files named `portraits.js`) before it reached the browser; the interface file is `portrait-frames.js`.
+
+## 2026-12-08 — final development, Phase 14: interactive tutorial (training exercise)
+- An optional training exercise, presented as a personnel orientation on practice files and clearly marked as not part of the story: six short lessons on the real desk (the desk; documents and classification stamps; the registry terminal; the telephone; consequences; support tools), with a welcome page and a completion page. Estimated at about four minutes (≈990 words; not yet measured with players).
+- Entry points: on the title screen, recommended to first-time players (highlighted above *New game*) and a plain link for everyone else; a choice in the new-game briefing for first-time players; and a "Replay the training exercise" button at the end of *How to play*, which works mid-game. Never forced; skipping takes one click; finishing or declining is remembered in the browser.
+- Interaction: progress indicator, objective, checklist, immediate feedback in words, optional hints, skip-lesson and leave-training controls. The practice terminal accepts Latin letters and forgives separators; every wrong search gets specific feedback, and the hint opens by itself after two. Different replies and decisions show different consequences, always in words and without numbers.
+- **State isolation.** The tutorial runs on a separate training state. The player's game is kept aside as a save-equivalent copy, in memory and in session storage, and restored unchanged with SugarCube's own unmarshal + `Engine.show()`, as *Continue* does. `Config.saves.isAllowed` refuses every save (autosave, slots, files) while training, and while the game is being put back, so the autosave is never rewritten. A random-walk check confirmed that re-showing a story passage leaves its state unchanged.
+- Bugs found in the browser and fixed:
+  - opening the Notebook during lesson 2 returned to lesson 1, so the arrival bookkeeping moved into one tested function (`setup.trainingArrive`);
+  - on a phone, the question about the registry record sat above the terminal, so it now sits under the record it asks about;
+  - an explanatory line in the practice call had too little contrast on the dark background;
+  - a desk pointer stayed visible after the terminal was opened.
+- Small, guarded changes to existing files:
+  - a training branch in the desk panels and the Notebook;
+  - the terminal chooses the practice registry during training and reports each search;
+  - *How to play* gains a "Training exercise" section and the button;
+  - the story test lists count `tutorial` passages as interface passages, and the audio test allows the training desk bar's Sound link;
+  - the simulation treats the tutorial as a no-op, as it already did for the instructions dialog.
+- No story, mechanics or ending changes; the glossary is unchanged (57 entries).
+- Simulation unchanged: 2,293,925 states (thorough) and 1,510,025 (inattentive), none stuck, identical ending counts. In the browser, one full path to each of the four endings was played, with the training replayed and left halfway through each; the story continued unchanged.
+- Outstanding, not yet done: human playtesting of the tutorial; a measured completion time (about four minutes is an estimate); Safari and Firefox compatibility (verified in Chromium only); real-device accessibility (a physical phone and real screen readers). See `docs/tutorial.md` §9.
+- 219 automated tests pass with `scripts/test.sh` (18 new, `tests/tutorial.test.mjs`); they run the real tutorial code against a model of SugarCube's State, Engine and Save. Deliberately disabling the save guard or the restore step makes them fail. Browser verification at 1280 px and 390 px: see `docs/tutorial.md` §8.

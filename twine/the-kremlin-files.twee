@@ -2827,6 +2827,185 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 
 
 
+:: training.js [script]
+/*
+ * Training exercise (Phase 14): the Node-safe rules of the interactive tutorial.
+ * References only `setup`. The browser side (entering, leaving, macros) is in
+ * src/scripts/ui/tutorial.js.
+ *
+ * Isolation: the tutorial never edits the player's game. While it runs, SugarCube's
+ * variables are replaced by a separate training state (setup.trainingState), which is
+ * marked by its `tutorial` key; the player's own state is kept aside (setup.trainingStash)
+ * and put back unchanged when the tutorial ends. Nothing here reads or writes a story
+ * flag, a character's trust, the packet, or an ending rule.
+ */
+(function () {
+	'use strict';
+
+	setup.TRAINING = {
+		lessons: [
+			{ n: 1, title: 'The desk', passage: 'Tut_L1' },
+			{ n: 2, title: 'Documents', passage: 'Tut_Doc' },
+			{ n: 3, title: 'The registry terminal', passage: 'Tut_L3' },
+			{ n: 4, title: 'The telephone', passage: 'Tut_L4' },
+			{ n: 5, title: 'Consequences', passage: 'Tut_L5' },
+			{ n: 6, title: 'Support tools', passage: 'Tut_L6' }
+		],
+		welcome: 'Tut_Welcome',
+		done: 'Tut_Done',
+		/* The practice memo's reference number and its registry record. */
+		reference: 'УК-17',
+		phrase: 'delivery reference УК-17',
+		record: [
+			'УК-17 · ЛЕНТА ДЛЯ ПИШУЩЕЙ МАШИНКИ · 2 КОР.',
+			'training record: typewriter ribbon, 2 boxes',
+			'ВЫДАНО: КОМН. 108 · 14:00',
+			'issued to: room 108, at 14:00',
+			'УЧЕБНАЯ ЗАПИСЬ',
+			'training record: not part of the story'
+		],
+		/* After this many unsuccessful searches the hint opens by itself. */
+		hintAfter: 2
+	};
+
+	/* A fresh training state. Same shape as a new game (so the real desk panels can show
+	   it) plus the `tutorial` record; nothing in it is ever saved. */
+	setup.trainingState = function (origin, from) {
+		var v = setup.newGame();
+		v.date = '';
+		v.time = '';
+		v.returnTo = 'Tut_L1';
+		v.tutorial = {
+			origin: origin === 'game' ? 'game' : 'title',
+			from: from || 'Start',
+			lesson: 0,
+			memo: 'tray',        // where the practice memo is: tray | kept | filed
+			memoRead: false,
+			classified: false,   // lesson 2: read the classification correctly
+			marked: false,       // lesson 2: marked the practice key phrase
+			fails: 0,            // lesson 3: unsuccessful practice searches
+			found: false,        // lesson 3: found the practice record
+			interpreted: false,  // lesson 3: read the result correctly
+			answer: null,        // lesson 4: the answer given on the training line
+			decision: null,      // lesson 5: the practice decision
+			consequences: [],    // lesson 5: what it changed, in words
+			opened: {}           // lesson 6: tools opened (notebook, dictionary, notes)
+		};
+		return v;
+	};
+
+	setup.isTraining = function (v) {
+		return !!(v && v.tutorial);
+	};
+
+	setup.trainingLesson = function (n) {
+		return setup.TRAINING.lessons[n - 1] || null;
+	};
+
+	/* Move the training to lesson n (7 = completion) and return the passage to show.
+	   Leaving lesson 4 always clears the practice call. */
+	setup.trainingGo = function (v, n) {
+		var t = v.tutorial;
+		t.lesson = Math.max(1, Math.min(7, n));
+		v.phone = t.lesson === 4 && !t.answer ? { from: 'Training line · orientation officer', passage: 'Tut_Call' } : null;
+		return t.lesson === 7 ? setup.TRAINING.done : setup.trainingLesson(t.lesson).passage;
+	};
+
+	/* Arriving at a training passage (called before it is shown). The memo, the practice
+	   terminal and the practice call each belong to a lesson: opening one early moves the
+	   training on to it. "Return to desk" ($returnTo, used by the real Notebook, Dictionary
+	   and Historical notes pages too) always leads to the current lesson. */
+	var STATION = { Tut_Doc: 2, Tut_Terminal: 3, Tut_Call: 4 };
+	var TOOLS = { Notebook: 'notebook', Dictionary: 'dictionary', NotesIndex: 'notes', Tut_Terminal: 'terminal' };
+	setup.trainingArrive = function (v, passage) {
+		var t = v.tutorial;
+		if (STATION[passage] && t.lesson < STATION[passage]) { t.lesson = STATION[passage]; }
+		if (passage === 'Tut_Doc') { t.memoRead = true; }
+		if (passage === 'Tut_Call') { v.phone = null; }
+		if (TOOLS[passage]) { t.opened[TOOLS[passage]] = true; }
+		var cur = setup.trainingLesson(t.lesson);
+		v.returnTo = cur ? cur.passage : 'Tut_L1';
+	};
+
+	/* The practice registry. Forgiving on purpose: separators are ignored, and Latin
+	   letters are read as the Cyrillic ones they resemble or transliterate (YK-17, UK 17
+	   and ук17 all find УК-17). Nothing else is in this registry. */
+	var LATIN = { a: 'а', b: 'в', c: 'с', e: 'е', h: 'н', k: 'к', m: 'м', o: 'о', p: 'р', t: 'т', x: 'х', y: 'у', u: 'у' };
+	function squash(q) {
+		return String(q || '').toLowerCase().replace(/^\s*(поиск|search)\s+/, '')
+			.replace(/[a-z]/g, function (ch) { return LATIN[ch] || ch; })
+			.replace(/[\s\-–—_./№#]/g, '');
+	}
+	setup.trainingSearch = function (query) {
+		var q = squash(query);
+		if (q === squash(setup.TRAINING.reference)) {
+			return { status: 'found', lines: setup.TRAINING.record.slice() };
+		}
+		var near = q.indexOf('17') !== -1 ? 'number' : q.indexOf('ук') !== -1 ? 'letters' : null;
+		return { status: 'notfound', near: near, lines: ['ЗАПИСЬ НЕ НАЙДЕНА', 'RECORD NOT FOUND'] };
+	};
+
+	/* Lesson 4: how the orientation officer takes each answer, in words. */
+	setup.TRAINING_ANSWERS = {
+		straight: { reply: 'Good. Clear and by the book. That is what I like to hear.', effect: 'The officer is warmer towards you.' },
+		guarded: { reply: 'Only routine, comrade. You need not be so careful with me.', effect: 'The officer is cooler towards you: a guarded answer reads as distrust.' },
+		curious: { reply: 'Curious already? Curiosity is noticed in this building.', effect: 'The officer is wary, and your question has been noticed.' }
+	};
+
+	/* Lesson 5: the practice decision. Each choice starts again from the same clean
+	   training state, so the player can try every option and compare. Uses the real
+	   game rules (addPull, addExposure) on the training state only. Returns the
+	   consequences in words: never a number, never a threshold. */
+	setup.trainingDecide = function (v, choice) {
+		var lines = decide(v, choice);
+		v.tutorial.consequences = lines.slice();
+		return lines;
+	};
+	function decide(v, choice) {
+		var t = v.tutorial;
+		v.pulls = { loyalty: 0, reform: 0, survival: 0 };
+		v.exposure = 0;
+		v.kept = [];
+		t.memo = 'tray';
+		t.decision = choice;
+		if (choice === 'file') {
+			setup.addPull(v, 'loyalty', 1);
+			t.memo = 'filed';
+			return ['Loyalty: you followed the rules to the letter.', 'Documents: the memo has left your desk for the registry.'];
+		}
+		if (choice === 'keep') {
+			setup.addPull(v, 'survival', 1);
+			t.memo = 'kept';
+			return ['Survival: you kept something back, just in case.', 'Documents: the memo is now in your desk drawer. Papers you hold can protect you, or be found on you.'];
+		}
+		if (choice === 'show') {
+			setup.addPull(v, 'reform', 1);
+			setup.addExposure(v, 1);
+			return ['Reform: you decided someone else ought to know.', 'Trust: the colleague you showed it to now shares something with you.', 'Exposure: one more person knows what you know. Attention adds up.'];
+		}
+		throw new Error('trainingDecide: unknown choice "' + choice + '"');
+	}
+
+	/* The player's own game, kept aside while the tutorial runs: SugarCube's marshalled
+	   state, with the live variables committed exactly as a save commits them
+	   (setup.commitStateToSave), so clues marked in the current scene are not lost.
+	   A deep, plain copy: nothing the tutorial does can reach it. */
+	setup.trainingStash = function (marshalled, live, passage) {
+		var copy = { state: JSON.parse(JSON.stringify(marshalled)), passage: passage };
+		setup.commitStateToSave(copy, JSON.parse(JSON.stringify(live)));
+		return copy;
+	};
+
+	/* Where the tutorial was opened from, for its "return" button. */
+	setup.trainingReturnLabel = function (t) {
+		if (!t || t.origin === 'title' || t.from === 'Start') { return 'Return to the title screen'; }
+		if (t.from === 'Briefing') { return 'Return to your personnel file'; }
+		return 'Return to your game';
+	};
+}());
+
+
+
 :: witness.js [script]
 /*
  * The Witness storyline: the choices Volkov makes with Lena Markova, and the
@@ -3243,6 +3422,7 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 	setup.openManual = function () {
 		Dialog.setup('Desk instructions · How to play', 'manual-dialog');
 		Dialog.wiki(Story.get('HowToPlay').processText());
+		if (setup.manualTrainingButton) { Dialog.append(setup.manualTrainingButton()); }
 		Dialog.open();
 	};
 	/* SugarCube 2.30 dialogs have no keyboard dismissal; Escape closes any open
@@ -3489,7 +3669,8 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 			var query = stripCommand(raw).trim();
 			if (!query) { return; }
 			var v = State.variables;
-			var result = setup.searchRegistry(query, v);
+			/* The training exercise has its own practice registry (src/scripts/logic/training.js). */
+			var result = setup.isTraining && setup.isTraining(v) ? setup.trainingSearch(query) : setup.searchRegistry(query, v);
 			if (setup.audio) { setup.audio.play('beep'); }
 			/* The terminal's two error messages are Dictionary words: record them when shown. */
 			var word = result.status === 'notfound' ? 'zapis-ne-naidena' : result.status === 'restricted' ? 'dostup-ogranichen' : null;
@@ -3521,12 +3702,14 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 					if (setup.lineLang(l)) { p.attr('lang', setup.lineLang(l)); }
 				});
 				if (doc) { $('<p></p>').text('Open button available: ' + doc.title + '.').appendTo(sr); }
+				$(document).trigger(':registrysearch', [result, query]);
 			});
 		}
 	};
 
 	$(document).on(':passagedisplay', function (ev) {
-		if (ev.passage.tags.indexOf('terminal') === -1) { return; }
+		var tags = ev.passage.tags;
+		if (tags.indexOf('terminal') === -1 && tags.indexOf('practice-terminal') === -1) { return; }
 		queue = Promise.resolve();
 		var input = $('#term-input');
 		$('#term-form').on('submit', function (e) {
@@ -3538,6 +3721,343 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 			input.val($(this).attr('data-key')).trigger('focus');
 		});
 		input.trigger('focus');
+	});
+}());
+
+
+
+:: tutorial.js [script]
+/* Training exercise (Phase 14): entering and leaving the tutorial, the save guard, and
+   the lesson macros (browser only). Rules and data: src/scripts/logic/training.js.
+   Architecture and the isolation guarantees: docs/tutorial.md. */
+(function () {
+	'use strict';
+
+	var STASH_KEY = 'kremlin-files.tutorial-stash';
+	var RECORD_KEY = 'kremlin-files.tutorial';
+	var holding = false; // true while the player's game is being put back
+
+	/* ---- The save guard ----
+	   No save of any kind (the autosave, a save slot, a save file) can be made while the
+	   training state is loaded, or while the player's own game is being restored. The
+	   tutorial passages are also not on the autosave tag list (Config.saves.autosave);
+	   this guard covers the real Notebook, Dictionary and Historical notes pages, which
+	   the last lesson opens and which normally autosave. */
+	Config.saves.isAllowed = function () {
+		return !holding && !setup.isTraining(State.variables);
+	};
+
+	function session(op, value) {
+		try {
+			if (op === 'get') { return JSON.parse(window.sessionStorage.getItem(STASH_KEY)); }
+			if (op === 'set') { window.sessionStorage.setItem(STASH_KEY, JSON.stringify(value)); }
+			if (op === 'del') { window.sessionStorage.removeItem(STASH_KEY); }
+		} catch (e) { /* private mode: the in-memory copy below still works */ }
+		return null;
+	}
+	var stash = null;
+	function getStash() { return stash || (stash = session('get')); }
+
+	/* Whether this browser has finished or declined the tutorial before (a preference
+	   like the sound settings: not story state, never in a save). */
+	setup.tutorialRecord = function (value) {
+		try {
+			if (value) { window.localStorage.setItem(RECORD_KEY, value); }
+			return window.localStorage.getItem(RECORD_KEY);
+		} catch (e) { return null; }
+	};
+	/* First-time players (no record, no autosave) see the tutorial recommended. */
+	setup.tutorialRecommended = function () {
+		var saved = false;
+		try { saved = Save.autosave.ok() && Save.autosave.has(); } catch (e) { saved = false; }
+		return !setup.tutorialRecord() && !saved;
+	};
+
+	function replaceVariables(fresh) {
+		var v = State.variables;
+		Object.keys(v).forEach(function (k) { delete v[k]; });
+		Object.assign(v, fresh);
+	}
+
+	/* Start (or, from inside the tutorial, restart) the training exercise. */
+	setup.startTutorial = function () {
+		if (Dialog.isOpen()) { Dialog.close(); }
+		var v = State.variables;
+		if (setup.isTraining(v)) {
+			replaceVariables(setup.trainingState(v.tutorial.origin, v.tutorial.from));
+		} else {
+			var from = State.passage;
+			stash = setup.trainingStash(State.marshalForSave(), v, from);
+			session('set', stash);
+			replaceVariables(setup.trainingState(from === 'Start' ? 'title' : 'game', from));
+		}
+		Engine.play(setup.TRAINING.welcome);
+	};
+
+	/* Leave the tutorial. dest: 'back' (wherever it was opened from), 'title', 'new'
+	   (start a new game) or 'continue' (load the autosave). The player's own game is
+	   always put back first, exactly as it was; no save is written on the way. */
+	setup.exitTutorial = function (dest) {
+		if (Dialog.isOpen()) { Dialog.close(); }
+		var saved = getStash();
+		holding = true;
+		try {
+			if (saved && saved.state) {
+				State.unmarshalForSave(saved.state);
+			} else {
+				/* The kept game is gone (storage cleared): never invent one. */
+				replaceVariables(setup.newGame());
+				dest = dest === 'back' ? 'title' : dest;
+			}
+			stash = null;
+			session('del');
+			if (dest === 'new') {
+				Object.assign(State.variables, setup.newGame());
+				Engine.play('Briefing');
+			} else if (dest === 'continue' && Save.autosave.ok() && Save.autosave.has()) {
+				Save.autosave.load();
+			} else if (dest === 'title' || !saved) {
+				Engine.play('Start');
+			} else {
+				Engine.show();
+			}
+		} finally {
+			holding = false;
+		}
+	};
+
+	/* Next lesson (7 = completion). */
+	setup.tutorialGo = function (n) {
+		var passage = setup.trainingGo(State.variables, n);
+		if (n >= 7) { setup.tutorialRecord('done'); }
+		Engine.play(passage);
+	};
+	setup.tutorialSkipAll = function (dest) {
+		if (!setup.tutorialRecord()) { setup.tutorialRecord('skipped'); }
+		setup.exitTutorial(dest);
+	};
+
+	/* ---- In-passage feedback ---- */
+	function feedback(text, ok, where) {
+		var box = $('#passages ' + (where ? where + ' ' : '') + '.tut-feedback').first();
+		box.empty().removeClass('tut-feedback--ok tut-feedback--try');
+		if (text) {
+			box.addClass(ok ? 'tut-feedback--ok' : 'tut-feedback--try');
+			$('<span class="tut-feedback-mark" aria-hidden="true"></span>').text(ok ? '✓ ' : '✗ ').appendTo(box);
+			$('<span></span>').text((ok ? 'Correct. ' : 'Not quite. ') + text).appendTo(box);
+		}
+	}
+	function tick(task) {
+		$('#passages .tut-task[data-task="' + task + '"]').addClass('done')
+			.find('.tut-task-state').text('✓ done');
+	}
+	function reveal(sel, focus) {
+		var el = $('#passages ' + sel).removeClass('is-hidden');
+		if (focus) { el.find('a, button').first().trigger('focus'); }
+	}
+	setup.tutorialFeedback = feedback;
+
+	/* Lesson 2: what is the memo's classification? */
+	setup.tutorialClassify = function (answer) {
+		var t = State.variables.tutorial;
+		if (answer === 'dsp') {
+			t.classified = true;
+			tick('classify');
+			feedback('ДСП, “for official use only”: the lowest restriction. СЕКРЕТНО (secret) and higher are restricted files, issued only against a signature.', true);
+		} else if (answer === 'secret') {
+			feedback('Look again at the stamp in the top corner: it reads ДСП, not СЕКРЕТНО.', false);
+		} else {
+			feedback('Every file is marked. Look at the stamp in the top corner of the memo.', false);
+		}
+	};
+
+	/* Lesson 3: where did the ribbons go? */
+	setup.tutorialInterpret = function (answer) {
+		var t = State.variables.tutorial;
+		if (answer === 'room') {
+			t.interpreted = true;
+			tick('interpret');
+			feedback('The line “issued to: room 108” says where the file went. In the story, a record like this can show who really received something.', true, '.tut-card--after');
+			reveal('.tut-next', true);
+		} else {
+			feedback('Read the English line beginning “issued to”.', false, '.tut-card--after');
+		}
+	};
+
+	/* Lesson 4: answer the orientation officer. */
+	setup.tutorialAnswer = function (answer) {
+		var t = State.variables.tutorial;
+		var a = setup.TRAINING_ANSWERS[answer];
+		t.answer = answer;
+		$('#passages .tut-reply').text(a.reply);
+		$('#passages .tut-call-effect').text(a.effect);
+		$('#passages .tut-call-choices').addClass('is-hidden');
+		reveal('.tut-call-after');
+		reveal('.tut-next');
+		tick('answer');
+		$('#passages .tut-call-after').attr('tabindex', '-1').trigger('focus');
+	};
+	setup.tutorialAnswerAgain = function () {
+		State.variables.tutorial.answer = null;
+		$('#passages .tut-call-after').addClass('is-hidden');
+		$('#passages .tut-call-choices').removeClass('is-hidden').find('a, button').first().trigger('focus');
+	};
+
+	/* Lesson 5: the practice decision. */
+	setup.tutorialDecide = function (choice) {
+		var v = State.variables;
+		var lines = setup.trainingDecide(v, choice);
+		var list = $('#passages .tut-consequences').empty();
+		lines.forEach(function (l) { $('<li></li>').text(l).appendTo(list); });
+		$('#passages .tut-mind').text(setup.stateOfMind(v));
+		reveal('.tut-decision-after');
+		reveal('.tut-next');
+		tick('decide');
+		setup.refreshPanel('#tray');
+		$('#passages .tut-decision-after').attr('tabindex', '-1').trigger('focus');
+	};
+
+	/* ---- Macros ---- */
+
+	/* <<tutprogress>>: lesson n of 6, with each lesson's state in words. */
+	Macro.add('tutprogress', {
+		handler: function () {
+			var t = State.variables.tutorial;
+			var cur = setup.trainingLesson(t.lesson) || setup.trainingLesson(1);
+			var nav = $('<nav class="tut-progress" aria-label="Training progress"></nav>');
+			$('<p class="tut-tag"></p>').html('<span lang="ru">Учебное занятие</span> · Training exercise · not part of the story').appendTo(nav);
+			$('<p class="tut-step"></p>').text('Lesson ' + cur.n + ' of 6 · ' + cur.title).appendTo(nav);
+			var ol = $('<ol class="tut-steps"></ol>').appendTo(nav);
+			setup.TRAINING.lessons.forEach(function (l) {
+				var li = $('<li></li>').appendTo(ol);
+				var state = l.n < cur.n ? 'done' : l.n === cur.n ? 'current' : 'todo';
+				li.addClass('tut-steps--' + state);
+				$('<span aria-hidden="true"></span>').text(state === 'done' ? '✓' : String(l.n)).appendTo(li);
+				$('<span class="tut-steps-name"></span>').text(l.title).appendTo(li);
+				$('<span class="sr-only"></span>').text(state === 'done' ? ' (done)' : state === 'current' ? ' (current lesson)' : '').appendTo(li);
+				if (state === 'current') { li.attr('aria-current', 'step'); }
+			});
+			nav.appendTo(this.output);
+		}
+	});
+
+	/* <<tuttask "id" "label">>: one item of the lesson's checklist. */
+	Macro.add('tuttask', {
+		handler: function () {
+			var id = this.args[0];
+			var t = State.variables.tutorial;
+			var done = { classify: t.classified, mark: t.marked, find: t.found, interpret: t.interpreted, answer: !!t.answer, decide: !!t.decision,
+				notebook: !!t.opened.notebook, dictionary: !!t.opened.dictionary, open: t.lesson > 1 || t.memoRead,
+				back: t.lesson > 2, terminal: !!t.opened.terminal || t.found }[id];
+			var li = $('<li class="tut-task"></li>').attr('data-task', id).toggleClass('done', !!done);
+			$('<span class="tut-task-label"></span>').text(this.args[1]).appendTo(li);
+			$('<span class="tut-task-state"></span>').text(done ? '✓ done' : '○ to do').appendTo(li);
+			li.appendTo(this.output);
+		}
+	});
+
+	/* <<tuthint>>…<</tuthint>>: an optional hint, closed until asked for. */
+	Macro.add('tuthint', {
+		tags: null,
+		handler: function () {
+			var d = $('<details class="tut-hint"></details>');
+			$('<summary>Need a hint?</summary>').appendTo(d);
+			$('<div class="tut-hint-body"></div>').wiki(this.payload[0].contents).appendTo(d);
+			d.appendTo(this.output);
+		}
+	});
+
+	/* <<tutfeedback>>: where answers are confirmed or corrected (read out by screen readers). */
+	Macro.add('tutfeedback', {
+		handler: function () {
+			$('<div class="tut-feedback" role="status" aria-live="polite"></div>').appendTo(this.output);
+		}
+	});
+
+	/* <<tutcontrols>>: skip this lesson, or leave the training altogether. */
+	Macro.add('tutcontrols', {
+		handler: function () {
+			var t = State.variables.tutorial;
+			var box = $('<div class="tut-controls"></div>');
+			$('<button type="button" class="tut-skip"></button>')
+				.text(t.lesson >= 6 ? 'Skip to the end of training →' : 'Skip this lesson →')
+				.on('click', function () { setup.tutorialGo(t.lesson + 1); })
+				.appendTo(box);
+			$('<button type="button" class="tut-leave"></button>')
+				.text('Leave training · ' + setup.trainingReturnLabel(t).replace(/^Return to /, 'back to '))
+				.on('click', function () { setup.exitTutorial('back'); })
+				.appendTo(box);
+			box.appendTo(this.output);
+		}
+	});
+
+	/* <<practiceclue>>text<</practiceclue>>: the practice key phrase (looks and works like
+	   a real one, but is recorded only in the training state). */
+	Macro.add('practiceclue', {
+		tags: null,
+		handler: function () {
+			var t = State.variables.tutorial;
+			var btn = $('<button type="button" class="clue"></button>')
+				.attr('aria-label', 'Mark key phrase: ' + setup.TRAINING.phrase)
+				.wiki(this.payload[0].contents)
+				.appendTo(this.output);
+			if (t.marked) { btn.addClass('marked').attr('aria-pressed', 'true'); }
+			btn.on('click', function () {
+				if (!t.marked) {
+					t.marked = true;
+					setup.toast('Записано · Recorded in notebook');
+					tick('mark');
+				}
+				btn.addClass('marked').attr('aria-pressed', 'true');
+			});
+		}
+	});
+
+	/* The How to Play dialog ends with a button that starts (or restarts) the training. */
+	setup.manualTrainingButton = function () {
+		var inTraining = setup.isTraining(State.variables);
+		var box = $('<div class="manual-training"></div>');
+		$('<button type="button" class="tut-start"></button>')
+			.text(inTraining ? 'Restart the training exercise' : 'Replay the training exercise (about 4 minutes)')
+			.on('click', function () { setup.startTutorial(); })
+			.appendTo(box);
+		$('<p class="manual-note"></p>').text('Training uses practice files only. It never changes your game or your saves, and it returns you here when you finish or leave.').appendTo(box);
+		return box;
+	};
+
+	/* ---- Passage bookkeeping ---- */
+	$(document).on(':passagestart', function (ev) {
+		if (setup.isTraining(State.variables)) { setup.trainingArrive(State.variables, ev.passage.title); }
+	});
+	$(document).on(':passagedisplay', function (ev) {
+		var v = State.variables;
+		var focus = '';
+		if (setup.isTraining(v) && ev.passage.tags.indexOf('tutorial-lesson') !== -1) {
+			focus = { 1: 'tray', 3: 'instruments', 4: 'instruments', 6: 'bar' }[v.tutorial.lesson] || '';
+		}
+		$('html').attr('data-tut-focus', focus);
+	});
+
+	/* Lesson 3: answers from the practice terminal (see src/scripts/ui/terminal.js). */
+	$(document).on(':registrysearch', function (ev, result) {
+		var v = State.variables;
+		if (!setup.isTraining(v)) { return; }
+		var t = v.tutorial;
+		if (result.status === 'found') {
+			t.found = true;
+			tick('find');
+			feedback('The registry found the record. Read it on the screen, then answer the question under the terminal.', true);
+			reveal('.tut-card--after');
+			return;
+		}
+		t.fails += 1;
+		var why = result.near === 'number' ? 'The number is right, but it has two letters in front of it.'
+			: result.near === 'letters' ? 'The letters are right; check the number after them.'
+			: 'The practice registry has no file under that. Use the reference number printed on the practice memo.';
+		feedback(why + ' Try again: there is no limit.', false);
+		if (t.fails >= setup.TRAINING.hintAfter) {
+			$('#passages .tut-hint').attr('open', '');
+		}
 	});
 }());
 
@@ -3590,7 +4110,8 @@ The Kremlin Files
 <h2 class="briefing-head">Your task</h2>
 <p>Read what crosses your desk. Notice what does not add up, check it against the registry, and decide what to do with what you find: file it, keep it, pass it on, or keep quiet. Your colleagues will notice. Your choices change whom you can trust, how much attention you draw to yourself, and how your story ends.</p>
 <p>You do not need to know Soviet history or Russian. Russian words come with translations, and anything marked with the red stamp <span class="stamp-inline" lang="ru">ИСТОРИЧЕСКАЯ СПРАВКА</span> explains the real events, with sources.</p>
-<div class="choices briefing-actions"><<link "Read the desk instructions (how to play)">><<run setup.openManual()>><</link>>
+<div class="choices briefing-actions"><<if setup.tutorialRecommended()>><<link "First time? Take the training exercise (about 4 minutes)">><<run setup.startTutorial()>><</link>><</if>>
+<<link "Read the desk instructions (how to play)">><<run setup.openManual()>><</link>>
 <<link "Report for duty →" "Prologue_Bulletin">><</link>></div>
 <div class="doc-footer"><em>Fictional personnel file created for this game.</em> Volkov and his colleagues are invented; the events of August 1991 are real.</div>
 </div>
@@ -3632,35 +4153,38 @@ The Kremlin Files
 <h3><span lang="ru">Решения</span> · Decisions</h3>
 <p>Choices appear as boxed lines under the text; the note in brackets, such as “(press him)”, tells you how Volkov will say it. A choice cannot be taken back: the browser's Back button does not undo it. What you say and do changes whom you can trust, how much attention you draw, and which ending you reach. There is no single right path.</p>
 <p class="manual-note">The story has four endings. Which one you reach depends on your decisions.</p>
+
+<h3><span lang="ru">Учёба</span> · Training exercise</h3>
+<p>Prefer to learn by doing? The training exercise teaches the desk in six short practice lessons, about four minutes. It uses practice files only, never changes your game or your saves, and brings you back here when you finish or leave. Start it with the button below.</p>
 </div>
 
 
 :: PanelCalendar [panel nobr]
-<div class="calendar" aria-label="Date"><span class="cal-month" lang="ru">$date</span></div>
+<<if $tutorial>><div class="calendar tut-cal" aria-label="Training exercise, not a story date"><span class="cal-month" lang="ru">Учебное занятие</span><span class="tut-cal-en">Training</span></div><<else>><div class="calendar" aria-label="Date"><span class="cal-month" lang="ru">$date</span></div><</if>>
 <div class="org"><span class="org-ru" lang="ru">ЦК КПСС · Общий отдел</span><span class="org-en">CPSU Central Committee · General Department</span></div>
-<div class="clock" aria-label="Time">$time</div>
+<<if not $tutorial>><div class="clock" aria-label="Time">$time</div><</if>>
 
 
 :: PanelTray [panel nobr]
-<h2 class="panel-title"><span lang="ru">Входящие</span> In-tray</h2>
+<<if $tutorial>><<include "Tut_PanelTray">><<else>><h2 class="panel-title"><span lang="ru">Входящие</span> In-tray</h2>
 <<if $tray.length is 0>><p class="panel-empty">Empty.</p><<else>><ul class="tray-list"><<for _id range $tray>><<capture _id>><li class="tray-item" @data-class="setup.documents[_id].classification"><<link setup.documents[_id].title setup.documents[_id].passage>><</link>><<if $docs[_id] and $docs[_id].seen>><span class="tray-seen">read</span><</if>></li><</capture>><</for>></ul><</if>>
 <h2 class="panel-title"><span lang="ru">Ящик стола</span> Desk drawer</h2>
-<<if $kept.length is 0>><p class="panel-empty">Nothing kept.</p><<else>><ul class="tray-list kept"><<for _id range $kept>><<capture _id>><li class="tray-item" @data-class="setup.documents[_id].classification"><<link setup.documents[_id].title setup.documents[_id].passage>><</link>><<if _id is "d4" and setup.packetHeld(State.variables) is "original" and setup.packet(State.variables).copy is "concealed">><span class="tray-seen">original and carbon copy</span><<elseif $docs[_id] and $docs[_id].copied>><span class="tray-seen">carbon copy</span><</if>></li><</capture>><</for>></ul><</if>>
+<<if $kept.length is 0>><p class="panel-empty">Nothing kept.</p><<else>><ul class="tray-list kept"><<for _id range $kept>><<capture _id>><li class="tray-item" @data-class="setup.documents[_id].classification"><<link setup.documents[_id].title setup.documents[_id].passage>><</link>><<if _id is "d4" and setup.packetHeld(State.variables) is "original" and setup.packet(State.variables).copy is "concealed">><span class="tray-seen">original and carbon copy</span><<elseif $docs[_id] and $docs[_id].copied>><span class="tray-seen">carbon copy</span><</if>></li><</capture>><</for>></ul><</if>><</if>>
 
 
 :: PanelPhone [panel nobr]
 <div @class="'phone' + ($phone ? ' ringing' : '')">
 <svg class="phone-svg" viewBox="0 0 120 90" aria-hidden="true"><path class="ph-handset" d="M10 22c0-8 16-14 50-14s50 6 50 14l-4 10c-1 3-4 4-7 3l-14-4c-3-1-4-3-4-6v-5c-14-3-28-3-42 0v5c0 3-1 5-4 6l-14 4c-3 1-6 0-7-3z"/><path class="ph-body" d="M24 44c4-6 14-8 36-8s32 2 36 8l14 34c1 4-1 7-5 7H15c-4 0-6-3-5-7z"/><circle class="ph-dial" cx="60" cy="62" r="17"/><circle class="ph-hub" cx="60" cy="62" r="6"/></svg>
-<<if $phone>><p class="phone-label">☎ <<print $phone.from>></p><<link "Answer the phone" $phone.passage>><</link>><<else>><p class="phone-label"><span lang="ru">Вертушка</span> · silent</p><</if>>
+<<if $tutorial and $phone>><p class="tut-pointer">▼ Training: answer the call</p><</if>><<if $phone>><p class="phone-label">☎ <<print $phone.from>></p><<link "Answer the phone" $phone.passage>><</link>><<else>><p class="phone-label"><span lang="ru">Вертушка</span> · silent</p><</if>>
 </div>
 <div class="terminal-card">
 <div class="term-screen" aria-hidden="true"><span>ЕС-1841</span><span class="term-cursor">█</span></div>
-[[Registry terminal|Terminal]]
+<<if not $tutorial>>[[Registry terminal|Terminal]]<<elseif $tutorial.lesson gte 3>><<if $tutorial.lesson is 3 and not $tutorial.opened.terminal>><p class="tut-pointer">▲ Training: open the terminal</p><</if>>[[Registry terminal|Tut_Terminal]]<<else>><span class="tut-locked">Registry terminal · lesson 3</span><</if>>
 </div>
 
 
 :: PanelBar [panel nobr]
-<ul class="bar-list">
+<<if $tutorial>><<include "Tut_PanelBar">><<else>><ul class="bar-list">
 <li><<link "How to play">><<run setup.openManual()>><</link>></li>
 <li>[[Notebook|Notebook]]</li>
 <li>[[Dictionary|Dictionary]]</li>
@@ -3670,7 +4194,7 @@ The Kremlin Files
 <li>[[About|About]]</li>
 <li>[[Bibliography|Bibliography]]</li>
 <li>[[Title|Start]]</li>
-</ul>
+</ul><</if>>
 
 
 :: Notebook [side nobr]
@@ -3678,7 +4202,7 @@ The Kremlin Files
 <h1><span lang="ru">Блокнот</span> · Notebook</h1>
 <p class="state-of-mind"><<print setup.stateOfMind(State.variables)>></p>
 <<set _people to setup.peopleNotes(State.variables)>><<if _people.length gt 0>><h2 class="notebook-head">People</h2><ul class="people-notes"><<for _p range setup.notebookPeople(State.variables)>><li class="person"><img class="portrait portrait--thumb" @src="setup.portraits[_p.who].src" @alt="setup.portraits[_p.who].name" width="44" height="55"><span><<print _p.line>></span></li><</for>></ul><h2 class="notebook-head">Key phrases</h2><</if>>
-<<if $clues.length is 0>><p>No notes yet. Click underlined key phrases in documents to record them here.</p><<else>><ol class="clue-list"><<for _c range $clues>><li><<print setup.clues[_c].label>> <span class="clue-key">registry key: <code><<print setup.clues[_c].registryKey>></code></span></li><</for>></ol><</if>>
+<<if $tutorial>><<include "Tut_NotebookPhrases">><<elseif $clues.length is 0>><p>No notes yet. Click underlined key phrases in documents to record them here.</p><<else>><ol class="clue-list"><<for _c range $clues>><li><<print setup.clues[_c].label>> <span class="clue-key">registry key: <code><<print setup.clues[_c].registryKey>></code></span></li><</for>></ol><</if>>
 <<returnlink>>
 </div>
 
@@ -3740,9 +4264,12 @@ This game's record of what happened to Packet 7/С does not match any decision y
 <p class="title-kicker"><span lang="ru">Совершенно секретно</span> · Top secret</p>
 <h1 class="title-main"><span class="title-ru" lang="ru">Кремлёвские досье</span><span class="title-en">The Kremlin Files</span></h1>
 <p class="title-sub">Moscow · August 1991 · An interactive political mystery</p>
+<<if setup.tutorialRecommended()>><div class="title-recommend"><p class="title-recommend-note">New to the game? Start with the training exercise: six short practice lessons on the real desk, about four minutes. Nothing in it is saved.</p>
+<<link "Training exercise · recommended for new players">><<run setup.startTutorial()>><</link>></div><</if>>
 <div class="title-actions">
 <<link "New game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
 <<if Save.autosave.ok() and Save.autosave.has()>><<link "Continue">><<run Save.autosave.load()>><</link>><</if>>
+<<if not setup.tutorialRecommended()>><<link "Training exercise (tutorial)">><<run setup.startTutorial()>><</link>><</if>>
 <<link "How to play">><<run setup.openManual()>><</link>>
 <<link "Sound settings">><<run setup.audio.openSettings()>><</link>>
 [[About this project|About]]
@@ -3751,6 +4278,244 @@ This game's record of what happened to Packet 7/С does not match any decision y
 <p class="fiction-notice">Andrei Volkov, his colleagues, and the files he investigates are fictional. The events of August 1991 are real: anything stamped <span class="stamp-inline" lang="ru">ИСТОРИЧЕСКАЯ СПРАВКА</span> opens a historical note with its sources.</p>
 <p class="title-credit">A Digital Humanities project · University of Tennessee · Final-development version, December 2026</p>
 </div>
+
+
+:: Tut_Welcome [tutorial tutorial-cover nobr]
+<div class="doc briefing tut-orientation">
+<span class="stamp stamp--violet" lang="ru">Учебное занятие</span>
+<div class="doc-header"><span class="doc-org">Personnel orientation</span><span class="doc-sub">Training exercise · practice files only</span></div>
+<h2 class="briefing-head">Before your first day at the desk</h2>
+<p>Six short lessons on the real desk, about four minutes in all. You learn by doing: open a file, search the registry, take a call, make a decision.</p>
+<p class="tut-notice"><strong>Training only.</strong> The memo, the registry record and the caller in this exercise are practice material. They are not part of the story and did not happen in August 1991. Nothing you do here is saved or changes your game.</p>
+<ol class="tut-plan"><<for _l range setup.TRAINING.lessons>><li><<print _l.title>></li><</for>></ol>
+<div class="choices briefing-actions"><<link "Begin training →">><<run setup.tutorialGo(1)>><</link>>
+<<if $tutorial.origin is "title">><<link "Skip training and start a new game">><<run setup.tutorialSkipAll("new")>><</link>><</if>>
+<<link `($tutorial.origin is "title" ? "Skip training · " : "Not now · ") + setup.trainingReturnLabel($tutorial).toLowerCase()`>><<run setup.tutorialSkipAll("back")>><</link>></div>
+<div class="doc-footer"><em>Fictional training exercise created for this game.</em> It does not depict a real Soviet training course. You can replay it any time from “How to play”.</div>
+</div>
+
+
+:: Tut_L1 [tutorial tutorial-lesson nobr]
+<div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Open the practice memo waiting in your in-tray.</p>
+<p>This is your desk. The whole story is played from it.</p>
+<dl class="tut-map">
+<dt>In-tray and desk drawer</dt><dd>On the left (on a phone, further down the page). Files waiting for you, and files you keep.</dd>
+<dt>Telephone and registry terminal</dt><dd>On the right (on a phone, below the story text). Calls, and the department's card-index computer.</dd>
+<dt>Tool bar</dt><dd>Along the bottom. Notebook, dictionary, historical notes, sound, saving.</dd>
+</dl>
+<ol class="tut-tasks"><<tuttask "open" "Click “Practice memo” in the in-tray.">></ol>
+<<tuthint>>Look under <strong>In-tray</strong>, marked “Training: open this file”. With a keyboard, press Shift+Tab from here to reach it. Or <<link "open the memo from here">><<goto "Tut_Doc">><</link>>.<</tuthint>>
+<<tutcontrols>>
+</div>
+
+
+:: Tut_Doc [tutorial nobr]
+<<if $tutorial.lesson is 2>><div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Read the memo the way a records officer does.</p>
+<ol class="tut-tasks"><<tuttask "classify" "Check its classification: the stamp in the top corner.">><<tuttask "mark" "Mark the key phrase underlined with red dashes.">><<tuttask "back" "Return to the desk with the button under the memo.">></ol>
+<p class="tut-q">What does this memo's classification stamp mean?</p>
+<div class="tut-answers"><<link "Secret: issued only against a signature">><<run setup.tutorialClassify("secret")>><</link>>
+<<link "For official use only: the lowest restriction">><<run setup.tutorialClassify("dsp")>><</link>>
+<<link "Nothing: the memo is not marked">><<run setup.tutorialClassify("none")>><</link>></div>
+<<tutfeedback>>
+<<tuthint>>The red stamp reads <span lang="ru">ДСП</span>; the line under the title translates it. A key phrase looks like <span class="demo-clue">this</span>: click it, or Tab to it and press Enter.<</tuthint>>
+<<tutcontrols>>
+</div><</if>>
+<div class="doc tut-doc">
+<span class="stamp stamp--red" lang="ru">ДСП</span>
+<div class="doc-header"><span class="doc-org">Practice memo · training specimen</span><span class="doc-sub"><span lang="ru">Образец</span> · specimen, not a real file</span></div>
+<div class="doc-meta"><span>Training file</span><span>Copy 1 of 1</span></div>
+<p class="doc-translation">Stamp: <span lang="ru">ДСП</span>, “for official use only”. Files stamped <<ru "sekretno" "СЕКРЕТНО">> (secret) or higher are restricted.</p>
+<p class="doc-title">On the supply of typewriter ribbons</p>
+<p>1. Two boxes of typewriter ribbon have arrived for the department's typists.</p>
+<p>2. The delivery is registered under <<practiceclue>>delivery reference УК-17<</practiceclue>>.</p>
+<p>3. The ribbons are waiting in the supply room. Collect them before the end of the day.</p>
+<p class="doc-sign">Supply clerk<br>(signature)</p>
+<div class="doc-footer"><em>Fictional practice document for the training exercise.</em> It is not part of the story and describes no real event.</div>
+<<if $tutorial.lesson is 2>><<link "← Return to desk">><<run setup.tutorialGo(3)>><</link>><<else>><<returnlink>><</if>>
+</div>
+
+
+:: Tut_L3 [tutorial tutorial-lesson nobr]
+<div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Look up the memo's reference number in the registry.</p>
+<p>Every registered file has a number. The memo's is <strong>УК-17</strong>. The registry terminal on the right of the desk searches the department's <<ru "kartoteka">>.</p>
+<ol class="tut-tasks"><<tuttask "terminal" "Open the registry terminal (right of the desk; on a phone, below this text).">><<tuttask "find" "Search for the reference number.">><<tuttask "interpret" "Read what the record says.">></ol>
+<p>No Russian is needed: Latin letters work (<code>YK-17</code>), and any phrase you have marked appears as an index card you can click.</p>
+<<tuthint>>Find “Registry terminal” under the telephone. Or <<link "open the terminal from here">><<goto "Tut_Terminal">><</link>>.<</tuthint>>
+<<tutcontrols>>
+</div>
+
+
+:: Tut_Terminal [tutorial practice-terminal nobr]
+<<if $tutorial.lesson is 3>><div class="tut-card tut-card--terminal">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Search for <strong>УК-17</strong>, then read the result.</p>
+<ol class="tut-tasks"><<tuttask "find" "Type the number in the box and press Enter, or click your index card.">><<tuttask "interpret" "Answer the question about the record.">></ol>
+<<tutfeedback>>
+<<tuthint>>The number is <strong>УК-17</strong>. Type <code>YK-17</code> or <code>UK 17</code> (spaces and dashes do not matter), or click the index card under the screen to fill it in, then press Enter.<</tuthint>>
+<<tutcontrols>>
+</div><</if>>
+<div class="term-wrap">
+<div class="term-bezel"><div class="term-crt">
+<div class="term-boot"><span lang="ru">ЕС-1841 · УЧЕБНЫЙ РЕЖИМ</span><br>registry control system · training mode · practice records only</div>
+<div class="term-help"><span lang="ru">ВВЕДИТЕ: ПОИСК &lt;номер&gt;</span> — enter a registration number</div>
+<div id="term-output"></div>
+<div id="term-sr" class="sr-only" role="status"></div>
+<form id="term-form" autocomplete="off"><label for="term-input" lang="ru">&gt; ПОИСК</label><input id="term-input" type="text" spellcheck="false" aria-label="Practice registry search"><button type="submit" class="term-enter" lang="ru">ВВОД</button></form>
+</div></div>
+<div class="term-cards">
+<h2 class="term-cards-title"><<ru "kartoteka">> · your card index</h2>
+<<if $tutorial.marked>><div class="term-chips"><button type="button" class="term-chip" data-key="УК-17"><span class="chip-key">УК-17</span><span class="chip-label">Delivery reference on the practice memo</span></button></div><<else>><p class="term-empty">No index cards yet. Mark key phrases in documents and they will appear here.</p><</if>>
+<<returnlink>>
+<span class="term-note"><<note "office-computers">></span>
+</div>
+</div>
+<<if $tutorial.lesson is 3>><div @class="'tut-card tut-card--after' + ((!$tutorial.found) ? ' is-hidden' : '')">
+<div class="tut-interpret">
+<p class="tut-q">The memo says the ribbons are waiting in the supply room. What does the registry say?</p>
+<div class="tut-answers"><<link "They are in the supply room, as the memo says">><<run setup.tutorialInterpret("supply")>><</link>>
+<<link "They were already issued to room 108">><<run setup.tutorialInterpret("room")>><</link>>
+<<link "Nothing: the record is restricted">><<run setup.tutorialInterpret("restricted")>><</link>></div>
+<p class="tut-aside">When the paper and the registry disagree, that is a lead. In the story, some records also answer <span lang="ru">ДОСТУП ОГРАНИЧЕН</span>, access restricted: they open once you have marked the right phrases.</p>
+</div>
+<<tutfeedback>>
+<div @class="'tut-next' + ((!$tutorial.interpreted) ? ' is-hidden' : '')"><div class="choices"><<link "Continue to lesson 4 →">><<run setup.tutorialGo(4)>><</link>></div></div>
+</div><</if>>
+
+
+:: Tut_L4 [tutorial tutorial-lesson nobr]
+<div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Answer the telephone and reply to the caller.</p>
+<p>The <<ru "vertushka">> is ringing: the caller's name is shown on the desk, and the phone shakes. The bell is optional sound; everything is also shown in words.</p>
+<ol class="tut-tasks"><<tuttask "answer" "Choose “Answer the phone”, then pick a reply.">></ol>
+<<tuthint>>The telephone is on the right of the desk (on a phone, below this text). Or <<link "answer from here">><<goto "Tut_Call">><</link>>.<</tuthint>>
+<<tutcontrols>>
+</div>
+
+
+:: Tut_Call [tutorial nobr]
+<div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Reply, and see how your answer lands.</p>
+<ol class="tut-tasks"><<tuttask "answer" "Pick a reply. The note in brackets says how Volkov will say it.">></ol>
+<<tutcontrols>>
+</div>
+<div class="scene-body"><div class="call">
+<span class="call-header">☎ Training line · practice call</span>
+<div class="speaker"><div class="speaker-portrait"></div><div><span class="speaker-name">Orientation officer</span><span class="speaker-role">Practice character · not in the story</span></div></div>
+
+You pick up: “<<ru "slushayu" "Слушаю">>.”
+
+<p class="say">Comrade Volkov? A routine check before your first day. The supply memo: did you register it?</p>
+
+<div @class="'choices tut-call-choices' + (($tutorial.answer) ? ' is-hidden' : '')"><<link "“Yes, it is in the registry.” (straightforward)">><<run setup.tutorialAnswer("straight")>><</link>>
+<<link "“Why do you ask?” (guarded)">><<run setup.tutorialAnswer("guarded")>><</link>>
+<<link "“Is something wrong with it?” (curious)">><<run setup.tutorialAnswer("curious")>><</link>></div>
+<div @class="'tut-call-after' + ((!$tutorial.answer) ? ' is-hidden' : '')">
+<p class="say tut-reply"><<if $tutorial.answer>><<print setup.TRAINING_ANSWERS[$tutorial.answer].reply>><</if>></p>
+<p class="tut-effect"><strong>What changed:</strong> <span class="tut-call-effect"><<if $tutorial.answer>><<print setup.TRAINING_ANSWERS[$tutorial.answer].effect>><</if>></span></p>
+<p class="tut-aside">In the story, answers change who trusts you, warns you or reports you. There is no score: listen to their tone, and read the Notebook.</p>
+<div class="choices"><<link "Try a different answer">><<run setup.tutorialAnswerAgain()>><</link>>
+<<link "Hang up · continue to lesson 5 →">><<run setup.tutorialGo(5)>><</link>></div>
+</div>
+</div></div>
+
+
+:: Tut_L5 [tutorial tutorial-lesson nobr]
+<div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Make a practice decision and see what it changes.</p>
+<p>Your choices move a few things, never shown as numbers:</p>
+<dl class="tut-map tut-concepts">
+<dt>Loyalty · Reform · Survival</dt><dd>What drives Volkov: the Party, the people outside, or his family.</dd>
+<dt>Exposure</dt><dd>How much attention you draw to yourself.</dd>
+<dt>Trust</dt><dd>How each colleague regards you.</dd>
+<dt>Documents</dt><dd>What you hold, file, copy or pass on.</dd>
+</dl>
+<p class="tut-q">The practice memo is still in your in-tray. What do you do with it?</p>
+<div class="choices tut-decision"><<link "File it in the registry (by the book)">><<run setup.tutorialDecide("file")>><</link>>
+<<link "Keep it in your desk drawer (just in case)">><<run setup.tutorialDecide("keep")>><</link>>
+<<link "Show it to a colleague (someone should know)">><<run setup.tutorialDecide("show")>><</link>></div>
+<div @class="'tut-decision-after' + ((!$tutorial.decision) ? ' is-hidden' : '')">
+<p class="tut-effect"><strong>What changed:</strong></p>
+<ul class="tut-consequences"><<for _c range $tutorial.consequences>><li><<print _c>></li><</for>></ul>
+<p class="tut-effect"><strong>Your Notebook would now say:</strong> <em class="tut-mind"><<if $tutorial.decision>><<print setup.stateOfMind(State.variables)>><</if>></em></p>
+<p class="tut-aside">Pick another option to compare. In the story a decision cannot be taken back, and there is no single right path.</p>
+</div>
+<<tuthint>>There is no wrong answer here: pick any option, read what changed, then try another to compare.<</tuthint>>
+<div @class="'tut-next' + ((!$tutorial.decision) ? ' is-hidden' : '')"><div class="choices"><<link "Continue to lesson 6 →">><<run setup.tutorialGo(6)>><</link>></div></div>
+<<tutcontrols>>
+</div>
+
+
+:: Tut_L6 [tutorial tutorial-lesson nobr]
+<div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Open the Notebook and the Dictionary from the tool bar.</p>
+<ol class="tut-tasks"><<tuttask "notebook" "Open the Notebook: your marked phrases and how Volkov is holding up.">><<tuttask "dictionary" "Open the Dictionary: every Russian word you have met.">></ol>
+<dl class="tut-map">
+<dt>Russian words</dt><dd>A <span class="demo-ru">dotted underline</span>, as in <<ru "vkhodyashchie">>: hover, tap or Tab to it for the meaning. No Russian is needed.</dd>
+<dt>Pronunciation</dt><dd>With sound on, ▶ in the Dictionary reads a word in your device's synthesized Russian voice, if it has one.</dd>
+<dt>Historical notes</dt><dd>The red stamp opens what really happened, with sources; everything else is fiction. Try it: <<note "office-computers">></dd>
+<dt>Sound</dt><dd>Optional. Everything you could hear is also shown in words.</dd>
+<dt>Save / Load</dt><dd>The story saves itself at each new scene; six slots keep exact places. Off during training, so your saves stay untouched.</dd>
+</dl>
+<div @class="'tut-next' + ((!($tutorial.opened.notebook and $tutorial.opened.dictionary)) ? ' is-hidden' : '')"><div class="choices"><<link "Finish training →">><<run setup.tutorialGo(7)>><</link>></div></div>
+<<tuthint>>The tool bar runs along the bottom of the desk: choose “Notebook”, then “Return to desk”, then “Dictionary”.<</tuthint>>
+<<tutcontrols>>
+</div>
+
+
+:: Tut_Done [tutorial tutorial-cover nobr]
+<div class="doc briefing tut-orientation tut-complete">
+<span class="stamp stamp--violet" lang="ru">Допущен</span>
+<div class="doc-header"><span class="doc-org">Personnel orientation</span><span class="doc-sub">Training complete · cleared for duty</span></div>
+<h2 class="briefing-head">You are ready for the desk</h2>
+<ul class="tut-recap">
+<li>Open files from the in-tray; check the stamp; mark key phrases.</li>
+<li>Search the registry terminal with numbers and index cards.</li>
+<li>Answer the telephone; how you speak changes how people treat you.</li>
+<li>Decisions move loyalty, reform, survival, exposure, trust and the files you hold.</li>
+<li>Notebook, Dictionary, Historical notes, Sound and Save / Load are on the tool bar.</li>
+</ul>
+<p class="tut-notice">Nothing from this exercise was saved or carried into your game.</p>
+<div class="choices briefing-actions"><<if $tutorial.origin is "title">><<if Save.autosave.ok() and Save.autosave.has()>><<link "Continue your saved game">><<run setup.exitTutorial("continue")>><</link>><</if>><<link "Begin a new game →">><<run setup.exitTutorial("new")>><</link>>
+<<link "Return to the title screen">><<run setup.exitTutorial("title")>><</link>><<else>><<link `setup.trainingReturnLabel($tutorial) + " →"`>><<run setup.exitTutorial("back")>><</link>>
+<<link "Return to the title screen">><<run setup.exitTutorial("title")>><</link>><</if>></div>
+<<if $tutorial.origin is "title" and Save.autosave.ok() and Save.autosave.has()>><p class="tut-aside">A new game replaces the automatic save once the story begins. Your save slots are kept.</p><</if>>
+<div class="doc-footer"><em>Fictional training exercise created for this game.</em> Replay it any time from “How to play”.</div>
+</div>
+
+
+:: Tut_PanelTray [panel nobr]
+<h2 class="panel-title"><span lang="ru">Входящие</span> In-tray</h2>
+<<if $tutorial.memo is "tray">><ul class="tray-list"><li class="tray-item"><<link "Practice memo (training)" "Tut_Doc">><</link>><<if $tutorial.memoRead>><span class="tray-seen">read</span><</if>></li></ul><<if $tutorial.lesson is 1>><p class="tut-pointer">▲ Training: open this file</p><</if>><<else>><p class="panel-empty">Empty.</p><</if>>
+<h2 class="panel-title"><span lang="ru">Ящик стола</span> Desk drawer</h2>
+<<if $tutorial.memo is "kept">><ul class="tray-list kept"><li class="tray-item"><<link "Practice memo (training)" "Tut_Doc">><</link>></li></ul><<else>><p class="panel-empty">Nothing kept.</p><</if>>
+
+
+:: Tut_PanelBar [panel nobr]
+<ul class="bar-list">
+<<if $tutorial.lesson is 6>><li class="tut-pointer tut-pointer--bar">▶ Training: open these tools</li><</if>>
+<li><<link "How to play">><<run setup.openManual()>><</link>></li>
+<li>[[Notebook|Notebook]]</li>
+<li>[[Dictionary|Dictionary]]</li>
+<li>[[Historical notes|NotesIndex]]</li>
+<li><span class="bar-off">Save / Load · off in training</span></li>
+<li><<link "Sound">><<run setup.audio.openSettings()>><</link>></li>
+<li><<link "Leave training">><<run setup.exitTutorial("back")>><</link>></li>
+</ul>
+
+
+:: Tut_NotebookPhrases [panel nobr]
+<p class="tut-inline-tag">Training notebook: practice entries only.</p>
+<<if $tutorial.marked>><ol class="clue-list"><li>Delivery reference on the practice memo <span class="clue-key">registry key: <code>УК-17</code></span></li></ol><<else>><p>No notes yet. Click underlined key phrases in documents to record them here.</p><</if>>
 
 
 :: academic.css [stylesheet]
@@ -4344,11 +5109,13 @@ html[data-kind~="bulletin"] #desk-header, html[data-kind~="bulletin"] #tray,
 html[data-kind~="bulletin"] #instruments, html[data-kind~="bulletin"] #desk-bar,
 html[data-kind~="briefing"] #desk-header, html[data-kind~="briefing"] #tray,
 html[data-kind~="briefing"] #instruments, html[data-kind~="briefing"] #desk-bar,
+html[data-kind~="tutorial-cover"] #desk-header, html[data-kind~="tutorial-cover"] #tray,
+html[data-kind~="tutorial-cover"] #instruments, html[data-kind~="tutorial-cover"] #desk-bar,
 html[data-kind~="academic"] #tray, html[data-kind~="academic"] #instruments,
 html[data-kind~="academic"] #desk-header {
 	display: none;
 }
-html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kind~="briefing"] #desk, html[data-kind~="academic"] #desk {
+html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kind~="briefing"] #desk, html[data-kind~="academic"] #desk, html[data-kind~="tutorial-cover"] #desk {
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-areas: "main" "bar";
 	grid-template-rows: 1fr auto;
@@ -4816,6 +5583,204 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 .term-cards .return-link { color: var(--cream); border-color: var(--brass-dim); }
 .term-note { display: inline-block; margin-left: 12px; }
 @media (max-width: 600px) { .term-bezel { padding: 10px; } .term-crt { padding: 14px; font-size: 14px; } }
+
+
+
+:: tutorial.css [stylesheet]
+/* ===== Training exercise (Phase 14) =====
+   The lesson card is a paper training slip pinned above the passage; it uses the game's
+   existing tokens. State is always shown in words and symbols, never by colour alone. */
+.is-hidden { display: none !important; }
+
+.tut-card {
+	background: var(--paper);
+	color: var(--ink);
+	border-left: 6px solid var(--violet-ink);
+	box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+	padding: 16px 20px 14px;
+	margin: 0 auto 22px;
+	max-width: 760px;
+	box-sizing: border-box;
+	font-size: 16px;
+	line-height: 1.5;
+}
+.tut-card p { margin: 0 0 0.7em; }
+.tut-card a, .tut-card .link-internal { color: #6a1712; }
+.tut-card .choices a, .tut-card .choices .link-internal { color: var(--ink); }
+
+.tut-progress { margin: 0 0 10px; }
+.tut-tag {
+	display: inline-block;
+	margin: 0 0 6px !important;
+	font: 700 12px var(--narrow);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--violet-ink);
+	border: 2px solid currentColor;
+	padding: 1px 8px;
+}
+.tut-step { font: 700 18px var(--narrow); letter-spacing: 0.06em; margin: 0 0 6px !important; }
+.tut-steps {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 6px;
+	font: 14px var(--narrow);
+}
+.tut-steps li {
+	display: inline-flex;
+	gap: 5px;
+	align-items: center;
+	padding: 2px 8px;
+	border: 1px solid var(--paper-edge);
+	color: var(--ink-soft);
+}
+.tut-steps--done { background: rgba(0,0,0,0.05); }
+.tut-steps--current { border: 2px solid var(--ink) !important; color: var(--ink) !important; font-weight: 700; }
+.tut-steps--todo .tut-steps-name { opacity: 0.85; }
+@media (max-width: 600px) { .tut-steps--todo .tut-steps-name, .tut-steps--done .tut-steps-name { display: none; } }
+
+.tut-objective {
+	background: #f8f1df;
+	border: 1px dashed var(--ink-soft);
+	padding: 8px 12px;
+	font-weight: 700;
+}
+.tut-label {
+	display: inline-block;
+	margin-right: 6px;
+	font: 700 12px var(--narrow);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--red);
+}
+.tut-tasks { list-style: none; padding: 0; margin: 0 0 12px; }
+.tut-task {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 4px 0;
+	border-bottom: 1px dotted var(--paper-edge);
+}
+.tut-task-state { flex: none; font: 700 14px var(--narrow); letter-spacing: 0.04em; color: var(--ink-soft); white-space: nowrap; }
+.tut-task.done .tut-task-label { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--ink-soft); }
+.tut-task.done .tut-task-state { color: #24593a; }
+
+.tut-map { margin: 0 0 12px; }
+.tut-map dt { font: 700 15px var(--narrow); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 6px; }
+.tut-map dd { margin: 0 0 2px 0; }
+
+.tut-q { font-weight: 700; margin-top: 12px !important; }
+.tut-answers { display: flex; flex-direction: column; gap: 6px; margin: 0 0 10px; }
+.tut-answers br { display: none; }
+.tut-answers a, .tut-answers .link-internal {
+	display: block;
+	padding: 8px 12px;
+	border: 1px solid var(--ink-soft);
+	color: var(--ink) !important;
+	text-decoration: none;
+	background: #fbf6ea;
+}
+.tut-answers a:hover, .tut-answers .link-internal:hover { background: #fff; }
+
+.tut-feedback { margin: 0 0 10px; }
+.tut-feedback:empty { display: none; }
+.tut-feedback--ok, .tut-feedback--try { padding: 8px 12px; border-left: 5px solid; }
+.tut-feedback--ok { border-color: #24593a; background: #e5efe2; }
+.tut-feedback--try { border-color: var(--red); background: #f6e3dc; }
+.tut-feedback-mark { font-weight: 700; }
+
+.tut-aside { font-size: 15px; color: var(--ink-soft); font-style: italic; }
+.tut-effect { margin-top: 10px !important; }
+.tut-consequences { margin: 0 0 8px; padding-left: 1.2em; }
+.tut-card .choices { margin-top: 10px; }
+
+.tut-hint { margin: 10px 0; }
+.tut-hint summary { cursor: pointer; font: 700 15px var(--narrow); letter-spacing: 0.05em; color: #6a1712; }
+.tut-hint-body { padding: 6px 0 0 14px; border-left: 2px solid var(--paper-edge); margin-top: 4px; }
+
+.tut-controls {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: 12px;
+	padding-top: 10px;
+	border-top: 1px solid var(--paper-edge);
+}
+.tut-controls button, .manual-training .tut-start {
+	background: none;
+	border: 1px solid var(--ink-soft);
+	color: var(--ink);
+	padding: 6px 12px;
+	cursor: pointer;
+	font: 15px var(--narrow);
+	letter-spacing: 0.03em;
+}
+.tut-controls button:hover, .manual-training .tut-start:hover { background: rgba(0,0,0,0.06); }
+.manual-training { margin-top: 1.2em; padding-top: 1em; border-top: 1px dashed var(--paper-edge); }
+.manual-training .tut-start { font-weight: 700; font-size: 16px; padding: 8px 14px; }
+
+/* Pointers on the real desk: text first, highlight second. */
+.tut-pointer {
+	margin: 6px 0 !important;
+	font: 700 14px var(--narrow);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--focus);
+}
+.tut-pointer--bar { color: var(--focus); font: 700 15px var(--narrow); letter-spacing: 0.08em; text-transform: uppercase; }
+.tut-locked { font: 14px var(--narrow); color: #b9a98a; letter-spacing: 0.04em; }
+.bar-off { font: 700 15px var(--narrow); letter-spacing: 0.08em; text-transform: uppercase; color: #9d8c6d; }
+html[data-tut-focus="tray"] #tray,
+html[data-tut-focus="instruments"] #instruments,
+html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline-offset: -6px; }
+@media (prefers-reduced-motion: no-preference) {
+	html[data-tut-focus] .tut-pointer { animation: tut-nudge 1.6s ease-in-out 3; }
+	@keyframes tut-nudge { 50% { transform: translateY(-2px); } }
+}
+
+.tut-cal { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.tut-cal-en { font: 700 11px var(--narrow); letter-spacing: 0.14em; text-transform: uppercase; }
+.tut-inline-tag { font: 700 13px var(--narrow); letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet-ink); }
+
+/* Cover pages (welcome, completion) */
+.tut-notice { border: 1px solid var(--ink-soft); background: #f8f1df; padding: 8px 12px; }
+.tut-plan { columns: 2; column-gap: 28px; margin: 0 0 1em; padding-left: 1.4em; }
+@media (max-width: 480px) { .tut-plan { columns: 1; } }
+.tut-recap { padding-left: 1.2em; }
+.tut-recap li { margin-bottom: 0.35em; }
+
+/* Title screen recommendation for first-time players */
+.title-recommend {
+	max-width: 420px;
+	margin: 28px auto 0;
+	padding: 12px 14px 14px;
+	border: 1px solid rgba(198,163,104,0.6);
+	background: rgba(0,0,0,0.3);
+}
+.title-recommend-note { margin: 0 0 10px; font-size: 15px; color: #e3d6bb; text-align: left; }
+.title-recommend a, .title-recommend .link-internal {
+	display: block;
+	padding: 11px 18px;
+	background: var(--focus);
+	color: var(--ink);
+	font: 700 17px var(--narrow);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	text-decoration: none;
+	border-left: 6px solid var(--red);
+	box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+.title-recommend a:hover, .title-recommend .link-internal:hover { background: #ffd978; }
+.title-recommend + .title-actions { margin-top: 16px; }
+
+/* Lesson 3: the question about the record sits under the terminal, next to what it asks about. */
+.tut-card--after { margin-top: 18px; }
+/* Asides inside the dark conversation scene use the scene's light text, not the card's ink. */
+.scene-body .tut-aside { color: #d9ccb0; }
 
 
 

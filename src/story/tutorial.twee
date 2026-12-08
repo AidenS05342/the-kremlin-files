@@ -1,0 +1,236 @@
+:: Tut_Welcome [tutorial tutorial-cover nobr]
+<div class="doc briefing tut-orientation">
+<span class="stamp stamp--violet" lang="ru">Учебное занятие</span>
+<div class="doc-header"><span class="doc-org">Personnel orientation</span><span class="doc-sub">Training exercise · practice files only</span></div>
+<h2 class="briefing-head">Before your first day at the desk</h2>
+<p>Six short lessons on the real desk, about four minutes in all. You learn by doing: open a file, search the registry, take a call, make a decision.</p>
+<p class="tut-notice"><strong>Training only.</strong> The memo, the registry record and the caller in this exercise are practice material. They are not part of the story and did not happen in August 1991. Nothing you do here is saved or changes your game.</p>
+<ol class="tut-plan"><<for _l range setup.TRAINING.lessons>><li><<print _l.title>></li><</for>></ol>
+<div class="choices briefing-actions"><<link "Begin training →">><<run setup.tutorialGo(1)>><</link>>
+<<if $tutorial.origin is "title">><<link "Skip training and start a new game">><<run setup.tutorialSkipAll("new")>><</link>><</if>>
+<<link `($tutorial.origin is "title" ? "Skip training · " : "Not now · ") + setup.trainingReturnLabel($tutorial).toLowerCase()`>><<run setup.tutorialSkipAll("back")>><</link>></div>
+<div class="doc-footer"><em>Fictional training exercise created for this game.</em> It does not depict a real Soviet training course. You can replay it any time from “How to play”.</div>
+</div>
+
+
+:: Tut_L1 [tutorial tutorial-lesson nobr]
+<div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Open the practice memo waiting in your in-tray.</p>
+<p>This is your desk. The whole story is played from it.</p>
+<dl class="tut-map">
+<dt>In-tray and desk drawer</dt><dd>On the left (on a phone, further down the page). Files waiting for you, and files you keep.</dd>
+<dt>Telephone and registry terminal</dt><dd>On the right (on a phone, below the story text). Calls, and the department's card-index computer.</dd>
+<dt>Tool bar</dt><dd>Along the bottom. Notebook, dictionary, historical notes, sound, saving.</dd>
+</dl>
+<ol class="tut-tasks"><<tuttask "open" "Click “Practice memo” in the in-tray.">></ol>
+<<tuthint>>Look under <strong>In-tray</strong>, marked “Training: open this file”. With a keyboard, press Shift+Tab from here to reach it. Or <<link "open the memo from here">><<goto "Tut_Doc">><</link>>.<</tuthint>>
+<<tutcontrols>>
+</div>
+
+
+:: Tut_Doc [tutorial nobr]
+<<if $tutorial.lesson is 2>><div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Read the memo the way a records officer does.</p>
+<ol class="tut-tasks"><<tuttask "classify" "Check its classification: the stamp in the top corner.">><<tuttask "mark" "Mark the key phrase underlined with red dashes.">><<tuttask "back" "Return to the desk with the button under the memo.">></ol>
+<p class="tut-q">What does this memo's classification stamp mean?</p>
+<div class="tut-answers"><<link "Secret: issued only against a signature">><<run setup.tutorialClassify("secret")>><</link>>
+<<link "For official use only: the lowest restriction">><<run setup.tutorialClassify("dsp")>><</link>>
+<<link "Nothing: the memo is not marked">><<run setup.tutorialClassify("none")>><</link>></div>
+<<tutfeedback>>
+<<tuthint>>The red stamp reads <span lang="ru">ДСП</span>; the line under the title translates it. A key phrase looks like <span class="demo-clue">this</span>: click it, or Tab to it and press Enter.<</tuthint>>
+<<tutcontrols>>
+</div><</if>>
+<div class="doc tut-doc">
+<span class="stamp stamp--red" lang="ru">ДСП</span>
+<div class="doc-header"><span class="doc-org">Practice memo · training specimen</span><span class="doc-sub"><span lang="ru">Образец</span> · specimen, not a real file</span></div>
+<div class="doc-meta"><span>Training file</span><span>Copy 1 of 1</span></div>
+<p class="doc-translation">Stamp: <span lang="ru">ДСП</span>, “for official use only”. Files stamped <<ru "sekretno" "СЕКРЕТНО">> (secret) or higher are restricted.</p>
+<p class="doc-title">On the supply of typewriter ribbons</p>
+<p>1. Two boxes of typewriter ribbon have arrived for the department's typists.</p>
+<p>2. The delivery is registered under <<practiceclue>>delivery reference УК-17<</practiceclue>>.</p>
+<p>3. The ribbons are waiting in the supply room. Collect them before the end of the day.</p>
+<p class="doc-sign">Supply clerk<br>(signature)</p>
+<div class="doc-footer"><em>Fictional practice document for the training exercise.</em> It is not part of the story and describes no real event.</div>
+<<if $tutorial.lesson is 2>><<link "← Return to desk">><<run setup.tutorialGo(3)>><</link>><<else>><<returnlink>><</if>>
+</div>
+
+
+:: Tut_L3 [tutorial tutorial-lesson nobr]
+<div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Look up the memo's reference number in the registry.</p>
+<p>Every registered file has a number. The memo's is <strong>УК-17</strong>. The registry terminal on the right of the desk searches the department's <<ru "kartoteka">>.</p>
+<ol class="tut-tasks"><<tuttask "terminal" "Open the registry terminal (right of the desk; on a phone, below this text).">><<tuttask "find" "Search for the reference number.">><<tuttask "interpret" "Read what the record says.">></ol>
+<p>No Russian is needed: Latin letters work (<code>YK-17</code>), and any phrase you have marked appears as an index card you can click.</p>
+<<tuthint>>Find “Registry terminal” under the telephone. Or <<link "open the terminal from here">><<goto "Tut_Terminal">><</link>>.<</tuthint>>
+<<tutcontrols>>
+</div>
+
+
+:: Tut_Terminal [tutorial practice-terminal nobr]
+<<if $tutorial.lesson is 3>><div class="tut-card tut-card--terminal">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Search for <strong>УК-17</strong>, then read the result.</p>
+<ol class="tut-tasks"><<tuttask "find" "Type the number in the box and press Enter, or click your index card.">><<tuttask "interpret" "Answer the question about the record.">></ol>
+<<tutfeedback>>
+<<tuthint>>The number is <strong>УК-17</strong>. Type <code>YK-17</code> or <code>UK 17</code> (spaces and dashes do not matter), or click the index card under the screen to fill it in, then press Enter.<</tuthint>>
+<<tutcontrols>>
+</div><</if>>
+<div class="term-wrap">
+<div class="term-bezel"><div class="term-crt">
+<div class="term-boot"><span lang="ru">ЕС-1841 · УЧЕБНЫЙ РЕЖИМ</span><br>registry control system · training mode · practice records only</div>
+<div class="term-help"><span lang="ru">ВВЕДИТЕ: ПОИСК &lt;номер&gt;</span> — enter a registration number</div>
+<div id="term-output"></div>
+<div id="term-sr" class="sr-only" role="status"></div>
+<form id="term-form" autocomplete="off"><label for="term-input" lang="ru">&gt; ПОИСК</label><input id="term-input" type="text" spellcheck="false" aria-label="Practice registry search"><button type="submit" class="term-enter" lang="ru">ВВОД</button></form>
+</div></div>
+<div class="term-cards">
+<h2 class="term-cards-title"><<ru "kartoteka">> · your card index</h2>
+<<if $tutorial.marked>><div class="term-chips"><button type="button" class="term-chip" data-key="УК-17"><span class="chip-key">УК-17</span><span class="chip-label">Delivery reference on the practice memo</span></button></div><<else>><p class="term-empty">No index cards yet. Mark key phrases in documents and they will appear here.</p><</if>>
+<<returnlink>>
+<span class="term-note"><<note "office-computers">></span>
+</div>
+</div>
+<<if $tutorial.lesson is 3>><div @class="'tut-card tut-card--after' + ((!$tutorial.found) ? ' is-hidden' : '')">
+<div class="tut-interpret">
+<p class="tut-q">The memo says the ribbons are waiting in the supply room. What does the registry say?</p>
+<div class="tut-answers"><<link "They are in the supply room, as the memo says">><<run setup.tutorialInterpret("supply")>><</link>>
+<<link "They were already issued to room 108">><<run setup.tutorialInterpret("room")>><</link>>
+<<link "Nothing: the record is restricted">><<run setup.tutorialInterpret("restricted")>><</link>></div>
+<p class="tut-aside">When the paper and the registry disagree, that is a lead. In the story, some records also answer <span lang="ru">ДОСТУП ОГРАНИЧЕН</span>, access restricted: they open once you have marked the right phrases.</p>
+</div>
+<<tutfeedback>>
+<div @class="'tut-next' + ((!$tutorial.interpreted) ? ' is-hidden' : '')"><div class="choices"><<link "Continue to lesson 4 →">><<run setup.tutorialGo(4)>><</link>></div></div>
+</div><</if>>
+
+
+:: Tut_L4 [tutorial tutorial-lesson nobr]
+<div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Answer the telephone and reply to the caller.</p>
+<p>The <<ru "vertushka">> is ringing: the caller's name is shown on the desk, and the phone shakes. The bell is optional sound; everything is also shown in words.</p>
+<ol class="tut-tasks"><<tuttask "answer" "Choose “Answer the phone”, then pick a reply.">></ol>
+<<tuthint>>The telephone is on the right of the desk (on a phone, below this text). Or <<link "answer from here">><<goto "Tut_Call">><</link>>.<</tuthint>>
+<<tutcontrols>>
+</div>
+
+
+:: Tut_Call [tutorial nobr]
+<div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Reply, and see how your answer lands.</p>
+<ol class="tut-tasks"><<tuttask "answer" "Pick a reply. The note in brackets says how Volkov will say it.">></ol>
+<<tutcontrols>>
+</div>
+<div class="scene-body"><div class="call">
+<span class="call-header">☎ Training line · practice call</span>
+<div class="speaker"><div class="speaker-portrait"></div><div><span class="speaker-name">Orientation officer</span><span class="speaker-role">Practice character · not in the story</span></div></div>
+
+You pick up: “<<ru "slushayu" "Слушаю">>.”
+
+<p class="say">Comrade Volkov? A routine check before your first day. The supply memo: did you register it?</p>
+
+<div @class="'choices tut-call-choices' + (($tutorial.answer) ? ' is-hidden' : '')"><<link "“Yes, it is in the registry.” (straightforward)">><<run setup.tutorialAnswer("straight")>><</link>>
+<<link "“Why do you ask?” (guarded)">><<run setup.tutorialAnswer("guarded")>><</link>>
+<<link "“Is something wrong with it?” (curious)">><<run setup.tutorialAnswer("curious")>><</link>></div>
+<div @class="'tut-call-after' + ((!$tutorial.answer) ? ' is-hidden' : '')">
+<p class="say tut-reply"><<if $tutorial.answer>><<print setup.TRAINING_ANSWERS[$tutorial.answer].reply>><</if>></p>
+<p class="tut-effect"><strong>What changed:</strong> <span class="tut-call-effect"><<if $tutorial.answer>><<print setup.TRAINING_ANSWERS[$tutorial.answer].effect>><</if>></span></p>
+<p class="tut-aside">In the story, answers change who trusts you, warns you or reports you. There is no score: listen to their tone, and read the Notebook.</p>
+<div class="choices"><<link "Try a different answer">><<run setup.tutorialAnswerAgain()>><</link>>
+<<link "Hang up · continue to lesson 5 →">><<run setup.tutorialGo(5)>><</link>></div>
+</div>
+</div></div>
+
+
+:: Tut_L5 [tutorial tutorial-lesson nobr]
+<div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Make a practice decision and see what it changes.</p>
+<p>Your choices move a few things, never shown as numbers:</p>
+<dl class="tut-map tut-concepts">
+<dt>Loyalty · Reform · Survival</dt><dd>What drives Volkov: the Party, the people outside, or his family.</dd>
+<dt>Exposure</dt><dd>How much attention you draw to yourself.</dd>
+<dt>Trust</dt><dd>How each colleague regards you.</dd>
+<dt>Documents</dt><dd>What you hold, file, copy or pass on.</dd>
+</dl>
+<p class="tut-q">The practice memo is still in your in-tray. What do you do with it?</p>
+<div class="choices tut-decision"><<link "File it in the registry (by the book)">><<run setup.tutorialDecide("file")>><</link>>
+<<link "Keep it in your desk drawer (just in case)">><<run setup.tutorialDecide("keep")>><</link>>
+<<link "Show it to a colleague (someone should know)">><<run setup.tutorialDecide("show")>><</link>></div>
+<div @class="'tut-decision-after' + ((!$tutorial.decision) ? ' is-hidden' : '')">
+<p class="tut-effect"><strong>What changed:</strong></p>
+<ul class="tut-consequences"><<for _c range $tutorial.consequences>><li><<print _c>></li><</for>></ul>
+<p class="tut-effect"><strong>Your Notebook would now say:</strong> <em class="tut-mind"><<if $tutorial.decision>><<print setup.stateOfMind(State.variables)>><</if>></em></p>
+<p class="tut-aside">Pick another option to compare. In the story a decision cannot be taken back, and there is no single right path.</p>
+</div>
+<<tuthint>>There is no wrong answer here: pick any option, read what changed, then try another to compare.<</tuthint>>
+<div @class="'tut-next' + ((!$tutorial.decision) ? ' is-hidden' : '')"><div class="choices"><<link "Continue to lesson 6 →">><<run setup.tutorialGo(6)>><</link>></div></div>
+<<tutcontrols>>
+</div>
+
+
+:: Tut_L6 [tutorial tutorial-lesson nobr]
+<div class="tut-card">
+<<tutprogress>>
+<p class="tut-objective"><span class="tut-label">Objective</span> Open the Notebook and the Dictionary from the tool bar.</p>
+<ol class="tut-tasks"><<tuttask "notebook" "Open the Notebook: your marked phrases and how Volkov is holding up.">><<tuttask "dictionary" "Open the Dictionary: every Russian word you have met.">></ol>
+<dl class="tut-map">
+<dt>Russian words</dt><dd>A <span class="demo-ru">dotted underline</span>, as in <<ru "vkhodyashchie">>: hover, tap or Tab to it for the meaning. No Russian is needed.</dd>
+<dt>Pronunciation</dt><dd>With sound on, ▶ in the Dictionary reads a word in your device's synthesized Russian voice, if it has one.</dd>
+<dt>Historical notes</dt><dd>The red stamp opens what really happened, with sources; everything else is fiction. Try it: <<note "office-computers">></dd>
+<dt>Sound</dt><dd>Optional. Everything you could hear is also shown in words.</dd>
+<dt>Save / Load</dt><dd>The story saves itself at each new scene; six slots keep exact places. Off during training, so your saves stay untouched.</dd>
+</dl>
+<div @class="'tut-next' + ((!($tutorial.opened.notebook and $tutorial.opened.dictionary)) ? ' is-hidden' : '')"><div class="choices"><<link "Finish training →">><<run setup.tutorialGo(7)>><</link>></div></div>
+<<tuthint>>The tool bar runs along the bottom of the desk: choose “Notebook”, then “Return to desk”, then “Dictionary”.<</tuthint>>
+<<tutcontrols>>
+</div>
+
+
+:: Tut_Done [tutorial tutorial-cover nobr]
+<div class="doc briefing tut-orientation tut-complete">
+<span class="stamp stamp--violet" lang="ru">Допущен</span>
+<div class="doc-header"><span class="doc-org">Personnel orientation</span><span class="doc-sub">Training complete · cleared for duty</span></div>
+<h2 class="briefing-head">You are ready for the desk</h2>
+<ul class="tut-recap">
+<li>Open files from the in-tray; check the stamp; mark key phrases.</li>
+<li>Search the registry terminal with numbers and index cards.</li>
+<li>Answer the telephone; how you speak changes how people treat you.</li>
+<li>Decisions move loyalty, reform, survival, exposure, trust and the files you hold.</li>
+<li>Notebook, Dictionary, Historical notes, Sound and Save / Load are on the tool bar.</li>
+</ul>
+<p class="tut-notice">Nothing from this exercise was saved or carried into your game.</p>
+<div class="choices briefing-actions"><<if $tutorial.origin is "title">><<if Save.autosave.ok() and Save.autosave.has()>><<link "Continue your saved game">><<run setup.exitTutorial("continue")>><</link>><</if>><<link "Begin a new game →">><<run setup.exitTutorial("new")>><</link>>
+<<link "Return to the title screen">><<run setup.exitTutorial("title")>><</link>><<else>><<link `setup.trainingReturnLabel($tutorial) + " →"`>><<run setup.exitTutorial("back")>><</link>>
+<<link "Return to the title screen">><<run setup.exitTutorial("title")>><</link>><</if>></div>
+<<if $tutorial.origin is "title" and Save.autosave.ok() and Save.autosave.has()>><p class="tut-aside">A new game replaces the automatic save once the story begins. Your save slots are kept.</p><</if>>
+<div class="doc-footer"><em>Fictional training exercise created for this game.</em> Replay it any time from “How to play”.</div>
+</div>
+
+
+:: Tut_PanelTray [panel nobr]
+<h2 class="panel-title"><span lang="ru">Входящие</span> In-tray</h2>
+<<if $tutorial.memo is "tray">><ul class="tray-list"><li class="tray-item"><<link "Practice memo (training)" "Tut_Doc">><</link>><<if $tutorial.memoRead>><span class="tray-seen">read</span><</if>></li></ul><<if $tutorial.lesson is 1>><p class="tut-pointer">▲ Training: open this file</p><</if>><<else>><p class="panel-empty">Empty.</p><</if>>
+<h2 class="panel-title"><span lang="ru">Ящик стола</span> Desk drawer</h2>
+<<if $tutorial.memo is "kept">><ul class="tray-list kept"><li class="tray-item"><<link "Practice memo (training)" "Tut_Doc">><</link>></li></ul><<else>><p class="panel-empty">Nothing kept.</p><</if>>
+
+
+:: Tut_PanelBar [panel nobr]
+<ul class="bar-list">
+<<if $tutorial.lesson is 6>><li class="tut-pointer tut-pointer--bar">▶ Training: open these tools</li><</if>>
+<li><<link "How to play">><<run setup.openManual()>><</link>></li>
+<li>[[Notebook|Notebook]]</li>
+<li>[[Dictionary|Dictionary]]</li>
+<li>[[Historical notes|NotesIndex]]</li>
+<li><span class="bar-off">Save / Load · off in training</span></li>
+<li><<link "Sound">><<run setup.audio.openSettings()>><</link>></li>
+<li><<link "Leave training">><<run setup.exitTutorial("back")>><</link>></li>
+</ul>
+
+
+:: Tut_NotebookPhrases [panel nobr]
+<p class="tut-inline-tag">Training notebook: practice entries only.</p>
+<<if $tutorial.marked>><ol class="clue-list"><li>Delivery reference on the practice memo <span class="clue-key">registry key: <code>УК-17</code></span></li></ol><<else>><p>No notes yet. Click underlined key phrases in documents to record them here.</p><</if>>

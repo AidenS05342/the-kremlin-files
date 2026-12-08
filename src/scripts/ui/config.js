@@ -33,6 +33,7 @@
 	setup.openManual = function () {
 		Dialog.setup('Desk instructions · How to play', 'manual-dialog');
 		Dialog.wiki(Story.get('HowToPlay').processText());
+		if (setup.manualTrainingButton) { Dialog.append(setup.manualTrainingButton()); }
 		Dialog.open();
 	};
 	/* SugarCube 2.30 dialogs have no keyboard dismissal; Escape closes any open

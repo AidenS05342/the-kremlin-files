@@ -9,8 +9,11 @@ const SRC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src')
 const passages = parseTwee(SRC);
 
 // Passages reached through interface panels, $tray, or the bar rather than story links.
-const INTERFACE_TAGS = ['panel', 'side', 'academic', 'stub', 'document', 'terminal', 'title', 'manual'];
-const TERMINAL_TAGS = ['ending', 'stub', 'panel', 'side', 'academic', 'document', 'terminal', 'manual'];
+// The training exercise (tag `tutorial`, Phase 14) is entered by script from the title
+// screen, the briefing and How to play, and is left by script; tests/tutorial.test.mjs
+// checks its own graph.
+const INTERFACE_TAGS = ['panel', 'side', 'academic', 'stub', 'document', 'terminal', 'title', 'manual', 'tutorial'];
+const TERMINAL_TAGS = ['ending', 'stub', 'panel', 'side', 'academic', 'document', 'terminal', 'manual', 'tutorial'];
 const hasAny = (p, tags) => p.tags.some((t) => tags.includes(t));
 // A3_Exit's ending link is computed (setup.endingPassage); it can lead to any ending.
 const storyLinks = (p) => [...linksOf(p.text), ...(p.text.includes('setup.endingPassage(') ? [...Object.values(setup.ENDINGS), setup.ENDING_UNRESOLVED] : [])];

@@ -35,7 +35,8 @@
 			var query = stripCommand(raw).trim();
 			if (!query) { return; }
 			var v = State.variables;
-			var result = setup.searchRegistry(query, v);
+			/* The training exercise has its own practice registry (src/scripts/logic/training.js). */
+			var result = setup.isTraining && setup.isTraining(v) ? setup.trainingSearch(query) : setup.searchRegistry(query, v);
 			if (setup.audio) { setup.audio.play('beep'); }
 			/* The terminal's two error messages are Dictionary words: record them when shown. */
 			var word = result.status === 'notfound' ? 'zapis-ne-naidena' : result.status === 'restricted' ? 'dostup-ogranichen' : null;
@@ -67,12 +68,14 @@
 					if (setup.lineLang(l)) { p.attr('lang', setup.lineLang(l)); }
 				});
 				if (doc) { $('<p></p>').text('Open button available: ' + doc.title + '.').appendTo(sr); }
+				$(document).trigger(':registrysearch', [result, query]);
 			});
 		}
 	};
 
 	$(document).on(':passagedisplay', function (ev) {
-		if (ev.passage.tags.indexOf('terminal') === -1) { return; }
+		var tags = ev.passage.tags;
+		if (tags.indexOf('terminal') === -1 && tags.indexOf('practice-terminal') === -1) { return; }
 		queue = Promise.resolve();
 		var input = $('#term-input');
 		$('#term-form').on('submit', function (e) {

@@ -186,11 +186,13 @@ html[data-kind~="bulletin"] #desk-header, html[data-kind~="bulletin"] #tray,
 html[data-kind~="bulletin"] #instruments, html[data-kind~="bulletin"] #desk-bar,
 html[data-kind~="briefing"] #desk-header, html[data-kind~="briefing"] #tray,
 html[data-kind~="briefing"] #instruments, html[data-kind~="briefing"] #desk-bar,
+html[data-kind~="tutorial-cover"] #desk-header, html[data-kind~="tutorial-cover"] #tray,
+html[data-kind~="tutorial-cover"] #instruments, html[data-kind~="tutorial-cover"] #desk-bar,
 html[data-kind~="academic"] #tray, html[data-kind~="academic"] #instruments,
 html[data-kind~="academic"] #desk-header {
 	display: none;
 }
-html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kind~="briefing"] #desk, html[data-kind~="academic"] #desk {
+html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kind~="briefing"] #desk, html[data-kind~="academic"] #desk, html[data-kind~="tutorial-cover"] #desk {
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-areas: "main" "bar";
 	grid-template-rows: 1fr auto;

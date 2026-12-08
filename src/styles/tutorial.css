@@ -1,0 +1,194 @@
+/* ===== Training exercise (Phase 14) =====
+   The lesson card is a paper training slip pinned above the passage; it uses the game's
+   existing tokens. State is always shown in words and symbols, never by colour alone. */
+.is-hidden { display: none !important; }
+
+.tut-card {
+	background: var(--paper);
+	color: var(--ink);
+	border-left: 6px solid var(--violet-ink);
+	box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+	padding: 16px 20px 14px;
+	margin: 0 auto 22px;
+	max-width: 760px;
+	box-sizing: border-box;
+	font-size: 16px;
+	line-height: 1.5;
+}
+.tut-card p { margin: 0 0 0.7em; }
+.tut-card a, .tut-card .link-internal { color: #6a1712; }
+.tut-card .choices a, .tut-card .choices .link-internal { color: var(--ink); }
+
+.tut-progress { margin: 0 0 10px; }
+.tut-tag {
+	display: inline-block;
+	margin: 0 0 6px !important;
+	font: 700 12px var(--narrow);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--violet-ink);
+	border: 2px solid currentColor;
+	padding: 1px 8px;
+}
+.tut-step { font: 700 18px var(--narrow); letter-spacing: 0.06em; margin: 0 0 6px !important; }
+.tut-steps {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 6px;
+	font: 14px var(--narrow);
+}
+.tut-steps li {
+	display: inline-flex;
+	gap: 5px;
+	align-items: center;
+	padding: 2px 8px;
+	border: 1px solid var(--paper-edge);
+	color: var(--ink-soft);
+}
+.tut-steps--done { background: rgba(0,0,0,0.05); }
+.tut-steps--current { border: 2px solid var(--ink) !important; color: var(--ink) !important; font-weight: 700; }
+.tut-steps--todo .tut-steps-name { opacity: 0.85; }
+@media (max-width: 600px) { .tut-steps--todo .tut-steps-name, .tut-steps--done .tut-steps-name { display: none; } }
+
+.tut-objective {
+	background: #f8f1df;
+	border: 1px dashed var(--ink-soft);
+	padding: 8px 12px;
+	font-weight: 700;
+}
+.tut-label {
+	display: inline-block;
+	margin-right: 6px;
+	font: 700 12px var(--narrow);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--red);
+}
+.tut-tasks { list-style: none; padding: 0; margin: 0 0 12px; }
+.tut-task {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 4px 0;
+	border-bottom: 1px dotted var(--paper-edge);
+}
+.tut-task-state { flex: none; font: 700 14px var(--narrow); letter-spacing: 0.04em; color: var(--ink-soft); white-space: nowrap; }
+.tut-task.done .tut-task-label { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--ink-soft); }
+.tut-task.done .tut-task-state { color: #24593a; }
+
+.tut-map { margin: 0 0 12px; }
+.tut-map dt { font: 700 15px var(--narrow); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 6px; }
+.tut-map dd { margin: 0 0 2px 0; }
+
+.tut-q { font-weight: 700; margin-top: 12px !important; }
+.tut-answers { display: flex; flex-direction: column; gap: 6px; margin: 0 0 10px; }
+.tut-answers br { display: none; }
+.tut-answers a, .tut-answers .link-internal {
+	display: block;
+	padding: 8px 12px;
+	border: 1px solid var(--ink-soft);
+	color: var(--ink) !important;
+	text-decoration: none;
+	background: #fbf6ea;
+}
+.tut-answers a:hover, .tut-answers .link-internal:hover { background: #fff; }
+
+.tut-feedback { margin: 0 0 10px; }
+.tut-feedback:empty { display: none; }
+.tut-feedback--ok, .tut-feedback--try { padding: 8px 12px; border-left: 5px solid; }
+.tut-feedback--ok { border-color: #24593a; background: #e5efe2; }
+.tut-feedback--try { border-color: var(--red); background: #f6e3dc; }
+.tut-feedback-mark { font-weight: 700; }
+
+.tut-aside { font-size: 15px; color: var(--ink-soft); font-style: italic; }
+.tut-effect { margin-top: 10px !important; }
+.tut-consequences { margin: 0 0 8px; padding-left: 1.2em; }
+.tut-card .choices { margin-top: 10px; }
+
+.tut-hint { margin: 10px 0; }
+.tut-hint summary { cursor: pointer; font: 700 15px var(--narrow); letter-spacing: 0.05em; color: #6a1712; }
+.tut-hint-body { padding: 6px 0 0 14px; border-left: 2px solid var(--paper-edge); margin-top: 4px; }
+
+.tut-controls {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px;
+	margin-top: 12px;
+	padding-top: 10px;
+	border-top: 1px solid var(--paper-edge);
+}
+.tut-controls button, .manual-training .tut-start {
+	background: none;
+	border: 1px solid var(--ink-soft);
+	color: var(--ink);
+	padding: 6px 12px;
+	cursor: pointer;
+	font: 15px var(--narrow);
+	letter-spacing: 0.03em;
+}
+.tut-controls button:hover, .manual-training .tut-start:hover { background: rgba(0,0,0,0.06); }
+.manual-training { margin-top: 1.2em; padding-top: 1em; border-top: 1px dashed var(--paper-edge); }
+.manual-training .tut-start { font-weight: 700; font-size: 16px; padding: 8px 14px; }
+
+/* Pointers on the real desk: text first, highlight second. */
+.tut-pointer {
+	margin: 6px 0 !important;
+	font: 700 14px var(--narrow);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--focus);
+}
+.tut-pointer--bar { color: var(--focus); font: 700 15px var(--narrow); letter-spacing: 0.08em; text-transform: uppercase; }
+.tut-locked { font: 14px var(--narrow); color: #b9a98a; letter-spacing: 0.04em; }
+.bar-off { font: 700 15px var(--narrow); letter-spacing: 0.08em; text-transform: uppercase; color: #9d8c6d; }
+html[data-tut-focus="tray"] #tray,
+html[data-tut-focus="instruments"] #instruments,
+html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline-offset: -6px; }
+@media (prefers-reduced-motion: no-preference) {
+	html[data-tut-focus] .tut-pointer { animation: tut-nudge 1.6s ease-in-out 3; }
+	@keyframes tut-nudge { 50% { transform: translateY(-2px); } }
+}
+
+.tut-cal { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.tut-cal-en { font: 700 11px var(--narrow); letter-spacing: 0.14em; text-transform: uppercase; }
+.tut-inline-tag { font: 700 13px var(--narrow); letter-spacing: 0.08em; text-transform: uppercase; color: var(--violet-ink); }
+
+/* Cover pages (welcome, completion) */
+.tut-notice { border: 1px solid var(--ink-soft); background: #f8f1df; padding: 8px 12px; }
+.tut-plan { columns: 2; column-gap: 28px; margin: 0 0 1em; padding-left: 1.4em; }
+@media (max-width: 480px) { .tut-plan { columns: 1; } }
+.tut-recap { padding-left: 1.2em; }
+.tut-recap li { margin-bottom: 0.35em; }
+
+/* Title screen recommendation for first-time players */
+.title-recommend {
+	max-width: 420px;
+	margin: 28px auto 0;
+	padding: 12px 14px 14px;
+	border: 1px solid rgba(198,163,104,0.6);
+	background: rgba(0,0,0,0.3);
+}
+.title-recommend-note { margin: 0 0 10px; font-size: 15px; color: #e3d6bb; text-align: left; }
+.title-recommend a, .title-recommend .link-internal {
+	display: block;
+	padding: 11px 18px;
+	background: var(--focus);
+	color: var(--ink);
+	font: 700 17px var(--narrow);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	text-decoration: none;
+	border-left: 6px solid var(--red);
+	box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+.title-recommend a:hover, .title-recommend .link-internal:hover { background: #ffd978; }
+.title-recommend + .title-actions { margin-top: 16px; }
+
+/* Lesson 3: the question about the record sits under the terminal, next to what it asks about. */
+.tut-card--after { margin-top: 18px; }
+/* Asides inside the dark conversation scene use the scene's light text, not the card's ink. */
+.scene-body .tut-aside { color: #d9ccb0; }
