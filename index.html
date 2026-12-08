@@ -100,7 +100,7 @@ var saveAs=saveAs||navigator.msSaveBlob&&navigator.msSaveBlob.bind(navigator)||f
 		<div id="init-lacking">Your browser lacks required capabilities. Please upgrade it or switch to another to continue.</div>
 		<div id="init-loading"><div>Loading&hellip;</div></div>
 	</div>
-	<!-- UUID://C9E94DF2-E150-485B-8B83-B726627425FB// --><tw-storydata name="The Kremlin Files" startnode="70" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="C9E94DF2-E150-485B-8B83-B726627425FB" zoom="1" format="SugarCube" format-version="2.30.0" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* twine-user-stylesheet #1: "academic.css" */
+	<!-- UUID://C9E94DF2-E150-485B-8B83-B726627425FB// --><tw-storydata name="The Kremlin Files" startnode="71" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="C9E94DF2-E150-485B-8B83-B726627425FB" zoom="1" format="SugarCube" format-version="2.30.0" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* twine-user-stylesheet #1: "academic.css" */
 /* ===== About, Bibliography, Credits ===== */
 .academic-page {
 	max-width: 760px;
@@ -123,7 +123,110 @@ var saveAs=saveAs||navigator.msSaveBlob&&navigator.msSaveBlob.bind(navigator)||f
 .unverified { font: 700 11px var(--narrow); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--ink-soft); padding: 0 4px; margin-left: 6px; text-indent: 0; display: inline-block; }
 .academic-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--paper-edge); font: 700 16px var(--narrow); letter-spacing: 0.06em; }
 @media (max-width: 600px) { .academic-page { padding: 26px 18px; } }
-/* twine-user-stylesheet #2: "base.css" */
+/* twine-user-stylesheet #2: "archive.css" */
+/* ===== Phase 15: the coded entry and the decoding slip ===== */
+.cipher-groups {
+	display: inline-block;
+	font: 700 15px var(--mono);
+	letter-spacing: 0.06em;
+	background: rgba(0,0,0,0.05);
+	padding: 0 6px;
+	white-space: nowrap;
+}
+.cipher-note { font-style: italic; color: var(--ink-soft); }
+.cipher-intro { font-size: 15px; color: var(--ink-soft); }
+.decoder {
+	margin: 14px 0 18px;
+	padding: 12px 14px;
+	background: #f8f1df;
+	border: 1px dashed var(--ink-soft);
+	border-left: 5px solid var(--violet-ink);
+	color: var(--ink);
+	font-size: 15.5px;
+}
+.decoder-head { margin: 0 0 8px; font: 700 13px var(--narrow); letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet-ink); }
+.decoder-form { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.decoder-form label { flex: 1 1 100%; font-weight: 700; }
+.decoder-form input {
+	flex: 1 1 220px;
+	min-width: 0;
+	font: 16px var(--mono);
+	padding: 6px 8px;
+	border: 1px solid var(--ink-soft);
+	background: #fffdf6;
+	color: var(--ink);
+}
+.decoder button {
+	font: 15px var(--narrow);
+	letter-spacing: 0.04em;
+	padding: 6px 12px;
+	border: 1px solid var(--ink-soft);
+	background: none;
+	color: var(--ink);
+	cursor: pointer;
+}
+.decoder button:hover:not(:disabled) { background: rgba(0,0,0,0.06); }
+.decoder button:disabled { opacity: 0.6; cursor: default; }
+.decoder-help { margin: 6px 0; font-size: 14px; color: var(--ink-soft); }
+.decoder-feedback:empty { display: none; }
+.decoder-feedback { margin: 8px 0; padding: 6px 10px; border-left: 5px solid; }
+.decoder-feedback--ok { border-color: #24593a; background: #e5efe2; }
+.decoder-feedback--try { border-color: var(--red); background: #f6e3dc; }
+.decoder-hints { margin: 6px 0; padding-left: 1.3em; }
+.decoder-hints li { margin-bottom: 4px; }
+.decoder-reward { margin: 10px 0 0; }
+.decoder .decoder-turn { font-weight: 700; border-width: 2px; }
+.decoder--solved { border-left-color: #24593a; }
+.doc--reverse { background: repeating-linear-gradient(var(--paper) 0 27px, #d9cfb6 27px 28px); }
+.doc--reverse p { font-family: var(--serif); font-style: italic; }
+.decoded-note { font-style: italic; }
+
+/* ===== Phase 16: the archive of outcomes ===== */
+.archive-progress { margin: 0 0 12px; }
+.archive-warning { padding: 6px 10px; border-left: 5px solid var(--red); background: #f6e3dc; }
+.archive-files {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 12px;
+}
+.archive-file {
+	position: relative;
+	min-height: 132px;
+	padding: 12px 14px;
+	border: 1px solid var(--paper-edge);
+	background: #f6efe0;
+	box-shadow: 2px 2px 0 rgba(0,0,0,0.08);
+}
+.archive-no { display: block; font: 700 12px var(--narrow); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.archive-title { margin: 6px 0 4px; font: 700 20px var(--narrow); letter-spacing: 0.04em; }
+.archive-summary { margin: 0 0 6px; font-size: 15px; }
+.archive-concept { margin: 0; font: italic 14px var(--serif); color: var(--ink-soft); }
+.archive-stamp {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 1px 8px;
+	border: 2px double var(--violet-ink);
+	color: var(--violet-ink);
+	font: 700 13px var(--narrow);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	transform: rotate(-3deg);
+}
+.archive-stamp-en { display: block; font: 700 12px var(--narrow); letter-spacing: 0.06em; color: #24593a; margin-top: 4px; }
+.archive-file--sealed { background: #ece2c8; }
+.archive-sealed { display: block; margin: 8px 0 10px; font: 700 14px var(--narrow); letter-spacing: 0.06em; color: var(--ink-soft); }
+.archive-redact { display: block; height: 14px; margin: 6px 0; background: var(--ink); width: 85%; }
+.archive-redact--short { width: 55%; }
+/* Inside the (dark) dialog the files are paper: dark ink on paper, like the documents. */
+#ui-dialog-body .archive-file { color: var(--ink); }
+#ui-dialog-body .archive-title { font: 700 20px var(--narrow); letter-spacing: 0.04em; text-transform: none; color: var(--ink); margin: 6px 0 4px; }
+#ui-dialog-body .archive-summary { color: var(--ink); }
+#ui-dialog-body .archive-concept { color: var(--ink-soft); }
+#ui-dialog-body .archive-warning { color: var(--ink); }
+/* twine-user-stylesheet #3: "base.css" */
 /* ===== The Kremlin Files — base tokens and resets ===== */
 @import url('https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Sans+Narrow:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Marck+Script&display=swap');
 
@@ -387,7 +490,7 @@ a:focus-visible .ru::after { opacity: 1; }
 #ui-dialog-body.settings [id|="setting-body"] > div > [id|="setting-control"].enabled { background-color: var(--brass); color: var(--ink); border-color: var(--brass); font-weight: 700; }
 #ui-dialog-body.settings [id|="setting-body"] > div > [id|="setting-control"].enabled:hover { background-color: var(--cream); }
 #ui-dialog-body.settings button:focus-visible, #ui-dialog-body.settings input:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
-/* twine-user-stylesheet #3: "bulletin.css" */
+/* twine-user-stylesheet #4: "bulletin.css" */
 /* ===== Act bulletins (teletype) and title screen ===== */
 .bulletin-sheet {
 	max-width: 680px;
@@ -493,7 +596,7 @@ html[data-kind~="title"] body {
 }
 .fiction-notice .stamp-inline { background: var(--paper); }
 .title-credit { font: 13px var(--narrow); letter-spacing: 0.08em; color: #a8977a; margin-top: 18px; }
-/* twine-user-stylesheet #4: "desk.css" */
+/* twine-user-stylesheet #5: "desk.css" */
 /* ===== Desk layout ===== */
 #desk {
 	display: grid;
@@ -693,7 +796,7 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 	grid-template-areas: "main" "bar";
 	grid-template-rows: 1fr auto;
 }
-/* twine-user-stylesheet #5: "dialogue.css" */
+/* twine-user-stylesheet #6: "dialogue.css" */
 /* ===== Scenes, conversations, phone calls ===== */
 .scene-body {
 	max-width: 700px;
@@ -864,7 +967,7 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 }
 
 .scene-body p:empty, .doc p:empty, .bulletin-sheet p:empty, .ending-card p:empty, .stub-card p:empty, .academic-page p:empty { display: none; }
-/* twine-user-stylesheet #6: "document.css" */
+/* twine-user-stylesheet #7: "document.css" */
 /* ===== Paper: documents, notebook, side sheets ===== */
 .doc, .sheet {
 	position: relative;
@@ -1038,7 +1141,7 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 	.portrait--file { order: 0; width: 84px; height: 105px; }
 	.portrait--thumb { width: 36px; height: 45px; }
 }
-/* twine-user-stylesheet #7: "responsive.css" */
+/* twine-user-stylesheet #8: "responsive.css" */
 /* ===== Narrow screens: panels stack below the passage ===== */
 @media (max-width: 900px) {
 	#desk {
@@ -1060,7 +1163,7 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 	.clock { font-size: 16px; }
 	.org-ru { font-size: 14px; letter-spacing: 0.08em; }
 }
-/* twine-user-stylesheet #8: "terminal.css" */
+/* twine-user-stylesheet #9: "terminal.css" */
 /* ===== Registry terminal (ES-1841-style monochrome display) ===== */
 .term-wrap { max-width: 760px; margin: 0 auto; }
 .term-bezel {
@@ -1144,7 +1247,7 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 .term-cards .return-link { color: var(--cream); border-color: var(--brass-dim); }
 .term-note { display: inline-block; margin-left: 12px; }
 @media (max-width: 600px) { .term-bezel { padding: 10px; } .term-crt { padding: 14px; font-size: 14px; } }
-/* twine-user-stylesheet #9: "tutorial.css" */
+/* twine-user-stylesheet #10: "tutorial.css" */
 /* ===== Training exercise (Phase 14) =====
    The lesson card is a paper training slip pinned above the passage; it uses the game's
    existing tokens. State is always shown in words and symbols, never by colour alone. */
@@ -2070,7 +2173,79 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		return l.torn ? 'torn' : l.main;
 	};
 }());
-/* twine-user-script #12: "endings.js" */
+/* twine-user-script #12: "cipher.js" */
+/*
+ * The coded line in the duty officer's log (Phase 15): an optional puzzle. Node-safe:
+ * references only `setup`. The decoding slip is drawn by src/scripts/ui/decoder.js.
+ *
+ * The code is invented for this game. It is a simple book reference ("point/word") to a
+ * document the player has held since the first day, the circular of 9 August; it is not
+ * presented as a real Soviet practice.
+ *
+ * State: `$cipher` ({ hints, solved }), created only when the player first uses the
+ * decoding slip. Nothing in the story reads it except the duty log (to show the reverse
+ * of the sheet) and the Notebook. It cannot change alignment, trust, exposure, the packet,
+ * any choice or any ending. Older saves simply have no `$cipher`: the puzzle is unsolved.
+ */
+(function () {
+	'use strict';
+
+	setup.CIPHER = {
+		/* Point/word groups in the circular of 9 August (D1_Circular). Words are counted
+		   as printed, after the point number; a word in brackets counts as a word. */
+		groups: [[1, 7], [4, 10], [1, 12], [1, 18], [1, 19]],
+		answer: ['incoming', 'telephone', 'registered', 'without', 'exception'],
+		hints: [
+			'The key is named in the entry: the circular of 9 August on summer registration. It has been in your in-tray since your first day. Open it and keep it beside this log.',
+			'Each group is point/word. 4/10 means point 4, tenth word. Start counting after the point number, and count every word as printed, including a word in brackets such as “(August),”.',
+			'The first two words are “incoming telephone”. The other three are all in point 1, near its end.',
+			'The whole line reads: incoming telephone registered without exception.'
+		]
+	};
+
+	/* Letters only, lower case, single spaces: "Incoming, TELEPHONE registered…" → words. */
+	setup.cipherWords = function (text) {
+		return String(text || '').toLowerCase().replace(/[^a-z\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
+	};
+
+	/* Check a reading of the line. Returns which word positions are right (1-based), so
+	   the player can correct a miscounted group without guessing. */
+	setup.cipherCheck = function (text) {
+		var words = setup.cipherWords(text);
+		var answer = setup.CIPHER.answer;
+		var right = [];
+		answer.forEach(function (w, i) { if (words[i] === w) { right.push(i + 1); } });
+		return { ok: right.length === answer.length && words.length === answer.length, right: right, count: words.length, expected: answer.length };
+	};
+
+	/* One sentence of feedback for a wrong reading: never the answer itself. */
+	setup.cipherFeedback = function (result) {
+		if (result.ok) { return 'Decoded. The line reads: “' + setup.CIPHER.answer.join(' ') + '.”'; }
+		if (result.count === 0) { return 'Type the five words you have decoded, in order.'; }
+		var parts = [];
+		if (result.count !== result.expected) {
+			parts.push('The line has five groups, so it decodes to five words; you typed ' + result.count + '.');
+		}
+		if (result.right.length === 0) {
+			parts.push('None of the words is in the right place yet. Check the key and how you are counting.');
+		} else {
+			var list = result.right.length === 1 ? 'Word ' + result.right[0] + ' is' : 'Words ' + result.right.slice(0, -1).join(', ') + ' and ' + result.right[result.right.length - 1] + ' are';
+			parts.push(list + ' right. Recount the others.');
+		}
+		return parts.join(' ');
+	};
+
+	setup.cipherSolved = function (v) {
+		return !!(v && v.cipher && v.cipher.solved);
+	};
+
+	/* The puzzle's state, created on first use (older saves and new games have none). */
+	setup.cipherState = function (v) {
+		if (!v.cipher) { v.cipher = { hints: 0, solved: false }; }
+		return v.cipher;
+	};
+}());
+/* twine-user-script #13: "endings.js" */
 /*
  * Packet 7/С, the major decisions about it, and ending resolution.
  * Node-safe: references only `setup`. Every helper takes State.variables as `v`.
@@ -2385,7 +2560,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		scapegoatAnswer: 'Scapegoat ending: how Volkov answered the investigator (account | minimal | instructions | question; narrative only)'
 	};
 }());
-/* twine-user-script #13: "helpers.js" */
+/* twine-user-script #14: "helpers.js" */
 /* Small presentation helpers. Node-safe: references only `setup`. */
 (function () {
 	'use strict';
@@ -2435,7 +2610,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		return setup.notes[noteId].title.replace(/<[^>]+>/g, '');
 	};
 }());
-/* twine-user-script #14: "loyalist.js" */
+/* twine-user-script #15: "loyalist.js" */
 /*
  * The Loyalist storyline: Volkov's choices with Rudin in Act II, the shredding in
  * Act III, and the circumstances the Loyalist epilogue reads. Node-safe: references
@@ -2596,7 +2771,88 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		return out;
 	};
 }());
-/* twine-user-script #15: "registry.js" */
+/* twine-user-script #16: "outcomes.js" */
+/*
+ * The archive of outcomes (endings gallery, Phase 16). Node-safe: references only `setup`.
+ * Storage, unlocking and the dialog are in src/scripts/ui/gallery.js.
+ *
+ * Which endings a player has reached is kept in the browser, apart from any saved game,
+ * and never in the story variables: the gallery cannot change a story or an ending.
+ */
+(function () {
+	'use strict';
+
+	/* In the order of the case files. `passage` is the completed ending screen: an
+	   ending is documented only there (for the Scapegoat, after the questioning). */
+	setup.OUTCOMES = [
+		{ key: 'survivor', passage: 'Epilogue_Survivor', title: 'The Survivor', concept: 'Regime change without elite turnover',
+			summary: 'Volkov comes through the collapse with his career intact, because the new order needs the old order’s paperwork.' },
+		{ key: 'witness', passage: 'Epilogue_Witness', title: 'The Witness', concept: 'Democratization and the transfer of legitimacy',
+			summary: 'Volkov puts what he knows before the public. It costs him his career, and changes less than he hoped.' },
+		{ key: 'loyalist', passage: 'Epilogue_Loyalist', title: 'The Loyalist', concept: 'Institutional collapse from the inside',
+			summary: 'Volkov carries out the institution’s orders to the end, and is left holding nothing.' },
+		{ key: 'scapegoat', passage: 'Epilogue_Scapegoat', title: 'The Scapegoat', concept: 'Individuals in a collapsing authoritarian structure',
+			summary: 'When the old order falls, someone has to answer for it, and Volkov is the one left holding the papers.' }
+	];
+
+	setup.outcomeForPassage = function (title) {
+		for (var i = 0; i < setup.OUTCOMES.length; i++) {
+			if (setup.OUTCOMES[i].passage === title) { return setup.OUTCOMES[i]; }
+		}
+		return null;
+	};
+
+	/* Only known outcome keys, once each, in file order: whatever is in storage. */
+	setup.cleanOutcomes = function (list) {
+		var keys = Array.isArray(list) ? list : [];
+		return setup.OUTCOMES.map(function (o) { return o.key; }).filter(function (k) { return keys.indexOf(k) !== -1; });
+	};
+
+	/* An ending is documented only when the completed ending screen is the one the game's
+	   own resolution gives for this state; never in the training exercise, never on the
+	   invalid-state page. */
+	setup.outcomeToRecord = function (title, v) {
+		var o = setup.outcomeForPassage(title);
+		if (!o || !v || (setup.isTraining && setup.isTraining(v))) { return null; }
+		var resolved = null;
+		try { resolved = setup.resolveEnding(v); } catch (e) { resolved = null; }
+		return resolved === o.key ? o.key : null;
+	};
+
+	function esc(s) {
+		return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+	}
+
+	/* The archive as HTML. A sealed file shows only its number: no title, no description,
+	   no requirement. */
+	setup.galleryHTML = function (found, storageOk) {
+		var done = setup.cleanOutcomes(found);
+		var html = '<div class="archive">';
+		html += '<p class="archive-progress"><strong>' + done.length + ' of ' + setup.OUTCOMES.length + ' outcomes documented.</strong> ' +
+			'Each file is opened when you reach that ending. Files are kept in this browser, apart from your saved games.</p>';
+		if (!storageOk) {
+			html += '<p class="archive-warning">This browser is not keeping records (storage is blocked or full). Outcomes are documented only until the page is closed.</p>';
+		}
+		html += '<ol class="archive-files">';
+		setup.OUTCOMES.forEach(function (o, i) {
+			var open = done.indexOf(o.key) !== -1;
+			if (open) {
+				html += '<li class="archive-file archive-file--open"><span class="archive-no">File ' + (i + 1) + '</span>' +
+					'<span class="archive-stamp" lang="ru">Дело закрыто</span><span class="archive-stamp-en">case closed · documented ✓</span>' +
+					'<h3 class="archive-title">' + esc(o.title) + '</h3>' +
+					'<p class="archive-summary">' + esc(o.summary) + '</p>' +
+					'<p class="archive-concept">' + esc(o.concept) + '</p></li>';
+			} else {
+				html += '<li class="archive-file archive-file--sealed"><span class="archive-no">File ' + (i + 1) + '</span>' +
+					'<span class="archive-sealed">Sealed · outcome not yet documented</span>' +
+					'<span class="archive-redact" aria-hidden="true"></span><span class="archive-redact archive-redact--short" aria-hidden="true"></span></li>';
+			}
+		});
+		html += '</ol></div>';
+		return html;
+	};
+}());
+/* twine-user-script #17: "registry.js" */
 /*
  * Registry terminal search. Node-safe: references only `setup`.
  * Data lives in setup.registry (src/scripts/data/registry.js).
@@ -2669,7 +2925,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		return { status: 'notfound', lines: ['ЗАПИСЬ НЕ НАЙДЕНА', 'RECORD NOT FOUND'] };
 	};
 }());
-/* twine-user-script #16: "scapegoat.js" */
+/* twine-user-script #18: "scapegoat.js" */
 /*
  * The Scapegoat ending: what the investigator's file holds, and how the people around
  * Volkov respond. Node-safe: references only `setup`. Mechanics reference:
@@ -2760,7 +3016,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		return out;
 	};
 }());
-/* twine-user-script #17: "state.js" */
+/* twine-user-script #19: "state.js" */
 /*
  * Game-state rules. Node-safe: references only the global `setup` at load time.
  * Every helper takes SugarCube's variables object (State.variables) as `v`.
@@ -2844,7 +3100,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		st.history[st.index].variables = JSON.parse(JSON.stringify(variables));
 	};
 }());
-/* twine-user-script #18: "training.js" */
+/* twine-user-script #20: "training.js" */
 /*
  * Training exercise (Phase 14): the Node-safe rules of the interactive tutorial.
  * References only `setup`. The browser side (entering, leaving, macros) is in
@@ -3020,7 +3276,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		return 'Return to your game';
 	};
 }());
-/* twine-user-script #19: "witness.js" */
+/* twine-user-script #21: "witness.js" */
 /*
  * The Witness storyline: the choices Volkov makes with Lena Markova, and the
  * circumstances the Witness epilogue reads. Node-safe: references only `setup`.
@@ -3086,7 +3342,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		return out;
 	};
 }());
-/* twine-user-script #20: "audio.js" */
+/* twine-user-script #22: "audio.js" */
 /*
  * Audio (browser only). Optional sound: office ambience, a few effects, and Russian
  * pronunciation in the Dictionary. Documentation: docs/audio.md.
@@ -3394,7 +3650,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		openSettings: function () { try { UI.settings(); } catch (e) {} }
 	};
 }());
-/* twine-user-script #21: "config.js" */
+/* twine-user-script #23: "config.js" */
 /* SugarCube configuration and passage bookkeeping (browser only). */
 (function () {
 	'use strict';
@@ -3484,7 +3740,147 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 	var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon fill="%23a3201a" points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38"/></svg>';
 	$('<link rel="icon" type="image/svg+xml">').attr('href', 'data:image/svg+xml,' + svg).appendTo('head');
 }());
-/* twine-user-script #22: "macros.js" */
+/* twine-user-script #24: "decoder.js" */
+/* The decoding slip under the duty officer's log (Phase 15; browser only). Rules and text:
+   src/scripts/logic/cipher.js. <<decoder>> draws a form: the player types the decoded line,
+   gets feedback by word position, and can take up to four hints, one at a time. */
+(function () {
+	'use strict';
+
+	Macro.add('decoder', {
+		handler: function () {
+			var v = State.variables;
+			var solved = setup.cipherSolved(v);
+			var shown = v.cipher ? v.cipher.hints : 0;
+			var box = $('<div class="decoder"></div>');
+			$('<p class="decoder-head"></p>').text('Decoding slip · your reading of the 00:30 entry').appendTo(box);
+
+			var form = $('<form class="decoder-form" autocomplete="off"></form>').appendTo(box);
+			var id = 'decoder-input';
+			$('<label></label>').attr('for', id).text('Decoded line (five words, in English):').appendTo(form);
+			var input = $('<input type="text" spellcheck="false">').attr({ id: id, 'aria-describedby': 'decoder-help' }).appendTo(form);
+			$('<button type="submit" class="decoder-check">Check</button>').appendTo(form);
+			$('<p id="decoder-help" class="decoder-help"></p>')
+				.text('Capitals, commas and extra spaces do not matter. Try as often as you like.').appendTo(box);
+			var feedback = $('<div class="decoder-feedback" role="status" aria-live="polite"></div>').appendTo(box);
+
+			var hints = $('<ol class="decoder-hints"></ol>').appendTo(box);
+			var hintBtn = $('<button type="button" class="decoder-hint"></button>').appendTo(box);
+			function drawHints(n) {
+				hints.empty();
+				setup.CIPHER.hints.slice(0, n).forEach(function (h) { $('<li></li>').text(h).appendTo(hints); });
+				var left = setup.CIPHER.hints.length - n;
+				hintBtn.text(left > 0 ? 'Hint ' + (n + 1) + ' of ' + setup.CIPHER.hints.length : 'No more hints').prop('disabled', left <= 0);
+			}
+			drawHints(shown);
+			hintBtn.on('click', function () {
+				var st = setup.cipherState(State.variables);
+				if (st.hints < setup.CIPHER.hints.length) { st.hints += 1; }
+				drawHints(st.hints);
+				hints.children().last().attr('tabindex', '-1').trigger('focus');
+			});
+
+			function markSolved() {
+				form.find('input, button').prop('disabled', true);
+				input.val(setup.CIPHER.answer.join(' '));
+				hintBtn.remove();
+				box.addClass('decoder--solved');
+				/* The way to the reward exists only once the line is decoded (no story
+				   passage links to it, so the path simulation never reaches it). */
+				if (!box.find('.decoder-reward').length) {
+					$('<p class="decoder-reward"></p>').append(
+						$('<button type="button" class="decoder-turn">Turn the sheet over →</button>')
+							.on('click', function () { Engine.play('D8_Reverse'); })
+					).appendTo(box);
+				}
+			}
+			if (solved) {
+				markSolved();
+				feedback.text('✓ ' + setup.cipherFeedback({ ok: true }));
+			}
+
+			form.on('submit', function (ev) {
+				ev.preventDefault();
+				var result = setup.cipherCheck(input.val());
+				feedback.removeClass('decoder-feedback--ok decoder-feedback--try')
+					.addClass(result.ok ? 'decoder-feedback--ok' : 'decoder-feedback--try')
+					.text((result.ok ? '✓ ' : '✗ Not yet. ') + setup.cipherFeedback(result));
+				if (result.ok) {
+					setup.cipherState(State.variables).solved = true;
+					markSolved();
+					if (setup.toast) { setup.toast('Расшифровано · Decoded'); }
+					box.find('.decoder-turn').trigger('focus');
+				}
+			});
+			box.appendTo(this.output);
+		}
+	});
+}());
+/* twine-user-script #25: "gallery.js" */
+/* The archive of outcomes (endings gallery, Phase 16; browser only). Rules and text:
+   src/scripts/logic/outcomes.js.
+
+   Persistence: the keys of the endings reached are kept in localStorage under
+   `kremlin-files.endings`, apart from SugarCube's saves, so they survive new games,
+   loading older saves, the title screen and reloads. If storage is blocked, the archive
+   works for the current page only and says so.
+
+   The archive is a dialog over the current screen. Opening and closing it never
+   navigates, so it cannot change the story state or write a save. */
+(function () {
+	'use strict';
+
+	var KEY = 'kremlin-files.endings';
+	var memory = [];      // used when storage is unavailable
+	var storageOk = true;
+
+	function load() {
+		try {
+			var raw = window.localStorage.getItem(KEY);
+			storageOk = true;
+			return setup.cleanOutcomes(raw ? JSON.parse(raw) : []);
+		} catch (e) {
+			storageOk = false;
+			return setup.cleanOutcomes(memory);
+		}
+	}
+	function store(list) {
+		memory = list.slice();
+		try {
+			window.localStorage.setItem(KEY, JSON.stringify(list));
+			storageOk = true;
+		} catch (e) {
+			storageOk = false;
+		}
+	}
+
+	setup.galleryFound = function () {
+		return setup.cleanOutcomes(load().concat(memory));
+	};
+
+	setup.galleryRecord = function (key) {
+		var list = setup.galleryFound();
+		if (list.indexOf(key) === -1) { store(setup.cleanOutcomes(list.concat([key]))); }
+		return setup.galleryFound();
+	};
+
+	setup.openGallery = function () {
+		var found = setup.galleryFound();
+		Dialog.setup('Archive of outcomes', 'gallery-dialog');
+		Dialog.append(setup.galleryHTML(found, storageOk));
+		Dialog.open();
+	};
+
+	/* Document an ending when its completed screen is shown, and only if the game's own
+	   ending resolution agrees (setup.outcomeToRecord). */
+	$(document).on(':passagedisplay', function (ev) {
+		try {
+			var key = setup.outcomeToRecord(ev.passage.title, State.variables);
+			if (key) { setup.galleryRecord(key); }
+		} catch (e) { /* the story continues whatever happens here */ }
+	});
+}());
+/* twine-user-script #26: "macros.js" */
 /* Custom macros: <<ru>>, <<note>>, <<clue>>…<</clue>>, <<returnlink>> (browser only). */
 (function () {
 	'use strict';
@@ -3600,7 +3996,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		}
 	});
 }());
-/* twine-user-script #23: "portrait-frames.js" */
+/* twine-user-script #27: "portrait-frames.js" */
 /* Character portraits in the conversation and telephone headers (browser only).
    Each .speaker block names its character (data-who); if a portrait exists, it is placed
    inside the existing round frame. The name is always in the text beside it, so the image
@@ -3630,7 +4026,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		}
 	}, true);
 }());
-/* twine-user-script #24: "terminal.js" */
+/* twine-user-script #28: "terminal.js" */
 /* Registry terminal rendering: typed output, search, chips (browser only). */
 (function () {
 	'use strict';
@@ -3722,7 +4118,7 @@ html[data-tut-focus="bar"] #desk-bar { outline: 3px dashed var(--focus); outline
 		input.trigger('focus');
 	});
 }());
-/* twine-user-script #25: "tutorial.js" */
+/* twine-user-script #29: "tutorial.js" */
 /* Training exercise (Phase 14): entering and leaving the tutorial, the save guard, and
    the lesson macros (browser only). Rules and data: src/scripts/logic/training.js.
    Architecture and the isolation guarantees: docs/tutorial.md. */
@@ -4177,6 +4573,10 @@ The character portraits are original stylized illustrations, drawn as vector gra
 All sound is optional and is synthesized in the browser by the game&#39;s own code: office ambience (room tone, a wall clock, a 50-hertz electrical hum), the telephone bell, the receiver, paper, a typewriter, a desk drawer, the shredder and the terminal&#39;s beep. These are reconstructions made for this game, not recordings, and none comes from 1991 or from a sound library. There are no audio files.
 
 Russian pronunciation in the Dictionary uses the speech-synthesis voice already installed on the player&#39;s own device, if it has a Russian one. It is computer-generated and has not been checked by a native speaker.
+
+&lt;h2&gt;The coded entry and the archive&lt;/h2&gt;
+
+The coded line in the duty officer&#39;s log, its &quot;reference code&quot; and the note on the reverse of the sheet are invented for this game. The code is a simple book reference (point and word in a circular the player already holds). It is not a reconstruction of any real Soviet cipher or office practice, and the game makes no claim about any real instruction given in the building in August 1991. The Archive of outcomes is a record kept in the player&#39;s own browser; it is not a historical archive.
 
 &lt;div class=&quot;academic-nav&quot;&gt;&lt;&lt;link &quot;← Back&quot;&gt;&gt;&lt;&lt;goto `$backTo or &quot;Start&quot;`&gt;&gt;&lt;&lt;/link&gt;&gt; [[About this project|About]] [[Bibliography|Bibliography]] [[Title screen|Start]]&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="Act1_Bulletin" tags="bulletin" position="475,100" size="100,100">&lt;div class=&quot;bulletin-sheet&quot;&gt;
@@ -4829,12 +5229,25 @@ Box twelve holds the registration cards and enclosures of correspondence marked 
 &lt;tr&gt;&lt;th&gt;19.08 · 16:05&lt;/th&gt;&lt;td&gt;Cipher room: &lt;&lt;ru &quot;telefonogramma&quot;&gt;&gt; confirming dispatch of the telegrams to the regional committees.&lt;/td&gt;&lt;/tr&gt;
 &lt;&lt;if $flags.markovaContact or $flags.markovaRefused&gt;&gt;&lt;tr&gt;&lt;th&gt;19.08 · 16:21&lt;/th&gt;&lt;td&gt;City line, room 412: incoming call, female voice, asked for “Andrei Nikolaevich”. &lt;&lt;if $flags.markovaRefused&gt;&gt;Under one minute.&lt;&lt;else&gt;&gt;Four minutes.&lt;&lt;/if&gt;&gt;&lt;/td&gt;&lt;/tr&gt;&lt;&lt;/if&gt;&gt;
 &lt;tr&gt;&lt;th&gt;19.08 · 23:10&lt;/th&gt;&lt;td&gt;Sector closed. Present at close: 3.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr class=&quot;cipher-row&quot;&gt;&lt;th&gt;20.08 · 00:30&lt;/th&gt;&lt;td&gt;For the morning officer only, in reference code. Key: the circular of 09.08 on summer registration, point/word. &lt;span class=&quot;cipher-groups&quot;&gt;1/7 · 4/10 · 1/12 · 1/18 · 1/19&lt;/span&gt; &lt;span class=&quot;cipher-note&quot;&gt;See reverse.&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;th&gt;20.08 · 09:10&lt;/th&gt;&lt;td&gt;Present: 9. On leave or absent: 14.&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;&lt;/div&gt;
 &lt;p class=&quot;doc-translation&quot;&gt;Every call on the city line is written down here, with the time and the room, by someone whose job is to write things down.&lt;/p&gt;
-&lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional document created for this game.&lt;/em&gt; The State Committee&#39;s broadcast is historical; the log and its entries are invented.&lt;/div&gt;
+&lt;p class=&quot;cipher-intro&quot;&gt;The 00:30 entry is in a reference code, and this extract is copied to the deputy head of sector each morning. Whoever wrote it wanted only a colleague who knows the circular to read it. You have the circular in your in-tray.&lt;/p&gt;
+&lt;&lt;decoder&gt;&gt;
+&lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional document created for this game.&lt;/em&gt; The State Committee&#39;s broadcast is historical; the log and its entries are invented. The reference code is invented for the game too: it is not a reconstruction of any real Soviet practice.&lt;/div&gt;
 &lt;&lt;returnlink&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="42" name="D9_Memo" tags="document" position="225,600" size="100,100">&lt;div class=&quot;doc&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="42" name="D8_Reverse" tags="document" position="225,600" size="100,100">&lt;div class=&quot;doc doc--reverse&quot;&gt;
+&lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot;&gt;Duty officer&#39;s log · reverse of the sheet&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;Pencil, the same hand as the 00:30 entry · night of 19–20 August&lt;/span&gt;&lt;/div&gt;
+&lt;p class=&quot;doc-title&quot;&gt;For the morning officer&lt;/p&gt;
+&lt;p&gt;23:40. Internal line. A man&#39;s voice; he did not give his name or his post. Instruction: the pages of this log for 19 August are to be taken out tonight and handed to the secret registry “for safekeeping”. I asked for it in writing. He said there was no time for writing.&lt;/p&gt;
+&lt;p&gt;00:15. Internal line. A different voice, also without a name. The earlier instruction is cancelled. Nothing in the sector is to be removed, handed over or destroyed until further notice. I asked who had given the first instruction. He said that did not concern the duty officer.&lt;/p&gt;
+&lt;p&gt;I have carried out neither. The pages are where they were, and both calls are written down, with the times. I do not know which of them had the right to give the order, or whether either did. A duty officer is not asked to know. He is asked to write it down, and that I have done.&lt;/p&gt;
+&lt;p&gt;The line on the front is in the circular&#39;s reference so that the copy which goes upstairs in the morning says nothing about this page. The circular says incoming calls are registered without exception. I have registered them.&lt;/p&gt;
+&lt;p class=&quot;doc-sign&quot;&gt;Duty officer, sector 4&lt;br&gt;(initials illegible)&lt;/p&gt;
+&lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional document created for this game.&lt;/em&gt; The night officer, both calls and the reference code are invented; the game makes no claim about any real instruction given in the building in August 1991. What did happen to the Central Committee&#39;s papers after the coup failed is in the historical note: &lt;&lt;note &quot;old-square-sealed&quot;&gt;&gt;&lt;/div&gt;
+&lt;&lt;returnlink&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="43" name="D9_Memo" tags="document" position="350,600" size="100,100">&lt;div class=&quot;doc&quot;&gt;
 &lt;span class=&quot;stamp stamp--violet&quot; lang=&quot;ru&quot;&gt;ВХ. № 3402 · 22.08.91&lt;/span&gt;
 &lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot; lang=&quot;ru&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;&lt;&lt;ru &quot;sluzhebnaya-zapiska&quot; &quot;Служебная записка&quot;&gt;&gt; · internal memorandum&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;doc-meta&quot;&gt;&lt;span&gt;To heads of sectors&lt;/span&gt;&lt;span&gt;22.08.1991&lt;/span&gt;&lt;/div&gt;
@@ -4851,7 +5264,7 @@ Documents are not to be removed from the building.
 &lt;p class=&quot;doc-translation&quot;&gt;Handwritten: “Read. G. R.” The next morning&#39;s order from Rudin, to shred everything in the next hour, does not mention it.&lt;/p&gt;
 &lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional document created for this game.&lt;/em&gt; It shows authority coming apart: on 22 August the department says keep everything; on 23 August the sector is told to destroy it. The game makes no claim about what was actually kept or destroyed in the Central Committee in those days; see the historical note on the sealing of Old Square. &lt;&lt;note &quot;old-square-sealed&quot;&gt;&gt;&lt;/div&gt;
 &lt;&lt;returnlink&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="43" name="Epilogue_Loyalist" tags="ending" position="350,600" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="44" name="Epilogue_Loyalist" tags="ending" position="475,600" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
 &lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Верный&lt;/span&gt;
 &lt;h1&gt;The Loyalist&lt;/h1&gt;
 &lt;p class=&quot;lead-date&quot;&gt;&lt;strong&gt;Moscow · 25 December 1991&lt;/strong&gt;&lt;/p&gt;&lt;&lt;set _c to setup.loyalistCircumstances(State.variables)&gt;&gt;
@@ -4875,9 +5288,10 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 &lt;p&gt;&lt;strong&gt;Loyalty to an institution, or to the people running it.&lt;/strong&gt; Volkov is asked to be loyal to the Party, to its procedures and to Rudin. In August those stop being the same thing, and the game does not decide for the player which of them he served.&lt;/p&gt;
 &lt;p&gt;The Loyalist is one of four endings, each of which can be reached from more than one route.&lt;/p&gt;&lt;/div&gt;
 
-&lt;div class=&quot;choices&quot;&gt;[[About this project|About]]
+&lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Archive of outcomes&quot;&gt;&gt;&lt;&lt;run setup.openGallery()&gt;&gt;&lt;&lt;/link&gt;&gt;
+[[About this project|About]]
 &lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="44" name="Scapegoat_Questioning" tags="ending scene conversation" position="475,600" size="100,100">&lt;&lt;set _s to setup.scapegoatCircumstances(State.variables)&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="45" name="Scapegoat_Questioning" tags="ending scene conversation" position="600,600" size="100,100">&lt;&lt;set _s to setup.scapegoatCircumstances(State.variables)&gt;&gt;
 &lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;A borrowed office · Moscow · 16 September 1991&lt;/p&gt;
 &lt;div class=&quot;speaker&quot; data-who=&quot;investigator&quot;&gt;&lt;div class=&quot;speaker-portrait&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;speaker-name&quot;&gt;The investigator&lt;/span&gt;&lt;span class=&quot;speaker-role&quot;&gt;A &lt;&lt;ru &quot;sledovatel&quot;&gt;&gt; looking into the events of August&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
@@ -4906,7 +5320,7 @@ He uncaps his pen over a fresh &lt;&lt;ru &quot;protokol&quot;&gt;&gt;, the reco
 &lt;&lt;link &quot;Answer what he asks, and nothing else.&quot;&gt;&gt;&lt;&lt;run setup.answerInvestigator(State.variables, &quot;minimal&quot;)&gt;&gt;&lt;&lt;set $date to &quot;25 ДЕК 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;19:30&quot;&gt;&gt;&lt;&lt;goto &quot;Epilogue_Scapegoat&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“I did what I was instructed to do. Everyone in that building did.”&quot;&gt;&gt;&lt;&lt;run setup.answerInvestigator(State.variables, &quot;instructions&quot;)&gt;&gt;&lt;&lt;set $date to &quot;25 ДЕК 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;19:30&quot;&gt;&gt;&lt;&lt;goto &quot;Epilogue_Scapegoat&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“Why am I in this chair, and not the men who wrote the list?”&quot;&gt;&gt;&lt;&lt;run setup.answerInvestigator(State.variables, &quot;question&quot;)&gt;&gt;&lt;&lt;set $date to &quot;25 ДЕК 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;19:30&quot;&gt;&gt;&lt;&lt;goto &quot;Epilogue_Scapegoat&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="45" name="Epilogue_Scapegoat" tags="ending" position="600,600" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="46" name="Epilogue_Scapegoat" tags="ending" position="725,600" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
 &lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Козёл отпущения&lt;/span&gt;
 &lt;h1&gt;The Scapegoat&lt;/h1&gt;
 &lt;p class=&quot;lead-date&quot;&gt;&lt;strong&gt;Moscow · 25 December 1991&lt;/strong&gt;&lt;/p&gt;&lt;&lt;set _s to setup.scapegoatCircumstances(State.variables)&gt;&gt;
@@ -4931,9 +5345,10 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 &lt;p&gt;&lt;strong&gt;What happens to individuals when authoritarian structures collapse.&lt;/strong&gt; When a regime falls, someone has to answer for it, and the answer is often shaped by whoever is left holding the papers. Volkov is implicated, not proved guilty: a signature, a list, a copy, a conversation, each harmless alone. In this story the men who wrote the orders are further from the file than the referent who registered them. &lt;&lt;note &quot;old-square-sealed&quot;&gt;&gt;&lt;/p&gt;
 &lt;p&gt;The Scapegoat is one of four endings, each of which can be reached from more than one route.&lt;/p&gt;&lt;/div&gt;
 
-&lt;div class=&quot;choices&quot;&gt;[[About this project|About]]
+&lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Archive of outcomes&quot;&gt;&gt;&lt;&lt;run setup.openGallery()&gt;&gt;&lt;&lt;/link&gt;&gt;
+[[About this project|About]]
 &lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="46" name="Epilogue_Survivor" tags="ending" position="725,600" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="47" name="Epilogue_Survivor" tags="ending" position="850,600" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
 &lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Уцелевший&lt;/span&gt;
 &lt;h1&gt;The Survivor&lt;/h1&gt;
 &lt;p class=&quot;lead-date&quot;&gt;&lt;strong&gt;Moscow · 25 December 1991&lt;/strong&gt;&lt;/p&gt;
@@ -4950,9 +5365,10 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 &lt;p&gt;&lt;strong&gt;Regime change without elite turnover.&lt;/strong&gt; The Soviet state collapsed, but many of the people who had run it moved into the institutions that replaced it, often by trading on what they knew and held. Volkov survives because the new order needs the old order&#39;s paperwork. &lt;&lt;note &quot;nomenklatura&quot;&gt;&gt;&lt;/p&gt;
 &lt;p&gt;The Survivor is one of four endings, each of which can be reached from more than one route.&lt;/p&gt;&lt;/div&gt;
 
-&lt;div class=&quot;choices&quot;&gt;[[About this project|About]]
+&lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Archive of outcomes&quot;&gt;&gt;&lt;&lt;run setup.openGallery()&gt;&gt;&lt;&lt;/link&gt;&gt;
+[[About this project|About]]
 &lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="47" name="Epilogue_Witness" tags="ending" position="850,600" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="48" name="Epilogue_Witness" tags="ending" position="975,600" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
 &lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Свидетель&lt;/span&gt;
 &lt;h1&gt;The Witness&lt;/h1&gt;
 &lt;p class=&quot;lead-date&quot;&gt;&lt;strong&gt;Moscow · 25 December 1991&lt;/strong&gt;&lt;/p&gt;&lt;&lt;set _w to setup.witnessCircumstances(State.variables)&gt;&gt;
@@ -4978,9 +5394,10 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 &lt;p&gt;&lt;strong&gt;Disclosure is not accountability.&lt;/strong&gt; Making wrongdoing known does not decide who answers for it. In this game the file reaches the public and changes less than Volkov hoped: it costs him his career, and it is overtaken by larger events.&lt;/p&gt;
 &lt;p&gt;The Witness is one of four endings, each of which can be reached from more than one route.&lt;/p&gt;&lt;/div&gt;
 
-&lt;div class=&quot;choices&quot;&gt;[[About this project|About]]
+&lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Archive of outcomes&quot;&gt;&gt;&lt;&lt;run setup.openGallery()&gt;&gt;&lt;&lt;/link&gt;&gt;
+[[About this project|About]]
 &lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="48" name="Prologue_Bulletin" tags="bulletin" position="975,600" size="100,100">&lt;div class=&quot;bulletin-sheet&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="49" name="Prologue_Bulletin" tags="bulletin" position="1100,600" size="100,100">&lt;div class=&quot;bulletin-sheet&quot;&gt;
 &lt;div class=&quot;bulletin-head&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;ТАСС · ТЕЛЕТАЙП&lt;/span&gt;&lt;span&gt;&lt;span lang=&quot;ru&quot;&gt;ПРОЛОГ&lt;/span&gt; · PROLOGUE&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;bulletin-date&quot; lang=&quot;ru&quot;&gt;12 &lt;&lt;ru &quot;avgust&quot; &quot;АВГУСТА&quot;&gt;&gt; 1991&lt;/div&gt;
 
@@ -4991,7 +5408,7 @@ In eight days, on 20 August, the new Union Treaty is to be signed, loosening Mos
 At the Central Committee building on Staraya Ploshchad, the summer staff work through the in-trays as they always have.
 
 &lt;div class=&quot;continue&quot;&gt;&lt;&lt;link &quot;Go to work →&quot;&gt;&gt;&lt;&lt;set $act to &quot;prologue&quot;&gt;&gt;&lt;&lt;set $date to &quot;12 АВГ 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;09:00&quot;&gt;&gt;&lt;&lt;goto &quot;P_Desk&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="49" name="P_Desk" tags="scene" position="1100,600" size="100,100">&lt;&lt;if not $flags.pDeskInit&gt;&gt;&lt;&lt;set $flags.pDeskInit to true&gt;&gt;&lt;&lt;set $tray to [&quot;d1&quot;, &quot;d2&quot;]&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="50" name="P_Desk" tags="scene" position="1225,600" size="100,100">&lt;&lt;if not $flags.pDeskInit&gt;&gt;&lt;&lt;set $flags.pDeskInit to true&gt;&gt;&lt;&lt;set $tray to [&quot;d1&quot;, &quot;d2&quot;]&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;Staraya Ploshchad · Entrance 5 · Room 412 · 09:00&lt;/p&gt;
 
@@ -5006,7 +5423,7 @@ Two items are waiting in your &lt;&lt;ru &quot;vkhodyashchie&quot;&gt;&gt;. Open
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Take the routing slip down to the archive&quot;&gt;&gt;&lt;&lt;set $time to &quot;11:20&quot;&gt;&gt;&lt;&lt;goto &quot;P_Archive&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;&lt;&lt;else&gt;&gt;
 &lt;div class=&quot;choices&quot;&gt;[[Open the circular|D1_Circular]]
 [[Open the routing slip|D2_RoutingSlip]]&lt;/div&gt;&lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="50" name="P_Archive" tags="scene conversation" position="1225,600" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="51" name="P_Archive" tags="scene conversation" position="100,725" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;The archive · basement level · 11:20&lt;/p&gt;
 &lt;div class=&quot;speaker&quot; data-who=&quot;zaitsev&quot;&gt;&lt;div class=&quot;speaker-portrait&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;speaker-name&quot;&gt;Pyotr Fomich Zaitsev&lt;/span&gt;&lt;span class=&quot;speaker-role&quot;&gt;Archivist · sixty-one · has served under every Party leader since Khrushchev&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
 
@@ -5021,7 +5438,7 @@ He turns the slip over, as if something might be written on the back.
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;“You&#39;ve noticed it too, then, Pyotr Fomich?” (ask gently)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;zaitsev&quot;, 1); setup.addPull(State.variables, &quot;survival&quot;, 1)&gt;&gt;&lt;&lt;set $flags.pArchive to &quot;tactful&quot;&gt;&gt;&lt;&lt;goto &quot;P_Terminal_Hint&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“Who sent it? You must know where it came from.” (press him)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;zaitsev&quot;, -1); setup.addPull(State.variables, &quot;reform&quot;, 1)&gt;&gt;&lt;&lt;set $flags.pArchive to &quot;pressed&quot;&gt;&gt;&lt;&lt;goto &quot;P_Terminal_Hint&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“Forget I showed you.” (drop it)&quot;&gt;&gt;&lt;&lt;run setup.addPull(State.variables, &quot;survival&quot;, 1)&gt;&gt;&lt;&lt;set $flags.pArchive to &quot;dropped&quot;&gt;&gt;&lt;&lt;goto &quot;P_Terminal_Hint&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="51" name="P_Terminal_Hint" tags="scene conversation" position="100,725" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="52" name="P_Terminal_Hint" tags="scene conversation" position="225,725" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;The archive · 11:35&lt;/p&gt;
 &lt;div class=&quot;speaker&quot; data-who=&quot;zaitsev&quot;&gt;&lt;div class=&quot;speaker-portrait&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;speaker-name&quot;&gt;Pyotr Fomich Zaitsev&lt;/span&gt;&lt;span class=&quot;speaker-role&quot;&gt;Archivist&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
 
@@ -5042,7 +5459,7 @@ The terminal is on the right of your desk. Try searching for the packet number f
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;“What is box twelve, Pyotr Fomich?” (ask)&quot;&gt;&gt;&lt;&lt;goto &quot;P_Box_Twelve&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 [[Use the registry terminal|Terminal]]
 &lt;&lt;link &quot;Go up to the canteen for lunch&quot;&gt;&gt;&lt;&lt;set $time to &quot;13:10&quot;&gt;&gt;&lt;&lt;goto &quot;P_Corridor&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="52" name="P_Box_Twelve" tags="scene conversation" position="225,725" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="53" name="P_Box_Twelve" tags="scene conversation" position="350,725" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;The archive · 11:40&lt;/p&gt;
 &lt;div class=&quot;speaker&quot; data-who=&quot;zaitsev&quot;&gt;&lt;div class=&quot;speaker-portrait&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;speaker-name&quot;&gt;Pyotr Fomich Zaitsev&lt;/span&gt;&lt;span class=&quot;speaker-role&quot;&gt;Archivist&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
 
@@ -5057,7 +5474,7 @@ He taps the routing slip in your hand.
 &lt;p class=&quot;say&quot;&gt;This one has no card. That is what should worry you.&lt;/p&gt;
 
 &lt;div class=&quot;choices&quot;&gt;[[Back to the archive|P_Terminal_Hint]]&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="53" name="P_Corridor" tags="scene conversation" position="350,725" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="54" name="P_Corridor" tags="scene conversation" position="475,725" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;Canteen, fourth floor · 13:10&lt;/p&gt;
 &lt;div class=&quot;speaker&quot; data-who=&quot;belova&quot;&gt;&lt;div class=&quot;speaker-portrait&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;speaker-name&quot;&gt;Irina Sergeyevna Belova&lt;/span&gt;&lt;span class=&quot;speaker-role&quot;&gt;Instructor, General Department · reads every newspaper in Moscow&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
 
@@ -5072,14 +5489,14 @@ She lowers her voice.
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;“Maybe it&#39;s time the republics had their say.” (agree)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;belova&quot;, 1); setup.addPull(State.variables, &quot;reform&quot;, 1)&gt;&gt;&lt;&lt;goto &quot;P_Late&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“I just log the paperwork, Irina Sergeyevna.” (deflect)&quot;&gt;&gt;&lt;&lt;run setup.addPull(State.variables, &quot;survival&quot;, 1)&gt;&gt;&lt;&lt;goto &quot;P_Late&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“Be careful who hears you talking like that.” (warn her)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;belova&quot;, -1); setup.addPull(State.variables, &quot;loyalty&quot;, 1)&gt;&gt;&lt;&lt;goto &quot;P_Late&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="54" name="P_Late" tags="scene" position="475,725" size="100,100">&lt;&lt;set $time to &quot;18:40&quot;&gt;&gt;&lt;&lt;set $phone to {passage: &quot;P_Call_Rudin&quot;, from: &quot;Rudin · internal line&quot;}&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="55" name="P_Late" tags="scene" position="600,725" size="100,100">&lt;&lt;set $time to &quot;18:40&quot;&gt;&gt;&lt;&lt;set $phone to {passage: &quot;P_Call_Rudin&quot;, from: &quot;Rudin · internal line&quot;}&gt;&gt;
 &lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;Room 412 · 18:40&lt;/p&gt;
 
 The afternoon goes the way afternoons do: stamps, numbers, signatures. The courtyard turns gold, then grey. You are reaching for your jacket when the internal phone rings: two short rings, which means someone on this floor.
 
 &lt;div class=&quot;choices&quot;&gt;[[Answer the phone|P_Call_Rudin]]&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="55" name="P_Call_Rudin" tags="scene phone" position="600,725" size="100,100">&lt;&lt;set $phone to null&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="56" name="P_Call_Rudin" tags="scene phone" position="725,725" size="100,100">&lt;&lt;set $phone to null&gt;&gt;
 &lt;div class=&quot;scene-body&quot;&gt;&lt;div class=&quot;call&quot;&gt;
 &lt;span class=&quot;call-header&quot;&gt;☎ Internal line · 18:41&lt;/span&gt;
 &lt;div class=&quot;speaker&quot; data-who=&quot;rudin&quot;&gt;&lt;div class=&quot;speaker-portrait&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;speaker-name&quot;&gt;Gennady Ivanovich Rudin&lt;/span&gt;&lt;span class=&quot;speaker-role&quot;&gt;Deputy head of sector · your superior&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
@@ -5095,7 +5512,7 @@ A pause. You can hear him breathing, and somewhere behind him a door closing.
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;“No, Gennady Ivanovich. I never saw it.” (lie)&quot;&gt;&gt;&lt;&lt;run setup.addExposure(State.variables, 1)&gt;&gt;&lt;&lt;set $flags.liedToRudin to true&gt;&gt;&lt;&lt;goto &quot;P_Evening&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“I saw the routing slip. Nothing more.” (admit it)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;rudin&quot;, 1); setup.addPull(State.variables, &quot;loyalty&quot;, 1)&gt;&gt;&lt;&lt;set $flags.toldRudin to true&gt;&gt;&lt;&lt;goto &quot;P_Evening&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“What&#39;s in it, if I may ask?” (ask)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;rudin&quot;, -1); setup.addPull(State.variables, &quot;reform&quot;, 1); setup.addExposure(State.variables, 1)&gt;&gt;&lt;&lt;set $flags.askedRudin to true&gt;&gt;&lt;&lt;goto &quot;P_Evening&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="56" name="P_Evening" tags="scene" position="725,725" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
+&lt;/div&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="57" name="P_Evening" tags="scene" position="850,725" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;Home · Kutuzovsky Prospekt · evening&lt;/p&gt;
 
 &lt;&lt;if $flags.liedToRudin&gt;&gt;Rudin said only &quot;Good,&quot; and hung up. You keep hearing the word on the Metro home.&lt;&lt;elseif $flags.toldRudin&gt;&gt;Rudin thanked you warmly, like an uncle, and told you to forget about it. You find that you can&#39;t.&lt;&lt;else&gt;&gt;Rudin was quiet for a long moment. Then: &quot;Curiosity, Andrei Nikolaevich, is a young man&#39;s habit.&quot; He hung up.&lt;&lt;/if&gt;&gt;
@@ -5105,14 +5522,14 @@ At home your wife is watching the news with the sound low. Your daughter is at t
 You go to bed early. The week passes. Nothing happens, and then the weekend passes too.
 
 &lt;div class=&quot;continue&quot;&gt;&lt;&lt;link &quot;Monday, 19 August →&quot;&gt;&gt;&lt;&lt;set $act to &quot;act1&quot;&gt;&gt;&lt;&lt;set $date to &quot;19 АВГ 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;06:00&quot;&gt;&gt;&lt;&lt;goto &quot;Act1_Bulletin&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="57" name="StoryInit" tags="" position="850,725" size="100,100">&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;</tw-passagedata><tw-passagedata pid="58" name="StoryInterface" tags="" position="975,725" size="100,100">&lt;a class=&quot;skip-link&quot; href=&quot;#passages&quot;&gt;Skip to story&lt;/a&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="58" name="StoryInit" tags="" position="975,725" size="100,100">&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;</tw-passagedata><tw-passagedata pid="59" name="StoryInterface" tags="" position="1100,725" size="100,100">&lt;a class=&quot;skip-link&quot; href=&quot;#passages&quot;&gt;Skip to story&lt;/a&gt;
 &lt;div id=&quot;desk&quot;&gt;
 	&lt;header id=&quot;desk-header&quot; data-passage=&quot;PanelCalendar&quot;&gt;&lt;/header&gt;
 	&lt;aside id=&quot;tray&quot; aria-label=&quot;In-tray and kept files&quot; data-passage=&quot;PanelTray&quot;&gt;&lt;/aside&gt;
 	&lt;main id=&quot;passages&quot; tabindex=&quot;-1&quot;&gt;&lt;/main&gt;
 	&lt;aside id=&quot;instruments&quot; aria-label=&quot;Telephone and registry terminal&quot; data-passage=&quot;PanelPhone&quot;&gt;&lt;/aside&gt;
 	&lt;nav id=&quot;desk-bar&quot; aria-label=&quot;Desk tools&quot; data-passage=&quot;PanelBar&quot;&gt;&lt;/nav&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="59" name="Briefing" tags="briefing nobr" position="1100,725" size="100,100">&lt;div class=&quot;doc briefing&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="60" name="Briefing" tags="briefing nobr" position="1225,725" size="100,100">&lt;div class=&quot;doc briefing&quot;&gt;
 &lt;span class=&quot;stamp stamp--violet&quot; lang=&quot;ru&quot;&gt;ЛИЧНОЕ ДЕЛО&lt;/span&gt;
 &lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot; lang=&quot;ru&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;Personnel file · staff card&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;file-card&quot;&gt;&lt;img class=&quot;portrait portrait--file&quot; @src=&quot;setup.portraits.volkov.src&quot; @alt=&quot;setup.portraits.volkov.alt&quot; width=&quot;120&quot; height=&quot;150&quot;&gt;
@@ -5133,7 +5550,7 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 &lt;&lt;link &quot;Read the desk instructions (how to play)&quot;&gt;&gt;&lt;&lt;run setup.openManual()&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;Report for duty →&quot; &quot;Prologue_Bulletin&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional personnel file created for this game.&lt;/em&gt; Volkov and his colleagues are invented; the events of August 1991 are real.&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="60" name="HowToPlay" tags="manual nobr" position="1225,725" size="100,100">&lt;div class=&quot;manual&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="61" name="HowToPlay" tags="manual nobr" position="100,850" size="100,100">&lt;div class=&quot;manual&quot;&gt;
 &lt;p class=&quot;manual-lede&quot;&gt;You are Andrei Volkov, a records officer at the Communist Party&#39;s headquarters in Moscow, August 1991. Read the documents that reach you, find what does not add up, and decide what to do about it. &lt;strong&gt;No Russian is needed:&lt;/strong&gt; every Russian word is translated.&lt;/p&gt;
 
 &lt;h3&gt;&lt;span lang=&quot;ru&quot;&gt;Стол&lt;/span&gt; · The desk&lt;/h3&gt;
@@ -5169,21 +5586,25 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 &lt;p&gt;Choices appear as boxed lines under the text; the note in brackets, such as “(press him)”, tells you how Volkov will say it. A choice cannot be taken back: the browser&#39;s Back button does not undo it. What you say and do changes whom you can trust, how much attention you draw, and which ending you reach. There is no single right path.&lt;/p&gt;
 &lt;p class=&quot;manual-note&quot;&gt;The story has four endings. Which one you reach depends on your decisions.&lt;/p&gt;
 
+&lt;h3&gt;&lt;span lang=&quot;ru&quot;&gt;Архив&lt;/span&gt; · Archive of outcomes&lt;/h3&gt;
+&lt;p&gt;Each ending you reach is filed in the Archive of outcomes, on the title screen and at the end of the story. Files you have not reached stay sealed. The archive is kept in this browser, apart from your saved games, and never changes a story.&lt;/p&gt;
+&lt;p&gt;Not everything on paper is written plainly. If a document seems to hide something, the key is usually on your own desk. Such puzzles are optional and never affect how the story ends.&lt;/p&gt;
+
 &lt;h3&gt;&lt;span lang=&quot;ru&quot;&gt;Учёба&lt;/span&gt; · Training exercise&lt;/h3&gt;
 &lt;p&gt;Prefer to learn by doing? The training exercise teaches the desk in six short practice lessons, about four minutes. It uses practice files only, never changes your game or your saves, and brings you back here when you finish or leave. Start it with the button below.&lt;/p&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="61" name="PanelCalendar" tags="panel nobr" position="100,850" size="100,100">&lt;&lt;if $tutorial&gt;&gt;&lt;div class=&quot;calendar tut-cal&quot; aria-label=&quot;Training exercise, not a story date&quot;&gt;&lt;span class=&quot;cal-month&quot; lang=&quot;ru&quot;&gt;Учебное занятие&lt;/span&gt;&lt;span class=&quot;tut-cal-en&quot;&gt;Training&lt;/span&gt;&lt;/div&gt;&lt;&lt;else&gt;&gt;&lt;div class=&quot;calendar&quot; aria-label=&quot;Date&quot;&gt;&lt;span class=&quot;cal-month&quot; lang=&quot;ru&quot;&gt;$date&lt;/span&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="62" name="PanelCalendar" tags="panel nobr" position="225,850" size="100,100">&lt;&lt;if $tutorial&gt;&gt;&lt;div class=&quot;calendar tut-cal&quot; aria-label=&quot;Training exercise, not a story date&quot;&gt;&lt;span class=&quot;cal-month&quot; lang=&quot;ru&quot;&gt;Учебное занятие&lt;/span&gt;&lt;span class=&quot;tut-cal-en&quot;&gt;Training&lt;/span&gt;&lt;/div&gt;&lt;&lt;else&gt;&gt;&lt;div class=&quot;calendar&quot; aria-label=&quot;Date&quot;&gt;&lt;span class=&quot;cal-month&quot; lang=&quot;ru&quot;&gt;$date&lt;/span&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;org&quot;&gt;&lt;span class=&quot;org-ru&quot; lang=&quot;ru&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;org-en&quot;&gt;CPSU Central Committee · General Department&lt;/span&gt;&lt;/div&gt;
-&lt;&lt;if not $tutorial&gt;&gt;&lt;div class=&quot;clock&quot; aria-label=&quot;Time&quot;&gt;$time&lt;/div&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="62" name="PanelTray" tags="panel nobr" position="225,850" size="100,100">&lt;&lt;if $tutorial&gt;&gt;&lt;&lt;include &quot;Tut_PanelTray&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Входящие&lt;/span&gt; In-tray&lt;/h2&gt;
+&lt;&lt;if not $tutorial&gt;&gt;&lt;div class=&quot;clock&quot; aria-label=&quot;Time&quot;&gt;$time&lt;/div&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="63" name="PanelTray" tags="panel nobr" position="350,850" size="100,100">&lt;&lt;if $tutorial&gt;&gt;&lt;&lt;include &quot;Tut_PanelTray&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Входящие&lt;/span&gt; In-tray&lt;/h2&gt;
 &lt;&lt;if $tray.length is 0&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Empty.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;tray-list&quot;&gt;&lt;&lt;for _id range $tray&gt;&gt;&lt;&lt;capture _id&gt;&gt;&lt;li class=&quot;tray-item&quot; @data-class=&quot;setup.documents[_id].classification&quot;&gt;&lt;&lt;link setup.documents[_id].title setup.documents[_id].passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if $docs[_id] and $docs[_id].seen&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;read&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;
 &lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Ящик стола&lt;/span&gt; Desk drawer&lt;/h2&gt;
-&lt;&lt;if $kept.length is 0&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Nothing kept.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;tray-list kept&quot;&gt;&lt;&lt;for _id range $kept&gt;&gt;&lt;&lt;capture _id&gt;&gt;&lt;li class=&quot;tray-item&quot; @data-class=&quot;setup.documents[_id].classification&quot;&gt;&lt;&lt;link setup.documents[_id].title setup.documents[_id].passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if _id is &quot;d4&quot; and setup.packetHeld(State.variables) is &quot;original&quot; and setup.packet(State.variables).copy is &quot;concealed&quot;&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;original and carbon copy&lt;/span&gt;&lt;&lt;elseif $docs[_id] and $docs[_id].copied&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;carbon copy&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="63" name="PanelPhone" tags="panel nobr" position="350,850" size="100,100">&lt;div @class=&quot;&#39;phone&#39; + ($phone ? &#39; ringing&#39; : &#39;&#39;)&quot;&gt;
+&lt;&lt;if $kept.length is 0&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Nothing kept.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;tray-list kept&quot;&gt;&lt;&lt;for _id range $kept&gt;&gt;&lt;&lt;capture _id&gt;&gt;&lt;li class=&quot;tray-item&quot; @data-class=&quot;setup.documents[_id].classification&quot;&gt;&lt;&lt;link setup.documents[_id].title setup.documents[_id].passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if _id is &quot;d4&quot; and setup.packetHeld(State.variables) is &quot;original&quot; and setup.packet(State.variables).copy is &quot;concealed&quot;&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;original and carbon copy&lt;/span&gt;&lt;&lt;elseif $docs[_id] and $docs[_id].copied&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;carbon copy&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="64" name="PanelPhone" tags="panel nobr" position="475,850" size="100,100">&lt;div @class=&quot;&#39;phone&#39; + ($phone ? &#39; ringing&#39; : &#39;&#39;)&quot;&gt;
 &lt;svg class=&quot;phone-svg&quot; viewBox=&quot;0 0 120 90&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;ph-handset&quot; d=&quot;M10 22c0-8 16-14 50-14s50 6 50 14l-4 10c-1 3-4 4-7 3l-14-4c-3-1-4-3-4-6v-5c-14-3-28-3-42 0v5c0 3-1 5-4 6l-14 4c-3 1-6 0-7-3z&quot;/&gt;&lt;path class=&quot;ph-body&quot; d=&quot;M24 44c4-6 14-8 36-8s32 2 36 8l14 34c1 4-1 7-5 7H15c-4 0-6-3-5-7z&quot;/&gt;&lt;circle class=&quot;ph-dial&quot; cx=&quot;60&quot; cy=&quot;62&quot; r=&quot;17&quot;/&gt;&lt;circle class=&quot;ph-hub&quot; cx=&quot;60&quot; cy=&quot;62&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;
 &lt;&lt;if $tutorial and $phone&gt;&gt;&lt;p class=&quot;tut-pointer&quot;&gt;▼ Training: answer the call&lt;/p&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $phone&gt;&gt;&lt;p class=&quot;phone-label&quot;&gt;☎ &lt;&lt;print $phone.from&gt;&gt;&lt;/p&gt;&lt;&lt;link &quot;Answer the phone&quot; $phone.passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;else&gt;&gt;&lt;p class=&quot;phone-label&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Вертушка&lt;/span&gt; · silent&lt;/p&gt;&lt;&lt;/if&gt;&gt;
 &lt;/div&gt;
 &lt;div class=&quot;terminal-card&quot;&gt;
 &lt;div class=&quot;term-screen&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;ЕС-1841&lt;/span&gt;&lt;span class=&quot;term-cursor&quot;&gt;█&lt;/span&gt;&lt;/div&gt;
 &lt;&lt;if not $tutorial&gt;&gt;[[Registry terminal|Terminal]]&lt;&lt;elseif $tutorial.lesson gte 3&gt;&gt;&lt;&lt;if $tutorial.lesson is 3 and not $tutorial.opened.terminal&gt;&gt;&lt;p class=&quot;tut-pointer&quot;&gt;▲ Training: open the terminal&lt;/p&gt;&lt;&lt;/if&gt;&gt;[[Registry terminal|Tut_Terminal]]&lt;&lt;else&gt;&gt;&lt;span class=&quot;tut-locked&quot;&gt;Registry terminal · lesson 3&lt;/span&gt;&lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="64" name="PanelBar" tags="panel nobr" position="475,850" size="100,100">&lt;&lt;if $tutorial&gt;&gt;&lt;&lt;include &quot;Tut_PanelBar&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;bar-list&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="65" name="PanelBar" tags="panel nobr" position="600,850" size="100,100">&lt;&lt;if $tutorial&gt;&gt;&lt;&lt;include &quot;Tut_PanelBar&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;bar-list&quot;&gt;
 &lt;li&gt;&lt;&lt;link &quot;How to play&quot;&gt;&gt;&lt;&lt;run setup.openManual()&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/li&gt;
 &lt;li&gt;[[Notebook|Notebook]]&lt;/li&gt;
 &lt;li&gt;[[Dictionary|Dictionary]]&lt;/li&gt;
@@ -5193,24 +5614,25 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 &lt;li&gt;[[About|About]]&lt;/li&gt;
 &lt;li&gt;[[Bibliography|Bibliography]]&lt;/li&gt;
 &lt;li&gt;[[Title|Start]]&lt;/li&gt;
-&lt;/ul&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="65" name="Notebook" tags="side nobr" position="600,850" size="100,100">&lt;div class=&quot;sheet notebook&quot;&gt;
+&lt;/ul&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="66" name="Notebook" tags="side nobr" position="725,850" size="100,100">&lt;div class=&quot;sheet notebook&quot;&gt;
 &lt;h1&gt;&lt;span lang=&quot;ru&quot;&gt;Блокнот&lt;/span&gt; · Notebook&lt;/h1&gt;
 &lt;p class=&quot;state-of-mind&quot;&gt;&lt;&lt;print setup.stateOfMind(State.variables)&gt;&gt;&lt;/p&gt;
 &lt;&lt;set _people to setup.peopleNotes(State.variables)&gt;&gt;&lt;&lt;if _people.length gt 0&gt;&gt;&lt;h2 class=&quot;notebook-head&quot;&gt;People&lt;/h2&gt;&lt;ul class=&quot;people-notes&quot;&gt;&lt;&lt;for _p range setup.notebookPeople(State.variables)&gt;&gt;&lt;li class=&quot;person&quot;&gt;&lt;img class=&quot;portrait portrait--thumb&quot; @src=&quot;setup.portraits[_p.who].src&quot; @alt=&quot;setup.portraits[_p.who].name&quot; width=&quot;44&quot; height=&quot;55&quot;&gt;&lt;span&gt;&lt;&lt;print _p.line&gt;&gt;&lt;/span&gt;&lt;/li&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;h2 class=&quot;notebook-head&quot;&gt;Key phrases&lt;/h2&gt;&lt;&lt;/if&gt;&gt;
+&lt;&lt;if setup.cipherSolved(State.variables)&gt;&gt;&lt;h2 class=&quot;notebook-head&quot;&gt;Decoded&lt;/h2&gt;&lt;p class=&quot;decoded-note&quot;&gt;The 00:30 entry in the duty officer&#39;s log: “incoming telephone registered without exception.” [[Read the reverse of the sheet|D8_Reverse]]&lt;/p&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;if $tutorial&gt;&gt;&lt;&lt;include &quot;Tut_NotebookPhrases&quot;&gt;&gt;&lt;&lt;elseif $clues.length is 0&gt;&gt;&lt;p&gt;No notes yet. Click underlined key phrases in documents to record them here.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ol class=&quot;clue-list&quot;&gt;&lt;&lt;for _c range $clues&gt;&gt;&lt;li&gt;&lt;&lt;print setup.clues[_c].label&gt;&gt; &lt;span class=&quot;clue-key&quot;&gt;registry key: &lt;code&gt;&lt;&lt;print setup.clues[_c].registryKey&gt;&gt;&lt;/code&gt;&lt;/span&gt;&lt;/li&gt;&lt;&lt;/for&gt;&gt;&lt;/ol&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;returnlink&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="66" name="Dictionary" tags="side nobr" position="725,850" size="100,100">&lt;div class=&quot;sheet dictionary&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="67" name="Dictionary" tags="side nobr" position="850,850" size="100,100">&lt;div class=&quot;sheet dictionary&quot;&gt;
 &lt;h1&gt;&lt;span lang=&quot;ru&quot;&gt;Словарь&lt;/span&gt; · Dictionary&lt;/h1&gt;
 &lt;p&gt;Russian words you have met so far. Hover or tap any dotted word in the game to see its meaning. An accent mark (as in &lt;span lang=&quot;ru&quot;&gt;до́пуск&lt;/span&gt;) shows which syllable is stressed; it is not written in ordinary Russian.&lt;/p&gt;
 &lt;p class=&quot;dict-voice&quot; aria-live=&quot;polite&quot;&gt;Pronunciation buttons appear here when sound is on and this device has a Russian voice.&lt;/p&gt;
 &lt;&lt;if $glossary.length is 0&gt;&gt;&lt;p&gt;No words yet.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;dl class=&quot;dict&quot;&gt;&lt;&lt;for _g range setup.sortedGlossary(State.variables)&gt;&gt;&lt;dt&gt;&lt;span lang=&quot;ru&quot;&gt;&lt;&lt;print setup.glossary[_g].ru&gt;&gt;&lt;/span&gt;&lt;&lt;if setup.pronounceable(_g)&gt;&gt; &lt;button type=&quot;button&quot; class=&quot;say-btn&quot; hidden @data-term=&quot;_g&quot; @aria-label=&quot;&#39;Hear “&#39; + setup.glossary[_g].ru + &#39;” (synthesized Russian voice)&#39;&quot;&gt;▶&lt;/button&gt;&lt;&lt;else&gt;&gt; &lt;span class=&quot;say-none&quot; @title=&quot;&#39;No pronunciation: &#39; + setup.AUDIO_NOT_PRONOUNCED[_g]&quot;&gt;no audio&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/dt&gt;&lt;dd&gt;&lt;em&gt;&lt;&lt;print setup.glossary[_g].translit&gt;&gt;&lt;/em&gt;&lt;&lt;if setup.glossary[_g].stress&gt;&gt; · &lt;span lang=&quot;ru&quot; class=&quot;dict-stress&quot; title=&quot;stressed syllable marked&quot;&gt;&lt;&lt;print setup.glossary[_g].stress&gt;&gt;&lt;/span&gt;&lt;&lt;/if&gt;&gt; — &lt;&lt;print setup.glossary[_g].en&gt;&gt;&lt;/dd&gt;&lt;&lt;/for&gt;&gt;&lt;/dl&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;returnlink&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="67" name="NotesIndex" tags="side nobr" position="850,850" size="100,100">&lt;div class=&quot;sheet notes-index&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="68" name="NotesIndex" tags="side nobr" position="975,850" size="100,100">&lt;div class=&quot;sheet notes-index&quot;&gt;
 &lt;h1&gt;&lt;span lang=&quot;ru&quot;&gt;Исторические справки&lt;/span&gt; · Historical notes&lt;/h1&gt;
 &lt;p&gt;Notes you have opened. Everything marked with the red stamp is documented history; everything else in the game is fiction.&lt;/p&gt;
 &lt;&lt;if $notesSeen.length is 0&gt;&gt;&lt;p&gt;No notes opened yet.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;notes-list&quot;&gt;&lt;&lt;for _n range $notesSeen&gt;&gt;&lt;&lt;capture _n&gt;&gt;&lt;li&gt;&lt;&lt;link setup.plainTitle(_n)&gt;&gt;&lt;&lt;run setup.openNote(_n)&gt;&gt;&lt;&lt;/link&gt;&gt; &lt;span class=&quot;note-date-inline&quot;&gt;&lt;&lt;print setup.notes[_n].date&gt;&gt;&lt;/span&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;returnlink&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="68" name="Ending_Unresolved" tags="error" position="975,850" size="100,100">&lt;div class=&quot;stub-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="69" name="Ending_Unresolved" tags="error" position="1100,850" size="100,100">&lt;div class=&quot;stub-card&quot;&gt;
 &lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Ошибка в деле&lt;/span&gt;
 &lt;h1&gt;The file does not add up&lt;/h1&gt;
 &lt;span class=&quot;stub-flag&quot;&gt;Saved game inconsistent&lt;/span&gt;
@@ -5220,7 +5642,7 @@ This game&#39;s record of what happened to Packet 7/С does not match any decisi
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Return to Rudin&#39;s order and decide again&quot;&gt;&gt;&lt;&lt;goto &quot;A3_Order&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;Load a saved game&quot;&gt;&gt;&lt;&lt;run UI.saves()&gt;&gt;&lt;&lt;/link&gt;&gt;
 [[Title screen|Start]]&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="69" name="Terminal" tags="terminal side nobr" position="1100,850" size="100,100">&lt;div class=&quot;term-wrap&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="70" name="Terminal" tags="terminal side nobr" position="1225,850" size="100,100">&lt;div class=&quot;term-wrap&quot;&gt;
 &lt;div class=&quot;term-bezel&quot;&gt;&lt;div class=&quot;term-crt&quot;&gt;
 &lt;div class=&quot;term-boot&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;ЕС-1841 · АСУ «ДЕЛОПРОИЗВОДСТВО» · ЦК КПСС&lt;/span&gt;&lt;br&gt;registry control system · General Department · terminal 3&lt;/div&gt;
 &lt;div class=&quot;term-help&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;ВВЕДИТЕ: ПОИСК &amp;lt;номер | ключ&amp;gt;&lt;/span&gt; — enter a registration number or key&lt;/div&gt;
@@ -5234,7 +5656,7 @@ This game&#39;s record of what happened to Packet 7/С does not match any decisi
 &lt;&lt;returnlink&gt;&gt;
 &lt;span class=&quot;term-note&quot;&gt;&lt;&lt;note &quot;office-computers&quot;&gt;&gt;&lt;/span&gt;
 &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="70" name="Start" tags="title nobr" position="1225,850" size="100,100">&lt;div class=&quot;title-screen&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="71" name="Start" tags="title nobr" position="100,975" size="100,100">&lt;div class=&quot;title-screen&quot;&gt;
 &lt;div class=&quot;title-star&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
 &lt;p class=&quot;title-kicker&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Совершенно секретно&lt;/span&gt; · Top secret&lt;/p&gt;
 &lt;h1 class=&quot;title-main&quot;&gt;&lt;span class=&quot;title-ru&quot; lang=&quot;ru&quot;&gt;Кремлёвские досье&lt;/span&gt;&lt;span class=&quot;title-en&quot;&gt;The Kremlin Files&lt;/span&gt;&lt;/h1&gt;
@@ -5246,13 +5668,14 @@ This game&#39;s record of what happened to Packet 7/С does not match any decisi
 &lt;&lt;if Save.autosave.ok() and Save.autosave.has()&gt;&gt;&lt;&lt;link &quot;Continue&quot;&gt;&gt;&lt;&lt;run Save.autosave.load()&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;if not setup.tutorialRecommended()&gt;&gt;&lt;&lt;link &quot;Training exercise (tutorial)&quot;&gt;&gt;&lt;&lt;run setup.startTutorial()&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;link &quot;How to play&quot;&gt;&gt;&lt;&lt;run setup.openManual()&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;Archive of outcomes&quot;&gt;&gt;&lt;&lt;run setup.openGallery()&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;Sound settings&quot;&gt;&gt;&lt;&lt;run setup.audio.openSettings()&gt;&gt;&lt;&lt;/link&gt;&gt;
 [[About this project|About]]
 [[Bibliography|Bibliography]]
 &lt;/div&gt;
 &lt;p class=&quot;fiction-notice&quot;&gt;Andrei Volkov, his colleagues, and the files he investigates are fictional. The events of August 1991 are real: anything stamped &lt;span class=&quot;stamp-inline&quot; lang=&quot;ru&quot;&gt;ИСТОРИЧЕСКАЯ СПРАВКА&lt;/span&gt; opens a historical note with its sources.&lt;/p&gt;
 &lt;p class=&quot;title-credit&quot;&gt;A Digital Humanities project · University of Tennessee · Final-development version, December 2026&lt;/p&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="71" name="Tut_Welcome" tags="tutorial tutorial-cover nobr" position="100,975" size="100,100">&lt;div class=&quot;doc briefing tut-orientation&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="72" name="Tut_Welcome" tags="tutorial tutorial-cover nobr" position="225,975" size="100,100">&lt;div class=&quot;doc briefing tut-orientation&quot;&gt;
 &lt;span class=&quot;stamp stamp--violet&quot; lang=&quot;ru&quot;&gt;Учебное занятие&lt;/span&gt;
 &lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot;&gt;Personnel orientation&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;Training exercise · practice files only&lt;/span&gt;&lt;/div&gt;
 &lt;h2 class=&quot;briefing-head&quot;&gt;Before your first day at the desk&lt;/h2&gt;
@@ -5263,7 +5686,7 @@ This game&#39;s record of what happened to Packet 7/С does not match any decisi
 &lt;&lt;if $tutorial.origin is &quot;title&quot;&gt;&gt;&lt;&lt;link &quot;Skip training and start a new game&quot;&gt;&gt;&lt;&lt;run setup.tutorialSkipAll(&quot;new&quot;)&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;link `($tutorial.origin is &quot;title&quot; ? &quot;Skip training · &quot; : &quot;Not now · &quot;) + setup.trainingReturnLabel($tutorial).toLowerCase()`&gt;&gt;&lt;&lt;run setup.tutorialSkipAll(&quot;back&quot;)&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional training exercise created for this game.&lt;/em&gt; It does not depict a real Soviet training course. You can replay it any time from “How to play”.&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="72" name="Tut_L1" tags="tutorial tutorial-lesson nobr" position="225,975" size="100,100">&lt;div class=&quot;tut-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="73" name="Tut_L1" tags="tutorial tutorial-lesson nobr" position="350,975" size="100,100">&lt;div class=&quot;tut-card&quot;&gt;
 &lt;&lt;tutprogress&gt;&gt;
 &lt;p class=&quot;tut-objective&quot;&gt;&lt;span class=&quot;tut-label&quot;&gt;Objective&lt;/span&gt; Open the practice memo waiting in your in-tray.&lt;/p&gt;
 &lt;p&gt;This is your desk. The whole story is played from it.&lt;/p&gt;
@@ -5275,7 +5698,7 @@ This game&#39;s record of what happened to Packet 7/С does not match any decisi
 &lt;ol class=&quot;tut-tasks&quot;&gt;&lt;&lt;tuttask &quot;open&quot; &quot;Click “Practice memo” in the in-tray.&quot;&gt;&gt;&lt;/ol&gt;
 &lt;&lt;tuthint&gt;&gt;Look under &lt;strong&gt;In-tray&lt;/strong&gt;, marked “Training: open this file”. With a keyboard, press Shift+Tab from here to reach it. Or &lt;&lt;link &quot;open the memo from here&quot;&gt;&gt;&lt;&lt;goto &quot;Tut_Doc&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;.&lt;&lt;/tuthint&gt;&gt;
 &lt;&lt;tutcontrols&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="73" name="Tut_Doc" tags="tutorial nobr" position="350,975" size="100,100">&lt;&lt;if $tutorial.lesson is 2&gt;&gt;&lt;div class=&quot;tut-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="74" name="Tut_Doc" tags="tutorial nobr" position="475,975" size="100,100">&lt;&lt;if $tutorial.lesson is 2&gt;&gt;&lt;div class=&quot;tut-card&quot;&gt;
 &lt;&lt;tutprogress&gt;&gt;
 &lt;p class=&quot;tut-objective&quot;&gt;&lt;span class=&quot;tut-label&quot;&gt;Objective&lt;/span&gt; Read the memo the way a records officer does.&lt;/p&gt;
 &lt;ol class=&quot;tut-tasks&quot;&gt;&lt;&lt;tuttask &quot;classify&quot; &quot;Check its classification: the stamp in the top corner.&quot;&gt;&gt;&lt;&lt;tuttask &quot;mark&quot; &quot;Mark the key phrase underlined with red dashes.&quot;&gt;&gt;&lt;&lt;tuttask &quot;back&quot; &quot;Return to the desk with the button under the memo.&quot;&gt;&gt;&lt;/ol&gt;
@@ -5299,7 +5722,7 @@ This game&#39;s record of what happened to Packet 7/С does not match any decisi
 &lt;p class=&quot;doc-sign&quot;&gt;Supply clerk&lt;br&gt;(signature)&lt;/p&gt;
 &lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional practice document for the training exercise.&lt;/em&gt; It is not part of the story and describes no real event.&lt;/div&gt;
 &lt;&lt;if $tutorial.lesson is 2&gt;&gt;&lt;&lt;link &quot;← Return to desk&quot;&gt;&gt;&lt;&lt;run setup.tutorialGo(3)&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;returnlink&gt;&gt;&lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="74" name="Tut_L3" tags="tutorial tutorial-lesson nobr" position="475,975" size="100,100">&lt;div class=&quot;tut-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="75" name="Tut_L3" tags="tutorial tutorial-lesson nobr" position="600,975" size="100,100">&lt;div class=&quot;tut-card&quot;&gt;
 &lt;&lt;tutprogress&gt;&gt;
 &lt;p class=&quot;tut-objective&quot;&gt;&lt;span class=&quot;tut-label&quot;&gt;Objective&lt;/span&gt; Look up the memo&#39;s reference number in the registry.&lt;/p&gt;
 &lt;p&gt;Every registered file has a number. The memo&#39;s is &lt;strong&gt;УК-17&lt;/strong&gt;. The registry terminal on the right of the desk searches the department&#39;s &lt;&lt;ru &quot;kartoteka&quot;&gt;&gt;.&lt;/p&gt;
@@ -5307,7 +5730,7 @@ This game&#39;s record of what happened to Packet 7/С does not match any decisi
 &lt;p&gt;No Russian is needed: Latin letters work (&lt;code&gt;YK-17&lt;/code&gt;), and any phrase you have marked appears as an index card you can click.&lt;/p&gt;
 &lt;&lt;tuthint&gt;&gt;Find “Registry terminal” under the telephone. Or &lt;&lt;link &quot;open the terminal from here&quot;&gt;&gt;&lt;&lt;goto &quot;Tut_Terminal&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;.&lt;&lt;/tuthint&gt;&gt;
 &lt;&lt;tutcontrols&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="75" name="Tut_Terminal" tags="tutorial practice-terminal nobr" position="600,975" size="100,100">&lt;&lt;if $tutorial.lesson is 3&gt;&gt;&lt;div class=&quot;tut-card tut-card--terminal&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="76" name="Tut_Terminal" tags="tutorial practice-terminal nobr" position="725,975" size="100,100">&lt;&lt;if $tutorial.lesson is 3&gt;&gt;&lt;div class=&quot;tut-card tut-card--terminal&quot;&gt;
 &lt;&lt;tutprogress&gt;&gt;
 &lt;p class=&quot;tut-objective&quot;&gt;&lt;span class=&quot;tut-label&quot;&gt;Objective&lt;/span&gt; Search for &lt;strong&gt;УК-17&lt;/strong&gt;, then read the result.&lt;/p&gt;
 &lt;ol class=&quot;tut-tasks&quot;&gt;&lt;&lt;tuttask &quot;find&quot; &quot;Type the number in the box and press Enter, or click your index card.&quot;&gt;&gt;&lt;&lt;tuttask &quot;interpret&quot; &quot;Answer the question about the record.&quot;&gt;&gt;&lt;/ol&gt;
@@ -5340,14 +5763,14 @@ This game&#39;s record of what happened to Packet 7/С does not match any decisi
 &lt;/div&gt;
 &lt;&lt;tutfeedback&gt;&gt;
 &lt;div @class=&quot;&#39;tut-next&#39; + ((!$tutorial.interpreted) ? &#39; is-hidden&#39; : &#39;&#39;)&quot;&gt;&lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Continue to lesson 4 →&quot;&gt;&gt;&lt;&lt;run setup.tutorialGo(4)&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="76" name="Tut_L4" tags="tutorial tutorial-lesson nobr" position="725,975" size="100,100">&lt;div class=&quot;tut-card&quot;&gt;
+&lt;/div&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="77" name="Tut_L4" tags="tutorial tutorial-lesson nobr" position="850,975" size="100,100">&lt;div class=&quot;tut-card&quot;&gt;
 &lt;&lt;tutprogress&gt;&gt;
 &lt;p class=&quot;tut-objective&quot;&gt;&lt;span class=&quot;tut-label&quot;&gt;Objective&lt;/span&gt; Answer the telephone and reply to the caller.&lt;/p&gt;
 &lt;p&gt;The &lt;&lt;ru &quot;vertushka&quot;&gt;&gt; is ringing: the caller&#39;s name is shown on the desk, and the phone shakes. The bell is optional sound; everything is also shown in words.&lt;/p&gt;
 &lt;ol class=&quot;tut-tasks&quot;&gt;&lt;&lt;tuttask &quot;answer&quot; &quot;Choose “Answer the phone”, then pick a reply.&quot;&gt;&gt;&lt;/ol&gt;
 &lt;&lt;tuthint&gt;&gt;The telephone is on the right of the desk (on a phone, below this text). Or &lt;&lt;link &quot;answer from here&quot;&gt;&gt;&lt;&lt;goto &quot;Tut_Call&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;.&lt;&lt;/tuthint&gt;&gt;
 &lt;&lt;tutcontrols&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="77" name="Tut_Call" tags="tutorial nobr" position="850,975" size="100,100">&lt;div class=&quot;tut-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="78" name="Tut_Call" tags="tutorial nobr" position="975,975" size="100,100">&lt;div class=&quot;tut-card&quot;&gt;
 &lt;&lt;tutprogress&gt;&gt;
 &lt;p class=&quot;tut-objective&quot;&gt;&lt;span class=&quot;tut-label&quot;&gt;Objective&lt;/span&gt; Reply, and see how your answer lands.&lt;/p&gt;
 &lt;ol class=&quot;tut-tasks&quot;&gt;&lt;&lt;tuttask &quot;answer&quot; &quot;Pick a reply. The note in brackets says how Volkov will say it.&quot;&gt;&gt;&lt;/ol&gt;
@@ -5371,7 +5794,7 @@ You pick up: “&lt;&lt;ru &quot;slushayu&quot; &quot;Слушаю&quot;&gt;&gt;
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Try a different answer&quot;&gt;&gt;&lt;&lt;run setup.tutorialAnswerAgain()&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;Hang up · continue to lesson 5 →&quot;&gt;&gt;&lt;&lt;run setup.tutorialGo(5)&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;
-&lt;/div&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="78" name="Tut_L5" tags="tutorial tutorial-lesson nobr" position="975,975" size="100,100">&lt;div class=&quot;tut-card&quot;&gt;
+&lt;/div&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="79" name="Tut_L5" tags="tutorial tutorial-lesson nobr" position="1100,975" size="100,100">&lt;div class=&quot;tut-card&quot;&gt;
 &lt;&lt;tutprogress&gt;&gt;
 &lt;p class=&quot;tut-objective&quot;&gt;&lt;span class=&quot;tut-label&quot;&gt;Objective&lt;/span&gt; Make a practice decision and see what it changes.&lt;/p&gt;
 &lt;p&gt;Your choices move a few things, never shown as numbers:&lt;/p&gt;
@@ -5394,7 +5817,7 @@ You pick up: “&lt;&lt;ru &quot;slushayu&quot; &quot;Слушаю&quot;&gt;&gt;
 &lt;&lt;tuthint&gt;&gt;There is no wrong answer here: pick any option, read what changed, then try another to compare.&lt;&lt;/tuthint&gt;&gt;
 &lt;div @class=&quot;&#39;tut-next&#39; + ((!$tutorial.decision) ? &#39; is-hidden&#39; : &#39;&#39;)&quot;&gt;&lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Continue to lesson 6 →&quot;&gt;&gt;&lt;&lt;run setup.tutorialGo(6)&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;&lt;tutcontrols&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="79" name="Tut_L6" tags="tutorial tutorial-lesson nobr" position="1100,975" size="100,100">&lt;div class=&quot;tut-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="80" name="Tut_L6" tags="tutorial tutorial-lesson nobr" position="1225,975" size="100,100">&lt;div class=&quot;tut-card&quot;&gt;
 &lt;&lt;tutprogress&gt;&gt;
 &lt;p class=&quot;tut-objective&quot;&gt;&lt;span class=&quot;tut-label&quot;&gt;Objective&lt;/span&gt; Open the Notebook and the Dictionary from the tool bar.&lt;/p&gt;
 &lt;ol class=&quot;tut-tasks&quot;&gt;&lt;&lt;tuttask &quot;notebook&quot; &quot;Open the Notebook: your marked phrases and how Volkov is holding up.&quot;&gt;&gt;&lt;&lt;tuttask &quot;dictionary&quot; &quot;Open the Dictionary: every Russian word you have met.&quot;&gt;&gt;&lt;/ol&gt;
@@ -5408,7 +5831,7 @@ You pick up: “&lt;&lt;ru &quot;slushayu&quot; &quot;Слушаю&quot;&gt;&gt;
 &lt;div @class=&quot;&#39;tut-next&#39; + ((!($tutorial.opened.notebook and $tutorial.opened.dictionary)) ? &#39; is-hidden&#39; : &#39;&#39;)&quot;&gt;&lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Finish training →&quot;&gt;&gt;&lt;&lt;run setup.tutorialGo(7)&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;&lt;tuthint&gt;&gt;The tool bar runs along the bottom of the desk: choose “Notebook”, then “Return to desk”, then “Dictionary”.&lt;&lt;/tuthint&gt;&gt;
 &lt;&lt;tutcontrols&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="80" name="Tut_Done" tags="tutorial tutorial-cover nobr" position="1225,975" size="100,100">&lt;div class=&quot;doc briefing tut-orientation tut-complete&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="81" name="Tut_Done" tags="tutorial tutorial-cover nobr" position="100,1100" size="100,100">&lt;div class=&quot;doc briefing tut-orientation tut-complete&quot;&gt;
 &lt;span class=&quot;stamp stamp--violet&quot; lang=&quot;ru&quot;&gt;Допущен&lt;/span&gt;
 &lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot;&gt;Personnel orientation&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;Training complete · cleared for duty&lt;/span&gt;&lt;/div&gt;
 &lt;h2 class=&quot;briefing-head&quot;&gt;You are ready for the desk&lt;/h2&gt;
@@ -5425,10 +5848,10 @@ You pick up: “&lt;&lt;ru &quot;slushayu&quot; &quot;Слушаю&quot;&gt;&gt;
 &lt;&lt;link &quot;Return to the title screen&quot;&gt;&gt;&lt;&lt;run setup.exitTutorial(&quot;title&quot;)&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
 &lt;&lt;if $tutorial.origin is &quot;title&quot; and Save.autosave.ok() and Save.autosave.has()&gt;&gt;&lt;p class=&quot;tut-aside&quot;&gt;A new game replaces the automatic save once the story begins. Your save slots are kept.&lt;/p&gt;&lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional training exercise created for this game.&lt;/em&gt; Replay it any time from “How to play”.&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="81" name="Tut_PanelTray" tags="panel nobr" position="100,1100" size="100,100">&lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Входящие&lt;/span&gt; In-tray&lt;/h2&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="82" name="Tut_PanelTray" tags="panel nobr" position="225,1100" size="100,100">&lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Входящие&lt;/span&gt; In-tray&lt;/h2&gt;
 &lt;&lt;if $tutorial.memo is &quot;tray&quot;&gt;&gt;&lt;ul class=&quot;tray-list&quot;&gt;&lt;li class=&quot;tray-item&quot;&gt;&lt;&lt;link &quot;Practice memo (training)&quot; &quot;Tut_Doc&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if $tutorial.memoRead&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;read&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;/ul&gt;&lt;&lt;if $tutorial.lesson is 1&gt;&gt;&lt;p class=&quot;tut-pointer&quot;&gt;▲ Training: open this file&lt;/p&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;else&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Empty.&lt;/p&gt;&lt;&lt;/if&gt;&gt;
 &lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Ящик стола&lt;/span&gt; Desk drawer&lt;/h2&gt;
-&lt;&lt;if $tutorial.memo is &quot;kept&quot;&gt;&gt;&lt;ul class=&quot;tray-list kept&quot;&gt;&lt;li class=&quot;tray-item&quot;&gt;&lt;&lt;link &quot;Practice memo (training)&quot; &quot;Tut_Doc&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/li&gt;&lt;/ul&gt;&lt;&lt;else&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Nothing kept.&lt;/p&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="82" name="Tut_PanelBar" tags="panel nobr" position="225,1100" size="100,100">&lt;ul class=&quot;bar-list&quot;&gt;
+&lt;&lt;if $tutorial.memo is &quot;kept&quot;&gt;&gt;&lt;ul class=&quot;tray-list kept&quot;&gt;&lt;li class=&quot;tray-item&quot;&gt;&lt;&lt;link &quot;Practice memo (training)&quot; &quot;Tut_Doc&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/li&gt;&lt;/ul&gt;&lt;&lt;else&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Nothing kept.&lt;/p&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="83" name="Tut_PanelBar" tags="panel nobr" position="350,1100" size="100,100">&lt;ul class=&quot;bar-list&quot;&gt;
 &lt;&lt;if $tutorial.lesson is 6&gt;&gt;&lt;li class=&quot;tut-pointer tut-pointer--bar&quot;&gt;▶ Training: open these tools&lt;/li&gt;&lt;&lt;/if&gt;&gt;
 &lt;li&gt;&lt;&lt;link &quot;How to play&quot;&gt;&gt;&lt;&lt;run setup.openManual()&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/li&gt;
 &lt;li&gt;[[Notebook|Notebook]]&lt;/li&gt;
@@ -5437,7 +5860,7 @@ You pick up: “&lt;&lt;ru &quot;slushayu&quot; &quot;Слушаю&quot;&gt;&gt;
 &lt;li&gt;&lt;span class=&quot;bar-off&quot;&gt;Save / Load · off in training&lt;/span&gt;&lt;/li&gt;
 &lt;li&gt;&lt;&lt;link &quot;Sound&quot;&gt;&gt;&lt;&lt;run setup.audio.openSettings()&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/li&gt;
 &lt;li&gt;&lt;&lt;link &quot;Leave training&quot;&gt;&gt;&lt;&lt;run setup.exitTutorial(&quot;back&quot;)&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/li&gt;
-&lt;/ul&gt;</tw-passagedata><tw-passagedata pid="83" name="Tut_NotebookPhrases" tags="panel nobr" position="350,1100" size="100,100">&lt;p class=&quot;tut-inline-tag&quot;&gt;Training notebook: practice entries only.&lt;/p&gt;
+&lt;/ul&gt;</tw-passagedata><tw-passagedata pid="84" name="Tut_NotebookPhrases" tags="panel nobr" position="475,1100" size="100,100">&lt;p class=&quot;tut-inline-tag&quot;&gt;Training notebook: practice entries only.&lt;/p&gt;
 &lt;&lt;if $tutorial.marked&gt;&gt;&lt;ol class=&quot;clue-list&quot;&gt;&lt;li&gt;Delivery reference on the practice memo &lt;span class=&quot;clue-key&quot;&gt;registry key: &lt;code&gt;УК-17&lt;/code&gt;&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;&lt;else&gt;&gt;&lt;p&gt;No notes yet. Click underlined key phrases in documents to record them here.&lt;/p&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata></tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">
 	/*! SugarCube JS */

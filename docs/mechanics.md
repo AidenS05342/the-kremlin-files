@@ -208,3 +208,9 @@ No mechanics changed. The additions are reading material, two optional conversat
 The interactive tutorial (`docs/tutorial.md`) runs on a separate **training state** (`setup.trainingState`): a new game's variables plus a `tutorial` record. While it runs, the player's own state is kept aside as a save-equivalent copy, and it is put back unchanged afterwards. The tutorial's practice decisions use `setup.addPull` and `setup.addExposure`, so the Notebook's state-of-mind line is the real one, but only on the training state. They never reach the player's `$pulls`, `$exposure`, `$trust`, `$flags`, `$docs`, `$clues` or any ending rule.
 
 `Config.saves.isAllowed` refuses every save while the training state is loaded (`setup.isTraining`: the variables contain `tutorial`) and while the player's game is being restored. Nothing in sections 1–11 changed.
+
+## 13. The coded entry and the Archive of outcomes (Phases 15–16)
+
+- **`$cipher`** (`{ hints, solved }`) is created only when the player first uses the decoding slip in the duty officer's log (`setup.cipherState`). Absent from new games and older saves, which means unsolved. Read only by the slip and the Notebook (`setup.cipherSolved`). No rule in `src/scripts/logic/` reads it. It is not in `setup.FLAGS`, because it is not a story flag. The path simulation never sets it, because nothing in a story passage links to the reward. See `docs/secret-and-archive.md`.
+- **The Archive of outcomes** is not story state. It is a list of ending keys in `localStorage` (`kremlin-files.endings`), written when a completed ending screen is shown and `setup.resolveEnding` agrees (`setup.outcomeToRecord`), never from the training state.
+- Neither changes alignment, trust, exposure, the packet, any choice or any ending. Sections 1–12 are unchanged.

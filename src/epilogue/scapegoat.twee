@@ -57,6 +57,7 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 <p><strong>What happens to individuals when authoritarian structures collapse.</strong> When a regime falls, someone has to answer for it, and the answer is often shaped by whoever is left holding the papers. Volkov is implicated, not proved guilty: a signature, a list, a copy, a conversation, each harmless alone. In this story the men who wrote the orders are further from the file than the referent who registered them. <<note "old-square-sealed">></p>
 <p>The Scapegoat is one of four endings, each of which can be reached from more than one route.</p></div>
 
-<div class="choices">[[About this project|About]]
+<div class="choices"><<link "Archive of outcomes">><<run setup.openGallery()>><</link>>
+[[About this project|About]]
 <<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
 </div>

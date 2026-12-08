@@ -10,9 +10,12 @@
 <tr><th>19.08 · 16:05</th><td>Cipher room: <<ru "telefonogramma">> confirming dispatch of the telegrams to the regional committees.</td></tr>
 <<if $flags.markovaContact or $flags.markovaRefused>><tr><th>19.08 · 16:21</th><td>City line, room 412: incoming call, female voice, asked for “Andrei Nikolaevich”. <<if $flags.markovaRefused>>Under one minute.<<else>>Four minutes.<</if>></td></tr><</if>>
 <tr><th>19.08 · 23:10</th><td>Sector closed. Present at close: 3.</td></tr>
+<tr class="cipher-row"><th>20.08 · 00:30</th><td>For the morning officer only, in reference code. Key: the circular of 09.08 on summer registration, point/word. <span class="cipher-groups">1/7 · 4/10 · 1/12 · 1/18 · 1/19</span> <span class="cipher-note">See reverse.</span></td></tr>
 <tr><th>20.08 · 09:10</th><td>Present: 9. On leave or absent: 14.</td></tr>
 </table></div>
 <p class="doc-translation">Every call on the city line is written down here, with the time and the room, by someone whose job is to write things down.</p>
-<div class="doc-footer"><em>Fictional document created for this game.</em> The State Committee's broadcast is historical; the log and its entries are invented.</div>
+<p class="cipher-intro">The 00:30 entry is in a reference code, and this extract is copied to the deputy head of sector each morning. Whoever wrote it wanted only a colleague who knows the circular to read it. You have the circular in your in-tray.</p>
+<<decoder>>
+<div class="doc-footer"><em>Fictional document created for this game.</em> The State Committee's broadcast is historical; the log and its entries are invented. The reference code is invented for the game too: it is not a reconstruction of any real Soviet practice.</div>
 <<returnlink>>
 </div>

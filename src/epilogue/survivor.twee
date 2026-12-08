@@ -16,6 +16,7 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 <p><strong>Regime change without elite turnover.</strong> The Soviet state collapsed, but many of the people who had run it moved into the institutions that replaced it, often by trading on what they knew and held. Volkov survives because the new order needs the old order's paperwork. <<note "nomenklatura">></p>
 <p>The Survivor is one of four endings, each of which can be reached from more than one route.</p></div>
 
-<div class="choices">[[About this project|About]]
+<div class="choices"><<link "Archive of outcomes">><<run setup.openGallery()>><</link>>
+[[About this project|About]]
 <<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
 </div>

@@ -23,6 +23,7 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 <p><strong>Loyalty to an institution, or to the people running it.</strong> Volkov is asked to be loyal to the Party, to its procedures and to Rudin. In August those stop being the same thing, and the game does not decide for the player which of them he served.</p>
 <p>The Loyalist is one of four endings, each of which can be reached from more than one route.</p></div>
 
-<div class="choices">[[About this project|About]]
+<div class="choices"><<link "Archive of outcomes">><<run setup.openGallery()>><</link>>
+[[About this project|About]]
 <<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
 </div>

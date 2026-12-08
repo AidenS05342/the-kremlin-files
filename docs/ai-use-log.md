@@ -143,6 +143,26 @@
       - layout at phone width.
       The AI also played one complete path to each of the four endings in the browser, replaying the training halfway through each. 219 of 219 automated tests pass with `scripts/test.sh`. The simulations are unchanged (2,293,925 and 1,510,025 states, none stuck). The full results are in `docs/tutorial.md` §8. **Not verified:** completion time with real players (about four minutes is an estimate), other browsers, a real phone and a real screen reader.
 
+22. **Phases 15 and 16 of final development: coded entry and Archive of outcomes (8 December 2026).** The student asked for:
+    - one optional puzzle, natural to the setting and solvable entirely from in-game information, with no Russian, guessing or time limit, unlimited attempts and progressive hints, rewarding the player with meaningful optional content;
+    - a persistent, spoiler-free endings gallery.
+
+    Neither feature was to change alignment, relationships, exposure, the packet, choices or endings; neither was to invent a historical practice or source, or a fifth ending. Simulation coverage was to be preserved, and the AI was not to commit. The deadline was the same night, with stability to come first.
+    - **Design decisions.**
+      - The AI used a book reference to a document every player already holds (the circular), rather than an invented cipher alphabet. Every player has the key, and it needs no Russian.
+      - It made the answer the circular's own rule ("incoming telephone registered without exception"), so that decoding the line is itself the point of the note.
+      - It gave feedback by word position instead of right/wrong only, so a miscounted group can be fixed without guessing.
+      - The puzzle state is created only on first use, so new games, older saves and every test of a new game's variables are unchanged.
+      - It shows the archive as a dialog, so opening it cannot navigate, re-run an ending passage or touch the autosave.
+      - It documents an ending only when the game's own resolution agrees with the screen shown.
+    - **Preserving the simulation.** A first draft left the reward link in the unsolved log, hidden with CSS. The AI noticed that the path simulation follows such links and would have gained states, and made the decoding slip create the link only after solving. The counts were then re-run and are identical (2,293,925 and 1,510,025).
+    - **Historical care.** The code and note are labelled as inventions in their footers and in the Credits. The note names no one, historical or fictional, and makes no claim about real instructions; it points to the existing sourced note for what happened to the Central Committee's papers.
+    - **A failure the browser check found.** Inside the game's dark dialogs, the documented case files inherited light text colours and were nearly unreadable; the AI set explicit ink colours and measured the contrast.
+    - **Verification.**
+      - 235 of 235 automated tests pass (16 new). The AI checked that the new tests can fail: with the unlock check bypassed, or any reading accepted, they do.
+      - In the browser: the puzzle on a real path (wrong readings, hints, save/reload/load, solving, the reward); all four endings unlocking the archive one by one and persisting through earlier saves, reloads and new games; blocked storage; keyboard-only use; the tutorial unaffected.
+      - **Not verified:** the puzzle with real players, other browsers, a real phone and screen readers.
+
 ## 3. Software installed or downloaded
 
 - **Tweego 2.1.1** (a Twine compiler), downloaded into the project's `tools/` folder with the student's explicit approval. Nothing else was installed.

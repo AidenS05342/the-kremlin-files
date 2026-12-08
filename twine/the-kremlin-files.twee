@@ -129,6 +129,10 @@ All sound is optional and is synthesized in the browser by the game's own code: 
 
 Russian pronunciation in the Dictionary uses the speech-synthesis voice already installed on the player's own device, if it has a Russian one. It is computer-generated and has not been checked by a native speaker.
 
+<h2>The coded entry and the archive</h2>
+
+The coded line in the duty officer's log, its "reference code" and the note on the reverse of the sheet are invented for this game. The code is a simple book reference (point and word in a circular the player already holds). It is not a reconstruction of any real Soviet cipher or office practice, and the game makes no claim about any real instruction given in the building in August 1991. The Archive of outcomes is a record kept in the player's own browser; it is not a historical archive.
+
 <div class="academic-nav"><<link "← Back">><<goto `$backTo or "Start"`>><</link>> [[About this project|About]] [[Bibliography|Bibliography]] [[Title screen|Start]]</div>
 </div>
 
@@ -932,10 +936,27 @@ Box twelve holds the registration cards and enclosures of correspondence marked 
 <tr><th>19.08 · 16:05</th><td>Cipher room: <<ru "telefonogramma">> confirming dispatch of the telegrams to the regional committees.</td></tr>
 <<if $flags.markovaContact or $flags.markovaRefused>><tr><th>19.08 · 16:21</th><td>City line, room 412: incoming call, female voice, asked for “Andrei Nikolaevich”. <<if $flags.markovaRefused>>Under one minute.<<else>>Four minutes.<</if>></td></tr><</if>>
 <tr><th>19.08 · 23:10</th><td>Sector closed. Present at close: 3.</td></tr>
+<tr class="cipher-row"><th>20.08 · 00:30</th><td>For the morning officer only, in reference code. Key: the circular of 09.08 on summer registration, point/word. <span class="cipher-groups">1/7 · 4/10 · 1/12 · 1/18 · 1/19</span> <span class="cipher-note">See reverse.</span></td></tr>
 <tr><th>20.08 · 09:10</th><td>Present: 9. On leave or absent: 14.</td></tr>
 </table></div>
 <p class="doc-translation">Every call on the city line is written down here, with the time and the room, by someone whose job is to write things down.</p>
-<div class="doc-footer"><em>Fictional document created for this game.</em> The State Committee's broadcast is historical; the log and its entries are invented.</div>
+<p class="cipher-intro">The 00:30 entry is in a reference code, and this extract is copied to the deputy head of sector each morning. Whoever wrote it wanted only a colleague who knows the circular to read it. You have the circular in your in-tray.</p>
+<<decoder>>
+<div class="doc-footer"><em>Fictional document created for this game.</em> The State Committee's broadcast is historical; the log and its entries are invented. The reference code is invented for the game too: it is not a reconstruction of any real Soviet practice.</div>
+<<returnlink>>
+</div>
+
+
+:: D8_Reverse [document]
+<div class="doc doc--reverse">
+<div class="doc-header"><span class="doc-org">Duty officer's log · reverse of the sheet</span><span class="doc-sub">Pencil, the same hand as the 00:30 entry · night of 19–20 August</span></div>
+<p class="doc-title">For the morning officer</p>
+<p>23:40. Internal line. A man's voice; he did not give his name or his post. Instruction: the pages of this log for 19 August are to be taken out tonight and handed to the secret registry “for safekeeping”. I asked for it in writing. He said there was no time for writing.</p>
+<p>00:15. Internal line. A different voice, also without a name. The earlier instruction is cancelled. Nothing in the sector is to be removed, handed over or destroyed until further notice. I asked who had given the first instruction. He said that did not concern the duty officer.</p>
+<p>I have carried out neither. The pages are where they were, and both calls are written down, with the times. I do not know which of them had the right to give the order, or whether either did. A duty officer is not asked to know. He is asked to write it down, and that I have done.</p>
+<p>The line on the front is in the circular's reference so that the copy which goes upstairs in the morning says nothing about this page. The circular says incoming calls are registered without exception. I have registered them.</p>
+<p class="doc-sign">Duty officer, sector 4<br>(initials illegible)</p>
+<div class="doc-footer"><em>Fictional document created for this game.</em> The night officer, both calls and the reference code are invented; the game makes no claim about any real instruction given in the building in August 1991. What did happen to the Central Committee's papers after the coup failed is in the historical note: <<note "old-square-sealed">></div>
 <<returnlink>>
 </div>
 
@@ -986,7 +1007,8 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 <p><strong>Loyalty to an institution, or to the people running it.</strong> Volkov is asked to be loyal to the Party, to its procedures and to Rudin. In August those stop being the same thing, and the game does not decide for the player which of them he served.</p>
 <p>The Loyalist is one of four endings, each of which can be reached from more than one route.</p></div>
 
-<div class="choices">[[About this project|About]]
+<div class="choices"><<link "Archive of outcomes">><<run setup.openGallery()>><</link>>
+[[About this project|About]]
 <<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
 </div>
 
@@ -1050,7 +1072,8 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 <p><strong>What happens to individuals when authoritarian structures collapse.</strong> When a regime falls, someone has to answer for it, and the answer is often shaped by whoever is left holding the papers. Volkov is implicated, not proved guilty: a signature, a list, a copy, a conversation, each harmless alone. In this story the men who wrote the orders are further from the file than the referent who registered them. <<note "old-square-sealed">></p>
 <p>The Scapegoat is one of four endings, each of which can be reached from more than one route.</p></div>
 
-<div class="choices">[[About this project|About]]
+<div class="choices"><<link "Archive of outcomes">><<run setup.openGallery()>><</link>>
+[[About this project|About]]
 <<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
 </div>
 
@@ -1073,7 +1096,8 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 <p><strong>Regime change without elite turnover.</strong> The Soviet state collapsed, but many of the people who had run it moved into the institutions that replaced it, often by trading on what they knew and held. Volkov survives because the new order needs the old order's paperwork. <<note "nomenklatura">></p>
 <p>The Survivor is one of four endings, each of which can be reached from more than one route.</p></div>
 
-<div class="choices">[[About this project|About]]
+<div class="choices"><<link "Archive of outcomes">><<run setup.openGallery()>><</link>>
+[[About this project|About]]
 <<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
 </div>
 
@@ -1105,7 +1129,8 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 <p><strong>Disclosure is not accountability.</strong> Making wrongdoing known does not decide who answers for it. In this game the file reaches the public and changes less than Volkov hoped: it costs him his career, and it is overtaken by larger events.</p>
 <p>The Witness is one of four endings, each of which can be reached from more than one route.</p></div>
 
-<div class="choices">[[About this project|About]]
+<div class="choices"><<link "Archive of outcomes">><<run setup.openGallery()>><</link>>
+[[About this project|About]]
 <<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
 </div>
 
@@ -2035,6 +2060,81 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 
 
 
+:: cipher.js [script]
+/*
+ * The coded line in the duty officer's log (Phase 15): an optional puzzle. Node-safe:
+ * references only `setup`. The decoding slip is drawn by src/scripts/ui/decoder.js.
+ *
+ * The code is invented for this game. It is a simple book reference ("point/word") to a
+ * document the player has held since the first day, the circular of 9 August; it is not
+ * presented as a real Soviet practice.
+ *
+ * State: `$cipher` ({ hints, solved }), created only when the player first uses the
+ * decoding slip. Nothing in the story reads it except the duty log (to show the reverse
+ * of the sheet) and the Notebook. It cannot change alignment, trust, exposure, the packet,
+ * any choice or any ending. Older saves simply have no `$cipher`: the puzzle is unsolved.
+ */
+(function () {
+	'use strict';
+
+	setup.CIPHER = {
+		/* Point/word groups in the circular of 9 August (D1_Circular). Words are counted
+		   as printed, after the point number; a word in brackets counts as a word. */
+		groups: [[1, 7], [4, 10], [1, 12], [1, 18], [1, 19]],
+		answer: ['incoming', 'telephone', 'registered', 'without', 'exception'],
+		hints: [
+			'The key is named in the entry: the circular of 9 August on summer registration. It has been in your in-tray since your first day. Open it and keep it beside this log.',
+			'Each group is point/word. 4/10 means point 4, tenth word. Start counting after the point number, and count every word as printed, including a word in brackets such as “(August),”.',
+			'The first two words are “incoming telephone”. The other three are all in point 1, near its end.',
+			'The whole line reads: incoming telephone registered without exception.'
+		]
+	};
+
+	/* Letters only, lower case, single spaces: "Incoming, TELEPHONE registered…" → words. */
+	setup.cipherWords = function (text) {
+		return String(text || '').toLowerCase().replace(/[^a-z\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
+	};
+
+	/* Check a reading of the line. Returns which word positions are right (1-based), so
+	   the player can correct a miscounted group without guessing. */
+	setup.cipherCheck = function (text) {
+		var words = setup.cipherWords(text);
+		var answer = setup.CIPHER.answer;
+		var right = [];
+		answer.forEach(function (w, i) { if (words[i] === w) { right.push(i + 1); } });
+		return { ok: right.length === answer.length && words.length === answer.length, right: right, count: words.length, expected: answer.length };
+	};
+
+	/* One sentence of feedback for a wrong reading: never the answer itself. */
+	setup.cipherFeedback = function (result) {
+		if (result.ok) { return 'Decoded. The line reads: “' + setup.CIPHER.answer.join(' ') + '.”'; }
+		if (result.count === 0) { return 'Type the five words you have decoded, in order.'; }
+		var parts = [];
+		if (result.count !== result.expected) {
+			parts.push('The line has five groups, so it decodes to five words; you typed ' + result.count + '.');
+		}
+		if (result.right.length === 0) {
+			parts.push('None of the words is in the right place yet. Check the key and how you are counting.');
+		} else {
+			var list = result.right.length === 1 ? 'Word ' + result.right[0] + ' is' : 'Words ' + result.right.slice(0, -1).join(', ') + ' and ' + result.right[result.right.length - 1] + ' are';
+			parts.push(list + ' right. Recount the others.');
+		}
+		return parts.join(' ');
+	};
+
+	setup.cipherSolved = function (v) {
+		return !!(v && v.cipher && v.cipher.solved);
+	};
+
+	/* The puzzle's state, created on first use (older saves and new games have none). */
+	setup.cipherState = function (v) {
+		if (!v.cipher) { v.cipher = { hints: 0, solved: false }; }
+		return v.cipher;
+	};
+}());
+
+
+
 :: endings.js [script]
 /*
  * Packet 7/С, the major decisions about it, and ending resolution.
@@ -2565,6 +2665,90 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		if (v.flags.signedAct) { out.push('signedAct'); } else if (v.flags.refusedAct) { out.push('refusedAct'); }
 		if (v.flags.toldRudin) { out.push('toldRudin'); } else if (v.flags.liedToRudin) { out.push('liedToRudin'); }
 		return out;
+	};
+}());
+
+
+
+:: outcomes.js [script]
+/*
+ * The archive of outcomes (endings gallery, Phase 16). Node-safe: references only `setup`.
+ * Storage, unlocking and the dialog are in src/scripts/ui/gallery.js.
+ *
+ * Which endings a player has reached is kept in the browser, apart from any saved game,
+ * and never in the story variables: the gallery cannot change a story or an ending.
+ */
+(function () {
+	'use strict';
+
+	/* In the order of the case files. `passage` is the completed ending screen: an
+	   ending is documented only there (for the Scapegoat, after the questioning). */
+	setup.OUTCOMES = [
+		{ key: 'survivor', passage: 'Epilogue_Survivor', title: 'The Survivor', concept: 'Regime change without elite turnover',
+			summary: 'Volkov comes through the collapse with his career intact, because the new order needs the old order’s paperwork.' },
+		{ key: 'witness', passage: 'Epilogue_Witness', title: 'The Witness', concept: 'Democratization and the transfer of legitimacy',
+			summary: 'Volkov puts what he knows before the public. It costs him his career, and changes less than he hoped.' },
+		{ key: 'loyalist', passage: 'Epilogue_Loyalist', title: 'The Loyalist', concept: 'Institutional collapse from the inside',
+			summary: 'Volkov carries out the institution’s orders to the end, and is left holding nothing.' },
+		{ key: 'scapegoat', passage: 'Epilogue_Scapegoat', title: 'The Scapegoat', concept: 'Individuals in a collapsing authoritarian structure',
+			summary: 'When the old order falls, someone has to answer for it, and Volkov is the one left holding the papers.' }
+	];
+
+	setup.outcomeForPassage = function (title) {
+		for (var i = 0; i < setup.OUTCOMES.length; i++) {
+			if (setup.OUTCOMES[i].passage === title) { return setup.OUTCOMES[i]; }
+		}
+		return null;
+	};
+
+	/* Only known outcome keys, once each, in file order: whatever is in storage. */
+	setup.cleanOutcomes = function (list) {
+		var keys = Array.isArray(list) ? list : [];
+		return setup.OUTCOMES.map(function (o) { return o.key; }).filter(function (k) { return keys.indexOf(k) !== -1; });
+	};
+
+	/* An ending is documented only when the completed ending screen is the one the game's
+	   own resolution gives for this state; never in the training exercise, never on the
+	   invalid-state page. */
+	setup.outcomeToRecord = function (title, v) {
+		var o = setup.outcomeForPassage(title);
+		if (!o || !v || (setup.isTraining && setup.isTraining(v))) { return null; }
+		var resolved = null;
+		try { resolved = setup.resolveEnding(v); } catch (e) { resolved = null; }
+		return resolved === o.key ? o.key : null;
+	};
+
+	function esc(s) {
+		return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+	}
+
+	/* The archive as HTML. A sealed file shows only its number: no title, no description,
+	   no requirement. */
+	setup.galleryHTML = function (found, storageOk) {
+		var done = setup.cleanOutcomes(found);
+		var html = '<div class="archive">';
+		html += '<p class="archive-progress"><strong>' + done.length + ' of ' + setup.OUTCOMES.length + ' outcomes documented.</strong> ' +
+			'Each file is opened when you reach that ending. Files are kept in this browser, apart from your saved games.</p>';
+		if (!storageOk) {
+			html += '<p class="archive-warning">This browser is not keeping records (storage is blocked or full). Outcomes are documented only until the page is closed.</p>';
+		}
+		html += '<ol class="archive-files">';
+		setup.OUTCOMES.forEach(function (o, i) {
+			var open = done.indexOf(o.key) !== -1;
+			if (open) {
+				html += '<li class="archive-file archive-file--open"><span class="archive-no">File ' + (i + 1) + '</span>' +
+					'<span class="archive-stamp" lang="ru">Дело закрыто</span><span class="archive-stamp-en">case closed · documented ✓</span>' +
+					'<h3 class="archive-title">' + esc(o.title) + '</h3>' +
+					'<p class="archive-summary">' + esc(o.summary) + '</p>' +
+					'<p class="archive-concept">' + esc(o.concept) + '</p></li>';
+			} else {
+				html += '<li class="archive-file archive-file--sealed"><span class="archive-no">File ' + (i + 1) + '</span>' +
+					'<span class="archive-sealed">Sealed · outcome not yet documented</span>' +
+					'<span class="archive-redact" aria-hidden="true"></span><span class="archive-redact archive-redact--short" aria-hidden="true"></span></li>';
+			}
+		});
+		html += '</ol></div>';
+		return html;
 	};
 }());
 
@@ -3479,6 +3663,152 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 
 
 
+:: decoder.js [script]
+/* The decoding slip under the duty officer's log (Phase 15; browser only). Rules and text:
+   src/scripts/logic/cipher.js. <<decoder>> draws a form: the player types the decoded line,
+   gets feedback by word position, and can take up to four hints, one at a time. */
+(function () {
+	'use strict';
+
+	Macro.add('decoder', {
+		handler: function () {
+			var v = State.variables;
+			var solved = setup.cipherSolved(v);
+			var shown = v.cipher ? v.cipher.hints : 0;
+			var box = $('<div class="decoder"></div>');
+			$('<p class="decoder-head"></p>').text('Decoding slip · your reading of the 00:30 entry').appendTo(box);
+
+			var form = $('<form class="decoder-form" autocomplete="off"></form>').appendTo(box);
+			var id = 'decoder-input';
+			$('<label></label>').attr('for', id).text('Decoded line (five words, in English):').appendTo(form);
+			var input = $('<input type="text" spellcheck="false">').attr({ id: id, 'aria-describedby': 'decoder-help' }).appendTo(form);
+			$('<button type="submit" class="decoder-check">Check</button>').appendTo(form);
+			$('<p id="decoder-help" class="decoder-help"></p>')
+				.text('Capitals, commas and extra spaces do not matter. Try as often as you like.').appendTo(box);
+			var feedback = $('<div class="decoder-feedback" role="status" aria-live="polite"></div>').appendTo(box);
+
+			var hints = $('<ol class="decoder-hints"></ol>').appendTo(box);
+			var hintBtn = $('<button type="button" class="decoder-hint"></button>').appendTo(box);
+			function drawHints(n) {
+				hints.empty();
+				setup.CIPHER.hints.slice(0, n).forEach(function (h) { $('<li></li>').text(h).appendTo(hints); });
+				var left = setup.CIPHER.hints.length - n;
+				hintBtn.text(left > 0 ? 'Hint ' + (n + 1) + ' of ' + setup.CIPHER.hints.length : 'No more hints').prop('disabled', left <= 0);
+			}
+			drawHints(shown);
+			hintBtn.on('click', function () {
+				var st = setup.cipherState(State.variables);
+				if (st.hints < setup.CIPHER.hints.length) { st.hints += 1; }
+				drawHints(st.hints);
+				hints.children().last().attr('tabindex', '-1').trigger('focus');
+			});
+
+			function markSolved() {
+				form.find('input, button').prop('disabled', true);
+				input.val(setup.CIPHER.answer.join(' '));
+				hintBtn.remove();
+				box.addClass('decoder--solved');
+				/* The way to the reward exists only once the line is decoded (no story
+				   passage links to it, so the path simulation never reaches it). */
+				if (!box.find('.decoder-reward').length) {
+					$('<p class="decoder-reward"></p>').append(
+						$('<button type="button" class="decoder-turn">Turn the sheet over →</button>')
+							.on('click', function () { Engine.play('D8_Reverse'); })
+					).appendTo(box);
+				}
+			}
+			if (solved) {
+				markSolved();
+				feedback.text('✓ ' + setup.cipherFeedback({ ok: true }));
+			}
+
+			form.on('submit', function (ev) {
+				ev.preventDefault();
+				var result = setup.cipherCheck(input.val());
+				feedback.removeClass('decoder-feedback--ok decoder-feedback--try')
+					.addClass(result.ok ? 'decoder-feedback--ok' : 'decoder-feedback--try')
+					.text((result.ok ? '✓ ' : '✗ Not yet. ') + setup.cipherFeedback(result));
+				if (result.ok) {
+					setup.cipherState(State.variables).solved = true;
+					markSolved();
+					if (setup.toast) { setup.toast('Расшифровано · Decoded'); }
+					box.find('.decoder-turn').trigger('focus');
+				}
+			});
+			box.appendTo(this.output);
+		}
+	});
+}());
+
+
+
+:: gallery.js [script]
+/* The archive of outcomes (endings gallery, Phase 16; browser only). Rules and text:
+   src/scripts/logic/outcomes.js.
+
+   Persistence: the keys of the endings reached are kept in localStorage under
+   `kremlin-files.endings`, apart from SugarCube's saves, so they survive new games,
+   loading older saves, the title screen and reloads. If storage is blocked, the archive
+   works for the current page only and says so.
+
+   The archive is a dialog over the current screen. Opening and closing it never
+   navigates, so it cannot change the story state or write a save. */
+(function () {
+	'use strict';
+
+	var KEY = 'kremlin-files.endings';
+	var memory = [];      // used when storage is unavailable
+	var storageOk = true;
+
+	function load() {
+		try {
+			var raw = window.localStorage.getItem(KEY);
+			storageOk = true;
+			return setup.cleanOutcomes(raw ? JSON.parse(raw) : []);
+		} catch (e) {
+			storageOk = false;
+			return setup.cleanOutcomes(memory);
+		}
+	}
+	function store(list) {
+		memory = list.slice();
+		try {
+			window.localStorage.setItem(KEY, JSON.stringify(list));
+			storageOk = true;
+		} catch (e) {
+			storageOk = false;
+		}
+	}
+
+	setup.galleryFound = function () {
+		return setup.cleanOutcomes(load().concat(memory));
+	};
+
+	setup.galleryRecord = function (key) {
+		var list = setup.galleryFound();
+		if (list.indexOf(key) === -1) { store(setup.cleanOutcomes(list.concat([key]))); }
+		return setup.galleryFound();
+	};
+
+	setup.openGallery = function () {
+		var found = setup.galleryFound();
+		Dialog.setup('Archive of outcomes', 'gallery-dialog');
+		Dialog.append(setup.galleryHTML(found, storageOk));
+		Dialog.open();
+	};
+
+	/* Document an ending when its completed screen is shown, and only if the game's own
+	   ending resolution agrees (setup.outcomeToRecord). */
+	$(document).on(':passagedisplay', function (ev) {
+		try {
+			var key = setup.outcomeToRecord(ev.passage.title, State.variables);
+			if (key) { setup.galleryRecord(key); }
+		} catch (e) { /* the story continues whatever happens here */ }
+	});
+}());
+
+
+
 :: macros.js [script]
 /* Custom macros: <<ru>>, <<note>>, <<clue>>…<</clue>>, <<returnlink>> (browser only). */
 (function () {
@@ -4154,6 +4484,10 @@ The Kremlin Files
 <p>Choices appear as boxed lines under the text; the note in brackets, such as “(press him)”, tells you how Volkov will say it. A choice cannot be taken back: the browser's Back button does not undo it. What you say and do changes whom you can trust, how much attention you draw, and which ending you reach. There is no single right path.</p>
 <p class="manual-note">The story has four endings. Which one you reach depends on your decisions.</p>
 
+<h3><span lang="ru">Архив</span> · Archive of outcomes</h3>
+<p>Each ending you reach is filed in the Archive of outcomes, on the title screen and at the end of the story. Files you have not reached stay sealed. The archive is kept in this browser, apart from your saved games, and never changes a story.</p>
+<p>Not everything on paper is written plainly. If a document seems to hide something, the key is usually on your own desk. Such puzzles are optional and never affect how the story ends.</p>
+
 <h3><span lang="ru">Учёба</span> · Training exercise</h3>
 <p>Prefer to learn by doing? The training exercise teaches the desk in six short practice lessons, about four minutes. It uses practice files only, never changes your game or your saves, and brings you back here when you finish or leave. Start it with the button below.</p>
 </div>
@@ -4202,6 +4536,7 @@ The Kremlin Files
 <h1><span lang="ru">Блокнот</span> · Notebook</h1>
 <p class="state-of-mind"><<print setup.stateOfMind(State.variables)>></p>
 <<set _people to setup.peopleNotes(State.variables)>><<if _people.length gt 0>><h2 class="notebook-head">People</h2><ul class="people-notes"><<for _p range setup.notebookPeople(State.variables)>><li class="person"><img class="portrait portrait--thumb" @src="setup.portraits[_p.who].src" @alt="setup.portraits[_p.who].name" width="44" height="55"><span><<print _p.line>></span></li><</for>></ul><h2 class="notebook-head">Key phrases</h2><</if>>
+<<if setup.cipherSolved(State.variables)>><h2 class="notebook-head">Decoded</h2><p class="decoded-note">The 00:30 entry in the duty officer's log: “incoming telephone registered without exception.” [[Read the reverse of the sheet|D8_Reverse]]</p><</if>>
 <<if $tutorial>><<include "Tut_NotebookPhrases">><<elseif $clues.length is 0>><p>No notes yet. Click underlined key phrases in documents to record them here.</p><<else>><ol class="clue-list"><<for _c range $clues>><li><<print setup.clues[_c].label>> <span class="clue-key">registry key: <code><<print setup.clues[_c].registryKey>></code></span></li><</for>></ol><</if>>
 <<returnlink>>
 </div>
@@ -4271,6 +4606,7 @@ This game's record of what happened to Packet 7/С does not match any decision y
 <<if Save.autosave.ok() and Save.autosave.has()>><<link "Continue">><<run Save.autosave.load()>><</link>><</if>>
 <<if not setup.tutorialRecommended()>><<link "Training exercise (tutorial)">><<run setup.startTutorial()>><</link>><</if>>
 <<link "How to play">><<run setup.openManual()>><</link>>
+<<link "Archive of outcomes">><<run setup.openGallery()>><</link>>
 <<link "Sound settings">><<run setup.audio.openSettings()>><</link>>
 [[About this project|About]]
 [[Bibliography|Bibliography]]
@@ -4541,6 +4877,112 @@ You pick up: “<<ru "slushayu" "Слушаю">>.”
 .unverified { font: 700 11px var(--narrow); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); border: 1px solid var(--ink-soft); padding: 0 4px; margin-left: 6px; text-indent: 0; display: inline-block; }
 .academic-nav { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--paper-edge); font: 700 16px var(--narrow); letter-spacing: 0.06em; }
 @media (max-width: 600px) { .academic-page { padding: 26px 18px; } }
+
+
+
+:: archive.css [stylesheet]
+/* ===== Phase 15: the coded entry and the decoding slip ===== */
+.cipher-groups {
+	display: inline-block;
+	font: 700 15px var(--mono);
+	letter-spacing: 0.06em;
+	background: rgba(0,0,0,0.05);
+	padding: 0 6px;
+	white-space: nowrap;
+}
+.cipher-note { font-style: italic; color: var(--ink-soft); }
+.cipher-intro { font-size: 15px; color: var(--ink-soft); }
+.decoder {
+	margin: 14px 0 18px;
+	padding: 12px 14px;
+	background: #f8f1df;
+	border: 1px dashed var(--ink-soft);
+	border-left: 5px solid var(--violet-ink);
+	color: var(--ink);
+	font-size: 15.5px;
+}
+.decoder-head { margin: 0 0 8px; font: 700 13px var(--narrow); letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet-ink); }
+.decoder-form { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.decoder-form label { flex: 1 1 100%; font-weight: 700; }
+.decoder-form input {
+	flex: 1 1 220px;
+	min-width: 0;
+	font: 16px var(--mono);
+	padding: 6px 8px;
+	border: 1px solid var(--ink-soft);
+	background: #fffdf6;
+	color: var(--ink);
+}
+.decoder button {
+	font: 15px var(--narrow);
+	letter-spacing: 0.04em;
+	padding: 6px 12px;
+	border: 1px solid var(--ink-soft);
+	background: none;
+	color: var(--ink);
+	cursor: pointer;
+}
+.decoder button:hover:not(:disabled) { background: rgba(0,0,0,0.06); }
+.decoder button:disabled { opacity: 0.6; cursor: default; }
+.decoder-help { margin: 6px 0; font-size: 14px; color: var(--ink-soft); }
+.decoder-feedback:empty { display: none; }
+.decoder-feedback { margin: 8px 0; padding: 6px 10px; border-left: 5px solid; }
+.decoder-feedback--ok { border-color: #24593a; background: #e5efe2; }
+.decoder-feedback--try { border-color: var(--red); background: #f6e3dc; }
+.decoder-hints { margin: 6px 0; padding-left: 1.3em; }
+.decoder-hints li { margin-bottom: 4px; }
+.decoder-reward { margin: 10px 0 0; }
+.decoder .decoder-turn { font-weight: 700; border-width: 2px; }
+.decoder--solved { border-left-color: #24593a; }
+.doc--reverse { background: repeating-linear-gradient(var(--paper) 0 27px, #d9cfb6 27px 28px); }
+.doc--reverse p { font-family: var(--serif); font-style: italic; }
+.decoded-note { font-style: italic; }
+
+/* ===== Phase 16: the archive of outcomes ===== */
+.archive-progress { margin: 0 0 12px; }
+.archive-warning { padding: 6px 10px; border-left: 5px solid var(--red); background: #f6e3dc; }
+.archive-files {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 12px;
+}
+.archive-file {
+	position: relative;
+	min-height: 132px;
+	padding: 12px 14px;
+	border: 1px solid var(--paper-edge);
+	background: #f6efe0;
+	box-shadow: 2px 2px 0 rgba(0,0,0,0.08);
+}
+.archive-no { display: block; font: 700 12px var(--narrow); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.archive-title { margin: 6px 0 4px; font: 700 20px var(--narrow); letter-spacing: 0.04em; }
+.archive-summary { margin: 0 0 6px; font-size: 15px; }
+.archive-concept { margin: 0; font: italic 14px var(--serif); color: var(--ink-soft); }
+.archive-stamp {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 1px 8px;
+	border: 2px double var(--violet-ink);
+	color: var(--violet-ink);
+	font: 700 13px var(--narrow);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	transform: rotate(-3deg);
+}
+.archive-stamp-en { display: block; font: 700 12px var(--narrow); letter-spacing: 0.06em; color: #24593a; margin-top: 4px; }
+.archive-file--sealed { background: #ece2c8; }
+.archive-sealed { display: block; margin: 8px 0 10px; font: 700 14px var(--narrow); letter-spacing: 0.06em; color: var(--ink-soft); }
+.archive-redact { display: block; height: 14px; margin: 6px 0; background: var(--ink); width: 85%; }
+.archive-redact--short { width: 55%; }
+/* Inside the (dark) dialog the files are paper: dark ink on paper, like the documents. */
+#ui-dialog-body .archive-file { color: var(--ink); }
+#ui-dialog-body .archive-title { font: 700 20px var(--narrow); letter-spacing: 0.04em; text-transform: none; color: var(--ink); margin: 6px 0 4px; }
+#ui-dialog-body .archive-summary { color: var(--ink); }
+#ui-dialog-body .archive-concept { color: var(--ink-soft); }
+#ui-dialog-body .archive-warning { color: var(--ink); }
 
 
 

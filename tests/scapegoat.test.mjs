@@ -64,7 +64,10 @@ test('the Scapegoat passages read the game only through setup.scapegoatCircumsta
       .replace(/<<set _s to setup\.scapegoatCircumstances\(State\.variables\)>>/g, '')
       .replace(/setup\.answerInvestigator\(State\.variables, "\w+"\)/g, '')
       .replace(/<<set \$(date|time) to "[^"]*">>/g, '')
-      .replace(/Object\.assign\(State\.variables, setup\.newGame\(\)\)/g, '');
+      .replace(/Object\.assign\(State\.variables, setup\.newGame\(\)\)/g, '')
+      // The Archive of outcomes (Phase 16) is a dialog that reads no story state
+      // (tests/gallery.test.mjs checks its code).
+      .replace(/<<run setup\.openGallery\(\)>>/g, '');
     assert.doesNotMatch(text, /\$\w|State\.variables|setup\.|_(?!s\b)\w+\.includes/, `${name} reads state directly`);
   }
 });

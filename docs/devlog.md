@@ -126,3 +126,40 @@
 - Simulation unchanged: 2,293,925 states (thorough) and 1,510,025 (inattentive), none stuck, identical ending counts. In the browser, one full path to each of the four endings was played, with the training replayed and left halfway through each; the story continued unchanged.
 - Outstanding, not yet done: human playtesting of the tutorial; a measured completion time (about four minutes is an estimate); Safari and Firefox compatibility (verified in Chromium only); real-device accessibility (a physical phone and real screen readers). See `docs/tutorial.md` §9.
 - 219 automated tests pass with `scripts/test.sh` (18 new, `tests/tutorial.test.mjs`); they run the real tutorial code against a model of SugarCube's State, Engine and Save. Deliberately disabling the save guard or the restore step makes them fail. Browser verification at 1280 px and 390 px: see `docs/tutorial.md` §8.
+
+## 2026-12-08 — final development, Phases 15 and 16: coded entry and Archive of outcomes
+- **Phase 15, the coded entry.** One new night entry in the duty officer's log (D8, delivered on every route) is written in an invented point/word reference to the circular of 9 August, which every player has held since the first desk scene. A decoding slip under the log:
+  - accepts the five decoded words, ignoring capitals and punctuation;
+  - says which word positions are right, never the answer;
+  - allows unlimited attempts, with no timer;
+  - offers four progressive hints, the last giving the line.
+  Solving it reveals the reverse of the sheet: an unnamed night officer's note on two contradictory, anonymous telephoned orders, neither carried out and both written down. The Notebook then links to it. The code and note are labelled fictional in both footers and in the Credits, and the history is left to the existing note on the sealing of Staraya Ploshchad.
+- **Puzzle state.** `$cipher` (`{ hints, solved }`) is created only on first use. Older saves are unsolved. No rule reads it, and no story passage links to the reward, so the path simulation never sets it.
+- **Phase 16, the Archive of outcomes.** Four numbered case files in a dialog, opened from the title screen and from each completed ending screen.
+  - Sealed files show nothing but their number and redaction bars. Documented files show the title, a one-line description and the concept, under "case closed · documented ✓", with "n of 4 outcomes documented".
+  - An ending is documented only on its completed screen (for the Scapegoat, its epilogue after the questioning), and only when `setup.resolveEnding` agrees. Never in the training exercise, never on the invalid-state page.
+  - Kept in `localStorage` (`kremlin-files.endings`), separate from saves and story variables. If storage is blocked, it works for the page and says so.
+- **Bugs found in browser testing and fixed:**
+  - on documented files, the title and summary inherited the dark dialog's light text colours (now 7.2–15.3:1 contrast);
+  - a first draft rendered a hidden reward link in the unsolved log, which the path simulation would have followed, so the link is now created only after solving.
+- Small changes to existing files:
+  - the duty log, the Notebook, the title screen and the four completed ending screens (one link each);
+  - *How to play* (the archive, and a spoiler-free line on optional puzzles);
+  - Credits;
+  - the simulator stubs the archive dialog, as it does the instructions;
+  - the Scapegoat state-reading test allows the archive call, which reads no story state (`tests/gallery.test.mjs` checks that).
+- **Simulation unchanged:** 2,293,925 states (thorough) and 1,510,025 (inattentive), none stuck, identical ending counts. No limit raised, no coverage removed.
+- **235 automated tests pass** with `scripts/test.sh` (16 new: `tests/cipher.test.mjs`, `tests/gallery.test.mjs`). Deliberately bypassing the unlock check, or accepting any reading, makes them fail.
+- **Browser** (Chromium, 1280 px and 390 px):
+  - the puzzle found and solved on a real path, with wrong readings, hints, and save/reload/load mid-puzzle;
+  - the reward read from the log and from the Notebook;
+  - all four endings reached without solving;
+  - the archive filled 0 → 4 on real paths, persisting through earlier saves, reloads and new games, untouched by the tutorial, and with state and autosave byte-identical around each open;
+  - blocked storage, keyboard-only runs of both features, and a tutorial regression run;
+  - no JavaScript errors.
+- **Outstanding, not yet done:**
+  - human playtesting of both features;
+  - the puzzle's difficulty and time (2–4 minutes is an estimate; the bracketed word is the likeliest stumbling point);
+  - Safari and Firefox compatibility (verified in Chromium only);
+  - real-device accessibility (a physical phone; VoiceOver, TalkBack, NVDA).
+  See `docs/secret-and-archive.md`.

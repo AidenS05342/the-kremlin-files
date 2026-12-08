@@ -86,6 +86,7 @@ export function createSimulator(model = { marksClues: true, terminal: 'all' }) {
   // returns the player to the same passage, so for the story it is a no-op.
   setup.startTutorial = () => {};
   setup.tutorialRecommended = () => true;
+  setup.openGallery = () => {}; // browser-only dialog (Phase 16); does not navigate
   const trees = new Map();
   const fnCache = new Map();
   const tree = (name) => {

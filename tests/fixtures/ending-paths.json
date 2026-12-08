@@ -1,0 +1,527 @@
+{
+ "_comment": "One complete path to each ending (choice label and the passage it leads to), from the exhaustive path simulation of a player who marks no clues and never uses the terminal. Used by tests/gallery.test.mjs and for browser checks. \"return\" is the Return-to-desk button.",
+ "Scapegoat_Questioning": [
+  [
+   "Report for duty →",
+   "Prologue_Bulletin"
+  ],
+  [
+   "Go to work →",
+   "P_Desk"
+  ],
+  [
+   "Open the routing slip",
+   "D2_RoutingSlip"
+  ],
+  [
+   "return",
+   "P_Desk"
+  ],
+  [
+   "Take the routing slip down to the archive",
+   "P_Archive"
+  ],
+  [
+   "“Forget I showed you.” (drop it)",
+   "P_Terminal_Hint"
+  ],
+  [
+   "Go up to the canteen for lunch",
+   "P_Corridor"
+  ],
+  [
+   "“Be careful who hears you talking like that.” (warn her)",
+   "P_Late"
+  ],
+  [
+   "Answer the phone",
+   "P_Call_Rudin"
+  ],
+  [
+   "“What's in it, if I may ask?” (ask)",
+   "P_Evening"
+  ],
+  [
+   "Monday, 19 August →",
+   "Act1_Bulletin"
+  ],
+  [
+   "Staraya Ploshchad →",
+   "A1_Briefing"
+  ],
+  [
+   "“On what legal basis, Gennady Ivanovich? The President hasn't signed anything.” (ask)",
+   "A1_Desk"
+  ],
+  [
+   "Read the draft telegram",
+   "D3_Telegram"
+  ],
+  [
+   "return",
+   "A1_Desk"
+  ],
+  [
+   "Sign for the restricted card under your own name",
+   "A1_Desk"
+  ],
+  [
+   "Open Packet 7/С",
+   "D4_List"
+  ],
+  [
+   "return",
+   "A1_Desk"
+  ],
+  [
+   "Answer the phone",
+   "A1_Call_Belova"
+  ],
+  [
+   "Hang up, and report the call to Rudin.",
+   "A1_Evening"
+  ],
+  [
+   "Type a carbon copy first, then file the original.",
+   "A1_End"
+  ],
+  [
+   "Tuesday, 20 August →",
+   "Act2_Bulletin"
+  ],
+  [
+   "Go to the archive →",
+   "A2_Archive"
+  ],
+  [
+   "Give the file to Rudin and let the Party deal with it.",
+   "A2_Rudin"
+  ],
+  [
+   "Fetch the carbon copy from your drawer and put it on top of the folder.",
+   "A2_Rudin_Margin"
+  ],
+  [
+   "“I never saw the margin, Gennady Ivanovich. Not then, and not now.”",
+   "A2_Rudin_End"
+  ],
+  [
+   "That night →",
+   "A2_Night"
+  ],
+  [
+   "Wednesday, 21 August →",
+   "A2_Collapse"
+  ],
+  [
+   "Friday, 23 August →",
+   "A3_Order"
+  ],
+  [
+   "Take the packet and leave by the old service gate, where nobody checks bags.",
+   "A3_Exit"
+  ],
+  [
+   "September 1991 →",
+   "Scapegoat_Questioning"
+  ]
+ ],
+ "Epilogue_Loyalist": [
+  [
+   "Report for duty →",
+   "Prologue_Bulletin"
+  ],
+  [
+   "Go to work →",
+   "P_Desk"
+  ],
+  [
+   "Open the routing slip",
+   "D2_RoutingSlip"
+  ],
+  [
+   "return",
+   "P_Desk"
+  ],
+  [
+   "Take the routing slip down to the archive",
+   "P_Archive"
+  ],
+  [
+   "“Forget I showed you.” (drop it)",
+   "P_Terminal_Hint"
+  ],
+  [
+   "Go up to the canteen for lunch",
+   "P_Corridor"
+  ],
+  [
+   "“Be careful who hears you talking like that.” (warn her)",
+   "P_Late"
+  ],
+  [
+   "Answer the phone",
+   "P_Call_Rudin"
+  ],
+  [
+   "“What's in it, if I may ask?” (ask)",
+   "P_Evening"
+  ],
+  [
+   "Monday, 19 August →",
+   "Act1_Bulletin"
+  ],
+  [
+   "Staraya Ploshchad →",
+   "A1_Briefing"
+  ],
+  [
+   "“On what legal basis, Gennady Ivanovich? The President hasn't signed anything.” (ask)",
+   "A1_Desk"
+  ],
+  [
+   "Read the draft telegram",
+   "D3_Telegram"
+  ],
+  [
+   "return",
+   "A1_Desk"
+  ],
+  [
+   "Sign for the restricted card under your own name",
+   "A1_Desk"
+  ],
+  [
+   "Open Packet 7/С",
+   "D4_List"
+  ],
+  [
+   "return",
+   "A1_Desk"
+  ],
+  [
+   "Answer the phone",
+   "A1_Call_Belova"
+  ],
+  [
+   "Hang up, and report the call to Rudin.",
+   "A1_Evening"
+  ],
+  [
+   "Type a carbon copy first, then file the original.",
+   "A1_End"
+  ],
+  [
+   "Tuesday, 20 August →",
+   "Act2_Bulletin"
+  ],
+  [
+   "Go to the archive →",
+   "A2_Archive"
+  ],
+  [
+   "Give the file to Rudin and let the Party deal with it.",
+   "A2_Rudin"
+  ],
+  [
+   "Fetch the carbon copy from your drawer and put it on top of the folder.",
+   "A2_Rudin_Margin"
+  ],
+  [
+   "“I never saw the margin, Gennady Ivanovich. Not then, and not now.”",
+   "A2_Rudin_End"
+  ],
+  [
+   "That night →",
+   "A2_Night"
+  ],
+  [
+   "Wednesday, 21 August →",
+   "A2_Collapse"
+  ],
+  [
+   "Friday, 23 August →",
+   "A3_Order"
+  ],
+  [
+   "Feed Packet 7/С into the shredder yourself.",
+   "A3_Shredder"
+  ],
+  [
+   "Rudin sends for you →",
+   "A3_Act"
+  ],
+  [
+   "“Sign it yourself, Gennady Ivanovich. I only carried the boxes.”",
+   "A3_Exit"
+  ],
+  [
+   "December 1991 →",
+   "Epilogue_Loyalist"
+  ]
+ ],
+ "Epilogue_Survivor": [
+  [
+   "Report for duty →",
+   "Prologue_Bulletin"
+  ],
+  [
+   "Go to work →",
+   "P_Desk"
+  ],
+  [
+   "Open the routing slip",
+   "D2_RoutingSlip"
+  ],
+  [
+   "return",
+   "P_Desk"
+  ],
+  [
+   "Take the routing slip down to the archive",
+   "P_Archive"
+  ],
+  [
+   "“Forget I showed you.” (drop it)",
+   "P_Terminal_Hint"
+  ],
+  [
+   "Go up to the canteen for lunch",
+   "P_Corridor"
+  ],
+  [
+   "“Be careful who hears you talking like that.” (warn her)",
+   "P_Late"
+  ],
+  [
+   "Answer the phone",
+   "P_Call_Rudin"
+  ],
+  [
+   "“What's in it, if I may ask?” (ask)",
+   "P_Evening"
+  ],
+  [
+   "Monday, 19 August →",
+   "Act1_Bulletin"
+  ],
+  [
+   "Staraya Ploshchad →",
+   "A1_Briefing"
+  ],
+  [
+   "“On what legal basis, Gennady Ivanovich? The President hasn't signed anything.” (ask)",
+   "A1_Desk"
+  ],
+  [
+   "Read the draft telegram",
+   "D3_Telegram"
+  ],
+  [
+   "return",
+   "A1_Desk"
+  ],
+  [
+   "Sign for the restricted card under your own name",
+   "A1_Desk"
+  ],
+  [
+   "Open Packet 7/С",
+   "D4_List"
+  ],
+  [
+   "return",
+   "A1_Desk"
+  ],
+  [
+   "Answer the phone",
+   "A1_Call_Belova"
+  ],
+  [
+   "Hang up, and report the call to Rudin.",
+   "A1_Evening"
+  ],
+  [
+   "Type a carbon copy first, then file the original.",
+   "A1_End"
+  ],
+  [
+   "Tuesday, 20 August →",
+   "Act2_Bulletin"
+  ],
+  [
+   "Go to the archive →",
+   "A2_Archive"
+  ],
+  [
+   "Give the file to Rudin and let the Party deal with it.",
+   "A2_Rudin"
+  ],
+  [
+   "“Nobody, Gennady Ivanovich. There are no copies.” (The carbon copy stays in your drawer.)",
+   "A2_Rudin_Margin"
+  ],
+  [
+   "“I never saw the margin, Gennady Ivanovich. Not then, and not now.”",
+   "A2_Rudin_End"
+  ],
+  [
+   "That night →",
+   "A2_Night"
+  ],
+  [
+   "Wednesday, 21 August →",
+   "A2_Collapse"
+  ],
+  [
+   "Friday, 23 August →",
+   "A3_Order"
+  ],
+  [
+   "Take the packet and leave by the old service gate, where nobody checks bags.",
+   "A3_Exit"
+  ],
+  [
+   "December 1991 →",
+   "Epilogue_Survivor"
+  ]
+ ],
+ "Epilogue_Witness": [
+  [
+   "Report for duty →",
+   "Prologue_Bulletin"
+  ],
+  [
+   "Go to work →",
+   "P_Desk"
+  ],
+  [
+   "Open the routing slip",
+   "D2_RoutingSlip"
+  ],
+  [
+   "return",
+   "P_Desk"
+  ],
+  [
+   "Take the routing slip down to the archive",
+   "P_Archive"
+  ],
+  [
+   "“Forget I showed you.” (drop it)",
+   "P_Terminal_Hint"
+  ],
+  [
+   "Go up to the canteen for lunch",
+   "P_Corridor"
+  ],
+  [
+   "“Be careful who hears you talking like that.” (warn her)",
+   "P_Late"
+  ],
+  [
+   "Answer the phone",
+   "P_Call_Rudin"
+  ],
+  [
+   "“What's in it, if I may ask?” (ask)",
+   "P_Evening"
+  ],
+  [
+   "Monday, 19 August →",
+   "Act1_Bulletin"
+  ],
+  [
+   "Staraya Ploshchad →",
+   "A1_Briefing"
+  ],
+  [
+   "Nod, and say nothing. (comply quietly)",
+   "A1_Desk"
+  ],
+  [
+   "Read the draft telegram",
+   "D3_Telegram"
+  ],
+  [
+   "return",
+   "A1_Desk"
+  ],
+  [
+   "Sign for the restricted card under your own name",
+   "A1_Desk"
+  ],
+  [
+   "Open Packet 7/С",
+   "D4_List"
+  ],
+  [
+   "return",
+   "A1_Desk"
+  ],
+  [
+   "Answer the phone",
+   "A1_Call_Belova"
+  ],
+  [
+   "Tell her about the draft dated 14 August.",
+   "A1_Markova_Ring"
+  ],
+  [
+   "Answer the phone",
+   "A1_Call_Markova"
+  ],
+  [
+   "“I'll meet you. Not this week. I'll call.” (agree)",
+   "A1_Evening"
+  ],
+  [
+   "Lock it in your desk drawer.",
+   "A1_End"
+  ],
+  [
+   "Tuesday, 20 August →",
+   "Act2_Bulletin"
+  ],
+  [
+   "Go to the archive →",
+   "A2_Archive"
+  ],
+  [
+   "Give the file to Rudin and let the Party deal with it.",
+   "A2_Rudin"
+  ],
+  [
+   "Tell him that on Monday you told Irina Belova about the draft.",
+   "A2_Rudin_Margin"
+  ],
+  [
+   "“I never saw the margin, Gennady Ivanovich. Not then, and not now.”",
+   "A2_Rudin_End"
+  ],
+  [
+   "That night →",
+   "A2_Night"
+  ],
+  [
+   "Wednesday, 21 August →",
+   "A2_Collapse"
+  ],
+  [
+   "Friday, 23 August →",
+   "A3_Order"
+  ],
+  [
+   "Phone Lena Markova and tell her you are coming with the file.",
+   "A3_Call_Markova"
+  ],
+  [
+   "“The draft was registered on the fourteenth. The entry is in the archive's register. Check it, and you won't need my name.” (The register is Zaitsev's.)",
+   "A3_Exit"
+  ],
+  [
+   "December 1991 →",
+   "Epilogue_Witness"
+  ]
+ ]
+}

@@ -1,0 +1,102 @@
+/* ===== Phase 15: the coded entry and the decoding slip ===== */
+.cipher-groups {
+	display: inline-block;
+	font: 700 15px var(--mono);
+	letter-spacing: 0.06em;
+	background: rgba(0,0,0,0.05);
+	padding: 0 6px;
+	white-space: nowrap;
+}
+.cipher-note { font-style: italic; color: var(--ink-soft); }
+.cipher-intro { font-size: 15px; color: var(--ink-soft); }
+.decoder {
+	margin: 14px 0 18px;
+	padding: 12px 14px;
+	background: #f8f1df;
+	border: 1px dashed var(--ink-soft);
+	border-left: 5px solid var(--violet-ink);
+	color: var(--ink);
+	font-size: 15.5px;
+}
+.decoder-head { margin: 0 0 8px; font: 700 13px var(--narrow); letter-spacing: 0.12em; text-transform: uppercase; color: var(--violet-ink); }
+.decoder-form { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.decoder-form label { flex: 1 1 100%; font-weight: 700; }
+.decoder-form input {
+	flex: 1 1 220px;
+	min-width: 0;
+	font: 16px var(--mono);
+	padding: 6px 8px;
+	border: 1px solid var(--ink-soft);
+	background: #fffdf6;
+	color: var(--ink);
+}
+.decoder button {
+	font: 15px var(--narrow);
+	letter-spacing: 0.04em;
+	padding: 6px 12px;
+	border: 1px solid var(--ink-soft);
+	background: none;
+	color: var(--ink);
+	cursor: pointer;
+}
+.decoder button:hover:not(:disabled) { background: rgba(0,0,0,0.06); }
+.decoder button:disabled { opacity: 0.6; cursor: default; }
+.decoder-help { margin: 6px 0; font-size: 14px; color: var(--ink-soft); }
+.decoder-feedback:empty { display: none; }
+.decoder-feedback { margin: 8px 0; padding: 6px 10px; border-left: 5px solid; }
+.decoder-feedback--ok { border-color: #24593a; background: #e5efe2; }
+.decoder-feedback--try { border-color: var(--red); background: #f6e3dc; }
+.decoder-hints { margin: 6px 0; padding-left: 1.3em; }
+.decoder-hints li { margin-bottom: 4px; }
+.decoder-reward { margin: 10px 0 0; }
+.decoder .decoder-turn { font-weight: 700; border-width: 2px; }
+.decoder--solved { border-left-color: #24593a; }
+.doc--reverse { background: repeating-linear-gradient(var(--paper) 0 27px, #d9cfb6 27px 28px); }
+.doc--reverse p { font-family: var(--serif); font-style: italic; }
+.decoded-note { font-style: italic; }
+
+/* ===== Phase 16: the archive of outcomes ===== */
+.archive-progress { margin: 0 0 12px; }
+.archive-warning { padding: 6px 10px; border-left: 5px solid var(--red); background: #f6e3dc; }
+.archive-files {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 12px;
+}
+.archive-file {
+	position: relative;
+	min-height: 132px;
+	padding: 12px 14px;
+	border: 1px solid var(--paper-edge);
+	background: #f6efe0;
+	box-shadow: 2px 2px 0 rgba(0,0,0,0.08);
+}
+.archive-no { display: block; font: 700 12px var(--narrow); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.archive-title { margin: 6px 0 4px; font: 700 20px var(--narrow); letter-spacing: 0.04em; }
+.archive-summary { margin: 0 0 6px; font-size: 15px; }
+.archive-concept { margin: 0; font: italic 14px var(--serif); color: var(--ink-soft); }
+.archive-stamp {
+	display: inline-block;
+	margin-top: 4px;
+	padding: 1px 8px;
+	border: 2px double var(--violet-ink);
+	color: var(--violet-ink);
+	font: 700 13px var(--narrow);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	transform: rotate(-3deg);
+}
+.archive-stamp-en { display: block; font: 700 12px var(--narrow); letter-spacing: 0.06em; color: #24593a; margin-top: 4px; }
+.archive-file--sealed { background: #ece2c8; }
+.archive-sealed { display: block; margin: 8px 0 10px; font: 700 14px var(--narrow); letter-spacing: 0.06em; color: var(--ink-soft); }
+.archive-redact { display: block; height: 14px; margin: 6px 0; background: var(--ink); width: 85%; }
+.archive-redact--short { width: 55%; }
+/* Inside the (dark) dialog the files are paper: dark ink on paper, like the documents. */
+#ui-dialog-body .archive-file { color: var(--ink); }
+#ui-dialog-body .archive-title { font: 700 20px var(--narrow); letter-spacing: 0.04em; text-transform: none; color: var(--ink); margin: 6px 0 4px; }
+#ui-dialog-body .archive-summary { color: var(--ink); }
+#ui-dialog-body .archive-concept { color: var(--ink-soft); }
+#ui-dialog-body .archive-warning { color: var(--ink); }

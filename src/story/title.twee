@@ -11,6 +11,7 @@
 <<if Save.autosave.ok() and Save.autosave.has()>><<link "Continue">><<run Save.autosave.load()>><</link>><</if>>
 <<if not setup.tutorialRecommended()>><<link "Training exercise (tutorial)">><<run setup.startTutorial()>><</link>><</if>>
 <<link "How to play">><<run setup.openManual()>><</link>>
+<<link "Archive of outcomes">><<run setup.openGallery()>><</link>>
 <<link "Sound settings">><<run setup.audio.openSettings()>><</link>>
 [[About this project|About]]
 [[Bibliography|Bibliography]]

@@ -36,5 +36,9 @@ All sound is optional and is synthesized in the browser by the game's own code: 
 
 Russian pronunciation in the Dictionary uses the speech-synthesis voice already installed on the player's own device, if it has a Russian one. It is computer-generated and has not been checked by a native speaker.
 
+<h2>The coded entry and the archive</h2>
+
+The coded line in the duty officer's log, its "reference code" and the note on the reverse of the sheet are invented for this game. The code is a simple book reference (point and word in a circular the player already holds). It is not a reconstruction of any real Soviet cipher or office practice, and the game makes no claim about any real instruction given in the building in August 1991. The Archive of outcomes is a record kept in the player's own browser; it is not a historical archive.
+
 <div class="academic-nav"><<link "← Back">><<goto `$backTo or "Start"`>><</link>> [[About this project|About]] [[Bibliography|Bibliography]] [[Title screen|Start]]</div>
 </div>
