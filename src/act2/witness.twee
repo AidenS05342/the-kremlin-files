@@ -1,0 +1,120 @@
+:: A2_Press [scene phone]
+<<set $time to "11:10">>
+<div class="scene-body"><div class="call">
+<span class="call-header">☎ Pay phone, post office on Ilyinka · 20 August · 11:10</span>
+
+You do not use the phone on your desk. Nobody has ever told you that the city lines in this building are listened to, and nobody has ever needed to. You walk to the post office on Ilyinka with a handful of coins in your pocket, the way a man goes to buy cigarettes.
+
+<<if $flags.markovaViaBelova>><div class="speaker" data-who="belova"><div class="speaker-portrait"></div><div><span class="speaker-name">Irina Sergeyevna Belova</span><span class="speaker-role">Calling back from the White House</span></div></div>
+
+You leave a message at the number Irina gave you for emergencies: a flat on the Arbat, where an old woman writes things down. Twenty minutes later the pay phone rings. Behind Irina's voice there is a crowd, and rain on glass.
+
+<p class="say">You told Lena she had the wrong number, Andrei. She remembers. People in her job remember everything.</p>
+
+<p class="say">I will ask her for you. I will tell her I trust you, because I do. Whether she trusts you is her business.</p>
+
+You wait by the phone for forty minutes, pretending to read the telegram forms. Then it rings again.
+
+<</if>><div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
+
+<<if $flags.markovaViaBelova>><p class="say">Irina's honest man. I did not expect to hear from you again.</p><<else>>You dial the number Lena Markova gave you yesterday, one hole at a time. She answers on the second ring and does not say her name.
+
+<p class="say">I know your voice. Good. Now don't tell me anything.</p><</if>>
+
+<p class="say">Not on this line, not on any line. Chistye Prudy, the boulevard, the bench nearest the pond. Three o'clock. Carry a newspaper. There is not much choice this week; any of them will do.</p>
+
+She hangs up before you can agree.
+
+<<if setup.packetHeld(State.variables) is "copy">>On the way back you stop at your office and take the carbon copy out of the drawer, from under the spare typewriter ribbons. It goes into your briefcase, between the pages of a report on paper supplies.<<else>>On the way back you stop at your office and take Packet 7/С out of the drawer. It goes into your briefcase, between the pages of a report on paper supplies.<</if>>
+
+<div class="continue"><<link "Chistye Prudy, three o'clock →">><<set $time to "15:00">><<goto "A2_Meeting">><</link>></div>
+</div></div>
+
+
+:: A2_Meeting [scene conversation]
+<div class="scene-body">
+<p class="lead">Chistoprudny Boulevard · 20 August · 15:00</p>
+<div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
+
+It is raining, lightly and without conviction. Lena Markova is younger than her voice, perhaps thirty-five, in a raincoat that has been to a great many meetings. She has a string bag with a loaf of bread in it, like every other woman on the boulevard. She does not shake your hand. <<if setup.regard(State.variables, "markova") is "warm">>She looks at you as if she has already made up her mind about you, and is annoyed with herself for it.<<else>>She looks at you the way you look at an unsigned document.<</if>>
+
+<p class="say">The banned papers are putting out one sheet between them. <<note "press-suspended">> We hand it out at the metro, and people from your building tear it down. That is the free press this week.</p>
+
+<p class="say">At the White House everyone says the Party planned this. Saying is cheap. But if your department registered the Committee's telegrams before there was a Committee, then the apparatus did not simply obey on Monday morning. It was ready. That is a different story.</p>
+
+<p class="say">And I cannot print what everyone says. If I print it and it is wrong, they will close us for good, and they will be right to. I need paper: registration numbers, handwriting, a date nobody can explain away.</p>
+
+<<if setup.packetHeld(State.variables) is "copy">>You tell her what you have: a carbon copy, typed on your own machine on Monday night. The original is back in box twelve, in the archive.
+
+<p class="say">A <<ru "kopiya">> is your word with carbon paper behind it. The original, the <<ru "podlinnik">>, is a document. Remember the difference. Everyone else will.</p><<else>>You tell her what you have: the original, with a registration stamp, and two initials in the margin.
+
+<p class="say">Don't tell me whose initials. Not yet.</p><</if>><<if $flags.toldBelova>>
+
+<p class="say">Irina told me about a draft dated the fourteenth on Monday, from a pay phone at the White House. If your paper says what she told me, that is two people saying the same thing. In my trade that is the beginning of a fact.</p><</if>><<if $flags.signedForPacket>>
+
+She asks who knows you have read it. You tell her about the restricted register, and your signature in it.
+
+<p class="say">Then they know where to start looking. You understand that.</p><</if>>
+
+<p class="say">If the Committee wins, you will lose more than I will. If it loses, you will still lose something. People remember who talked.</p>
+
+She waits for a tram to pass.
+
+<p class="say">So. Why are you doing this? People from your building do not ring journalists out of conscience. They ring when they want to be on the right side of the next list.</p>
+
+<div class="choices"><<link "“Because people should be able to read what was decided in their name.”">><<run setup.tellMarkovaWhy(State.variables, "reform")>><<goto "A2_Meeting_Paper">><</link>>
+<<link "“Because the Party is not the men who wrote this. Someone inside has to say so.”">><<run setup.tellMarkovaWhy(State.variables, "loyalty")>><<goto "A2_Meeting_Paper">><</link>>
+<<link "“Whoever wins, I would rather be the man who handed it over than the man it was found on.”">><<run setup.tellMarkovaWhy(State.variables, "survival")>><<goto "A2_Meeting_Paper">><</link>>
+<<link "Say nothing. Let her decide what you are.">><<run setup.tellMarkovaWhy(State.variables, "silent")>><<goto "A2_Meeting_Paper">><</link>></div>
+</div>
+
+
+:: A2_Meeting_Paper [scene conversation]
+<div class="scene-body">
+<p class="lead">Chistoprudny Boulevard · 15:20</p>
+<div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
+
+<<if $flags.witnessMotive is "reform">><p class="say">That is what everyone says at first. Some of them even mean it.</p><<elseif $flags.witnessMotive is "loyalty">><p class="say">A Communist who wants to save the Party from its own leadership. I have met a few this year. They usually change their minds when the Party asks them to.</p><<elseif $flags.witnessMotive is "survival">><p class="say">At least that is honest. It also means that one day you will want something from me. I don't promise what I can't deliver.</p><<else>>She waits. You let her.
+
+<p class="say">Fine. The ones who explain themselves are usually lying.</p><</if>>
+
+A man has sat down on the next bench with a newspaper. He turns a page, and then, a little later, turns it back.
+
+Markova looks at your briefcase.
+
+<p class="say">Is it in there?</p>
+
+<div class="choices"><<link "Open the briefcase on the bench and let her read it.">><<run setup.showMarkova(State.variables)>><<set $time to "16:05">><<goto "A2_Meeting_End">><</link>>
+<<link "“Not here. You will have it when this is over.” Keep the briefcase shut.">><<set $time to "15:40">><<goto "A2_Meeting_End">><</link>></div>
+</div>
+
+
+:: A2_Meeting_End [scene conversation]
+<div class="scene-body">
+<p class="lead">Chistoprudny Boulevard · <<print $time>></p>
+<div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
+
+<<if $flags.showedMarkova>><<if setup.packetHeld(State.variables) is "copy">>She reads your copy through once, slowly, holding it inside her newspaper.
+
+<p class="say">This is your typing. I believe you typed it. That is not the same thing as believing it.</p><<if $flags.toldBelova>> She reads the date again. <p class="say">But it is what Irina described to me on Monday. That is something.</p><</if>><<else>>She reads the list once, quickly, and the margin note twice. She does not touch the paper with her fingers; she turns the pages with the edge of her newspaper.
+
+<p class="say">This is a document. God help us both.</p><</if>>
+
+When you close the briefcase, the man on the next bench folds his newspaper and walks away towards the metro, without hurrying. He may be nobody. This week, nobody is nobody.<<else>>She looks at the briefcase, then at you.
+
+<p class="say">Then I have a rumour with a registration number. Keep it dry, and keep it somewhere that is not your office.</p>
+
+The man on the next bench turns another page.<</if>>
+
+<p class="say">If this is over by Friday, ring me from a pay phone, never from your office. Say you have the book I lent you. If it is not over by Friday, neither of us will need a newspaper.</p>
+
+<p class="say">And understand one thing. I can print it. What happens after that is not up to me. Paper does not arrest anybody.</p>
+
+<<if setup.regard(State.variables, "markova") is "warm">><p class="say">If I print it, your name stays out of it. A source, an <<ru "istochnik">>, has no name. That much I can promise.</p><<else>><p class="say">Don't ask me to keep your name out of it. Not yet. I don't know you.</p><</if>><<if $flags.markovaViaBelova>> <p class="say">And thank Irina, not me. I am here because of her.</p><<elseif $trust.belova gte 2>> <p class="say">Irina asked me to tell you she is staying at the White House tonight. She said you would want to know.</p><</if>>
+
+She walks off along the boulevard with her bread. She does not look back, and you understand that this is a courtesy.
+
+<<set _stance to setup.rudinStance(State.variables)>>You are back at your desk by five. <<if _stance is "protects">>Rudin puts his head round your door. “There you are. We need people we can rely on this week, Andrei Nikolaevich.” He does not ask where you have been.<<elseif _stance is "names">>Rudin is standing at the top of the stairs when you come up. He looks at his watch, and then at your wet shoes, and says nothing at all.<<else>>Nobody asks where you have been. Half the floor has been somewhere this afternoon.<</if>> The curfew begins at eleven.
+
+<div class="continue"><<link "That night →">><<set $time to "23:30">><<goto "A2_Night">><</link>></div>
+</div>

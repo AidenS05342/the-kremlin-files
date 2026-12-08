@@ -34,25 +34,6 @@ At Staraya Ploshchad the corridors are almost silent. Nobody has had any instruc
 </div>
 
 
-:: A2_Press [scene placeholder]
-<div class="scene-body">
-<p class="lead">Room 412 · 20 August · 11:10</p>
-<div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
-
-<<if $flags.markovaViaBelova>>You call Irina at the number she gave you for emergencies. She is quiet for a long time after you explain. An hour later the city line rings: Lena Markova, the journalist you told she had the wrong number.
-
-<p class="say">Irina vouches for you. I don't, yet. When it is over, bring me the paper and I will decide what it is worth.</p><<else>>You dial the number Lena Markova gave you on Monday, one hole at a time. She answers on the second ring. You tell her only that you have something.
-
-<p class="say">Not on this line. When it is over, if it is ever over, I will find you.</p><</if>>
-
-<<if setup.packetHeld(State.variables) is "copy">>The carbon copy stays in your drawer, under the spare typewriter ribbons.<<else>>Packet 7/С stays in your drawer, under the spare typewriter ribbons.<</if>>
-
-<div class="placeholder-note"><span class="stub-flag">Route in development · final version</span> The rest of Act II on this route, including the meeting with Markova, will be written in a later phase. The story continues with the night of 20–21 August.</div>
-
-<div class="continue"><<link "That night →">><<set $time to "23:30">><<goto "A2_Night">><</link>></div>
-</div>
-
-
 :: A2_Rudin [scene placeholder]
 <div class="scene-body">
 <p class="lead">Rudin's office · 20 August · 11:20</p>

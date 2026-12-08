@@ -2,7 +2,7 @@
 
 An interactive historical political mystery set inside the Central Committee of the Communist Party of the Soviet Union during the August Coup of 1991. You play Andrei Volkov, a mid-level Party official who finds evidence that "emergency measures" were prepared before the coup, and who has to decide what to do with it as his own institution collapses around him.
 
-> **🚧 Work-in-progress prototype (November 2026).** The Prologue, Act I and one complete route to the ending *The Survivor* are playable. **Three additional endings, *The Witness*, *The Loyalist* and *The Scapegoat*, are planned for future development.** In the game they currently appear as clearly marked "in development" cards.
+> **🚧 Work in progress (final development, December 2026).** The Prologue, Act I and two complete routes, to the endings *The Survivor* and *The Witness*, are playable. **Two further endings, *The Loyalist* and *The Scapegoat*, are planned.** In the game they currently appear as clearly marked "in development" cards.
 
 Final project for an undergraduate **Digital Humanities** course at the **University of Tennessee**. Built with **Twine 2 / SugarCube 2**.
 
@@ -21,11 +21,11 @@ The game argues that the Soviet collapse was not a single event but a contested 
 | Done | In development |
 |---|---|
 | Soviet-office desk interface: in-tray, desk drawer, rotary phone, ES-1841-style registry terminal, notebook, dictionary | Remaining branches of Acts II–III |
-| Prologue (12 Aug) and Act I (19 Aug), fully playable and branching | Endings: *The Witness*, *The Loyalist*, *The Scapegoat* (currently clearly marked "in development" cards) |
+| Prologue (12 Aug) and Act I (19 Aug), fully playable and branching | Endings: *The Loyalist*, *The Scapegoat* (currently clearly marked "in development" cards) |
 | Investigation: mark clues in documents → search the registry terminal → unlock files | More documents, intercepts and vocabulary (target 40–60 words) |
 | Relationships (trust with four characters), loyalty/reform/survival tracking, cumulative exposure | Ambient sound |
-| One complete route through 23 August to the ending ***The Survivor*** (~15–20 min) | Page-level verification of every citation; expanded bibliography |
-| 15 historical notes, 38-entry dictionary, About, Bibliography, Credits | Playtesting and timing |
+| Two complete routes through 23 August, to the endings ***The Survivor*** and ***The Witness*** (~15–20 min) | Page-level verification of every citation; expanded bibliography |
+| 15 historical notes, 40-entry dictionary, About, Bibliography, Credits | Playtesting and timing |
 | Onboarding: a new-game briefing (Volkov's personnel file) and *How to play* desk instructions, available from the title screen and the desk bar | Interactive practice mode |
 
 ## How to play locally
@@ -44,7 +44,7 @@ Requires [Tweego](https://www.motoslave.net/tweego/) 2.1.1, unpacked into `tools
 
 The tests check that every link leads to a real passage, that no passage is a dead end, that every Russian word, historical note, clue and document referenced in the story exists and every clue is placed in the story, that every note cites a known source, and the game rules (trust limits, clue recording, registry search, Packet 7/С holdings, save contents and ending resolution). They also check the onboarding: New game passes through the briefing, *How to play* is offered on the title screen, in the briefing and on the desk bar, the instructions cannot change game state, and neither the briefing nor the instructions reveal plot.
 
-`tests/paths.test.mjs` is a **path simulation**: `tests/helpers/simulate.mjs` reads the real passages and interprets their choices, conditions and variable changes with the real game logic, then tries every combination of story choices (about 325,000 distinct states). It checks that all four endings can be reached, that every ending passes through the single ending resolution in Act III, that exposure is judged the same way on every route, that choices needing a document or a contact are only offered when the player has them, and that no route gets stuck. It is a logic check, not a browser playthrough. `tests/paths-inattentive.test.mjs` repeats it for a player who marks no clues and never opens the terminal, and both check that no state is cut off from every ending. How alignment, trust, exposure and the story flags work is documented in [`docs/mechanics.md`](docs/mechanics.md).
+`tests/paths.test.mjs` is a **path simulation**: `tests/helpers/simulate.mjs` reads the real passages and interprets their choices, conditions and variable changes with the real game logic, then tries every combination of story choices (about 900,000 distinct states). It checks that all four endings can be reached, that every ending passes through the single ending resolution in Act III, that exposure is judged the same way on every route, that choices needing a document or a contact are only offered when the player has them, and that no route gets stuck. It is a logic check, not a browser playthrough. `tests/paths-inattentive.test.mjs` repeats it for a player who marks no clues and never opens the terminal, and both check that no state is cut off from every ending. How alignment, trust, exposure and the story flags work is documented in [`docs/mechanics.md`](docs/mechanics.md).
 
 Development of the final version happens on the `final-development` branch; `main` is the published version.
 
@@ -61,8 +61,8 @@ The story source is standard Twee 3. To open it in Twine 2.6 or later:
 ```
 src/story/       StoryData, StoryInit, StoryInterface (desk layout), panels, title, side pages, stubs
 src/prologue/    Prologue passages          src/act1/  Act I
-src/act2/        Act II (Survivor route)    src/act3/  Act III
-src/epilogue/    Survivor ending            src/documents/  in-game documents
+src/act2/        Act II (Survivor and Witness routes)    src/act3/  Act III
+src/epilogue/    Survivor and Witness endings            src/documents/  in-game documents
 src/academic/    About, Bibliography, Credits
 src/scripts/     logic/ (game rules), data/ (glossary, notes, sources, documents, clues, registry), ui/ (macros, terminal)
 src/styles/      CSS

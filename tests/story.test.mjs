@@ -133,14 +133,18 @@ test('every document has a passage tagged document', () => {
   }
 });
 
-test('the three unfinished endings are stubs and the Survivor ending is complete', () => {
-  for (const name of ['Stub_Witness', 'Stub_Loyalist', 'Stub_Scapegoat']) {
+test('the two unfinished endings are stubs; the Survivor and Witness endings are complete', () => {
+  for (const name of ['Stub_Loyalist', 'Stub_Scapegoat']) {
     const p = passages.get(name);
     assert.ok(p && p.tags.includes('stub'), `${name} must exist as a stub`);
     assert.match(p.text, /in development/i);
   }
-  const s = passages.get('Epilogue_Survivor');
-  assert.ok(s && s.tags.includes('ending'));
+  for (const name of ['Epilogue_Survivor', 'Epilogue_Witness']) {
+    const s = passages.get(name);
+    assert.ok(s && s.tags.includes('ending'), `${name} is a complete ending`);
+    assert.doesNotMatch(s.text, /stub-flag|Branch in development/);
+  }
+  assert.ok(!passages.has('Stub_Witness'), 'the Witness placeholder card is gone');
 });
 
 test('macro expressions use backticks, not bare parentheses (SugarCube 2.30)', () => {
@@ -267,7 +271,9 @@ test('major decisions go through the decision helpers', () => {
 });
 
 test('route placeholders are clearly marked as in development', () => {
-  for (const name of ['A2_Press', 'A2_Rudin']) {
+  assert.ok(!passages.get('A2_Press').tags.includes('placeholder'), 'A2_Press is written');
+  assert.doesNotMatch(passages.get('A2_Press').text, /Route in development/);
+  for (const name of ['A2_Rudin']) {
     const p = passages.get(name);
     assert.ok(p.tags.includes('placeholder'), `${name} tagged placeholder`);
     assert.match(p.text, /Route in development/);

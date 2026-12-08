@@ -1,27 +1,3 @@
-:: Stub_Witness [stub]
-<div class="stub-card">
-<span class="ru-name" lang="ru">Свидетель</span>
-<h1>The Witness</h1>
-<span class="stub-flag">Branch in development · final version</span>
-
-In this ending, Volkov gives Packet 7/С to investigators or the press. It explores <strong>democratization</strong> and the transfer of <strong>legitimacy</strong> to new institutions. Doing the right thing costs him his career, and the files change less than he hoped.
-
-<<set _w to setup.witnessCircumstances(State.variables)>><div class="stub-draft"><p>Recorded for this ending:</p><ul>
-<<if _w.includes("originalGiven")>><li>You gave Lena Markova the original Packet 7/С, with Rudin's initials in the margin.</li><<else>><li>You gave Lena Markova your carbon copy; the original went through Rudin's shredder. A copy is easier to call a forgery.</li><</if>>
-<<if _w.includes("viaBelova")>><li>Markova took it because Irina Belova vouched for you, not because she believed you.</li><<elseif _w.includes("markovaTrusts")>><li>Markova trusted you before she read a line of it.</li><</if>>
-<<if _w.includes("belovaCorroborates")>><li>Irina can say you told her about the 14 August draft while the coup was still under way.</li><</if>>
-<<if _w.includes("sourceProtected")>><li>She has promised that your name will never appear. So far, she has kept her word.</li><</if>>
-<<if _w.includes("askedWhoWrote")>><li>You asked Rudin who wrote the list, and you remember his answer.</li><</if>>
-</ul></div>
-
-This branch is in development for the final version of the game. The complete prototype route currently leads to <em>The Survivor</em>.
-
-<div class="choices"><<link "Load a saved game">><<run UI.saves()>><</link>>
-<<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
-[[Title screen|Start]]</div>
-</div>
-
-
 :: Stub_Loyalist [stub]
 <div class="stub-card">
 <span class="ru-name" lang="ru">Верный</span>
@@ -40,7 +16,7 @@ In this ending, Volkov destroys the files as ordered and stays with the Party un
 <<if _c.includes("zaitsevAlly")>><li>Zaitsev still nods to you when you pass in the street.</li><</if>>
 </ul></div>
 
-This branch is in development for the final version of the game. The complete prototype route currently leads to <em>The Survivor</em>.
+This branch is in development for the final version of the game. Two complete routes currently lead to <em>The Survivor</em> and <em>The Witness</em>.
 
 <div class="choices"><<link "Load a saved game">><<run UI.saves()>><</link>>
 <<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
@@ -56,7 +32,7 @@ This branch is in development for the final version of the game. The complete pr
 
 Too many small risks added up: the questions, the calls, the copies, the trust placed in the wrong people. In this ending Volkov is named in the investigation of the coup's organisers. It explores what happens to <strong>individuals when authoritarian structures collapse</strong>: relatively innocent intentions, real consequences.
 
-This branch is in development for the final version of the game. To reach <em>The Survivor</em>, play again and take fewer risks.
+This branch is in development for the final version of the game. To reach <em>The Survivor</em> or <em>The Witness</em>, play again and take fewer risks.
 
 <div class="choices">[[Title screen|Start]]
 <<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>></div>

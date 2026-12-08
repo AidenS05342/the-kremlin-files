@@ -31,3 +31,8 @@ test('a player whom nobody trusts can still finish the story', () => {
   assert.ok(alone.every((e) => e.v.flags.signedForPacket), 'with no one to help, he signs for it himself');
   assert.ok(alone.some((e) => e.passage !== 'Stub_Scapegoat'), 'and can still avoid the Scapegoat');
 });
+
+test('without clues or the terminal, the Witness can still be reached by either contact', () => {
+  const w = ends.filter((e) => e.passage === 'Epilogue_Witness');
+  assert.ok(w.some((e) => e.v.flags.markovaViaBelova) && w.some((e) => !e.v.flags.markovaViaBelova));
+});

@@ -39,6 +39,8 @@
 		'kopiya':            { ru: 'копия', translit: 'kopiya', en: 'copy' },
 		'chay':              { ru: 'чай', translit: 'chay', en: 'tea' },
 		'dacha':             { ru: 'дача', translit: 'dacha', en: 'country house' },
-		'zakryto':           { ru: 'закрыто', translit: 'zakryto', en: 'closed' }
+		'zakryto':           { ru: 'закрыто', translit: 'zakryto', en: 'closed' },
+		'podlinnik':         { ru: 'подлинник', translit: 'podlinnik', en: 'the original (of a document)' },
+		'istochnik':         { ru: 'источник', translit: 'istochnik', en: 'source (of information)' }
 	};
 }());

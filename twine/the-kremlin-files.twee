@@ -57,7 +57,7 @@ Russian words appear with a dotted underline. Hover over one, or tap it, to see 
 
 <h2>Project status</h2>
 
-This is a <strong>prototype</strong> (November 2026). The Prologue and Act I are fully playable and branching, and one complete route leads through Acts II–III to <em>The Survivor</em>. The endings <em>The Witness</em>, <em>The Loyalist</em> and <em>The Scapegoat</em> are designed and currently appear as clearly marked "in development" cards. Planned work includes the remaining branches and endings, more documents and vocabulary, ambient sound and page-level verification of every citation.
+This is a <strong>prototype</strong> (November 2026). The Prologue and Act I are fully playable and branching, and two complete routes lead through Acts II–III to <em>The Survivor</em> and <em>The Witness</em>. The endings <em>The Loyalist</em> and <em>The Scapegoat</em> are designed and currently appear as clearly marked "in development" cards. Planned work includes the remaining branches and endings, more documents and vocabulary, ambient sound and page-level verification of every citation.
 
 <h2>Built with</h2>
 
@@ -327,25 +327,6 @@ At Staraya Ploshchad the corridors are almost silent. Nobody has had any instruc
 </div>
 
 
-:: A2_Press [scene placeholder]
-<div class="scene-body">
-<p class="lead">Room 412 · 20 August · 11:10</p>
-<div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
-
-<<if $flags.markovaViaBelova>>You call Irina at the number she gave you for emergencies. She is quiet for a long time after you explain. An hour later the city line rings: Lena Markova, the journalist you told she had the wrong number.
-
-<p class="say">Irina vouches for you. I don't, yet. When it is over, bring me the paper and I will decide what it is worth.</p><<else>>You dial the number Lena Markova gave you on Monday, one hole at a time. She answers on the second ring. You tell her only that you have something.
-
-<p class="say">Not on this line. When it is over, if it is ever over, I will find you.</p><</if>>
-
-<<if setup.packetHeld(State.variables) is "copy">>The carbon copy stays in your drawer, under the spare typewriter ribbons.<<else>>Packet 7/С stays in your drawer, under the spare typewriter ribbons.<</if>>
-
-<div class="placeholder-note"><span class="stub-flag">Route in development · final version</span> The rest of Act II on this route, including the meeting with Markova, will be written in a later phase. The story continues with the night of 20–21 August.</div>
-
-<div class="continue"><<link "That night →">><<set $time to "23:30">><<goto "A2_Night">><</link>></div>
-</div>
-
-
 :: A2_Rudin [scene placeholder]
 <div class="scene-body">
 <p class="lead">Rudin's office · 20 August · 11:20</p>
@@ -421,6 +402,128 @@ At Staraya Ploshchad, someone on your floor is burning papers in an office sink.
 </div>
 
 
+:: A2_Press [scene phone]
+<<set $time to "11:10">>
+<div class="scene-body"><div class="call">
+<span class="call-header">☎ Pay phone, post office on Ilyinka · 20 August · 11:10</span>
+
+You do not use the phone on your desk. Nobody has ever told you that the city lines in this building are listened to, and nobody has ever needed to. You walk to the post office on Ilyinka with a handful of coins in your pocket, the way a man goes to buy cigarettes.
+
+<<if $flags.markovaViaBelova>><div class="speaker" data-who="belova"><div class="speaker-portrait"></div><div><span class="speaker-name">Irina Sergeyevna Belova</span><span class="speaker-role">Calling back from the White House</span></div></div>
+
+You leave a message at the number Irina gave you for emergencies: a flat on the Arbat, where an old woman writes things down. Twenty minutes later the pay phone rings. Behind Irina's voice there is a crowd, and rain on glass.
+
+<p class="say">You told Lena she had the wrong number, Andrei. She remembers. People in her job remember everything.</p>
+
+<p class="say">I will ask her for you. I will tell her I trust you, because I do. Whether she trusts you is her business.</p>
+
+You wait by the phone for forty minutes, pretending to read the telegram forms. Then it rings again.
+
+<</if>><div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
+
+<<if $flags.markovaViaBelova>><p class="say">Irina's honest man. I did not expect to hear from you again.</p><<else>>You dial the number Lena Markova gave you yesterday, one hole at a time. She answers on the second ring and does not say her name.
+
+<p class="say">I know your voice. Good. Now don't tell me anything.</p><</if>>
+
+<p class="say">Not on this line, not on any line. Chistye Prudy, the boulevard, the bench nearest the pond. Three o'clock. Carry a newspaper. There is not much choice this week; any of them will do.</p>
+
+She hangs up before you can agree.
+
+<<if setup.packetHeld(State.variables) is "copy">>On the way back you stop at your office and take the carbon copy out of the drawer, from under the spare typewriter ribbons. It goes into your briefcase, between the pages of a report on paper supplies.<<else>>On the way back you stop at your office and take Packet 7/С out of the drawer. It goes into your briefcase, between the pages of a report on paper supplies.<</if>>
+
+<div class="continue"><<link "Chistye Prudy, three o'clock →">><<set $time to "15:00">><<goto "A2_Meeting">><</link>></div>
+</div></div>
+
+
+:: A2_Meeting [scene conversation]
+<div class="scene-body">
+<p class="lead">Chistoprudny Boulevard · 20 August · 15:00</p>
+<div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
+
+It is raining, lightly and without conviction. Lena Markova is younger than her voice, perhaps thirty-five, in a raincoat that has been to a great many meetings. She has a string bag with a loaf of bread in it, like every other woman on the boulevard. She does not shake your hand. <<if setup.regard(State.variables, "markova") is "warm">>She looks at you as if she has already made up her mind about you, and is annoyed with herself for it.<<else>>She looks at you the way you look at an unsigned document.<</if>>
+
+<p class="say">The banned papers are putting out one sheet between them. <<note "press-suspended">> We hand it out at the metro, and people from your building tear it down. That is the free press this week.</p>
+
+<p class="say">At the White House everyone says the Party planned this. Saying is cheap. But if your department registered the Committee's telegrams before there was a Committee, then the apparatus did not simply obey on Monday morning. It was ready. That is a different story.</p>
+
+<p class="say">And I cannot print what everyone says. If I print it and it is wrong, they will close us for good, and they will be right to. I need paper: registration numbers, handwriting, a date nobody can explain away.</p>
+
+<<if setup.packetHeld(State.variables) is "copy">>You tell her what you have: a carbon copy, typed on your own machine on Monday night. The original is back in box twelve, in the archive.
+
+<p class="say">A <<ru "kopiya">> is your word with carbon paper behind it. The original, the <<ru "podlinnik">>, is a document. Remember the difference. Everyone else will.</p><<else>>You tell her what you have: the original, with a registration stamp, and two initials in the margin.
+
+<p class="say">Don't tell me whose initials. Not yet.</p><</if>><<if $flags.toldBelova>>
+
+<p class="say">Irina told me about a draft dated the fourteenth on Monday, from a pay phone at the White House. If your paper says what she told me, that is two people saying the same thing. In my trade that is the beginning of a fact.</p><</if>><<if $flags.signedForPacket>>
+
+She asks who knows you have read it. You tell her about the restricted register, and your signature in it.
+
+<p class="say">Then they know where to start looking. You understand that.</p><</if>>
+
+<p class="say">If the Committee wins, you will lose more than I will. If it loses, you will still lose something. People remember who talked.</p>
+
+She waits for a tram to pass.
+
+<p class="say">So. Why are you doing this? People from your building do not ring journalists out of conscience. They ring when they want to be on the right side of the next list.</p>
+
+<div class="choices"><<link "“Because people should be able to read what was decided in their name.”">><<run setup.tellMarkovaWhy(State.variables, "reform")>><<goto "A2_Meeting_Paper">><</link>>
+<<link "“Because the Party is not the men who wrote this. Someone inside has to say so.”">><<run setup.tellMarkovaWhy(State.variables, "loyalty")>><<goto "A2_Meeting_Paper">><</link>>
+<<link "“Whoever wins, I would rather be the man who handed it over than the man it was found on.”">><<run setup.tellMarkovaWhy(State.variables, "survival")>><<goto "A2_Meeting_Paper">><</link>>
+<<link "Say nothing. Let her decide what you are.">><<run setup.tellMarkovaWhy(State.variables, "silent")>><<goto "A2_Meeting_Paper">><</link>></div>
+</div>
+
+
+:: A2_Meeting_Paper [scene conversation]
+<div class="scene-body">
+<p class="lead">Chistoprudny Boulevard · 15:20</p>
+<div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
+
+<<if $flags.witnessMotive is "reform">><p class="say">That is what everyone says at first. Some of them even mean it.</p><<elseif $flags.witnessMotive is "loyalty">><p class="say">A Communist who wants to save the Party from its own leadership. I have met a few this year. They usually change their minds when the Party asks them to.</p><<elseif $flags.witnessMotive is "survival">><p class="say">At least that is honest. It also means that one day you will want something from me. I don't promise what I can't deliver.</p><<else>>She waits. You let her.
+
+<p class="say">Fine. The ones who explain themselves are usually lying.</p><</if>>
+
+A man has sat down on the next bench with a newspaper. He turns a page, and then, a little later, turns it back.
+
+Markova looks at your briefcase.
+
+<p class="say">Is it in there?</p>
+
+<div class="choices"><<link "Open the briefcase on the bench and let her read it.">><<run setup.showMarkova(State.variables)>><<set $time to "16:05">><<goto "A2_Meeting_End">><</link>>
+<<link "“Not here. You will have it when this is over.” Keep the briefcase shut.">><<set $time to "15:40">><<goto "A2_Meeting_End">><</link>></div>
+</div>
+
+
+:: A2_Meeting_End [scene conversation]
+<div class="scene-body">
+<p class="lead">Chistoprudny Boulevard · <<print $time>></p>
+<div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
+
+<<if $flags.showedMarkova>><<if setup.packetHeld(State.variables) is "copy">>She reads your copy through once, slowly, holding it inside her newspaper.
+
+<p class="say">This is your typing. I believe you typed it. That is not the same thing as believing it.</p><<if $flags.toldBelova>> She reads the date again. <p class="say">But it is what Irina described to me on Monday. That is something.</p><</if>><<else>>She reads the list once, quickly, and the margin note twice. She does not touch the paper with her fingers; she turns the pages with the edge of her newspaper.
+
+<p class="say">This is a document. God help us both.</p><</if>>
+
+When you close the briefcase, the man on the next bench folds his newspaper and walks away towards the metro, without hurrying. He may be nobody. This week, nobody is nobody.<<else>>She looks at the briefcase, then at you.
+
+<p class="say">Then I have a rumour with a registration number. Keep it dry, and keep it somewhere that is not your office.</p>
+
+The man on the next bench turns another page.<</if>>
+
+<p class="say">If this is over by Friday, ring me from a pay phone, never from your office. Say you have the book I lent you. If it is not over by Friday, neither of us will need a newspaper.</p>
+
+<p class="say">And understand one thing. I can print it. What happens after that is not up to me. Paper does not arrest anybody.</p>
+
+<<if setup.regard(State.variables, "markova") is "warm">><p class="say">If I print it, your name stays out of it. A source, an <<ru "istochnik">>, has no name. That much I can promise.</p><<else>><p class="say">Don't ask me to keep your name out of it. Not yet. I don't know you.</p><</if>><<if $flags.markovaViaBelova>> <p class="say">And thank Irina, not me. I am here because of her.</p><<elseif $trust.belova gte 2>> <p class="say">Irina asked me to tell you she is staying at the White House tonight. She said you would want to know.</p><</if>>
+
+She walks off along the boulevard with her bread. She does not look back, and you understand that this is a courtesy.
+
+<<set _stance to setup.rudinStance(State.variables)>>You are back at your desk by five. <<if _stance is "protects">>Rudin puts his head round your door. “There you are. We need people we can rely on this week, Andrei Nikolaevich.” He does not ask where you have been.<<elseif _stance is "names">>Rudin is standing at the top of the stairs when you come up. He looks at his watch, and then at your wet shoes, and says nothing at all.<<else>>Nobody asks where you have been. Half the floor has been somewhere this afternoon.<</if>> The curfew begins at eleven.
+
+<div class="continue"><<link "That night →">><<set $time to "23:30">><<goto "A2_Night">><</link>></div>
+</div>
+
+
 :: A3_Order [scene conversation]
 <div class="scene-body">
 <p class="lead">Room 412 · Friday, 23 August · 14:00</p>
@@ -446,7 +549,7 @@ You have asked your question. The answer is still in the room with you.<</if>>
 <<link "Take the packet and leave by the old service gate, where nobody checks bags.">><<run setup.decideFinal(State.variables, "gate")>><<set $time to "15:10">><<goto "A3_Exit">><</link>><</if>><<if _extra.handToRudin>>
 <<link "Carry Packet 7/С to Rudin yourself, and let him see who brought it.">><<run setup.decideFinal(State.variables, "surrender")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><</if>>
 <<link `setup.packetHeld(State.variables) is "copy" ? "Feed your carbon copy of Packet 7/С into the shredder yourself." : setup.hasEvidence(State.variables) ? "Feed Packet 7/С into the shredder yourself." : "Do as you are told. Carry the boxes to the shredder."`>><<run setup.decideFinal(State.variables, "comply")>><<set $time to "16:30">><<goto "A3_Exit">><</link>>
-<<if not _final.disclosed>><<link "Phone Lena Markova and tell her you are coming with the file.">><<run setup.decideFinal(State.variables, "disclosed")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><<elseif $flags.markovaContact>><<unavailable "Phone Lena Markova and tell her you are coming with the file." _final.disclosed>><<else>><<unavailable "Take the file to the press." _final.disclosed>><</if>></div>
+<<if not _final.disclosed>><<link "Phone Lena Markova and tell her you are coming with the file.">><<goto "A3_Call_Markova">><</link>><<elseif $flags.markovaContact>><<unavailable "Phone Lena Markova and tell her you are coming with the file." _final.disclosed>><<else>><<unavailable "Take the file to the press." _final.disclosed>><</if>></div>
 </div>
 
 
@@ -477,7 +580,7 @@ Your briefcase feels as heavy as a person. A man in a grey raincoat is smoking b
 
 <<if setup.resolveEnding(State.variables) is "scapegoat">>He drops the cigarette when he sees you. He has a list.<<else>>He looks at you, and then back at the lane.<</if>><<else>>Late in the afternoon the order comes: everyone out. The building is to be sealed. <<note "old-square-sealed">> Staff file down the stairs with their coats over their arms. Some are carrying bags they did not arrive with. Outside, the crowd parts for you, slowly and with contempt.
 
-<<if $flags.finalDecision is "kept" or $flags.finalDecision is "disclosed">>Your briefcase feels as heavy as a person.<<else>>You carry nothing out but your coat, and your hands feel strangely light.<</if>><<if $flags.rudinProtected>> Rudin walks out a step behind you, close enough to be seen with you.<</if>> A policeman at the door looks at every face.<</if>>
+<<if $flags.finalDecision is "kept" or $flags.finalDecision is "disclosed">>Your briefcase feels as heavy as a person.<<if $flags.finalDecision is "disclosed">> Lena Markova said she would wait at the metro until five.<</if>><<else>>You carry nothing out but your coat, and your hands feel strangely light.<</if>><<if $flags.rudinProtected>> Rudin walks out a step behind you, close enough to be seen with you.<</if>> A policeman at the door looks at every face.<</if>>
 
 <<if setup.resolveEnding(State.variables) is "scapegoat">><<if not $flags.serviceGate>>He looks at yours for a long time. Then he looks at a list.<</if>>
 
@@ -485,6 +588,38 @@ Your briefcase feels as heavy as a person. A man in a grey raincoat is smoking b
 
 <div class="continue"><<link "December 1991 →">><<set $act to "epilogue">><<set $date to "25 ДЕК 1991">><<set $time to "19:30">><<goto `setup.endingPassage(State.variables)`>><</link>></div><</if>>
 </div>
+
+
+:: A3_Call_Markova [scene phone]
+<<set $time to "14:20">>
+<div class="scene-body"><div class="call">
+<span class="call-header">☎ City line · 23 August · 14:20</span>
+<div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
+
+There is no time to walk to Ilyinka. You use the city line on your desk and keep your back to the door.<<set _stance to setup.rudinStance(State.variables)>><<if _stance is "names">> Rudin is in the corridor outside, giving instructions about boxes. Twice he stops talking, as if to listen.<<elseif _stance is "protects">> Through the wall you can hear Rudin dictating the order in which things are to be shredded.<</if>>
+
+<<if $flags.pressArranged>>She answers on the first ring.
+
+“I have your book,” you say.
+
+<p class="say">I have been waiting since Wednesday. Go on.</p><<else>>You find her number at the back of your diary, where you wrote it on Monday under the name of a dentist.
+
+<p class="say">Andrei Nikolaevich. On Monday you said you would call. It is Friday. Everyone in Moscow is calling me this week to tell me what they always knew.</p><</if>>
+
+<<if setup.packetHeld(State.variables) is "copy">>You tell her it is your carbon copy. The original is in box twelve, and box twelve is going into the shredder this afternoon.
+
+<p class="say">Then the copy is all there is. They will say you typed it yourself last night. Is there anything that shows the original ever existed?</p><<else>>You tell her it is the original: registration stamp, initials, the margin note.
+
+<p class="say">Then bring it today. Tomorrow there may be nothing left in that building to bring.</p><</if>><<if $flags.askedWhoWrote>>
+
+You tell her what Rudin said when you asked him who wrote the list. She is quiet for a while, and you can hear her writing.<</if>>
+
+<<if setup.regard(State.variables, "markova") is "warm">><p class="say">Your name stays out of it. I said so on Tuesday, and I keep my word.</p><<elseif $trust.markova is 1>><p class="say">I will do what I can about your name. I don't know yet what that will be.</p><<else>><p class="say">I will take it, and I will check every line. I can't promise you anything about your name. If it is real, people will want to know where it came from.</p><</if>>
+
+<div class="choices"><<link "“I'm on my way.”">><<run setup.decideFinal(State.variables, "disclosed")>><<set $time to "16:30">><<goto "A3_Exit">><</link>>
+<<link `"“The draft was registered on the fourteenth. The entry is in the archive's register. Check it, and you won't need my name.”" + (State.variables.flags.promisedZaitsev ? " (The register is Zaitsev's, and you promised him.)" : " (The register is Zaitsev's.)")`>><<run setup.giveRegister(State.variables); setup.decideFinal(State.variables, "disclosed")>><<set $time to "16:30">><<goto "A3_Exit">><</link>>
+<<link "Put the receiver down without a word, and think again.">><<goto "A3_Order">><</link>></div>
+</div></div>
 
 
 :: D1_Circular [document]
@@ -612,7 +747,39 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 
 <div class="concept-box"><h2>What this ending shows</h2>
 <p><strong>Regime change without elite turnover.</strong> The Soviet state collapsed, but many of the people who had run it moved into the institutions that replaced it, often by trading on what they knew and held. Volkov survives because the new order needs the old order's paperwork. <<note "nomenklatura">></p>
-<p>The Survivor is one of four endings. <em>The Witness</em>, <em>The Loyalist</em> and <em>The Scapegoat</em> are in development for the final version.</p></div>
+<p>The Survivor is one of four endings. <em>The Loyalist</em> and <em>The Scapegoat</em> are in development for the final version.</p></div>
+
+<div class="choices">[[About this project|About]]
+<<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
+</div>
+
+
+:: Epilogue_Witness [ending]
+<div class="ending-card">
+<span class="ru-name" lang="ru">Свидетель</span>
+<h1>The Witness</h1>
+<p class="lead-date"><strong>Moscow · 25 December 1991</strong></p><<set _w to setup.witnessCircumstances(State.variables)>>
+
+<<if _w.includes("originalGiven")>>Lena Markova's article appeared in print in September. It reproduced Packet 7/С in facsimile: the measures for “Day X”, the registration date, and in the margin two initials and an instruction to destroy list number two after execution. Afterwards she handed the original to the investigators of the coup, and took a receipt for it.<<if _w.includes("registerGiven")>> The entry in the archive's register was where you had told her it would be, and it matched.<</if>><<else>>Lena Markova's article appeared in print in September. It quoted your carbon copy of Packet 7/С line by line. The original went through Rudin's shredder on 23 August. Within a week a former official of the apparatus wrote to the paper to point out that anyone could type a list on a Central Committee typewriter. Nobody could prove him wrong.<<if _w.includes("registerGiven")>> The entry in the archive's register was where you had told her it would be: reg. 0417/с, entered 14 August. It proves that the draft existed five days before the Committee did. It does not prove what was filed with it.<</if>><<if _w.includes("belovaCorroborates")>> Irina's statement was printed beside the copy: on 19 August, while the Committee still held the city, you had told her about a draft dated the fourteenth. It is not proof. It is not nothing.<</if>><</if>>
+
+For a week the article was discussed everywhere you went. Then it was not. The Party it described had already been suspended, and in November its activity in Russia was ended by decree. <<note "cpsu-suspended">> There was nobody left to resign over it. In December the leaders of Russia, Ukraine and Belarus declared that the Soviet Union no longer existed, and nobody remembered a list from the General Department. List number two, the people who required “special attention”, has never been found.
+
+<<if _w.includes("originalGiven")>>Rudin was questioned twice in the autumn about two initials. He told the investigators that he initialled a hundred papers a day and read none of them. As far as you know, he has not been charged with anything.<<else>>Rudin's initials exist now only in your typing. Nobody has asked him about them.<</if>><<if _w.includes("askedWhoWrote")>> His answer to your question on 23 August is in the article, unattributed. He knows who heard it.<</if>> <<if $trust.rudin gte 1>>He has not spoken to you since. He was, you remember, fond of you.<<elseif $trust.rudin lte -1>>He tells anyone who asks that he always knew what you were.<</if>>
+
+<<if _w.includes("sourceProtected")>>She never printed your name. “An official of the General Department,” she wrote, and nothing more. There were not so many officials in the General Department. Your former colleagues have done the arithmetic.<<else>>Your name was in the article. She had told you she could not promise to keep it out, and afterwards she did not pretend that she had tried.<</if>> <<if _w.includes("markovaTrusts")>>She rings every few weeks to ask how you are. Hers is the only call you get.<<elseif _w.includes("markovaWilling")>>She sent you a copy of the issue, with a note: “Thank you. L.M.”<<else>>She thanked Irina. She has not called you since. You were a source, and the story is finished.<</if>>
+
+<<if _w.includes("viaBelova")>>You still owe Irina Belova an introduction you never repaid. She has never mentioned it.<<elseif $trust.belova gte 2>>Irina writes for one of the new papers now. She is the only person from the building who still invites you to dinner.<<elseif $trust.belova gte 1>>Irina sent you a New Year card a week early, with no message in it.<<else>>Irina Belova passed you in the street in November and nodded, as she would to anyone.<</if>> <<if _w.includes("promiseBroken")>>You had promised Zaitsev that his name would stay out of it. The register was his. He was questioned for a day in October and came home, they say, and did not go out again until the snow.<<elseif _w.includes("registerGiven")>>Zaitsev was asked about the register. He told the investigators exactly what was in it, and nothing else. He has not forgiven you for making him do it.<<elseif $flags.promisedZaitsev>>Zaitsev's name never came up. You kept that promise, at least.<<else>>Zaitsev retired in October, before anyone could ask him anything.<</if>>
+
+Nobody has offered you a post. The new ministries need men who know where the files are; they do not need a man who gave one to a newspaper.<<if _w.includes("sergeiWaiting")>> In September Sergei rang. When he heard where the packet had gone, he said he was sorry to have troubled you, and he did not ring again.<</if>><<if _w.includes("showedEarly")>> Sometimes you think of the man on the boulevard with his newspaper. You never found out who he was.<</if>>
+
+<<if _w.includes("motive-reform")>>You told Lena Markova that people should be able to read what was decided in their name. They have read it. You are not sure what they decided.<<elseif _w.includes("motive-loyalty")>>You told Lena Markova that the Party was not the men who wrote the list. There is no Party now to say whether you were right.<<elseif _w.includes("motive-survival")>>You told Lena Markova you would rather be the man who handed it over than the man it was found on. You are. It has not made you safe. It has made you known.<<elseif _w.includes("motive-silent")>>Lena Markova never learned why you did it. Some nights you are not sure you know either.<<else>>She never asked you why. You were grateful; you had no answer ready.<</if>>
+
+This evening you watch on television as Gorbachev resigns. Shortly afterwards the red flag over the Kremlin comes down, and the Russian tricolour goes up. <<note "gorbachev-resignation">> Your wife asks whether it was worth it. You tell her you do not know yet. You expect to be asked again.
+
+<div class="concept-box"><h2>What this ending shows</h2>
+<p><strong>Democratization and the transfer of legitimacy.</strong> In August 1991 authority moved, within days, away from the Party's institutions and towards those that claimed to answer to the public: a Russian president elected that June, <<note "yeltsin-tank">> and a press that kept printing after it was banned. <<note "press-suspended">> Volkov's disclosure belongs to that shift: a secret of the old order becomes a matter for public judgement.</p>
+<p><strong>Disclosure is not accountability.</strong> Making wrongdoing known does not decide who answers for it. In this game the file reaches the public and changes less than Volkov hoped: it costs him his career, and it is overtaken by larger events.</p>
+<p>The Witness is one of four endings. <em>The Loyalist</em> and <em>The Scapegoat</em> are in development for the final version.</p></div>
 
 <div class="choices">[[About this project|About]]
 <<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
@@ -846,7 +1013,9 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		'kopiya':            { ru: 'копия', translit: 'kopiya', en: 'copy' },
 		'chay':              { ru: 'чай', translit: 'chay', en: 'tea' },
 		'dacha':             { ru: 'дача', translit: 'dacha', en: 'country house' },
-		'zakryto':           { ru: 'закрыто', translit: 'zakryto', en: 'closed' }
+		'zakryto':           { ru: 'закрыто', translit: 'zakryto', en: 'closed' },
+		'podlinnik':         { ru: 'подлинник', translit: 'podlinnik', en: 'the original (of a document)' },
+		'istochnik':         { ru: 'источник', translit: 'istochnik', en: 'source (of information)' }
 	};
 }());
 
@@ -1291,7 +1460,8 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 			return setup.relationTexts[who][setup.regard(v, who)];
 		});
 		if (v.flags.markovaContact) {
-			out.push(setup.relationTexts.markova[v.flags.markovaViaBelova ? 'viaBelova' : setup.regard(v, 'markova')]);
+			/* Through Belova she listens for Irina's sake, until she has reason of her own. */
+			out.push(setup.relationTexts.markova[v.flags.markovaViaBelova && v.trust.markova <= 0 ? 'viaBelova' : setup.regard(v, 'markova')]);
 		} else if (v.flags.markovaRefused) {
 			out.push(setup.relationTexts.markova.refused);
 		}
@@ -1365,18 +1535,7 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		if (setup.rudinStance(v) === 'names') { setup.addExposure(v, 1); }
 	};
 
-	/* Witness: how the disclosure plays out (for the Witness narrative phase). */
-	setup.witnessCircumstances = function (v) {
-		var p = setup.packet(v);
-		var out = [p.original === 'disclosed' ? 'originalGiven' : 'copyGiven'];
-		if (v.flags.markovaViaBelova) { out.push('viaBelova'); }
-		out.push(v.trust.markova >= 2 ? 'markovaTrusts' : v.trust.markova <= 0 ? 'markovaWary' : 'markovaWilling');
-		if (v.flags.pressArranged) { out.push('arrangedEarly'); }
-		if (v.flags.askedWhoWrote) { out.push('askedWhoWrote'); }
-		if (v.flags.toldBelova) { out.push('belovaCorroborates'); }
-		if (v.flags.markovaProtects) { out.push('sourceProtected'); }
-		return out;
-	};
+	/* The Witness circumstances are in witness.js. */
 
 	/* The leaning as a circumstance key, for ending texts. */
 	setup.leaningKey = function (v) {
@@ -1416,11 +1575,11 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 	setup.PACKET_ORIGINAL = ['tray', 'registry', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
 	setup.PACKET_COPY = ['none', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
 
-	/* Ending id → passage. Witness, Loyalist and Scapegoat are placeholder cards until
-	   their narrative phases. */
+	/* Ending id → passage. Loyalist and Scapegoat are placeholder cards until their
+	   narrative phases. */
 	setup.ENDINGS = {
 		survivor: 'Epilogue_Survivor',
-		witness: 'Stub_Witness',
+		witness: 'Epilogue_Witness',
 		loyalist: 'Stub_Loyalist',
 		scapegoat: 'Stub_Scapegoat'
 	};
@@ -1681,14 +1840,14 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		a1Brief: 'Act I: response to the briefing (eager | quiet | questioned)',
 		zaitsevPulled: 'Act I: Zaitsev pulled the card from box twelve',
 		promisedZaitsev: 'Act I: promised to keep Zaitsev out of it (Survivor epilogue; future)',
-		toldBelova: 'Act I: told Belova about the 14 August draft (future)',
+		toldBelova: 'Act I: told Belova about the 14 August draft (Markova\'s calls; Witness epilogue)',
 		reportedBelova: 'Act I: reported Belova\'s call to Rudin (Loyalist circumstances)',
 		markovaContact: 'Act I: agreed to meet Lena Markova, introduced by Belova (ending: Witness contact)',
 		markovaRefused: 'Act I: told Markova she had the wrong number (explains the missing contact)',
 		a1Decision: 'Act I: what was done with the packet overnight (filed | kept | copied)',
 		route: 'Act II: route taken at the archive (survivor | witness | loyalist)',
 		insurance: 'Act II: kept the packet as insurance (Survivor route)',
-		pressArranged: 'Act II: arranged to give the packet to Markova (Witness route; future)',
+		pressArranged: 'Act II: arranged to give the packet to Markova (Witness route; Act III call and Witness epilogue)',
 		a2Intercept: 'internal: intercept delivered once',
 		aideContact: 'Act II: told Sergei he will bring something (Survivor epilogue)',
 		aideRefused: 'Act II: hung up on Sergei (future)',
@@ -1701,7 +1860,10 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		serviceGate: 'Act III: left by the service gate with the packet (survival opportunity)',
 		rudinProtected: 'Act III: Rudin kept Volkov\'s name off his list (Loyalist circumstances)',
 		rudinNamedYou: 'Act III: Rudin wrote Volkov\'s name down (future: Scapegoat circumstances)',
-		markovaProtects: 'Act III: Markova trusted Volkov enough to protect her source (Witness circumstances)'
+		markovaProtects: 'Act III: Markova trusted Volkov enough to protect her source (Witness circumstances)',
+		witnessMotive: 'Act II: what Volkov told Markova about why (reform | loyalty | survival | silent; Witness epilogue)',
+		showedMarkova: 'Act II: opened the briefcase for Markova on the boulevard (+1 Markova, +1 exposure; Witness epilogue)',
+		gaveRegister: 'Act III: told Markova where the registration entry is kept (+1 Markova, -1 Zaitsev; Witness epilogue)'
 	};
 }());
 
@@ -1918,6 +2080,75 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		var st = save && save.state;
 		if (!st || st.delta || !st.history || !st.history[st.index]) { return; }
 		st.history[st.index].variables = JSON.parse(JSON.stringify(variables));
+	};
+}());
+
+
+
+:: witness.js [script]
+/*
+ * The Witness storyline: the choices Volkov makes with Lena Markova, and the
+ * circumstances the Witness epilogue reads. Node-safe: references only `setup`.
+ * Mechanics reference: docs/mechanics.md §7.
+ *
+ * Everything here uses the existing variables (trust, pulls, exposure, flags).
+ * Nothing here decides the ending: disclosure is still the final decision at
+ * Rudin's order (setup.decideFinal), and exposure can still make it the Scapegoat.
+ *
+ *   Act II meeting (A2_Meeting)        setup.tellMarkovaWhy: reform | loyalty | survival | silent
+ *   Act II meeting (A2_Meeting_Paper)  setup.showMarkova, or keep the briefcase shut
+ *   Act III call (A3_Call_Markova)     setup.giveRegister, then setup.decideFinal(v, 'disclosed')
+ */
+(function () {
+	'use strict';
+
+	setup.WITNESS_MOTIVES = ['reform', 'loyalty', 'survival', 'silent'];
+
+	/* Why Volkov says he is doing this. Each answer strengthens the motivation it
+	   names (silence strengthens none). Markova takes none of them on trust. */
+	setup.tellMarkovaWhy = function (v, motive) {
+		if (setup.WITNESS_MOTIVES.indexOf(motive) === -1) {
+			throw new Error('tellMarkovaWhy: unknown motive "' + motive + '"');
+		}
+		v.flags.witnessMotive = motive;
+		if (motive !== 'silent') { setup.addPull(v, motive, 1); }
+	};
+
+	/* Volkov opens his briefcase on a public bench: Markova sees the paper is real
+	   (+1 trust), and anyone watching sees a referent show a journalist a file (+1). */
+	setup.showMarkova = function (v) {
+		v.flags.showedMarkova = true;
+		setup.adjustTrust(v, 'markova', 1);
+		setup.addExposure(v, 1);
+	};
+
+	/* Volkov tells Markova where the registration entry is kept, so that the file
+	   does not rest on his word alone: she needs his name less (+1 trust); the
+	   register is Zaitsev's, and Zaitsev will be the one questioned (-1). */
+	setup.giveRegister = function (v) {
+		v.flags.gaveRegister = true;
+		setup.adjustTrust(v, 'markova', 1);
+		setup.adjustTrust(v, 'zaitsev', -1);
+	};
+
+	/* Witness epilogue: how the disclosure played out. */
+	setup.witnessCircumstances = function (v) {
+		var p = setup.packet(v);
+		var out = [p.original === 'disclosed' ? 'originalGiven' : 'copyGiven'];
+		if (v.flags.markovaViaBelova) { out.push('viaBelova'); }
+		out.push(v.trust.markova >= 2 ? 'markovaTrusts' : v.trust.markova <= 0 ? 'markovaWary' : 'markovaWilling');
+		if (v.flags.pressArranged) { out.push('arrangedEarly'); }
+		if (v.flags.askedWhoWrote) { out.push('askedWhoWrote'); }
+		if (v.flags.toldBelova) { out.push('belovaCorroborates'); }
+		if (v.flags.markovaProtects) { out.push('sourceProtected'); }
+		if (v.flags.showedMarkova) { out.push('showedEarly'); }
+		if (v.flags.gaveRegister) {
+			out.push('registerGiven');
+			if (v.flags.promisedZaitsev) { out.push('promiseBroken'); }
+		}
+		out.push('motive-' + (v.flags.witnessMotive || 'unasked'));
+		if (v.flags.aideContact) { out.push('sergeiWaiting'); }
+		return out;
 	};
 }());
 
@@ -2305,7 +2536,7 @@ The Kremlin Files
 
 <h3><span lang="ru">Решения</span> · Decisions</h3>
 <p>Choices appear as boxed lines under the text; the note in brackets, such as “(press him)”, tells you how Volkov will say it. A choice cannot be taken back: the browser's Back button does not undo it. What you say and do changes whom you can trust, how much attention you draw, and which ending you reach. There is no single right path.</p>
-<p class="manual-note">This is a prototype: one route can be played to its ending; endings still in development are clearly marked.</p>
+<p class="manual-note">This is a prototype: two routes can be played to their endings; endings still in development are clearly marked.</p>
 </div>
 
 
@@ -2374,30 +2605,6 @@ The Kremlin Files
 </div>
 
 
-:: Stub_Witness [stub]
-<div class="stub-card">
-<span class="ru-name" lang="ru">Свидетель</span>
-<h1>The Witness</h1>
-<span class="stub-flag">Branch in development · final version</span>
-
-In this ending, Volkov gives Packet 7/С to investigators or the press. It explores <strong>democratization</strong> and the transfer of <strong>legitimacy</strong> to new institutions. Doing the right thing costs him his career, and the files change less than he hoped.
-
-<<set _w to setup.witnessCircumstances(State.variables)>><div class="stub-draft"><p>Recorded for this ending:</p><ul>
-<<if _w.includes("originalGiven")>><li>You gave Lena Markova the original Packet 7/С, with Rudin's initials in the margin.</li><<else>><li>You gave Lena Markova your carbon copy; the original went through Rudin's shredder. A copy is easier to call a forgery.</li><</if>>
-<<if _w.includes("viaBelova")>><li>Markova took it because Irina Belova vouched for you, not because she believed you.</li><<elseif _w.includes("markovaTrusts")>><li>Markova trusted you before she read a line of it.</li><</if>>
-<<if _w.includes("belovaCorroborates")>><li>Irina can say you told her about the 14 August draft while the coup was still under way.</li><</if>>
-<<if _w.includes("sourceProtected")>><li>She has promised that your name will never appear. So far, she has kept her word.</li><</if>>
-<<if _w.includes("askedWhoWrote")>><li>You asked Rudin who wrote the list, and you remember his answer.</li><</if>>
-</ul></div>
-
-This branch is in development for the final version of the game. The complete prototype route currently leads to <em>The Survivor</em>.
-
-<div class="choices"><<link "Load a saved game">><<run UI.saves()>><</link>>
-<<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
-[[Title screen|Start]]</div>
-</div>
-
-
 :: Stub_Loyalist [stub]
 <div class="stub-card">
 <span class="ru-name" lang="ru">Верный</span>
@@ -2416,7 +2623,7 @@ In this ending, Volkov destroys the files as ordered and stays with the Party un
 <<if _c.includes("zaitsevAlly")>><li>Zaitsev still nods to you when you pass in the street.</li><</if>>
 </ul></div>
 
-This branch is in development for the final version of the game. The complete prototype route currently leads to <em>The Survivor</em>.
+This branch is in development for the final version of the game. Two complete routes currently lead to <em>The Survivor</em> and <em>The Witness</em>.
 
 <div class="choices"><<link "Load a saved game">><<run UI.saves()>><</link>>
 <<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
@@ -2432,7 +2639,7 @@ This branch is in development for the final version of the game. The complete pr
 
 Too many small risks added up: the questions, the calls, the copies, the trust placed in the wrong people. In this ending Volkov is named in the investigation of the coup's organisers. It explores what happens to <strong>individuals when authoritarian structures collapse</strong>: relatively innocent intentions, real consequences.
 
-This branch is in development for the final version of the game. To reach <em>The Survivor</em>, play again and take fewer risks.
+This branch is in development for the final version of the game. To reach <em>The Survivor</em> or <em>The Witness</em>, play again and take fewer risks.
 
 <div class="choices">[[Title screen|Start]]
 <<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>></div>

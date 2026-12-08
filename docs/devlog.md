@@ -51,3 +51,10 @@
 - Relationships: Rudin can sign for the card, protect the obedient or name the defiant; Belova shares what she knows and can reconnect Volkov with Markova; Zaitsev's key makes retrieving the packet traceless; Markova protects a source she trusts. The Notebook describes each person in words.
 - The simulator now treats alignment as game state, runs three player models (thorough; no clues and no terminal), and detects states from which no ending can be reached, not only dead ends.
 - 109 automated tests pass (23 new); high- and low-trust scenes, the new opportunities and a full Survivor playthrough checked in the browser.
+
+## 2026-12-07 — final development, Phase 5: the Witness storyline
+- The Witness is now a complete route. Act II: Volkov calls Lena Markova from a pay phone (or through Irina Belova, if he once turned Markova away), meets her on Chistoprudny Boulevard, tells her why he is doing it (or does not), and decides whether to open his briefcase in public. Act III: the call to Markova before the building is sealed, in which he can give her the register entry to check, or hang up and decide again. Epilogue: 25 December 1991.
+- The disclosure still happens only at Rudin's order, through the same ending resolution; the press route does not force the Witness, and the Witness can still be reached from the insurance route or end as the Scapegoat.
+- New logic in `src/scripts/logic/witness.js`; three new flags (`witnessMotive`, `showedMarkova`, `gaveRegister`); two new dictionary words (*podlinnik*, *istochnik*); no new historical notes.
+- The epilogue varies with the original or carbon copy, Markova's trust and protection, Belova's corroboration or introduction, Zaitsev (and a broken promise), Rudin's questioning and regard, Sergei, the boulevard, and the motive Volkov gave.
+- 133 automated tests pass (24 new). The path simulation now explores about 903,000 states (thorough player) and 580,000 (no clues, no terminal); none is stuck. Witness and Survivor playthroughs checked in the browser on desktop and phone.

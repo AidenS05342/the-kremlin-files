@@ -43,7 +43,8 @@
 			return setup.relationTexts[who][setup.regard(v, who)];
 		});
 		if (v.flags.markovaContact) {
-			out.push(setup.relationTexts.markova[v.flags.markovaViaBelova ? 'viaBelova' : setup.regard(v, 'markova')]);
+			/* Through Belova she listens for Irina's sake, until she has reason of her own. */
+			out.push(setup.relationTexts.markova[v.flags.markovaViaBelova && v.trust.markova <= 0 ? 'viaBelova' : setup.regard(v, 'markova')]);
 		} else if (v.flags.markovaRefused) {
 			out.push(setup.relationTexts.markova.refused);
 		}
@@ -117,18 +118,7 @@
 		if (setup.rudinStance(v) === 'names') { setup.addExposure(v, 1); }
 	};
 
-	/* Witness: how the disclosure plays out (for the Witness narrative phase). */
-	setup.witnessCircumstances = function (v) {
-		var p = setup.packet(v);
-		var out = [p.original === 'disclosed' ? 'originalGiven' : 'copyGiven'];
-		if (v.flags.markovaViaBelova) { out.push('viaBelova'); }
-		out.push(v.trust.markova >= 2 ? 'markovaTrusts' : v.trust.markova <= 0 ? 'markovaWary' : 'markovaWilling');
-		if (v.flags.pressArranged) { out.push('arrangedEarly'); }
-		if (v.flags.askedWhoWrote) { out.push('askedWhoWrote'); }
-		if (v.flags.toldBelova) { out.push('belovaCorroborates'); }
-		if (v.flags.markovaProtects) { out.push('sourceProtected'); }
-		return out;
-	};
+	/* The Witness circumstances are in witness.js. */
 
 	/* The leaning as a circumstance key, for ending texts. */
 	setup.leaningKey = function (v) {

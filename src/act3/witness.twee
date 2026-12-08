@@ -1,0 +1,30 @@
+:: A3_Call_Markova [scene phone]
+<<set $time to "14:20">>
+<div class="scene-body"><div class="call">
+<span class="call-header">☎ City line · 23 August · 14:20</span>
+<div class="speaker" data-who="markova"><div class="speaker-portrait"></div><div><span class="speaker-name">Lena Markova</span><span class="speaker-role">Journalist, <em>Moscow News</em></span></div></div>
+
+There is no time to walk to Ilyinka. You use the city line on your desk and keep your back to the door.<<set _stance to setup.rudinStance(State.variables)>><<if _stance is "names">> Rudin is in the corridor outside, giving instructions about boxes. Twice he stops talking, as if to listen.<<elseif _stance is "protects">> Through the wall you can hear Rudin dictating the order in which things are to be shredded.<</if>>
+
+<<if $flags.pressArranged>>She answers on the first ring.
+
+“I have your book,” you say.
+
+<p class="say">I have been waiting since Wednesday. Go on.</p><<else>>You find her number at the back of your diary, where you wrote it on Monday under the name of a dentist.
+
+<p class="say">Andrei Nikolaevich. On Monday you said you would call. It is Friday. Everyone in Moscow is calling me this week to tell me what they always knew.</p><</if>>
+
+<<if setup.packetHeld(State.variables) is "copy">>You tell her it is your carbon copy. The original is in box twelve, and box twelve is going into the shredder this afternoon.
+
+<p class="say">Then the copy is all there is. They will say you typed it yourself last night. Is there anything that shows the original ever existed?</p><<else>>You tell her it is the original: registration stamp, initials, the margin note.
+
+<p class="say">Then bring it today. Tomorrow there may be nothing left in that building to bring.</p><</if>><<if $flags.askedWhoWrote>>
+
+You tell her what Rudin said when you asked him who wrote the list. She is quiet for a while, and you can hear her writing.<</if>>
+
+<<if setup.regard(State.variables, "markova") is "warm">><p class="say">Your name stays out of it. I said so on Tuesday, and I keep my word.</p><<elseif $trust.markova is 1>><p class="say">I will do what I can about your name. I don't know yet what that will be.</p><<else>><p class="say">I will take it, and I will check every line. I can't promise you anything about your name. If it is real, people will want to know where it came from.</p><</if>>
+
+<div class="choices"><<link "“I'm on my way.”">><<run setup.decideFinal(State.variables, "disclosed")>><<set $time to "16:30">><<goto "A3_Exit">><</link>>
+<<link `"“The draft was registered on the fourteenth. The entry is in the archive's register. Check it, and you won't need my name.”" + (State.variables.flags.promisedZaitsev ? " (The register is Zaitsev's, and you promised him.)" : " (The register is Zaitsev's.)")`>><<run setup.giveRegister(State.variables); setup.decideFinal(State.variables, "disclosed")>><<set $time to "16:30">><<goto "A3_Exit">><</link>>
+<<link "Put the receiver down without a word, and think again.">><<goto "A3_Order">><</link>></div>
+</div></div>

@@ -25,11 +25,11 @@
 	setup.PACKET_ORIGINAL = ['tray', 'registry', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
 	setup.PACKET_COPY = ['none', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
 
-	/* Ending id → passage. Witness, Loyalist and Scapegoat are placeholder cards until
-	   their narrative phases. */
+	/* Ending id → passage. Loyalist and Scapegoat are placeholder cards until their
+	   narrative phases. */
 	setup.ENDINGS = {
 		survivor: 'Epilogue_Survivor',
-		witness: 'Stub_Witness',
+		witness: 'Epilogue_Witness',
 		loyalist: 'Stub_Loyalist',
 		scapegoat: 'Stub_Scapegoat'
 	};
@@ -290,14 +290,14 @@
 		a1Brief: 'Act I: response to the briefing (eager | quiet | questioned)',
 		zaitsevPulled: 'Act I: Zaitsev pulled the card from box twelve',
 		promisedZaitsev: 'Act I: promised to keep Zaitsev out of it (Survivor epilogue; future)',
-		toldBelova: 'Act I: told Belova about the 14 August draft (future)',
+		toldBelova: 'Act I: told Belova about the 14 August draft (Markova\'s calls; Witness epilogue)',
 		reportedBelova: 'Act I: reported Belova\'s call to Rudin (Loyalist circumstances)',
 		markovaContact: 'Act I: agreed to meet Lena Markova, introduced by Belova (ending: Witness contact)',
 		markovaRefused: 'Act I: told Markova she had the wrong number (explains the missing contact)',
 		a1Decision: 'Act I: what was done with the packet overnight (filed | kept | copied)',
 		route: 'Act II: route taken at the archive (survivor | witness | loyalist)',
 		insurance: 'Act II: kept the packet as insurance (Survivor route)',
-		pressArranged: 'Act II: arranged to give the packet to Markova (Witness route; future)',
+		pressArranged: 'Act II: arranged to give the packet to Markova (Witness route; Act III call and Witness epilogue)',
 		a2Intercept: 'internal: intercept delivered once',
 		aideContact: 'Act II: told Sergei he will bring something (Survivor epilogue)',
 		aideRefused: 'Act II: hung up on Sergei (future)',
@@ -310,6 +310,9 @@
 		serviceGate: 'Act III: left by the service gate with the packet (survival opportunity)',
 		rudinProtected: 'Act III: Rudin kept Volkov\'s name off his list (Loyalist circumstances)',
 		rudinNamedYou: 'Act III: Rudin wrote Volkov\'s name down (future: Scapegoat circumstances)',
-		markovaProtects: 'Act III: Markova trusted Volkov enough to protect her source (Witness circumstances)'
+		markovaProtects: 'Act III: Markova trusted Volkov enough to protect her source (Witness circumstances)',
+		witnessMotive: 'Act II: what Volkov told Markova about why (reform | loyalty | survival | silent; Witness epilogue)',
+		showedMarkova: 'Act II: opened the briefcase for Markova on the boulevard (+1 Markova, +1 exposure; Witness epilogue)',
+		gaveRegister: 'Act III: told Markova where the registration entry is kept (+1 Markova, -1 Zaitsev; Witness epilogue)'
 	};
 }());

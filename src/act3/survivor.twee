@@ -23,7 +23,7 @@ You have asked your question. The answer is still in the room with you.<</if>>
 <<link "Take the packet and leave by the old service gate, where nobody checks bags.">><<run setup.decideFinal(State.variables, "gate")>><<set $time to "15:10">><<goto "A3_Exit">><</link>><</if>><<if _extra.handToRudin>>
 <<link "Carry Packet 7/С to Rudin yourself, and let him see who brought it.">><<run setup.decideFinal(State.variables, "surrender")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><</if>>
 <<link `setup.packetHeld(State.variables) is "copy" ? "Feed your carbon copy of Packet 7/С into the shredder yourself." : setup.hasEvidence(State.variables) ? "Feed Packet 7/С into the shredder yourself." : "Do as you are told. Carry the boxes to the shredder."`>><<run setup.decideFinal(State.variables, "comply")>><<set $time to "16:30">><<goto "A3_Exit">><</link>>
-<<if not _final.disclosed>><<link "Phone Lena Markova and tell her you are coming with the file.">><<run setup.decideFinal(State.variables, "disclosed")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><<elseif $flags.markovaContact>><<unavailable "Phone Lena Markova and tell her you are coming with the file." _final.disclosed>><<else>><<unavailable "Take the file to the press." _final.disclosed>><</if>></div>
+<<if not _final.disclosed>><<link "Phone Lena Markova and tell her you are coming with the file.">><<goto "A3_Call_Markova">><</link>><<elseif $flags.markovaContact>><<unavailable "Phone Lena Markova and tell her you are coming with the file." _final.disclosed>><<else>><<unavailable "Take the file to the press." _final.disclosed>><</if>></div>
 </div>
 
 
@@ -54,7 +54,7 @@ Your briefcase feels as heavy as a person. A man in a grey raincoat is smoking b
 
 <<if setup.resolveEnding(State.variables) is "scapegoat">>He drops the cigarette when he sees you. He has a list.<<else>>He looks at you, and then back at the lane.<</if>><<else>>Late in the afternoon the order comes: everyone out. The building is to be sealed. <<note "old-square-sealed">> Staff file down the stairs with their coats over their arms. Some are carrying bags they did not arrive with. Outside, the crowd parts for you, slowly and with contempt.
 
-<<if $flags.finalDecision is "kept" or $flags.finalDecision is "disclosed">>Your briefcase feels as heavy as a person.<<else>>You carry nothing out but your coat, and your hands feel strangely light.<</if>><<if $flags.rudinProtected>> Rudin walks out a step behind you, close enough to be seen with you.<</if>> A policeman at the door looks at every face.<</if>>
+<<if $flags.finalDecision is "kept" or $flags.finalDecision is "disclosed">>Your briefcase feels as heavy as a person.<<if $flags.finalDecision is "disclosed">> Lena Markova said she would wait at the metro until five.<</if>><<else>>You carry nothing out but your coat, and your hands feel strangely light.<</if>><<if $flags.rudinProtected>> Rudin walks out a step behind you, close enough to be seen with you.<</if>> A policeman at the door looks at every face.<</if>>
 
 <<if setup.resolveEnding(State.variables) is "scapegoat">><<if not $flags.serviceGate>>He looks at yours for a long time. Then he looks at a list.<</if>>
 

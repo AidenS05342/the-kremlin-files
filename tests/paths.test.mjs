@@ -71,7 +71,7 @@ test('the Scapegoat is reachable from every route, not only the Survivor route',
 test('each route can still end well: the threshold is not too low', () => {
   const ok = (route, passage) => ends.some((e) => e.v.flags.route === route && e.passage === passage);
   assert.ok(ok('survivor', 'Epilogue_Survivor'));
-  assert.ok(ok('witness', 'Stub_Witness'));
+  assert.ok(ok('witness', 'Epilogue_Witness'));
   assert.ok(ok('loyalist', 'Stub_Loyalist'));
 });
 
@@ -196,7 +196,7 @@ test('every alignment opportunity and relationship effect occurs on some path', 
   const flags = ['handedPersonally', 'serviceGate', 'askedWhoWrote', 'rudinSigned', 'signedForPacket',
     'markovaViaBelova', 'rudinProtected', 'rudinNamedYou', 'markovaProtects'];
   for (const f of flags) assert.ok(ends.some((e) => e.v.flags[f]), `flag ${f} never set`);
-  for (const p of ['A1_Rudin_Access', 'A1_Zaitsev', 'A3_Question', 'A2_Press', 'A2_Rudin']) assert.ok(seenPassages.has(p), `${p} never reached`);
+  for (const p of ['A1_Rudin_Access', 'A1_Zaitsev', 'A3_Question', 'A2_Press', 'A2_Rudin', 'A2_Meeting', 'A2_Meeting_Paper', 'A2_Meeting_End', 'A3_Call_Markova']) assert.ok(seenPassages.has(p), `${p} never reached`);
 });
 
 test('players can progress despite damaged relationships', () => {
@@ -204,4 +204,49 @@ test('players can progress despite damaged relationships', () => {
   assert.ok(damaged.length > 0);
   const endings = new Set(damaged.map((e) => e.passage));
   assert.ok(endings.has('Epilogue_Survivor') && endings.has('Stub_Loyalist'), [...endings].join(', '));
+});
+
+// ---- Phase 5: the Witness storyline ----
+test('the Witness is reached in every major variation', () => {
+  const w = ends.filter((e) => e.passage === 'Epilogue_Witness');
+  const has = (k) => w.some((e) => setup.witnessCircumstances(e.v).includes(k));
+  for (const k of ['originalGiven', 'copyGiven', 'viaBelova', 'markovaTrusts', 'markovaWilling', 'markovaWary',
+    'sourceProtected', 'belovaCorroborates', 'showedEarly', 'registerGiven', 'promiseBroken', 'askedWhoWrote',
+    'motive-reform', 'motive-loyalty', 'motive-survival', 'motive-silent', 'motive-unasked', 'sergeiWaiting']) {
+    assert.ok(has(k), `no Witness ending with ${k}`);
+  }
+  assert.ok(w.some((e) => !setup.witnessCircumstances(e.v).includes('sourceProtected')), 'a Witness whose name is printed');
+});
+
+test('the press route does not force the Witness, and the Witness does not need the press route', () => {
+  const press = new Set(ends.filter((e) => e.v.flags.route === 'witness').map((e) => e.passage));
+  assert.deepEqual([...press].sort(), Object.values(setup.ENDINGS).sort());
+  assert.ok(ends.some((e) => e.passage === 'Epilogue_Witness' && e.v.flags.route === 'survivor'));
+  assert.ok(ends.every((e) => e.passage !== 'Epilogue_Witness' || e.path.some((s) => s.endsWith('→ A3_Call_Markova'))),
+    'every disclosure goes through the call to Markova');
+});
+
+test('the Witness storyline is playable from the title screen (scripted walkthrough)', () => {
+  const steps = [
+    'Report for duty', 'Go to work', 'Open the routing slip', 'return', 'Take the routing slip down',
+    'ask gently', 'canteen', '(agree)', 'Answer the phone', '(admit it)', 'Monday', 'Staraya',
+    '(comply quietly)', 'Read the draft telegram', 'return', 'Search the registry terminal', 'return',
+    'Open Packet 7/С', 'return', 'Answer the phone', 'Tell her about the draft', 'Answer the phone', '(agree)',
+    'Type a carbon copy', 'Tuesday', 'Go to the archive', 'Phone Lena Markova', 'Chistye Prudy',
+    'read what was decided', 'Keep the briefcase shut', 'That night', 'Wednesday', 'Friday',
+    'Phone Lena Markova', 'registered on the fourteenth', 'December',
+  ];
+  let [name, v] = sim.newGame();
+  for (const step of steps) {
+    const live = structuredClone(v);
+    const { choices } = sim.view(name, live);
+    const c = choices.find((x) => x.label.includes(step));
+    assert.ok(c, `at ${name}: no choice "${step}" among ${choices.map((x) => x.label).join(' | ')}`);
+    [name, v] = sim.take(c, live);
+  }
+  assert.equal(name, 'Epilogue_Witness');
+  assert.equal(setup.packet(v).copy, 'disclosed');
+  assert.equal(setup.packet(v).original, 'destroyed');
+  assert.ok(v.exposure < setup.EXPOSURE_THRESHOLD);
+  assert.match(sim.render(name, v), /quoted your carbon copy/);
 });

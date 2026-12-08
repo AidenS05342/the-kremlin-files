@@ -105,6 +105,7 @@ export function createSimulator(model = { marksClues: true, terminal: 'all' }) {
     for (const n of nodes) {
       if (out.goto) return;
       if (n.type === 'text') {
+        if (out.text) out.text.push(n.text);
         if (out.choices) {
           for (const m of n.text.matchAll(/\[\[([^\]]+)\]\]/g)) {
             const inner = m[1];
@@ -168,6 +169,14 @@ export function createSimulator(model = { marksClues: true, terminal: 'all' }) {
     const out = { choices: [], unavailable: [] };
     exec(tree(name), v, {}, out);
     return out;
+  }
+
+  /** The passage's prose for state `v`: the text of the branches taken, without markup
+   *  (macros, tags and link bodies are left out). For checking conditional narrative. */
+  function render(name, v) {
+    const out = { choices: [], unavailable: [], text: [] };
+    exec(tree(name), structuredClone(v), {}, out);
+    return out.text.join('').replace(/<[^>]+>/g, ' ').replace(/\[\[[^\]]*\]\]/g, ' ').replace(/\s+/g, ' ').trim();
   }
 
   /** Take a choice from a passage: returns [nextPassage, nextState] or null if it does not navigate. */
@@ -237,5 +246,5 @@ export function createSimulator(model = { marksClues: true, terminal: 'all' }) {
     return take(start, v);
   }
 
-  return { passages, setup, view, take, arrive, explore, newGame, isEnding };
+  return { passages, setup, view, take, arrive, explore, newGame, isEnding, render };
 }
