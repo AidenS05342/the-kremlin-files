@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300" overflow="hidden" role="img" aria-label="Pyotr Fomich Zaitsev, staff photograph (illustration)">
+<title>Pyotr Fomich Zaitsev, staff photograph (illustration)</title>
+<defs>
+<linearGradient id="bg-zaitsev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8d0bd"/><stop offset="1" stop-color="#b9ae95"/></linearGradient>
+<radialGradient id="skin-zaitsev" cx="0.45" cy="0.4" r="0.7"><stop offset="0" stop-color="#d4c3a3"/><stop offset="0.7" stop-color="#b9a47f"/><stop offset="1" stop-color="#9c8763"/></radialGradient>
+<radialGradient id="vig-zaitsev" cx="0.5" cy="0.45" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2a2014" stop-opacity="0.35"/></radialGradient>
+<filter id="grain-zaitsev" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="49"/><feColorMatrix values="0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0 0.09  0 0 0 0.16 0"/></filter>
+</defs>
+<rect width="240" height="300" fill="url(#bg-zaitsev)"/>
+<clipPath id="clip-zaitsev"><rect width="240" height="300"/></clipPath>
+<g clip-path="url(#clip-zaitsev)"><g transform="translate(-14 -22) scale(1.12)">
+<path d="M6 300 C14 252 62 226 96 220 L144 220 C178 226 226 252 234 300 Z" fill="#4a4033"/>
+<path d="M98 220 L120 268 L142 220 Z" fill="#e6dfcf"/>
+<path d="M113 228 L127 228 L124 242 L131 292 L120 300 L109 292 L116 242 Z" fill="#3d3428"/>
+<path d="M92 222 L120 300 L60 300 L74 246 Z" fill="#5e5443"/><path d="M148 222 L120 300 L180 300 L166 246 Z" fill="#5e5443"/>
+<circle cx="120.24" cy="262" r="2.2" fill="#2a241b"/>
+<circle cx="120.48" cy="274" r="2.2" fill="#2a241b"/>
+<circle cx="120.72" cy="286" r="2.2" fill="#2a241b"/>
+<circle cx="120.96" cy="298" r="2.2" fill="#2a241b"/>
+<path d="M104 180 L104 226 Q120 236 136 226 L136 180 Z" fill="#a8936e"/>
+<ellipse cx="74" cy="144" rx="8" ry="14" fill="#ae9a75"/><ellipse cx="166" cy="144" rx="8" ry="14" fill="#ae9a75"/>
+<path d="M76 132 C76 74 164 74 164 132 C164 164 144 196 120 196 C96 196 76 164 76 132 Z" fill="url(#skin-zaitsev)"/>
+<path d="M97 125 Q107 121 115 125" stroke="#7d7360" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<path d="M125 125 Q133 121 143 125" stroke="#7d7360" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<ellipse cx="106" cy="138" rx="6" ry="3.2" fill="#2f281f"/><ellipse cx="134" cy="138" rx="6" ry="3.2" fill="#2f281f"/>
+<path d="M120 142 Q116 160 112 165 Q120 169 128 165" stroke="#7a6548" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M108 180 Q120 185 132 180" stroke="#6b5238" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M100 98 Q120 94 140 98 M102 106 Q120 102 138 106" stroke="#9b8662" stroke-width="1.5" fill="none"/><path d="M96 162 Q92 172 98 182 M144 162 Q148 172 142 182" stroke="#8c7756" stroke-width="1.8" fill="none"/>
+<g fill="none" stroke="#2f281f" stroke-width="2.4"><circle cx="106" cy="138" r="13"/><circle cx="134" cy="138" r="13"/><path d="M119 138 L121 138"/><path d="M93 136 L76 132"/><path d="M147 136 L164 132"/></g>
+<path d="M74 142 C70 120 74 106 82 100 C82 112 82 124 84 136 Z M166 142 C170 120 166 106 158 100 C158 112 158 124 156 136 Z" fill="#cfc6b2"/>
+</g></g>
+<rect width="240" height="300" fill="url(#vig-zaitsev)"/>
+<rect width="240" height="300" filter="url(#grain-zaitsev)"/>
+<rect x="3" y="3" width="234" height="294" fill="none" stroke="#f3eddd" stroke-width="6"/>
+</svg>

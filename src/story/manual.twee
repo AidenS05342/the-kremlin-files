@@ -2,12 +2,13 @@
 <div class="doc briefing">
 <span class="stamp stamp--violet" lang="ru">ЛИЧНОЕ ДЕЛО</span>
 <div class="doc-header"><span class="doc-org" lang="ru">ЦК КПСС · Общий отдел</span><span class="doc-sub">Personnel file · staff card</span></div>
+<div class="file-card"><img class="portrait portrait--file" @src="setup.portraits.volkov.src" @alt="setup.portraits.volkov.alt" width="120" height="150">
 <div class="routing-slip"><table>
 <tr><th scope="row">Name</th><td>Volkov, Andrei Nikolaevich <span lang="ru">(Волков А. Н.)</span></td></tr>
 <tr><th scope="row">Born</th><td>1953 · age thirty-eight</td></tr>
 <tr><th scope="row">Post</th><td><em>Referent</em> (records officer), General Department, Central Committee of the Communist Party of the Soviet Union</td></tr>
 <tr><th scope="row">Duties</th><td>Receive, register, number and route the Party's correspondence. Keep the registry complete.</td></tr>
-</table></div>
+</table></div></div>
 <h2 class="briefing-head">Moscow · August 1991</h2>
 <p>The Soviet Union is fifteen republics ruled from Moscow by the Communist Party, and it is changing faster than anyone can follow. Mikhail Gorbachev's reforms have loosened the Party's grip. Several republics want to leave. A new Union Treaty, to be signed on 20 August, would give them far more power. Some in the leadership call it reform; others call it the end of the state.</p>
 <p>In this building, power travels on paper. Orders, reports and decrees all pass through your department, and every one of them is supposed to be logged. When a document moves outside the rules, it usually means something.</p>

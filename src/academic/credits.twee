@@ -26,6 +26,10 @@ Concept, historical research direction and design decisions: Aiden Smith, Digita
 
 All visual elements (the desk, telephone, terminal, stamps and paper) are drawn with original CSS and SVG. No photographs or third-party images are used.
 
+<h3>Portraits</h3>
+
+The character portraits are original stylized illustrations, drawn as vector graphics by a script written for this game (<code>scripts/make-portraits.mjs</code>) in the manner of a personnel-file photograph. They depict fictional people, are not photographs, are not based on photographs of any real person, and are not archival. “Sergei”, who is only ever a voice on the telephone, has no portrait: his file says “no photograph on file”.
+
 <h2>Sound</h2>
 
 All sound is optional and is synthesized in the browser by the game's own code: office ambience (room tone, a wall clock, a 50-hertz electrical hum), the telephone bell, the receiver, paper, a typewriter, a desk drawer, the shredder and the terminal's beep. These are reconstructions made for this game, not recordings, and none comes from 1991 or from a sound library. There are no audio files.

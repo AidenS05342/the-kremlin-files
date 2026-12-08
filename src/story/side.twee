@@ -2,7 +2,7 @@
 <div class="sheet notebook">
 <h1><span lang="ru">Блокнот</span> · Notebook</h1>
 <p class="state-of-mind"><<print setup.stateOfMind(State.variables)>></p>
-<<set _people to setup.peopleNotes(State.variables)>><<if _people.length gt 0>><h2 class="notebook-head">People</h2><ul class="people-notes"><<for _line range _people>><li><<print _line>></li><</for>></ul><h2 class="notebook-head">Key phrases</h2><</if>>
+<<set _people to setup.peopleNotes(State.variables)>><<if _people.length gt 0>><h2 class="notebook-head">People</h2><ul class="people-notes"><<for _p range setup.notebookPeople(State.variables)>><li class="person"><img class="portrait portrait--thumb" @src="setup.portraits[_p.who].src" @alt="setup.portraits[_p.who].name" width="44" height="55"><span><<print _p.line>></span></li><</for>></ul><h2 class="notebook-head">Key phrases</h2><</if>>
 <<if $clues.length is 0>><p>No notes yet. Click underlined key phrases in documents to record them here.</p><<else>><ol class="clue-list"><<for _c range $clues>><li><<print setup.clues[_c].label>> <span class="clue-key">registry key: <code><<print setup.clues[_c].registryKey>></code></span></li><</for>></ol><</if>>
 <<returnlink>>
 </div>

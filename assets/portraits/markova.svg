@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" width="240" height="300" overflow="hidden" role="img" aria-label="Lena Markova, press-card photograph (illustration)">
+<title>Lena Markova, press-card photograph (illustration)</title>
+<defs>
+<linearGradient id="bg-markova" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8d0bd"/><stop offset="1" stop-color="#b9ae95"/></linearGradient>
+<radialGradient id="skin-markova" cx="0.45" cy="0.4" r="0.7"><stop offset="0" stop-color="#d4c3a3"/><stop offset="0.7" stop-color="#b9a47f"/><stop offset="1" stop-color="#9c8763"/></radialGradient>
+<radialGradient id="vig-markova" cx="0.5" cy="0.45" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#2a2014" stop-opacity="0.35"/></radialGradient>
+<filter id="grain-markova" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="49"/><feColorMatrix values="0 0 0 0 0.18  0 0 0 0 0.14  0 0 0 0 0.09  0 0 0 0.16 0"/></filter>
+</defs>
+<rect width="240" height="300" fill="url(#bg-markova)"/>
+<clipPath id="clip-markova"><rect width="240" height="300"/></clipPath>
+<g clip-path="url(#clip-markova)"><g transform="translate(-14 -22) scale(1.12)">
+<path d="M6 300 C14 252 62 226 96 220 L144 220 C178 226 226 252 234 300 Z" fill="#4a4033"/>
+<path d="M100 218 L120 244 L140 218 L146 232 L120 262 L94 232 Z" fill="#d8cfbb"/>
+<path d="M90 222 L118 262 L104 300 L50 300 L60 250 Z" fill="#8d8068"/><path d="M150 222 L122 262 L136 300 L190 300 L180 250 Z" fill="#8d8068"/>
+<path d="M90 222 L70 236 L84 252 Z M150 222 L170 236 L156 252 Z" fill="#7a6e58"/>
+<path d="M104 177 L104 226 Q120 236 136 226 L136 177 Z" fill="#a8936e"/>
+<path d="M70 140 C64 96 86 72 120 72 C154 72 176 96 170 140 C172 180 178 214 182 232 L150 226 L148 160 L92 160 L90 226 L58 232 C62 214 68 180 70 140 Z" fill="#2e271e"/>
+<path d="M80 132 C80 77 160 77 160 132 C160 164 144 193 120 193 C96 193 80 164 80 132 Z" fill="url(#skin-markova)"/>
+<path d="M97 125 Q107 120 115 125" stroke="#2f281f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M125 125 Q133 120 143 125" stroke="#2f281f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<ellipse cx="106" cy="138" rx="6" ry="3.2" fill="#2f281f"/><ellipse cx="134" cy="138" rx="6" ry="3.2" fill="#2f281f"/>
+<path d="M120 142 Q116 160 112 165 Q120 169 128 165" stroke="#7a6548" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M108 180 Q120 183 132 180" stroke="#5f4532" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+<path d="M78 138 C74 98 94 80 120 80 C146 80 166 98 162 138 C158 112 146 98 126 96 C118 108 100 112 84 120 C80 126 78 132 78 138 Z" fill="#2e271e"/>
+</g></g>
+<rect width="240" height="300" fill="url(#vig-markova)"/>
+<rect width="240" height="300" filter="url(#grain-markova)"/>
+<rect x="3" y="3" width="234" height="294" fill="none" stroke="#f3eddd" stroke-width="6"/>
+</svg>
