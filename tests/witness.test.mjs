@@ -273,6 +273,16 @@ test('the Notebook stops saying "for Irina\'s sake" once Markova has her own rea
   assert.equal(setup.peopleNotes(v)[3], setup.relationTexts.markova.friendly);
 });
 
+test('a carbon copy hidden from Rudin: the original is in his safe, not box twelve', () => {
+  const v = structuredClone(setup.newGame()); v.act = 'act3'; setup.setDoc(v, 'd4', 'seen');
+  setup.decideFiling(v, 'copied'); setup.decideRoute(v, 'rudin'); setup.answerRudin(v, 'nobody');
+  v.flags.markovaContact = true;
+  assert.match(sim.render('A3_Call_Markova', v), /The original is in Rudin's safe/);
+  const [, w] = go('A3_Call_Markova', v, /on my way/);
+  const [, x] = go('A3_Exit', w, /December 1991|Continue/);
+  assert.match(sim.render('Epilogue_Witness', x), /went into Rudin's safe on 20 August/);
+});
+
 test('new Russian terms are in the glossary', () => {
   for (const id of ['podlinnik', 'istochnik', 'kopiya']) assert.ok(setup.glossary[id], id);
   const all = [...sim.passages.values()].map((p) => p.text).join('\n');

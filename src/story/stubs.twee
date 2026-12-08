@@ -1,29 +1,3 @@
-:: Stub_Loyalist [stub]
-<div class="stub-card">
-<span class="ru-name" lang="ru">Верный</span>
-<h1>The Loyalist</h1>
-<span class="stub-flag">Branch in development · final version</span>
-
-In this ending, Volkov destroys the files as ordered and stays with the Party until the doors are sealed. It explores <strong>institutional collapse from the inside</strong>: a man who sincerely believes he protected the country from chaos, left holding nothing.
-
-<<set _c to setup.loyalistCircumstances(State.variables)>><div class="stub-draft"><p>Recorded for this ending:</p><ul>
-<<if _c.includes("handedPersonally")>><li>On Friday you carried the packet to Rudin yourself, so that he would know who brought it.</li><<elseif _c.includes("surrenderedEarly")>><li>You handed the packet to Rudin on Tuesday, before anyone ordered you to.</li><<else>><li>On Friday you fed the special correspondence into the shredder, as ordered.</li><</if>>
-<<if _c.includes("copyExisted")>><li>The carbon copy you typed on Monday night went the same way.</li><</if>>
-<<if _c.includes("rudinVouches")>><li>Rudin will vouch for you, for whatever that is now worth.</li><<elseif _c.includes("rudinDistrusts")>><li>Rudin never quite trusted you, and he will say so if asked.</li><</if>>
-<<if _c.includes("rudinProtected")>><li>Rudin kept your name off his list. You owe him now.</li><</if>>
-<<if _c.includes("leaning-loyalty")>><li>You still believe you did the right thing.</li><<elseif _c.includes("leaning-survival")>><li>You did what kept your family safe, and you tell yourself that is the same thing.</li><<elseif _c.includes("leaning-reform")>><li>You did as you were told, and you have not stopped arguing with yourself about it.</li><</if>>
-<<if _c.includes("reportedBelova")>><li>You reported Irina Belova's call. She knows.</li><</if>>
-<<if _c.includes("zaitsevAlly")>><li>Zaitsev still nods to you when you pass in the street.</li><</if>>
-</ul></div>
-
-This branch is in development for the final version of the game. Two complete routes currently lead to <em>The Survivor</em> and <em>The Witness</em>.
-
-<div class="choices"><<link "Load a saved game">><<run UI.saves()>><</link>>
-<<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
-[[Title screen|Start]]</div>
-</div>
-
-
 :: Stub_Scapegoat [stub]
 <div class="stub-card">
 <span class="ru-name" lang="ru">Козёл отпущения</span>
@@ -32,7 +6,7 @@ This branch is in development for the final version of the game. Two complete ro
 
 Too many small risks added up: the questions, the calls, the copies, the trust placed in the wrong people. In this ending Volkov is named in the investigation of the coup's organisers. It explores what happens to <strong>individuals when authoritarian structures collapse</strong>: relatively innocent intentions, real consequences.
 
-This branch is in development for the final version of the game. To reach <em>The Survivor</em> or <em>The Witness</em>, play again and take fewer risks.
+This branch is in development for the final version of the game. To reach <em>The Survivor</em>, <em>The Witness</em> or <em>The Loyalist</em>, play again and take fewer risks.
 
 <div class="choices">[[Title screen|Start]]
 <<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>></div>

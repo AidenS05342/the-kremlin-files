@@ -1,0 +1,44 @@
+:: A3_Shredder [scene]
+<div class="scene-body">
+<p class="lead">The shredding room, basement · 23 August · 15:00</p>
+
+The shredder was built for a few sheets at a time. It has been running since lunch and smells of hot dust. Someone has propped the door open with a fire bucket. On a transistor radio on the windowsill, an announcer reads the decree again. The Party whose order you are carrying out was suspended today. Nobody in the room mentions it.
+
+<<set _c to setup.loyalistCircumstances(State.variables)>><<if _c.includes("handedPersonally") or _c.includes("surrenderedEarly")>><<if _c.includes("handedPersonally")>>An hour ago you watched Rudin put Packet 7/С into his safe.<<else>>Packet 7/С has been in Rudin's safe since Tuesday.<</if>> Now he comes down with a canvas bag and empties his safe into the machine himself, with his back to the room. You do not see what goes into the shredder and what stays in the bag.<<elseif $flags.shreddedOriginal>>You feed Packet 7/С into the machine yourself, a page at a time. The list of measures. The draft telegram. The margin note goes in last, and comes out as grey string like everything else.<<else>>Box twelve goes into the machine an armful at a time. Somewhere in it is Packet 7/С. You do not look for it.<</if>><<if _c.includes("hidCopy") and setup.packet(State.variables).copy is "destroyed">> Then your carbon copy, the one Rudin never knew about. Nobody else knew it existed.<<elseif setup.packet(State.variables).copy is "destroyed">> Then your carbon copy.<</if>>
+
+<<if $flags.reportedBelova or $flags.confessedBelova>>Irina Belova comes in with a box of her own. When she sees you, she puts it down on the far side of the room.<<elseif $flags.toldBelova and $trust.belova gte 1>>Irina Belova comes in with a box of her own and watches you for a moment. “Is it in there?” she asks quietly. You do not answer, and she does not ask again.<<else>>Irina Belova comes in with a box of her own and nods to you, as she would to anyone.<</if>>
+
+Zaitsev is the last to come down. He is carrying the first drawer of the <<ru "kartoteka">>, the card index, against his chest.
+
+<<if $trust.zaitsev gte 1>><div class="speaker" data-who="zaitsev"><div class="speaker-portrait"></div><div><span class="speaker-name">Pyotr Fomich Zaitsev</span><span class="speaker-role">Archivist</span></div></div>
+
+<p class="say">Not the index, Andrei Nikolaevich. The index is not secret. It is only memory: what came in, when, and where it went. Help me take it out by the boiler-room stairs, and nobody will miss it until it is too late to miss it.</p>
+
+<div class="choices"><<link "Take the other end of the drawer.">><<run setup.cardIndex(State.variables, "saved")>><<goto "A3_Act">><</link>>
+<<link "“The order was everything, Pyotr Fomich.” Feed the drawer into the shredder.">><<run setup.cardIndex(State.variables, "fed")>><<goto "A3_Act">><</link>></div><<else>>He does not ask anyone for help. He takes the drawers down the boiler-room stairs one at a time, and nobody stops him.
+
+<div class="continue"><<link "Rudin sends for you →">><<goto "A3_Act">><</link>></div><</if>>
+</div>
+
+
+:: A3_Act [scene conversation]
+<<set $time to "16:00">>
+<div class="scene-body">
+<p class="lead">Rudin's office · 16:00</p>
+<div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
+
+The safe stands open and empty. Rudin has typed a single sheet himself, with two fingers: an <<ru "akt">>, a formal record, stating that the special correspondence of the sector was destroyed on 23 August 1991 in the presence of the undersigned. There is a line for his signature, and a line for a witness.<<if $flags.hidCopy and setup.packet(State.variables).copy is "destroyed">> It lists Packet 7/С, one copy. It does not list your carbon.<</if>>
+
+<<if $flags.rudinPledge is "party">>“You will tell me this is not procedure,” he says. “It is the only procedure left.”<<elseif $flags.rudinPledge is "man">>“You never saw the margin,” he says. “Now nobody ever will. That is what this paper is for.”<<elseif $flags.rudinPledge is "question">>“You asked me on Tuesday who gave it to me,” he says. “That is the kind of question this paper is for.”<</if>>
+
+You ask him, because someone should, on whose authority. The Party was suspended today.
+
+<p class="say">On mine. It is the last thing in this building I still have authority over.</p>
+
+<<if setup.rudinStance(State.variables) is "protects">><p class="say">When they come, Andrei Nikolaevich, there must be a paper that says this was done properly, by people who did their duty. A paper is all any of us will have. I would like your name to be next to mine.</p><<elseif setup.rudinStance(State.variables) is "names">><p class="say">Sign it. I am not asking.</p>
+
+He is not, quite, looking at you.<<else>><p class="say">It needs a witness. You were there.</p><</if>>
+
+<div class="choices"><<link "Sign as witness.">><<run setup.signAct(State.variables, true)>><<set $time to "16:30">><<goto "A3_Exit">><</link>>
+<<link "“Sign it yourself, Gennady Ivanovich. I only carried the boxes.”">><<run setup.signAct(State.variables, false)>><<set $time to "16:30">><<goto "A3_Exit">><</link>></div>
+</div>

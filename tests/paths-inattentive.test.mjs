@@ -36,3 +36,8 @@ test('without clues or the terminal, the Witness can still be reached by either 
   const w = ends.filter((e) => e.passage === 'Epilogue_Witness');
   assert.ok(w.some((e) => e.v.flags.markovaViaBelova) && w.some((e) => !e.v.flags.markovaViaBelova));
 });
+
+test('without clues or the terminal, the Loyalist is reached by surrender and by shredding', () => {
+  const l = ends.filter((e) => e.passage === 'Epilogue_Loyalist');
+  assert.ok(l.some((e) => e.v.flags.finalDecision === 'surrendered') && l.some((e) => e.v.flags.finalDecision === 'destroyed'));
+});

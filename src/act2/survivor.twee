@@ -34,23 +34,6 @@ At Staraya Ploshchad the corridors are almost silent. Nobody has had any instruc
 </div>
 
 
-:: A2_Rudin [scene placeholder]
-<div class="scene-body">
-<p class="lead">Rudin's office · 20 August · 11:20</p>
-<div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
-
-You put the grey folder on Rudin's desk. He does not open it. For a moment he looks almost grateful.
-
-<<if $docs.d4 and $docs.d4.copy is "surrendered">><p class="say">And a carbon copy. Typed by you, Andrei Nikolaevich? I will remember that you brought it to me. I will also remember that you made it.</p><<else>><p class="say">You did the right thing. The Party does not forget the people who stood by it in a difficult week.</p><</if>>
-
-He puts the folder in his own safe and turns the key twice.
-
-<div class="placeholder-note"><span class="stub-flag">Route in development · final version</span> The rest of Act II on this route will be written in a later phase. The story continues with the night of 20–21 August.</div>
-
-<div class="continue"><<link "That night →">><<set $time to "23:30">><<goto "A2_Night">><</link>></div>
-</div>
-
-
 :: A2_Intercept [scene]
 <<if not $flags.a2Intercept>><<set $flags.a2Intercept to true>><<run State.variables.tray.pushUnique("d5")>><</if>>
 <div class="scene-body">

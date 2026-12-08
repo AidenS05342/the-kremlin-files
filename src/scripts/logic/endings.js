@@ -25,12 +25,12 @@
 	setup.PACKET_ORIGINAL = ['tray', 'registry', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
 	setup.PACKET_COPY = ['none', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
 
-	/* Ending id → passage. Loyalist and Scapegoat are placeholder cards until their
-	   narrative phases. */
+	/* Ending id → passage. The Scapegoat is a placeholder card until its narrative
+	   phase. */
 	setup.ENDINGS = {
 		survivor: 'Epilogue_Survivor',
 		witness: 'Epilogue_Witness',
-		loyalist: 'Stub_Loyalist',
+		loyalist: 'Epilogue_Loyalist',
 		scapegoat: 'Stub_Scapegoat'
 	};
 
@@ -157,13 +157,10 @@
 			v.flags.pressArranged = true;
 			v.flags.route = 'witness';
 		} else {
-			/* Hand everything to Rudin. A carbon copy tells him Volkov copied a secret file. */
+			/* Hand the packet to Rudin. Whether a carbon copy goes with it is Volkov's
+			   answer to Rudin's question in A2_Rudin (setup.answerRudin). */
 			setup.addPull(v, 'loyalty', 2);
 			setup.adjustTrust(v, 'rudin', 1);
-			if (setup.packet(v).copy === 'concealed') {
-				setup.movePacket(v, 'copy', 'surrendered');
-				setup.addExposure(v, 1);
-			}
 			setup.movePacket(v, 'original', 'surrendered');
 			v.flags.route = 'loyalist';
 		}
@@ -211,7 +208,7 @@
 			v.flags.finalDecision = 'surrendered';
 		} else {
 			setup.addPull(v, 'loyalty', 1);
-			if (p.original === 'concealed') { setup.movePacket(v, 'original', 'destroyed'); }
+			if (p.original === 'concealed') { v.flags.shreddedOriginal = true; setup.movePacket(v, 'original', 'destroyed'); }
 			if (p.copy === 'concealed') { setup.movePacket(v, 'copy', 'destroyed'); }
 			v.flags.finalDecision = p.original === 'surrendered' ? 'surrendered' : 'destroyed';
 		}
@@ -263,19 +260,7 @@
 		return e ? setup.ENDINGS[e] : setup.ENDING_UNRESOLVED;
 	};
 
-	/* How the Loyalist ending plays out depends on earlier relationships and choices.
-	   Keys for the ending text (written in the Loyalist narrative phase). */
-	setup.loyalistCircumstances = function (v) {
-		var out = [];
-		out.push(v.flags.handedPersonally ? 'handedPersonally' : v.flags.finalDecision === 'surrendered' ? 'surrenderedEarly' : 'shreddedHimself');
-		if (v.flags.rudinProtected) { out.push('rudinProtected'); }
-		out.push('leaning-' + setup.leaningKey(v));
-		if (v.trust.rudin >= 2) { out.push('rudinVouches'); } else if (v.trust.rudin <= -1) { out.push('rudinDistrusts'); }
-		if (v.flags.reportedBelova) { out.push('reportedBelova'); }
-		if (v.trust.zaitsev >= 2) { out.push('zaitsevAlly'); }
-		if (setup.packet(v).copy !== 'none') { out.push('copyExisted'); }
-		return out;
-	};
+	/* The Loyalist circumstances are in loyalist.js. */
 
 	/* Story flags: what each one records and what reads it. Kept as a registry so that
 	   a test can catch misspelt flags. `ending` marks flags the ending system reads;
@@ -283,9 +268,9 @@
 	setup.FLAGS = {
 		pDeskInit: 'internal: Prologue tray filled once',
 		pArchive: 'Prologue: how Volkov raised the slip with Zaitsev (tactful | pressed | dropped)',
-		liedToRudin: 'Prologue: told Rudin he never saw the packet (future)',
-		toldRudin: 'Prologue: admitted the routing slip to Rudin (future)',
-		askedRudin: 'Prologue: asked Rudin what is in the packet (future)',
+		liedToRudin: 'Prologue: told Rudin he never saw the packet (A1_Briefing, A2_Rudin, A3_Order; Loyalist epilogue)',
+		toldRudin: 'Prologue: admitted the routing slip to Rudin (A2_Rudin; Loyalist epilogue)',
+		askedRudin: 'Prologue: asked Rudin what is in the packet (A1_Briefing, A2_Rudin)',
 		a1Init: 'internal: Act I tray filled once',
 		a1Brief: 'Act I: response to the briefing (eager | quiet | questioned)',
 		zaitsevPulled: 'Act I: Zaitsev pulled the card from box twelve',
@@ -313,6 +298,16 @@
 		markovaProtects: 'Act III: Markova trusted Volkov enough to protect her source (Witness circumstances)',
 		witnessMotive: 'Act II: what Volkov told Markova about why (reform | loyalty | survival | silent; Witness epilogue)',
 		showedMarkova: 'Act II: opened the briefcase for Markova on the boulevard (+1 Markova, +1 exposure; Witness epilogue)',
-		gaveRegister: 'Act III: told Markova where the registration entry is kept (+1 Markova, -1 Zaitsev; Witness epilogue)'
+		gaveRegister: 'Act III: told Markova where the registration entry is kept (+1 Markova, -1 Zaitsev; Witness epilogue)',
+		rudinAnswer: 'Act II: answer to Rudin\'s "who else has seen it?" (nobody | copy | belova; Loyalist epilogue)',
+		hidCopy: 'Act II: told Rudin there were no copies while keeping the carbon copy (Loyalist epilogue)',
+		confessedBelova: 'Act II: told Rudin about telling Belova (+1 Rudin, -2 Belova; Act III and Loyalist epilogue)',
+		rudinPledge: 'Act II: what Volkov said about Rudin\'s initials (party | man | question; Act III and Loyalist epilogue)',
+		packetReturned: 'Act III: a trusting Rudin handed the surrendered packet back for Volkov to shred himself',
+		savedIndex: 'Act III: helped Zaitsev carry the card index out instead of shredding it (+1 Zaitsev; Loyalist epilogue)',
+		fedIndex: 'Act III: fed the card index to the shredder as ordered (-1 Zaitsev; Loyalist epilogue)',
+		signedAct: 'Act III: signed Rudin\'s record of destruction as witness (+1 Rudin, +1 exposure; Loyalist epilogue)',
+		shreddedOriginal: 'Act III: Volkov fed the original packet into the shredder with his own hands (Loyalist epilogue)',
+		refusedAct: 'Act III: refused to sign Rudin\'s record of destruction (-1 Rudin; Loyalist epilogue)'
 	};
 }());

@@ -104,7 +104,7 @@
 	setup.alignmentOptions = function (v) {
 		var evidence = setup.hasEvidence(v);
 		return {
-			handToRudin: setup.committed(v, 'loyalty') && evidence,
+			handToRudin: setup.committed(v, 'loyalty') && evidence && !v.flags.packetReturned,
 			askWhoWrote: setup.committed(v, 'reform') && !v.flags.askedWhoWrote,
 			serviceGate: setup.committed(v, 'survival') && evidence
 		};

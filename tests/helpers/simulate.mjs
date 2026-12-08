@@ -199,43 +199,74 @@ export function createSimulator(model = { marksClues: true, terminal: 'all' }) {
    * loops alike). States are de-duplicated ignoring variables no condition reads.
    */
   function explore(start, v, { ignore = ['glossary', 'notesSeen', 'backTo', 'time', 'date'], limit = 3000000, onVisit } = {}) {
-    const nodes = new Map(); // key -> { name, parent, label, children }
+    // Compact bookkeeping (Phase 6): states are numbered, and each is stored as its
+    // passage, its first parent and the label of the choice that reached it (labels
+    // are interned). Edges are two flat integer lists. Nothing is pruned: every state
+    // and every choice is still explored.
+    const ids = new Map(); // state key (sha1) -> id
+    const nameOf = []; const parentOf = []; const labelOf = [];
+    const labelIds = new Map(); const labels = [];
+    const intern = (s) => { let i = labelIds.get(s); if (i === undefined) { i = labels.length; labels.push(s); labelIds.set(s, i); } return i; };
+    const edgeFrom = []; const edgeTo = [];
     const endings = [];
     const keyOf = (name, state) => createHash('sha1')
       .update(name + JSON.stringify(state, (k, val) => (ignore.includes(k) ? undefined : val))).digest('base64');
-    const pathOf = (key) => {
+    const pathOf = (id) => {
       const out = [];
-      for (let k = key; k; k = nodes.get(k).parent) out.push(nodes.get(k).label);
+      for (let i = id; i !== -1; i = parentOf[i]) out.push(labels[labelOf[i]]);
       return out.reverse();
     };
-    const stack = [{ name: start, v, parent: null, label: start }];
+    const stack = [{ name: start, v, parent: -1, label: start }];
     while (stack.length) {
       const { name, v: state, parent, label } = stack.pop();
       const key = keyOf(name, state);
-      if (parent) nodes.get(parent).children.push(key);
-      if (nodes.has(key)) continue;
-      nodes.set(key, { name, parent, label, children: [] });
-      if (nodes.size > limit) throw new Error('state limit exceeded');
+      let id = ids.get(key);
+      const seen = id !== undefined;
+      if (!seen) {
+        id = nameOf.length;
+        ids.set(key, id);
+        nameOf.push(intern(name)); parentOf.push(parent); labelOf.push(intern(label));
+        if (id >= limit) throw new Error('state limit exceeded');
+      }
+      if (parent !== -1) { edgeFrom.push(parent); edgeTo.push(id); }
+      if (seen) continue;
       const live = structuredClone(state);
       const shown = view(name, live);
       if (onVisit) onVisit(name, live, shown);
-      if (isEnding(name)) { endings.push({ passage: name, v: live, key }); continue; }
+      if (isEnding(name)) {
+        // Keep the ending's state without the variables that never distinguish states
+        // (they are ignored for de-duplication too, and no assertion reads them).
+        for (const k of ignore) delete live[k];
+        endings.push({ passage: name, v: live, id });
+        continue;
+      }
       for (const c of shown.choices) {
         if (model.terminal === 'never' && c.target === 'Terminal') continue;
         const step = take(c, live);
         if (!step || step[0] === 'Start') continue; // non-navigating, or leaving for the title
-        stack.push({ name: step[0], v: step[1], parent: key, label: `${c.label} → ${step[0]}` });
+        stack.push({ name: step[0], v: step[1], parent: id, label: `${c.label} → ${step[0]}` });
       }
     }
-    // Which states can still reach an ending? Walk the graph backwards from the endings.
-    const parents = new Map();
-    for (const [k, n] of nodes) for (const c of n.children) (parents.get(c) || parents.set(c, []).get(c)).push(k);
-    const canEnd = new Set(endings.map((e) => e.key));
-    const queue = [...canEnd];
-    while (queue.length) for (const p of parents.get(queue.pop()) || []) if (!canEnd.has(p)) { canEnd.add(p); queue.push(p); }
-    const stuck = [...nodes.keys()].filter((k) => !canEnd.has(k)).map((k) => ({ passage: nodes.get(k).name, path: pathOf(k) }));
-    for (const e of endings) Object.defineProperty(e, 'path', { get: () => pathOf(e.key) });
-    return { endings, stuck, states: nodes.size };
+    // Which states can still reach an ending? Walk the graph backwards from the endings
+    // (reverse adjacency in compressed form: parents of node i are in rev[start[i]..start[i+1])).
+    const n = nameOf.length;
+    const start_ = new Int32Array(n + 1);
+    for (const t of edgeTo) start_[t + 1]++;
+    for (let i = 0; i < n; i++) start_[i + 1] += start_[i];
+    const rev = new Int32Array(edgeTo.length);
+    const fill = start_.slice(0, n);
+    for (let e = 0; e < edgeTo.length; e++) rev[fill[edgeTo[e]]++] = edgeFrom[e];
+    const canEnd = new Uint8Array(n);
+    const queue = endings.map((e) => e.id);
+    for (const i of queue) canEnd[i] = 1;
+    while (queue.length) {
+      const i = queue.pop();
+      for (let k = start_[i]; k < start_[i + 1]; k++) { const p = rev[k]; if (!canEnd[p]) { canEnd[p] = 1; queue.push(p); } }
+    }
+    const stuck = [];
+    for (let i = 0; i < n; i++) if (!canEnd[i]) stuck.push({ passage: labels[nameOf[i]], path: pathOf(i) });
+    for (const e of endings) Object.defineProperty(e, 'path', { get: () => pathOf(e.id) });
+    return { endings, stuck, states: n };
   }
 
   /** A fresh game that has just clicked "New game" on the title screen. */

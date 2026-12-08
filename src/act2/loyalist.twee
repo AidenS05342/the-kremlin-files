@@ -1,0 +1,68 @@
+:: A2_Rudin [scene conversation]
+<<set $time to "11:20">>
+<div class="scene-body">
+<p class="lead">Rudin's office · 20 August · 11:20</p>
+<div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
+
+<<set _stance to setup.rudinStance(State.variables)>><<if $flags.a1Decision is "kept">>You put the grey folder on Rudin's desk.<<else>>You tell Rudin that Packet 7/С is back in box twelve. He telephones the archive, and ten minutes later Zaitsev himself brings up the grey folder, puts it on the desk, and leaves without looking at you.<</if>> <<if _stance is "protects">>Rudin does not open it. For a moment he looks almost grateful.<<elseif _stance is "names">>Rudin opens it before you have sat down, counts the pages, and only then looks at you. “Why today, Andrei Nikolaevich? Why not on Monday?”<<else>>Rudin turns the folder round to face him and reads the first page slowly, the way he reads everything.<</if>>
+
+<<if $flags.toldRudin>><p class="say">On the twelfth you told me about the routing slip. You were the only man in this sector who did. I remember that.</p><<elseif $flags.liedToRudin>><p class="say">On the twelfth you told me you had never seen it. I will not ask why. I will remember that you brought it today.</p><<elseif $flags.askedRudin>><p class="say">On the twelfth you asked me what was in it. Well. Now you know.</p><</if>><<if $flags.rudinSigned>> <p class="say">I signed for this card myself, on Monday. I thought then that you would bring it back to me.</p><</if>><<if $flags.reportedBelova>> <p class="say">And you told me about Belova's telephone call. That was correct, and it was not easy.</p><</if>>
+
+<p class="say">Sit down. A list like this is not a crime, Andrei Nikolaevich. It is a plan, like a thousand others in this building. Plans are made in case. But a plan taken out of its folder becomes whatever the man holding it wants it to be.</p>
+
+<p class="say">If the Committee holds, nobody will ever ask for this paper. If it does not hold, it will be the first thing they look for, and the men who wrote it will be looking for somebody who kept it. Either way it belongs in my safe, not in a referent's drawer.</p>
+
+He looks out of the window, towards the river and the White House you cannot see from here.
+
+<p class="say">Twenty-six years in this building, and I have never before not known what tomorrow's instructions would be.</p>
+
+<p class="say">What holds a building like this together is not the Committee, or the General Secretary. It is that a paper goes where it is sent. The day referents begin to decide for themselves where papers go, there is no building. So. Who else has seen it? Did you make a copy? Copies are how secrets become rumours.</p>
+
+<div class="choices"><<set _ans to setup.rudinAnswers(State.variables)>><<link `_ans.copy ? "“Nobody, Gennady Ivanovich. There are no copies.” (The carbon copy stays in your drawer.)" : "“Nobody, Gennady Ivanovich.”"`>><<run setup.answerRudin(State.variables, "nobody")>><<goto "A2_Rudin_Margin">><</link>><<if _ans.copy>>
+<<link "Fetch the carbon copy from your drawer and put it on top of the folder.">><<run setup.answerRudin(State.variables, "copy")>><<goto "A2_Rudin_Margin">><</link>><</if>><<if _ans.belova>>
+<<link `"Tell him that on Monday you told Irina Belova about the draft." + (_ans.copy ? " (The carbon copy stays in your drawer.)" : "")`>><<run setup.answerRudin(State.variables, "belova")>><<goto "A2_Rudin_Margin">><</link>><</if>></div>
+</div>
+
+
+:: A2_Rudin_Margin [scene conversation]
+<div class="scene-body">
+<p class="lead">Rudin's office · 11:40</p>
+<div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
+
+<<if $flags.rudinAnswer is "copy">>He looks at the carbon copy for a long time.
+
+<p class="say">Typed by you. I will remember that you brought it to me, Andrei Nikolaevich. I will also remember that you made it.</p><<elseif $flags.rudinAnswer is "belova">>He writes her name on his blotter, and then crosses it out, carefully, so that it can still be read.
+
+<p class="say">Irina Sergeyevna has always read too many newspapers. Thank you. That cannot have been easy.</p><<elseif $flags.hidCopy>>“Good,” he says. You think of the carbon copy in your drawer, under the typewriter ribbons, and keep your face still.<<else>>“Good,” he says.<</if>>
+
+He turns to the last page. The margin note. His own initials, in his own hand. He reads it the way a man reads his signature on a document he had hoped not to see again.
+
+<<set _stance to setup.rudinStance(State.variables)>><<if _stance is "protects">><p class="say">One line. They brought me the list on the fourteenth and I wrote one line on it, as I have written ten thousand lines. That is what a deputy head of sector is for. In this building you do not ask who drafted a paper. You will understand that one day, or you will not need to.</p><<elseif _stance is "names">>He lays his hand flat over the margin, as if you had not already read it.
+
+<p class="say">You have seen nothing on this page that concerns you.</p><<else>><p class="say">One line. I have written ten thousand like it.</p><</if>>
+
+<div class="choices"><<link "“It belongs to the Party, Gennady Ivanovich, not to either of us. It should be registered with the special section.”">><<run setup.pledgeToRudin(State.variables, "party")>><<goto "A2_Rudin_End">><</link>>
+<<link "“I never saw the margin, Gennady Ivanovich. Not then, and not now.”">><<run setup.pledgeToRudin(State.variables, "man")>><<goto "A2_Rudin_End">><</link>>
+<<link "“Who gave it to you to initial?”">><<run setup.pledgeToRudin(State.variables, "question")>><<goto "A2_Rudin_End">><</link>></div>
+</div>
+
+
+:: A2_Rudin_End [scene conversation]
+<div class="scene-body">
+<p class="lead">Rudin's office · 11:50</p>
+<div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
+
+<<if $flags.rudinPledge is "party">>“The special section.” He almost smiles. <p class="say">The special section is a man called Kostin, who has not come in since Monday. Procedure, Andrei Nikolaevich, is how this paper came to be written in the first place.</p><<elseif $flags.rudinPledge is "man">>He looks at you as if he were seeing you for the first time.
+
+<p class="say">Then we understand each other. In a week like this, that is worth more than a signature.</p><<elseif setup.rudinStance(State.variables) is "protects">><p class="say">A man who telephoned. That is all I am going to say, and it is more than I should.</p><<else>><p class="say">That is not a question a referent asks his deputy head of sector.</p>
+
+He writes something on his blotter, and does not cross it out.<</if>>
+
+He puts the folder in his own safe and turns the key twice.
+
+When you reach the door he says, without looking up: “If anyone asks you about this packet, Andrei Nikolaevich, you send them to me. Whoever they are.” It sounds like an order. It also sounds like a man asking for something.
+
+<<if $flags.confessedBelova>>In the corridor Irina passes you with an armful of newspapers and smiles. She does not know yet.<<elseif $flags.hidCopy>>Back in Room 412 the carbon copy is where you left it, under the typewriter ribbons.<<else>>Back in Room 412 your desk drawer is empty for the first time in a week.<</if>> The curfew begins at eleven.
+
+<div class="continue"><<link "That night →">><<set $time to "23:30">><<goto "A2_Night">><</link>></div>
+</div>

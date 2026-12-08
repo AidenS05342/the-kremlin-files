@@ -90,9 +90,11 @@ test('Act II: keeping a filed packet means taking it back out of box twelve', ()
   assert.equal(v.flags.route, 'survivor');
 });
 
-test('Act II: giving the file to Rudin surrenders the original and any carbon copy', () => {
+test('Act II: giving the file to Rudin surrenders the original; the carbon copy is Volkov\'s answer', () => {
   const v = actOne(); setup.decideFiling(v, 'copied');
   setup.decideRoute(v, 'rudin');
+  assert.deepEqual(plain(setup.packet(v)), { original: 'surrendered', copy: 'concealed' }, 'Rudin has not asked yet (A2_Rudin)');
+  setup.answerRudin(v, 'copy');
   assert.deepEqual(plain(setup.packet(v)), { original: 'surrendered', copy: 'surrendered' });
   assert.equal(setup.packetHeld(v), 'none');
   assert.equal(v.exposure, 2, 'handing over a carbon copy reveals that Volkov made one');
@@ -211,7 +213,7 @@ test('the Loyalist is a decision, not a fallback: invalid states have no ending'
 test('loyalist circumstances reflect earlier relationships and decisions', () => {
   const v = actOne(); setup.decideFiling(v, 'copied');
   v.trust.rudin = 1; v.flags.reportedBelova = true;
-  setup.decideRoute(v, 'rudin'); setup.decideFinal(v, 'comply');
+  setup.decideRoute(v, 'rudin'); setup.answerRudin(v, 'copy'); setup.decideFinal(v, 'comply');
   assert.deepEqual([...setup.loyalistCircumstances(v)].sort(),
-    ['copyExisted', 'leaning-loyalty', 'reportedBelova', 'rudinProtected', 'rudinVouches', 'surrenderedEarly']);
+    ['copyExisted', 'copyToRudin', 'indexAlone', 'leaning-loyalty', 'reportedBelova', 'rudinProtected', 'rudinVouches', 'surrenderedEarly']);
 });

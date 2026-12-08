@@ -72,7 +72,7 @@ test('each route can still end well: the threshold is not too low', () => {
   const ok = (route, passage) => ends.some((e) => e.v.flags.route === route && e.passage === passage);
   assert.ok(ok('survivor', 'Epilogue_Survivor'));
   assert.ok(ok('witness', 'Epilogue_Witness'));
-  assert.ok(ok('loyalist', 'Stub_Loyalist'));
+  assert.ok(ok('loyalist', 'Epilogue_Loyalist'));
 });
 
 test('every end state has a final decision consistent with the documents', () => {
@@ -128,10 +128,10 @@ test('carbon copies are handled on every path', () => {
   for (const e of copied) {
     const p = setup.packet(e.v);
     assert.notEqual(p.copy, 'none', 'the copy is never lost track of');
-    assert.notEqual(p.original, 'concealed', 'a copier never ends up with the original unless he retook it');
-    if (e.passage === 'Epilogue_Survivor') {
+    if (!e.v.flags.packetReturned) assert.notEqual(p.original, 'concealed', 'a copier never ends up with the original unless Rudin gave it back');
+    if (e.passage === 'Epilogue_Survivor' && !e.v.flags.packetReturned) {
       assert.equal(setup.packetHeld(e.v), 'copy');
-      assert.equal(p.original, 'destroyed');
+      assert.equal(p.original, e.v.flags.hidCopy ? 'surrendered' : 'destroyed', 'shredded from box twelve, or still in Rudin\'s safe');
     }
   }
 });
@@ -163,7 +163,7 @@ test('the Survivor storyline is playable from the title screen (scripted walkthr
 test('every played path ends in a meaningful decision, never the invalid-state page', () => {
   assert.equal(unresolved.length, 0);
   for (const e of ends) assert.equal(setup.endingProblem(e.v), null, `${e.passage}: ${setup.endingProblem(e.v)}`);
-  const loyal = ends.filter((e) => e.passage === 'Stub_Loyalist');
+  const loyal = ends.filter((e) => e.passage === 'Epilogue_Loyalist');
   assert.ok(loyal.every((e) => ['destroyed', 'surrendered'].includes(e.v.flags.finalDecision)));
 });
 
@@ -196,14 +196,14 @@ test('every alignment opportunity and relationship effect occurs on some path', 
   const flags = ['handedPersonally', 'serviceGate', 'askedWhoWrote', 'rudinSigned', 'signedForPacket',
     'markovaViaBelova', 'rudinProtected', 'rudinNamedYou', 'markovaProtects'];
   for (const f of flags) assert.ok(ends.some((e) => e.v.flags[f]), `flag ${f} never set`);
-  for (const p of ['A1_Rudin_Access', 'A1_Zaitsev', 'A3_Question', 'A2_Press', 'A2_Rudin', 'A2_Meeting', 'A2_Meeting_Paper', 'A2_Meeting_End', 'A3_Call_Markova']) assert.ok(seenPassages.has(p), `${p} never reached`);
+  for (const p of ['A1_Rudin_Access', 'A1_Zaitsev', 'A3_Question', 'A2_Press', 'A2_Rudin', 'A2_Meeting', 'A2_Meeting_Paper', 'A2_Meeting_End', 'A3_Call_Markova', 'A2_Rudin_Margin', 'A2_Rudin_End', 'A3_Shredder', 'A3_Act']) assert.ok(seenPassages.has(p), `${p} never reached`);
 });
 
 test('players can progress despite damaged relationships', () => {
   const damaged = ends.filter((e) => e.v.trust.rudin <= -1 && e.v.trust.zaitsev <= 0 && e.v.trust.belova <= -1);
   assert.ok(damaged.length > 0);
   const endings = new Set(damaged.map((e) => e.passage));
-  assert.ok(endings.has('Epilogue_Survivor') && endings.has('Stub_Loyalist'), [...endings].join(', '));
+  assert.ok(endings.has('Epilogue_Survivor') && endings.has('Epilogue_Loyalist'), [...endings].join(', '));
 });
 
 // ---- Phase 5: the Witness storyline ----
@@ -249,4 +249,52 @@ test('the Witness storyline is playable from the title screen (scripted walkthro
   assert.equal(setup.packet(v).original, 'destroyed');
   assert.ok(v.exposure < setup.EXPOSURE_THRESHOLD);
   assert.match(sim.render(name, v), /quoted your carbon copy/);
+});
+
+// ---- Phase 6: the Loyalist storyline ----
+test('the Loyalist is reached in every major variation', () => {
+  const l = ends.filter((e) => e.passage === 'Epilogue_Loyalist');
+  const has = (k) => l.some((e) => setup.loyalistCircumstances(e.v).includes(k));
+  for (const k of ['handedPersonally', 'surrenderedEarly', 'returnedByRudin', 'shreddedHimself', 'rudinProtected',
+    'rudinVouches', 'rudinDistrusts', 'reportedBelova', 'confessedBelova', 'copyExisted', 'hidCopy', 'copyToRudin',
+    'pledge-party', 'pledge-man', 'pledge-question', 'indexSaved', 'indexFed', 'indexAlone', 'signedAct', 'refusedAct',
+    'toldRudin', 'liedToRudin', 'leaning-loyalty', 'leaning-reform', 'leaning-survival', 'leaning-torn']) {
+    assert.ok(has(k), `no Loyalist ending with ${k}`);
+  }
+  assert.ok(l.some((e) => e.v.flags.shreddedOriginal), 'Volkov shreds the original with his own hands');
+  assert.ok(l.some((e) => !e.v.flags.shreddedOriginal && e.v.flags.finalDecision === 'destroyed'), 'or box twelve goes without him');
+});
+
+test('the Rudin route does not force the Loyalist: a returned packet or a hidden copy reopens every ending', () => {
+  const rudin = new Set(ends.filter((e) => e.v.flags.route === 'loyalist').map((e) => e.passage));
+  assert.deepEqual([...rudin].sort(), Object.values(setup.ENDINGS).sort());
+  const returned = new Set(ends.filter((e) => e.v.flags.packetReturned).map((e) => e.passage));
+  assert.deepEqual([...returned].sort(), Object.values(setup.ENDINGS).sort());
+  assert.ok(ends.some((e) => e.v.flags.hidCopy && e.passage === 'Epilogue_Survivor'));
+  for (const e of ends) if (e.v.flags.packetReturned) assert.ok(e.v.trust.rudin >= 2 || e.v.flags.finalDecision, 'only a trusting Rudin gives it back');
+  assert.ok(ends.every((e) => !['destroyed', 'surrendered'].includes(e.v.flags.finalDecision) || e.path.some((s) => s.endsWith('→ A3_Act'))),
+    'every compliance goes through Rudin\'s record');
+});
+
+test('the Loyalist storyline is playable from the title screen (scripted walkthrough)', () => {
+  const steps = [
+    'Report for duty', 'Go to work', 'Open the routing slip', 'return', 'Take the routing slip down',
+    'ask gently', 'canteen', '(warn her)', 'Answer the phone', '(admit it)', 'Monday', 'Staraya',
+    '(comply eagerly)', 'Read the draft telegram', 'return', 'Search the registry terminal', 'return',
+    'Open Packet 7/С', 'return', 'Answer the phone', 'report the call', 'Type a carbon copy', 'Tuesday',
+    'Go to the archive', 'Give the file to Rudin', 'Fetch the carbon copy', 'belongs to the Party', 'That night',
+    'Wednesday', 'Friday', 'Feed Packet 7/С into the shredder yourself', 'Take the other end of the drawer', 'Sign it yourself', 'December',
+  ];
+  let [name, v] = sim.newGame();
+  for (const step of steps) {
+    const live = structuredClone(v);
+    const { choices } = sim.view(name, live);
+    const c = choices.find((x) => x.label.includes(step));
+    assert.ok(c, `at ${name}: no choice "${step}" among ${choices.map((x) => x.label).join(' | ')}`);
+    [name, v] = sim.take(c, live);
+  }
+  assert.equal(name, 'Epilogue_Loyalist');
+  assert.ok(v.flags.packetReturned);
+  assert.deepEqual({ ...setup.packet(v) }, { original: 'destroyed', copy: 'destroyed' });
+  assert.match(sim.render(name, v), /Rudin gave Packet 7\/С back to you to destroy/);
 });

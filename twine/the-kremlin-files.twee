@@ -57,7 +57,7 @@ Russian words appear with a dotted underline. Hover over one, or tap it, to see 
 
 <h2>Project status</h2>
 
-This is a <strong>prototype</strong> (November 2026). The Prologue and Act I are fully playable and branching, and two complete routes lead through Acts II–III to <em>The Survivor</em> and <em>The Witness</em>. The endings <em>The Loyalist</em> and <em>The Scapegoat</em> are designed and currently appear as clearly marked "in development" cards. Planned work includes the remaining branches and endings, more documents and vocabulary, ambient sound and page-level verification of every citation.
+This is a <strong>prototype</strong> (November 2026). The Prologue and Act I are fully playable and branching, and three complete routes lead through Acts II–III to <em>The Survivor</em>, <em>The Witness</em> and <em>The Loyalist</em>. The ending <em>The Scapegoat</em> is designed and currently appears as a clearly marked "in development" card. Planned work includes the remaining branches and endings, more documents and vocabulary, ambient sound and page-level verification of every citation.
 
 <h2>Built with</h2>
 
@@ -291,6 +291,76 @@ On the way home your trolleybus is diverted. Two streets away, people are carryi
 </div>
 
 
+:: A2_Rudin [scene conversation]
+<<set $time to "11:20">>
+<div class="scene-body">
+<p class="lead">Rudin's office · 20 August · 11:20</p>
+<div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
+
+<<set _stance to setup.rudinStance(State.variables)>><<if $flags.a1Decision is "kept">>You put the grey folder on Rudin's desk.<<else>>You tell Rudin that Packet 7/С is back in box twelve. He telephones the archive, and ten minutes later Zaitsev himself brings up the grey folder, puts it on the desk, and leaves without looking at you.<</if>> <<if _stance is "protects">>Rudin does not open it. For a moment he looks almost grateful.<<elseif _stance is "names">>Rudin opens it before you have sat down, counts the pages, and only then looks at you. “Why today, Andrei Nikolaevich? Why not on Monday?”<<else>>Rudin turns the folder round to face him and reads the first page slowly, the way he reads everything.<</if>>
+
+<<if $flags.toldRudin>><p class="say">On the twelfth you told me about the routing slip. You were the only man in this sector who did. I remember that.</p><<elseif $flags.liedToRudin>><p class="say">On the twelfth you told me you had never seen it. I will not ask why. I will remember that you brought it today.</p><<elseif $flags.askedRudin>><p class="say">On the twelfth you asked me what was in it. Well. Now you know.</p><</if>><<if $flags.rudinSigned>> <p class="say">I signed for this card myself, on Monday. I thought then that you would bring it back to me.</p><</if>><<if $flags.reportedBelova>> <p class="say">And you told me about Belova's telephone call. That was correct, and it was not easy.</p><</if>>
+
+<p class="say">Sit down. A list like this is not a crime, Andrei Nikolaevich. It is a plan, like a thousand others in this building. Plans are made in case. But a plan taken out of its folder becomes whatever the man holding it wants it to be.</p>
+
+<p class="say">If the Committee holds, nobody will ever ask for this paper. If it does not hold, it will be the first thing they look for, and the men who wrote it will be looking for somebody who kept it. Either way it belongs in my safe, not in a referent's drawer.</p>
+
+He looks out of the window, towards the river and the White House you cannot see from here.
+
+<p class="say">Twenty-six years in this building, and I have never before not known what tomorrow's instructions would be.</p>
+
+<p class="say">What holds a building like this together is not the Committee, or the General Secretary. It is that a paper goes where it is sent. The day referents begin to decide for themselves where papers go, there is no building. So. Who else has seen it? Did you make a copy? Copies are how secrets become rumours.</p>
+
+<div class="choices"><<set _ans to setup.rudinAnswers(State.variables)>><<link `_ans.copy ? "“Nobody, Gennady Ivanovich. There are no copies.” (The carbon copy stays in your drawer.)" : "“Nobody, Gennady Ivanovich.”"`>><<run setup.answerRudin(State.variables, "nobody")>><<goto "A2_Rudin_Margin">><</link>><<if _ans.copy>>
+<<link "Fetch the carbon copy from your drawer and put it on top of the folder.">><<run setup.answerRudin(State.variables, "copy")>><<goto "A2_Rudin_Margin">><</link>><</if>><<if _ans.belova>>
+<<link `"Tell him that on Monday you told Irina Belova about the draft." + (_ans.copy ? " (The carbon copy stays in your drawer.)" : "")`>><<run setup.answerRudin(State.variables, "belova")>><<goto "A2_Rudin_Margin">><</link>><</if>></div>
+</div>
+
+
+:: A2_Rudin_Margin [scene conversation]
+<div class="scene-body">
+<p class="lead">Rudin's office · 11:40</p>
+<div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
+
+<<if $flags.rudinAnswer is "copy">>He looks at the carbon copy for a long time.
+
+<p class="say">Typed by you. I will remember that you brought it to me, Andrei Nikolaevich. I will also remember that you made it.</p><<elseif $flags.rudinAnswer is "belova">>He writes her name on his blotter, and then crosses it out, carefully, so that it can still be read.
+
+<p class="say">Irina Sergeyevna has always read too many newspapers. Thank you. That cannot have been easy.</p><<elseif $flags.hidCopy>>“Good,” he says. You think of the carbon copy in your drawer, under the typewriter ribbons, and keep your face still.<<else>>“Good,” he says.<</if>>
+
+He turns to the last page. The margin note. His own initials, in his own hand. He reads it the way a man reads his signature on a document he had hoped not to see again.
+
+<<set _stance to setup.rudinStance(State.variables)>><<if _stance is "protects">><p class="say">One line. They brought me the list on the fourteenth and I wrote one line on it, as I have written ten thousand lines. That is what a deputy head of sector is for. In this building you do not ask who drafted a paper. You will understand that one day, or you will not need to.</p><<elseif _stance is "names">>He lays his hand flat over the margin, as if you had not already read it.
+
+<p class="say">You have seen nothing on this page that concerns you.</p><<else>><p class="say">One line. I have written ten thousand like it.</p><</if>>
+
+<div class="choices"><<link "“It belongs to the Party, Gennady Ivanovich, not to either of us. It should be registered with the special section.”">><<run setup.pledgeToRudin(State.variables, "party")>><<goto "A2_Rudin_End">><</link>>
+<<link "“I never saw the margin, Gennady Ivanovich. Not then, and not now.”">><<run setup.pledgeToRudin(State.variables, "man")>><<goto "A2_Rudin_End">><</link>>
+<<link "“Who gave it to you to initial?”">><<run setup.pledgeToRudin(State.variables, "question")>><<goto "A2_Rudin_End">><</link>></div>
+</div>
+
+
+:: A2_Rudin_End [scene conversation]
+<div class="scene-body">
+<p class="lead">Rudin's office · 11:50</p>
+<div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
+
+<<if $flags.rudinPledge is "party">>“The special section.” He almost smiles. <p class="say">The special section is a man called Kostin, who has not come in since Monday. Procedure, Andrei Nikolaevich, is how this paper came to be written in the first place.</p><<elseif $flags.rudinPledge is "man">>He looks at you as if he were seeing you for the first time.
+
+<p class="say">Then we understand each other. In a week like this, that is worth more than a signature.</p><<elseif setup.rudinStance(State.variables) is "protects">><p class="say">A man who telephoned. That is all I am going to say, and it is more than I should.</p><<else>><p class="say">That is not a question a referent asks his deputy head of sector.</p>
+
+He writes something on his blotter, and does not cross it out.<</if>>
+
+He puts the folder in his own safe and turns the key twice.
+
+When you reach the door he says, without looking up: “If anyone asks you about this packet, Andrei Nikolaevich, you send them to me. Whoever they are.” It sounds like an order. It also sounds like a man asking for something.
+
+<<if $flags.confessedBelova>>In the corridor Irina passes you with an armful of newspapers and smiles. She does not know yet.<<elseif $flags.hidCopy>>Back in Room 412 the carbon copy is where you left it, under the typewriter ribbons.<<else>>Back in Room 412 your desk drawer is empty for the first time in a week.<</if>> The curfew begins at eleven.
+
+<div class="continue"><<link "That night →">><<set $time to "23:30">><<goto "A2_Night">><</link>></div>
+</div>
+
+
 :: Act2_Bulletin [bulletin]
 <div class="bulletin-sheet">
 <div class="bulletin-head"><span><span lang="ru">«ЭХО МОСКВЫ»</span> · RADIO</span><span><span lang="ru">ДЕЙСТВИЕ II</span> · ACT II</span></div>
@@ -324,23 +394,6 @@ At Staraya Ploshchad the corridors are almost silent. Nobody has had any instruc
 <div class="choices"><<set _route to setup.routeOptions(State.variables)>><<if setup.hasEvidence(State.variables)>><<link `setup.packetHeld(State.variables) is "copy" ? "Keep the carbon copy as insurance. Say nothing to anyone." : "Keep the file as insurance. Say nothing to anyone."`>><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><<else>><<link "Take the file back out of box twelve and keep it.">><<run setup.decideRoute(State.variables, "insurance")>><<goto "A2_Intercept">><</link>><</if>>
 <<if not _route.press and setup.belovaCanReconnect(State.variables)>><<link "Phone Irina Belova. Ask her to put you back in touch with her journalist.">><<run setup.decideRoute(State.variables, "press")>><<goto "A2_Press">><</link>><<elseif not _route.press>><<link "Phone Lena Markova. Arrange to get the file to her when it is safe.">><<run setup.decideRoute(State.variables, "press")>><<goto "A2_Press">><</link>><<else>><<unavailable "Take the file to the press. Let the country see it." _route.press>><</if>>
 <<link "Give the file to Rudin and let the Party deal with it.">><<run setup.decideRoute(State.variables, "rudin")>><<goto "A2_Rudin">><</link>></div>
-</div>
-
-
-:: A2_Rudin [scene placeholder]
-<div class="scene-body">
-<p class="lead">Rudin's office · 20 August · 11:20</p>
-<div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
-
-You put the grey folder on Rudin's desk. He does not open it. For a moment he looks almost grateful.
-
-<<if $docs.d4 and $docs.d4.copy is "surrendered">><p class="say">And a carbon copy. Typed by you, Andrei Nikolaevich? I will remember that you brought it to me. I will also remember that you made it.</p><<else>><p class="say">You did the right thing. The Party does not forget the people who stood by it in a difficult week.</p><</if>>
-
-He puts the folder in his own safe and turns the key twice.
-
-<div class="placeholder-note"><span class="stub-flag">Route in development · final version</span> The rest of Act II on this route will be written in a later phase. The story continues with the night of 20–21 August.</div>
-
-<div class="continue"><<link "That night →">><<set $time to "23:30">><<goto "A2_Night">><</link>></div>
 </div>
 
 
@@ -524,7 +577,54 @@ She walks off along the boulevard with her bread. She does not look back, and yo
 </div>
 
 
+:: A3_Shredder [scene]
+<div class="scene-body">
+<p class="lead">The shredding room, basement · 23 August · 15:00</p>
+
+The shredder was built for a few sheets at a time. It has been running since lunch and smells of hot dust. Someone has propped the door open with a fire bucket. On a transistor radio on the windowsill, an announcer reads the decree again. The Party whose order you are carrying out was suspended today. Nobody in the room mentions it.
+
+<<set _c to setup.loyalistCircumstances(State.variables)>><<if _c.includes("handedPersonally") or _c.includes("surrenderedEarly")>><<if _c.includes("handedPersonally")>>An hour ago you watched Rudin put Packet 7/С into his safe.<<else>>Packet 7/С has been in Rudin's safe since Tuesday.<</if>> Now he comes down with a canvas bag and empties his safe into the machine himself, with his back to the room. You do not see what goes into the shredder and what stays in the bag.<<elseif $flags.shreddedOriginal>>You feed Packet 7/С into the machine yourself, a page at a time. The list of measures. The draft telegram. The margin note goes in last, and comes out as grey string like everything else.<<else>>Box twelve goes into the machine an armful at a time. Somewhere in it is Packet 7/С. You do not look for it.<</if>><<if _c.includes("hidCopy") and setup.packet(State.variables).copy is "destroyed">> Then your carbon copy, the one Rudin never knew about. Nobody else knew it existed.<<elseif setup.packet(State.variables).copy is "destroyed">> Then your carbon copy.<</if>>
+
+<<if $flags.reportedBelova or $flags.confessedBelova>>Irina Belova comes in with a box of her own. When she sees you, she puts it down on the far side of the room.<<elseif $flags.toldBelova and $trust.belova gte 1>>Irina Belova comes in with a box of her own and watches you for a moment. “Is it in there?” she asks quietly. You do not answer, and she does not ask again.<<else>>Irina Belova comes in with a box of her own and nods to you, as she would to anyone.<</if>>
+
+Zaitsev is the last to come down. He is carrying the first drawer of the <<ru "kartoteka">>, the card index, against his chest.
+
+<<if $trust.zaitsev gte 1>><div class="speaker" data-who="zaitsev"><div class="speaker-portrait"></div><div><span class="speaker-name">Pyotr Fomich Zaitsev</span><span class="speaker-role">Archivist</span></div></div>
+
+<p class="say">Not the index, Andrei Nikolaevich. The index is not secret. It is only memory: what came in, when, and where it went. Help me take it out by the boiler-room stairs, and nobody will miss it until it is too late to miss it.</p>
+
+<div class="choices"><<link "Take the other end of the drawer.">><<run setup.cardIndex(State.variables, "saved")>><<goto "A3_Act">><</link>>
+<<link "“The order was everything, Pyotr Fomich.” Feed the drawer into the shredder.">><<run setup.cardIndex(State.variables, "fed")>><<goto "A3_Act">><</link>></div><<else>>He does not ask anyone for help. He takes the drawers down the boiler-room stairs one at a time, and nobody stops him.
+
+<div class="continue"><<link "Rudin sends for you →">><<goto "A3_Act">><</link>></div><</if>>
+</div>
+
+
+:: A3_Act [scene conversation]
+<<set $time to "16:00">>
+<div class="scene-body">
+<p class="lead">Rudin's office · 16:00</p>
+<div class="speaker" data-who="rudin"><div class="speaker-portrait"></div><div><span class="speaker-name">Gennady Ivanovich Rudin</span><span class="speaker-role">Deputy head of sector</span></div></div>
+
+The safe stands open and empty. Rudin has typed a single sheet himself, with two fingers: an <<ru "akt">>, a formal record, stating that the special correspondence of the sector was destroyed on 23 August 1991 in the presence of the undersigned. There is a line for his signature, and a line for a witness.<<if $flags.hidCopy and setup.packet(State.variables).copy is "destroyed">> It lists Packet 7/С, one copy. It does not list your carbon.<</if>>
+
+<<if $flags.rudinPledge is "party">>“You will tell me this is not procedure,” he says. “It is the only procedure left.”<<elseif $flags.rudinPledge is "man">>“You never saw the margin,” he says. “Now nobody ever will. That is what this paper is for.”<<elseif $flags.rudinPledge is "question">>“You asked me on Tuesday who gave it to me,” he says. “That is the kind of question this paper is for.”<</if>>
+
+You ask him, because someone should, on whose authority. The Party was suspended today.
+
+<p class="say">On mine. It is the last thing in this building I still have authority over.</p>
+
+<<if setup.rudinStance(State.variables) is "protects">><p class="say">When they come, Andrei Nikolaevich, there must be a paper that says this was done properly, by people who did their duty. A paper is all any of us will have. I would like your name to be next to mine.</p><<elseif setup.rudinStance(State.variables) is "names">><p class="say">Sign it. I am not asking.</p>
+
+He is not, quite, looking at you.<<else>><p class="say">It needs a witness. You were there.</p><</if>>
+
+<div class="choices"><<link "Sign as witness.">><<run setup.signAct(State.variables, true)>><<set $time to "16:30">><<goto "A3_Exit">><</link>>
+<<link "“Sign it yourself, Gennady Ivanovich. I only carried the boxes.”">><<run setup.signAct(State.variables, false)>><<set $time to "16:30">><<goto "A3_Exit">><</link>></div>
+</div>
+
+
 :: A3_Order [scene conversation]
+<<run setup.rudinReturnsPacket(State.variables)>>
 <div class="scene-body">
 <p class="lead">Room 412 · Friday, 23 August · 14:00</p>
 
@@ -538,17 +638,19 @@ Rudin comes into your office without knocking. His tie is gone. He is carrying a
 
 <p class="say">We did nothing wrong. But they will not see it that way.</p>
 
-<<set _stance to setup.rudinStance(State.variables)>><<if _stance is "protects">><p class="say">Your name is on no list, Andrei Nikolaevich. I made sure of it. Help me with this, and it never will be.</p><<elseif _stance is "names">>He looks at your drawer before he looks at you, and he takes a small notebook out of his breast pocket.<<else>>He does not wait to see whether you agree.<</if>><<if $flags.liedToRudin and setup.hasEvidence(State.variables)>> “You told me on the twelfth that you had never seen it,” he says quietly. He does not ask again.<</if>><<if $flags.askedWhoWrote>>
+<<set _stance to setup.rudinStance(State.variables)>><<if _stance is "protects">><p class="say">Your name is on no list, Andrei Nikolaevich. I made sure of it. Help me with this, and it never will be.</p><<elseif _stance is "names">>He looks at your drawer before he looks at you, and he takes a small notebook out of his breast pocket.<<else>>He does not wait to see whether you agree.<</if>><<if $flags.liedToRudin and setup.hasEvidence(State.variables) and not $flags.packetReturned>> “You told me on the twelfth that you had never seen it,” he says quietly. He does not ask again.<</if>><<if $flags.askedWhoWrote>>
 
 You have asked your question. The answer is still in the room with you.<</if>>
 
-<<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is in your drawer. The original is in box twelve, and box twelve is about to be emptied. Your briefcase is under the desk.<<elseif setup.packetHeld(State.variables) is "original">>Packet 7/С is in your drawer. Your briefcase is under the desk.<<elseif setup.packet(State.variables).original is "surrendered">>Packet 7/С is already in Rudin's safe. You put it there yourself.<<else>>Packet 7/С is in box twelve, and box twelve is about to be emptied.<</if>>
+<<if $flags.packetReturned>>Before he goes, Rudin takes the grey folder out of his safe and drops it into your box. “You brought it to me on Tuesday, Andrei Nikolaevich. You can take it to the shredder.” He does not wait to see you do it.
+
+Packet 7/С is on your desk again<<if setup.packet(State.variables).copy is "concealed">>, with your carbon copy<</if>>. Your briefcase is under the desk.<<elseif setup.packetHeld(State.variables) is "copy" and setup.packet(State.variables).original is "surrendered">>Your carbon copy of Packet 7/С is in your drawer. Rudin does not know it exists. The original is in his safe. Your briefcase is under the desk.<<elseif setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is in your drawer. The original is in box twelve, and box twelve is about to be emptied. Your briefcase is under the desk.<<elseif setup.packetHeld(State.variables) is "original">>Packet 7/С is in your drawer. Your briefcase is under the desk.<<elseif setup.packet(State.variables).original is "surrendered">>Packet 7/С is already in Rudin's safe. You put it there yourself.<<else>>Packet 7/С is in box twelve, and box twelve is about to be emptied.<</if>>
 
 <div class="choices"><<set _final to setup.finalOptions(State.variables)>><<set _extra to setup.alignmentOptions(State.variables)>><<if _extra.askWhoWrote>><<link "“Before I do anything, Gennady Ivanovich: who wrote this list?”">><<run setup.askWhoWrote(State.variables)>><<goto "A3_Question">><</link>>
 <</if>><<if not _final.kept>><<link `setup.packetHeld(State.variables) is "copy" ? "Slip the carbon copy of Packet 7/С into your briefcase. Shred everything else." : "Slip Packet 7/С into your briefcase. Shred everything else."`>><<run setup.decideFinal(State.variables, "kept")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><<else>><<unavailable "Slip Packet 7/С into your briefcase. Shred everything else." _final.kept>><</if>><<if _extra.serviceGate>>
 <<link "Take the packet and leave by the old service gate, where nobody checks bags.">><<run setup.decideFinal(State.variables, "gate")>><<set $time to "15:10">><<goto "A3_Exit">><</link>><</if>><<if _extra.handToRudin>>
-<<link "Carry Packet 7/С to Rudin yourself, and let him see who brought it.">><<run setup.decideFinal(State.variables, "surrender")>><<set $time to "16:30">><<goto "A3_Exit">><</link>><</if>>
-<<link `setup.packetHeld(State.variables) is "copy" ? "Feed your carbon copy of Packet 7/С into the shredder yourself." : setup.hasEvidence(State.variables) ? "Feed Packet 7/С into the shredder yourself." : "Do as you are told. Carry the boxes to the shredder."`>><<run setup.decideFinal(State.variables, "comply")>><<set $time to "16:30">><<goto "A3_Exit">><</link>>
+<<link "Carry Packet 7/С to Rudin yourself, and let him see who brought it.">><<run setup.decideFinal(State.variables, "surrender")>><<set $time to "15:00">><<goto "A3_Shredder">><</link>><</if>>
+<<link `setup.packetHeld(State.variables) is "copy" ? "Feed your carbon copy of Packet 7/С into the shredder yourself." : setup.hasEvidence(State.variables) ? "Feed Packet 7/С into the shredder yourself." : "Do as you are told. Carry the boxes to the shredder."`>><<run setup.decideFinal(State.variables, "comply")>><<set $time to "15:00">><<goto "A3_Shredder">><</link>>
 <<if not _final.disclosed>><<link "Phone Lena Markova and tell her you are coming with the file.">><<goto "A3_Call_Markova">><</link>><<elseif $flags.markovaContact>><<unavailable "Phone Lena Markova and tell her you are coming with the file." _final.disclosed>><<else>><<unavailable "Take the file to the press." _final.disclosed>><</if>></div>
 </div>
 
@@ -580,7 +682,7 @@ Your briefcase feels as heavy as a person. A man in a grey raincoat is smoking b
 
 <<if setup.resolveEnding(State.variables) is "scapegoat">>He drops the cigarette when he sees you. He has a list.<<else>>He looks at you, and then back at the lane.<</if>><<else>>Late in the afternoon the order comes: everyone out. The building is to be sealed. <<note "old-square-sealed">> Staff file down the stairs with their coats over their arms. Some are carrying bags they did not arrive with. Outside, the crowd parts for you, slowly and with contempt.
 
-<<if $flags.finalDecision is "kept" or $flags.finalDecision is "disclosed">>Your briefcase feels as heavy as a person.<<if $flags.finalDecision is "disclosed">> Lena Markova said she would wait at the metro until five.<</if>><<else>>You carry nothing out but your coat, and your hands feel strangely light.<</if>><<if $flags.rudinProtected>> Rudin walks out a step behind you, close enough to be seen with you.<</if>> A policeman at the door looks at every face.<</if>>
+<<if $flags.finalDecision is "kept" or $flags.finalDecision is "disclosed">>Your briefcase feels as heavy as a person.<<if $flags.finalDecision is "disclosed">> Lena Markova said she would wait at the metro until five.<</if>><<else>>You carry nothing out but your coat, and your hands feel strangely light.<<if $flags.signedAct>> Your signature is in Rudin's breast pocket, on his record of the afternoon.<</if>><</if>><<if $flags.rudinProtected>> Rudin walks out a step behind you, close enough to be seen with you.<</if>> A policeman at the door looks at every face.<</if>>
 
 <<if setup.resolveEnding(State.variables) is "scapegoat">><<if not $flags.serviceGate>>He looks at yours for a long time. Then he looks at a list.<</if>>
 
@@ -606,7 +708,7 @@ There is no time to walk to Ilyinka. You use the city line on your desk and keep
 
 <p class="say">Andrei Nikolaevich. On Monday you said you would call. It is Friday. Everyone in Moscow is calling me this week to tell me what they always knew.</p><</if>>
 
-<<if setup.packetHeld(State.variables) is "copy">>You tell her it is your carbon copy. The original is in box twelve, and box twelve is going into the shredder this afternoon.
+<<if setup.packetHeld(State.variables) is "copy">>You tell her it is your carbon copy. <<if setup.packet(State.variables).original is "surrendered">>The original is in Rudin's safe, and Rudin is emptying his safe this afternoon.<<else>>The original is in box twelve, and box twelve is going into the shredder this afternoon.<</if>>
 
 <p class="say">Then the copy is all there is. They will say you typed it yourself last night. Is there anything that shows the original ever existed?</p><<else>>You tell her it is the original: registration stamp, initials, the margin note.
 
@@ -731,13 +833,43 @@ Ensure that Communists in the soviets, the economy and the law-enforcement bodie
 </div>
 
 
+:: Epilogue_Loyalist [ending]
+<div class="ending-card">
+<span class="ru-name" lang="ru">Верный</span>
+<h1>The Loyalist</h1>
+<p class="lead-date"><strong>Moscow · 25 December 1991</strong></p><<set _c to setup.loyalistCircumstances(State.variables)>>
+
+You have walked past the building on Staraya Ploshchad twice since August. The first time there was still a seal across the doors of Entrance 5. The second time you did not look. In November the Party's activity in Russia was ended by decree, <<note "cpsu-suspended">> and the institution you served your whole career ceased, on paper, to exist. Nobody has asked you anything about August. <<if _c.includes("rudinProtected")>>Your name was on no list. Rudin made sure of it, and he has made sure you know.<<else>>Obedience has protected you from everything except the question of what it was for.<</if>>
+
+<<if _c.includes("rudinVouches")>>In October Rudin found you work: a desk at a commercial firm opened by an old acquaintance of his, which imports something nobody can quite explain. The salary is better than the Party's was. You do not tell people where you work.<<elseif _c.includes("rudinDistrusts")>>Nobody has offered you anything. Rudin, they say, has found work for several people from the sector. You were not one of them.<<else>>You work three days a week in the records office of a ministry that may not exist by the spring. It pays what it pays.<</if>>
+
+<<if _c.includes("handedPersonally") or _c.includes("surrenderedEarly")>>Packet 7/С went into Rudin's safe, and on 23 August into a canvas bag. Whether it went into the shredder after that, you do not know. In November Rudin told you it had been destroyed. <<if _c.includes("rudinVouches")>>You believe him, most days.<<else>>You have no reason to believe him, and none not to.<</if>><<if _c.includes("copyToRudin")>> Your carbon copy went with it. Whatever is true of one is true of the other.<</if>><<elseif _c.includes("returnedByRudin")>>Rudin gave Packet 7/С back to you to destroy, and you destroyed it. You were the last person to read the margin note. You are now the only person who remembers it exactly.<<elseif $flags.shreddedOriginal>>You fed Packet 7/С into the shredder yourself, a page at a time. Nobody has asked you to prove it, and nobody ever will.<<else>>Packet 7/С went into the shredder with the rest of box twelve. You did not see it go.<</if>><<if _c.includes("hidCopy")>> The carbon copy Rudin never knew about went into the machine after it, by your hand. You told him there were no copies, and now it is true.<<elseif _c.includes("copyExisted") and not _c.includes("copyToRudin")>> Your carbon copy went the same way.<</if>>
+
+<<if _c.includes("signedAct")>>Your signature is on Rudin's record of 23 August, next to his. So far nobody has asked to see it.<<elseif _c.includes("refusedAct")>>You did not sign Rudin's record. He signed it alone, and he has not forgotten.<</if>> <<if _c.includes("pledge-man")>>You told Rudin you never saw the margin. You have kept that promise. It is the one thing you still have that he needs.<<elseif _c.includes("pledge-party")>>You told Rudin the packet belonged to the Party. You were right, and it made no difference: there is no Party now for it to belong to.<<elseif _c.includes("pledge-question")>>You asked Rudin who gave him the list to initial. He never told you, and now there is nobody left to ask.<</if>> <<if _c.includes("toldRudin")>>He still tells people that on 12 August you were the only man in the sector who told him the truth.<</if>>
+
+<<if _c.includes("reportedBelova")>>Irina Belova knows that you reported her call. In September she told you so, in the street, without raising her voice.<<elseif _c.includes("confessedBelova")>>Irina learned in September that you had told Rudin about her. She did not ask why. You are not sure you could have said.<<elseif $trust.belova gte 1>>Irina writes for one of the new papers. In November she sent you a card: “I hope you are well.” It is the kind of thing one writes to a relative.<<else>>You have not seen Irina Belova since August.<</if>> <<if _c.includes("indexSaved")>>Zaitsev telephoned in October to say that the card index was “somewhere dry.” He did not say where. The card for Packet 7/С is in it, with its registration date, and Zaitsev knows that you know.<<elseif _c.includes("indexFed")>>Zaitsev watched you feed the first drawer of the card index into the shredder. He retired in September, and did not say goodbye.<<elseif _c.includes("zaitsevAlly")>>Zaitsev still nods to you in the street.<<else>>Zaitsev retired in October. Nobody knows what became of the card index, and nobody has asked.<</if>>
+
+<<if _c.includes("leaning-loyalty")>>You still believe you did the right thing. The country was on the edge of chaos that week, and you did not push it.<<elseif _c.includes("leaning-survival")>>You did what kept your family safe, and you tell yourself that is the same thing.<<elseif _c.includes("leaning-reform")>>You did as you were told, and you have not stopped arguing with yourself about it.<<elseif _c.includes("leaning-torn")>>Some days you think you served the Party. Some days you think you served Rudin. You are no longer sure there was a difference.<<else>>You did your job. It is the only answer you have found that does not need another sentence after it.<</if>>
+
+This evening you watch on television as Gorbachev resigns. Shortly afterwards the red flag over the Kremlin comes down. <<note "gorbachev-resignation">> Your <<ru "partbilet">>, your Party card, is in your desk drawer at home. Nobody has asked for it back, and there is nobody to give it back to.
+
+<div class="concept-box"><h2>What this ending shows</h2>
+<p><strong>Institutional collapse from the inside.</strong> An institution exists only as long as people carry out its rules. In August 1991 the Party's authority drained away within days. In this story its officials go on carrying out orders that no longer have anyone behind them. Volkov's obedience is real and, in its way, sincere; it protects him from almost everything, and leaves him holding nothing. <<note "old-square-sealed">></p>
+<p><strong>Loyalty to an institution, or to the people running it.</strong> Volkov is asked to be loyal to the Party, to its procedures and to Rudin. In August those stop being the same thing, and the game does not decide for the player which of them he served.</p>
+<p>The Loyalist is one of four endings. <em>The Scapegoat</em> is in development for the final version.</p></div>
+
+<div class="choices">[[About this project|About]]
+<<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
+</div>
+
+
 :: Epilogue_Survivor [ending]
 <div class="ending-card">
 <span class="ru-name" lang="ru">Уцелевший</span>
 <h1>The Survivor</h1>
 <p class="lead-date"><strong>Moscow · 25 December 1991</strong></p>
 
-Your new office is in a ministry of the Russian Federation, two kilometres from Staraya Ploshchad. The desk is larger. The phone is the same model. <<if $flags.aideContact>>Sergei kept his word: the government did remember who helped, and you helped it find the files.<<else>>Nobody asked where you had been in August. The new government needed people who knew where the files were, and you knew.<</if>> <<if setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is in your safe; the original went through Rudin's shredder in August. You have never shown the copy to anyone, and everyone who matters knows you have it.<<else>>Packet 7/С is in your safe. You have never shown it to anyone, and everyone who matters knows you have it.<</if>>
+Your new office is in a ministry of the Russian Federation, two kilometres from Staraya Ploshchad. The desk is larger. The phone is the same model. <<if $flags.aideContact>>Sergei kept his word: the government did remember who helped, and you helped it find the files.<<else>>Nobody asked where you had been in August. The new government needed people who knew where the files were, and you knew.<</if>> <<if setup.packetHeld(State.variables) is "copy" and $flags.hidCopy>>Your carbon copy of Packet 7/С is in your safe; the original went into Rudin's safe in August, and you have never asked where it went after that.<<elseif setup.packetHeld(State.variables) is "copy">>Your carbon copy of Packet 7/С is in your safe; the original went through Rudin's shredder in August. You have never shown the copy to anyone, and everyone who matters knows you have it.<<else>>Packet 7/С is in your safe. You have never shown it to anyone, and everyone who matters knows you have it.<</if>>
 
 <<if $trust.belova gte 1>>Irina Belova no longer returns your calls. You heard she is writing for one of the new papers.<<else>>You have not thought about Irina Belova in weeks.<</if>> <<if $trust.rudin gte 1>>Rudin telephoned in November. He needs a small favour, a signature on a pension document. You have not decided yet.<<else>>Rudin, they say, is unemployed and gives interviews to anyone who will listen.<</if>> <<if $flags.promisedZaitsev>>Zaitsev's name never came up. You kept that promise, at least.<<else>>Zaitsev retired in October. He sent you a postcard with no message on it.<</if>>
 
@@ -747,7 +879,7 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 
 <div class="concept-box"><h2>What this ending shows</h2>
 <p><strong>Regime change without elite turnover.</strong> The Soviet state collapsed, but many of the people who had run it moved into the institutions that replaced it, often by trading on what they knew and held. Volkov survives because the new order needs the old order's paperwork. <<note "nomenklatura">></p>
-<p>The Survivor is one of four endings. <em>The Loyalist</em> and <em>The Scapegoat</em> are in development for the final version.</p></div>
+<p>The Survivor is one of four endings. <em>The Scapegoat</em> is in development for the final version.</p></div>
 
 <div class="choices">[[About this project|About]]
 <<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
@@ -760,7 +892,7 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 <h1>The Witness</h1>
 <p class="lead-date"><strong>Moscow · 25 December 1991</strong></p><<set _w to setup.witnessCircumstances(State.variables)>>
 
-<<if _w.includes("originalGiven")>>Lena Markova's article appeared in print in September. It reproduced Packet 7/С in facsimile: the measures for “Day X”, the registration date, and in the margin two initials and an instruction to destroy list number two after execution. Afterwards she handed the original to the investigators of the coup, and took a receipt for it.<<if _w.includes("registerGiven")>> The entry in the archive's register was where you had told her it would be, and it matched.<</if>><<else>>Lena Markova's article appeared in print in September. It quoted your carbon copy of Packet 7/С line by line. The original went through Rudin's shredder on 23 August. Within a week a former official of the apparatus wrote to the paper to point out that anyone could type a list on a Central Committee typewriter. Nobody could prove him wrong.<<if _w.includes("registerGiven")>> The entry in the archive's register was where you had told her it would be: reg. 0417/с, entered 14 August. It proves that the draft existed five days before the Committee did. It does not prove what was filed with it.<</if>><<if _w.includes("belovaCorroborates")>> Irina's statement was printed beside the copy: on 19 August, while the Committee still held the city, you had told her about a draft dated the fourteenth. It is not proof. It is not nothing.<</if>><</if>>
+<<if _w.includes("originalGiven")>>Lena Markova's article appeared in print in September. It reproduced Packet 7/С in facsimile: the measures for “Day X”, the registration date, and in the margin two initials and an instruction to destroy list number two after execution. Afterwards she handed the original to the investigators of the coup, and took a receipt for it.<<if _w.includes("registerGiven")>> The entry in the archive's register was where you had told her it would be, and it matched.<</if>><<else>>Lena Markova's article appeared in print in September. It quoted your carbon copy of Packet 7/С line by line. <<if $flags.hidCopy>>The original went into Rudin's safe on 20 August, and nobody has seen it since.<<else>>The original went through Rudin's shredder on 23 August.<</if>> Within a week a former official of the apparatus wrote to the paper to point out that anyone could type a list on a Central Committee typewriter. Nobody could prove him wrong.<<if _w.includes("registerGiven")>> The entry in the archive's register was where you had told her it would be: reg. 0417/с, entered 14 August. It proves that the draft existed five days before the Committee did. It does not prove what was filed with it.<</if>><<if _w.includes("belovaCorroborates")>> Irina's statement was printed beside the copy: on 19 August, while the Committee still held the city, you had told her about a draft dated the fourteenth. It is not proof. It is not nothing.<</if>><</if>>
 
 For a week the article was discussed everywhere you went. Then it was not. The Party it described had already been suspended, and in November its activity in Russia was ended by decree. <<note "cpsu-suspended">> There was nobody left to resign over it. In December the leaders of Russia, Ukraine and Belarus declared that the Soviet Union no longer existed, and nobody remembered a list from the General Department. List number two, the people who required “special attention”, has never been found.
 
@@ -779,7 +911,7 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 <div class="concept-box"><h2>What this ending shows</h2>
 <p><strong>Democratization and the transfer of legitimacy.</strong> In August 1991 authority moved, within days, away from the Party's institutions and towards those that claimed to answer to the public: a Russian president elected that June, <<note "yeltsin-tank">> and a press that kept printing after it was banned. <<note "press-suspended">> Volkov's disclosure belongs to that shift: a secret of the old order becomes a matter for public judgement.</p>
 <p><strong>Disclosure is not accountability.</strong> Making wrongdoing known does not decide who answers for it. In this game the file reaches the public and changes less than Volkov hoped: it costs him his career, and it is overtaken by larger events.</p>
-<p>The Witness is one of four endings. <em>The Loyalist</em> and <em>The Scapegoat</em> are in development for the final version.</p></div>
+<p>The Witness is one of four endings. <em>The Scapegoat</em> is in development for the final version.</p></div>
 
 <div class="choices">[[About this project|About]]
 <<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
@@ -1015,7 +1147,9 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		'dacha':             { ru: 'дача', translit: 'dacha', en: 'country house' },
 		'zakryto':           { ru: 'закрыто', translit: 'zakryto', en: 'closed' },
 		'podlinnik':         { ru: 'подлинник', translit: 'podlinnik', en: 'the original (of a document)' },
-		'istochnik':         { ru: 'источник', translit: 'istochnik', en: 'source (of information)' }
+		'istochnik':         { ru: 'источник', translit: 'istochnik', en: 'source (of information)' },
+		'akt':               { ru: 'акт', translit: 'akt', en: 'formal record, certificate (e.g. of documents destroyed)' },
+		'partbilet':         { ru: 'партбилет', translit: 'partbilet', en: 'Party membership card' }
 	};
 }());
 
@@ -1521,7 +1655,7 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 	setup.alignmentOptions = function (v) {
 		var evidence = setup.hasEvidence(v);
 		return {
-			handToRudin: setup.committed(v, 'loyalty') && evidence,
+			handToRudin: setup.committed(v, 'loyalty') && evidence && !v.flags.packetReturned,
 			askWhoWrote: setup.committed(v, 'reform') && !v.flags.askedWhoWrote,
 			serviceGate: setup.committed(v, 'survival') && evidence
 		};
@@ -1575,12 +1709,12 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 	setup.PACKET_ORIGINAL = ['tray', 'registry', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
 	setup.PACKET_COPY = ['none', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
 
-	/* Ending id → passage. Loyalist and Scapegoat are placeholder cards until their
-	   narrative phases. */
+	/* Ending id → passage. The Scapegoat is a placeholder card until its narrative
+	   phase. */
 	setup.ENDINGS = {
 		survivor: 'Epilogue_Survivor',
 		witness: 'Epilogue_Witness',
-		loyalist: 'Stub_Loyalist',
+		loyalist: 'Epilogue_Loyalist',
 		scapegoat: 'Stub_Scapegoat'
 	};
 
@@ -1707,13 +1841,10 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 			v.flags.pressArranged = true;
 			v.flags.route = 'witness';
 		} else {
-			/* Hand everything to Rudin. A carbon copy tells him Volkov copied a secret file. */
+			/* Hand the packet to Rudin. Whether a carbon copy goes with it is Volkov's
+			   answer to Rudin's question in A2_Rudin (setup.answerRudin). */
 			setup.addPull(v, 'loyalty', 2);
 			setup.adjustTrust(v, 'rudin', 1);
-			if (setup.packet(v).copy === 'concealed') {
-				setup.movePacket(v, 'copy', 'surrendered');
-				setup.addExposure(v, 1);
-			}
 			setup.movePacket(v, 'original', 'surrendered');
 			v.flags.route = 'loyalist';
 		}
@@ -1761,7 +1892,7 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 			v.flags.finalDecision = 'surrendered';
 		} else {
 			setup.addPull(v, 'loyalty', 1);
-			if (p.original === 'concealed') { setup.movePacket(v, 'original', 'destroyed'); }
+			if (p.original === 'concealed') { v.flags.shreddedOriginal = true; setup.movePacket(v, 'original', 'destroyed'); }
 			if (p.copy === 'concealed') { setup.movePacket(v, 'copy', 'destroyed'); }
 			v.flags.finalDecision = p.original === 'surrendered' ? 'surrendered' : 'destroyed';
 		}
@@ -1813,19 +1944,7 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		return e ? setup.ENDINGS[e] : setup.ENDING_UNRESOLVED;
 	};
 
-	/* How the Loyalist ending plays out depends on earlier relationships and choices.
-	   Keys for the ending text (written in the Loyalist narrative phase). */
-	setup.loyalistCircumstances = function (v) {
-		var out = [];
-		out.push(v.flags.handedPersonally ? 'handedPersonally' : v.flags.finalDecision === 'surrendered' ? 'surrenderedEarly' : 'shreddedHimself');
-		if (v.flags.rudinProtected) { out.push('rudinProtected'); }
-		out.push('leaning-' + setup.leaningKey(v));
-		if (v.trust.rudin >= 2) { out.push('rudinVouches'); } else if (v.trust.rudin <= -1) { out.push('rudinDistrusts'); }
-		if (v.flags.reportedBelova) { out.push('reportedBelova'); }
-		if (v.trust.zaitsev >= 2) { out.push('zaitsevAlly'); }
-		if (setup.packet(v).copy !== 'none') { out.push('copyExisted'); }
-		return out;
-	};
+	/* The Loyalist circumstances are in loyalist.js. */
 
 	/* Story flags: what each one records and what reads it. Kept as a registry so that
 	   a test can catch misspelt flags. `ending` marks flags the ending system reads;
@@ -1833,9 +1952,9 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 	setup.FLAGS = {
 		pDeskInit: 'internal: Prologue tray filled once',
 		pArchive: 'Prologue: how Volkov raised the slip with Zaitsev (tactful | pressed | dropped)',
-		liedToRudin: 'Prologue: told Rudin he never saw the packet (future)',
-		toldRudin: 'Prologue: admitted the routing slip to Rudin (future)',
-		askedRudin: 'Prologue: asked Rudin what is in the packet (future)',
+		liedToRudin: 'Prologue: told Rudin he never saw the packet (A1_Briefing, A2_Rudin, A3_Order; Loyalist epilogue)',
+		toldRudin: 'Prologue: admitted the routing slip to Rudin (A2_Rudin; Loyalist epilogue)',
+		askedRudin: 'Prologue: asked Rudin what is in the packet (A1_Briefing, A2_Rudin)',
 		a1Init: 'internal: Act I tray filled once',
 		a1Brief: 'Act I: response to the briefing (eager | quiet | questioned)',
 		zaitsevPulled: 'Act I: Zaitsev pulled the card from box twelve',
@@ -1863,7 +1982,17 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 		markovaProtects: 'Act III: Markova trusted Volkov enough to protect her source (Witness circumstances)',
 		witnessMotive: 'Act II: what Volkov told Markova about why (reform | loyalty | survival | silent; Witness epilogue)',
 		showedMarkova: 'Act II: opened the briefcase for Markova on the boulevard (+1 Markova, +1 exposure; Witness epilogue)',
-		gaveRegister: 'Act III: told Markova where the registration entry is kept (+1 Markova, -1 Zaitsev; Witness epilogue)'
+		gaveRegister: 'Act III: told Markova where the registration entry is kept (+1 Markova, -1 Zaitsev; Witness epilogue)',
+		rudinAnswer: 'Act II: answer to Rudin\'s "who else has seen it?" (nobody | copy | belova; Loyalist epilogue)',
+		hidCopy: 'Act II: told Rudin there were no copies while keeping the carbon copy (Loyalist epilogue)',
+		confessedBelova: 'Act II: told Rudin about telling Belova (+1 Rudin, -2 Belova; Act III and Loyalist epilogue)',
+		rudinPledge: 'Act II: what Volkov said about Rudin\'s initials (party | man | question; Act III and Loyalist epilogue)',
+		packetReturned: 'Act III: a trusting Rudin handed the surrendered packet back for Volkov to shred himself',
+		savedIndex: 'Act III: helped Zaitsev carry the card index out instead of shredding it (+1 Zaitsev; Loyalist epilogue)',
+		fedIndex: 'Act III: fed the card index to the shredder as ordered (-1 Zaitsev; Loyalist epilogue)',
+		signedAct: 'Act III: signed Rudin\'s record of destruction as witness (+1 Rudin, +1 exposure; Loyalist epilogue)',
+		shreddedOriginal: 'Act III: Volkov fed the original packet into the shredder with his own hands (Loyalist epilogue)',
+		refusedAct: 'Act III: refused to sign Rudin\'s record of destruction (-1 Rudin; Loyalist epilogue)'
 	};
 }());
 
@@ -1917,6 +2046,170 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 
 	setup.plainTitle = function (noteId) {
 		return setup.notes[noteId].title.replace(/<[^>]+>/g, '');
+	};
+}());
+
+
+
+:: loyalist.js [script]
+/*
+ * The Loyalist storyline: Volkov's choices with Rudin in Act II, the shredding in
+ * Act III, and the circumstances the Loyalist epilogue reads. Node-safe: references
+ * only `setup`. Mechanics reference: docs/mechanics.md §8.
+ *
+ * Everything here uses the existing variables (trust, pulls, exposure, flags, the
+ * packet's state). Nothing here decides the ending: the final decision is still made
+ * at Rudin's order (setup.decideFinal), and exposure can still make it the Scapegoat.
+ *
+ *   Act II, Rudin's office (A2_Rudin)        setup.answerRudin: nobody | copy | belova
+ *   Act II, the margin (A2_Rudin_Margin)     setup.pledgeToRudin: party | man | question
+ *   Act III, before the order (A3_Order)     setup.rudinReturnsPacket (a trusted Volkov is
+ *                                            handed the packet to shred himself)
+ *   Act III, the shredder (A3_Shredder)      setup.cardIndex: saved | fed
+ *   Act III, the record (A3_Act)             setup.signAct: signed | refused
+ */
+(function () {
+	'use strict';
+
+	/* ---- Act II: "Who else has seen it? Are there copies?" ----
+	   nobody: if Volkov has a carbon copy, he keeps it and Rudin does not know.
+	   copy:   he hands over the carbon copy as well: Rudin now knows he copied a secret
+	           file (+1 exposure, as since Phase 3), and values the honesty (+1 trust).
+	   belova: he tells Rudin he told Irina Belova about the draft on Monday (and, if he
+	           has a carbon copy, says nothing about it). */
+	setup.rudinAnswers = function (v) {
+		return {
+			nobody: true,
+			copy: setup.packet(v).copy === 'concealed',
+			belova: !!v.flags.toldBelova && !v.flags.reportedBelova
+		};
+	};
+
+	setup.answerRudin = function (v, answer) {
+		var open = setup.rudinAnswers(v)[answer];
+		if (open === undefined) { throw new Error('answerRudin: unknown answer "' + answer + '"'); }
+		if (!open) { return false; }
+		if (answer === 'nobody') {
+			if (setup.packet(v).copy === 'concealed') {
+				v.flags.hidCopy = true;
+				setup.addPull(v, 'survival', 1);
+			}
+		} else if (answer === 'copy') {
+			setup.movePacket(v, 'copy', 'surrendered');
+			setup.addExposure(v, 1);
+			setup.adjustTrust(v, 'rudin', 1);
+			setup.addPull(v, 'loyalty', 1);
+		} else {
+			v.flags.confessedBelova = true;
+			setup.adjustTrust(v, 'rudin', 1);
+			setup.adjustTrust(v, 'belova', -2);
+			setup.addPull(v, 'loyalty', 1);
+		}
+		/* Any answer but the copy itself leaves a carbon copy in the drawer, unknown to Rudin. */
+		if (answer !== 'copy' && setup.packet(v).copy === 'concealed') { v.flags.hidCopy = true; }
+		v.flags.rudinAnswer = answer;
+		return true;
+	};
+
+	/* ---- Act II: Rudin's initials in the margin ----
+	   party:    "It belongs to the Party, not to either of us": loyalty to the institution
+	             against the man (Rudin -1).
+	   man:      "I never saw the margin": loyalty to Rudin himself (Rudin +1), which
+	             is also self-protection.
+	   question: "Who gave it to you to initial?": questioning authority; costs Rudin's
+	             regard unless he already trusts Volkov a great deal. */
+	setup.RUDIN_PLEDGES = ['party', 'man', 'question'];
+
+	setup.pledgeToRudin = function (v, pledge) {
+		if (setup.RUDIN_PLEDGES.indexOf(pledge) === -1) {
+			throw new Error('pledgeToRudin: unknown pledge "' + pledge + '"');
+		}
+		if (pledge === 'party') {
+			setup.addPull(v, 'loyalty', 1);
+			setup.adjustTrust(v, 'rudin', -1);
+		} else if (pledge === 'man') {
+			setup.addPull(v, 'survival', 1);
+			setup.adjustTrust(v, 'rudin', 1);
+		} else {
+			setup.addPull(v, 'reform', 1);
+			if (setup.rudinStance(v) !== 'protects') { setup.adjustTrust(v, 'rudin', -1); }
+		}
+		v.flags.rudinPledge = pledge;
+	};
+
+	/* ---- Act III: the packet comes back ----
+	   On Friday a Rudin who trusts Volkov (setup.rudinStance: protects) has forty other
+	   things to destroy, and hands the packet Volkov surrendered on Tuesday back to him
+	   to shred himself. For the first time since Tuesday Volkov holds it again, and every
+	   final choice that needs the file opens. Once only. */
+	setup.rudinWillReturn = function (v) {
+		var p = setup.packet(v);
+		return v.flags.route === 'loyalist' && !v.flags.packetReturned && !v.flags.finalDecision &&
+			p.original === 'surrendered' && setup.rudinStance(v) === 'protects';
+	};
+
+	setup.rudinReturnsPacket = function (v) {
+		if (!setup.rudinWillReturn(v)) { return false; }
+		v.flags.packetReturned = true;
+		setup.movePacket(v, 'original', 'concealed');
+		if (setup.packet(v).copy === 'surrendered') { setup.movePacket(v, 'copy', 'concealed'); }
+		return true;
+	};
+
+	/* ---- Act III: the card index ----
+	   Zaitsev asks Volkov (only if he trusts him) to help carry the card index out
+	   instead of shredding it: saved (Zaitsev +1) or fed to the shredder as ordered
+	   (Zaitsev -1, loyalty +1). */
+	setup.cardIndex = function (v, choice) {
+		if (choice === 'saved') {
+			v.flags.savedIndex = true;
+			setup.adjustTrust(v, 'zaitsev', 1);
+		} else if (choice === 'fed') {
+			v.flags.fedIndex = true;
+			setup.adjustTrust(v, 'zaitsev', -1);
+			setup.addPull(v, 'loyalty', 1);
+		} else {
+			throw new Error('cardIndex: unknown choice "' + choice + '"');
+		}
+	};
+
+	/* ---- Act III: the record of destruction ----
+	   Rudin asks Volkov to sign as witness to the destruction of the sector's special
+	   correspondence. Signing binds him to Rudin (+1) and puts his name on a paper
+	   investigators may read (+1 exposure); refusing costs Rudin's regard (-1). */
+	setup.signAct = function (v, sign) {
+		if (sign) {
+			v.flags.signedAct = true;
+			setup.adjustTrust(v, 'rudin', 1);
+			setup.addExposure(v, 1);
+		} else {
+			v.flags.refusedAct = true;
+			setup.adjustTrust(v, 'rudin', -1);
+		}
+	};
+
+	/* How the Loyalist ending plays out: keys for Epilogue_Loyalist. */
+	setup.loyalistCircumstances = function (v) {
+		var out = [];
+		var p = setup.packet(v);
+		if (v.flags.handedPersonally) { out.push('handedPersonally'); }
+		else if (v.flags.finalDecision === 'surrendered') { out.push('surrenderedEarly'); }
+		else if (v.flags.packetReturned) { out.push('returnedByRudin'); }
+		else { out.push('shreddedHimself'); }
+		if (v.flags.rudinProtected) { out.push('rudinProtected'); }
+		out.push('leaning-' + setup.leaningKey(v));
+		if (v.trust.rudin >= 2) { out.push('rudinVouches'); } else if (v.trust.rudin <= -1) { out.push('rudinDistrusts'); }
+		if (v.flags.reportedBelova) { out.push('reportedBelova'); }
+		if (v.flags.confessedBelova) { out.push('confessedBelova'); }
+		if (v.trust.zaitsev >= 2) { out.push('zaitsevAlly'); }
+		if (p.copy !== 'none') { out.push('copyExisted'); }
+		if (v.flags.hidCopy) { out.push('hidCopy'); }
+		if (p.copy === 'surrendered') { out.push('copyToRudin'); }
+		if (v.flags.rudinPledge) { out.push('pledge-' + v.flags.rudinPledge); }
+		out.push(v.flags.savedIndex ? 'indexSaved' : v.flags.fedIndex ? 'indexFed' : 'indexAlone');
+		if (v.flags.signedAct) { out.push('signedAct'); } else if (v.flags.refusedAct) { out.push('refusedAct'); }
+		if (v.flags.toldRudin) { out.push('toldRudin'); } else if (v.flags.liedToRudin) { out.push('liedToRudin'); }
+		return out;
 	};
 }());
 
@@ -2536,7 +2829,7 @@ The Kremlin Files
 
 <h3><span lang="ru">Решения</span> · Decisions</h3>
 <p>Choices appear as boxed lines under the text; the note in brackets, such as “(press him)”, tells you how Volkov will say it. A choice cannot be taken back: the browser's Back button does not undo it. What you say and do changes whom you can trust, how much attention you draw, and which ending you reach. There is no single right path.</p>
-<p class="manual-note">This is a prototype: two routes can be played to their endings; endings still in development are clearly marked.</p>
+<p class="manual-note">This is a prototype: three routes can be played to their endings; endings still in development are clearly marked.</p>
 </div>
 
 
@@ -2550,7 +2843,7 @@ The Kremlin Files
 <h2 class="panel-title"><span lang="ru">Входящие</span> In-tray</h2>
 <<if $tray.length is 0>><p class="panel-empty">Empty.</p><<else>><ul class="tray-list"><<for _id range $tray>><<capture _id>><li class="tray-item" @data-class="setup.documents[_id].classification"><<link setup.documents[_id].title setup.documents[_id].passage>><</link>><<if $docs[_id] and $docs[_id].seen>><span class="tray-seen">read</span><</if>></li><</capture>><</for>></ul><</if>>
 <h2 class="panel-title"><span lang="ru">Ящик стола</span> Desk drawer</h2>
-<<if $kept.length is 0>><p class="panel-empty">Nothing kept.</p><<else>><ul class="tray-list kept"><<for _id range $kept>><<capture _id>><li class="tray-item" @data-class="setup.documents[_id].classification"><<link setup.documents[_id].title setup.documents[_id].passage>><</link>><<if $docs[_id] and $docs[_id].copied>><span class="tray-seen">carbon copy</span><</if>></li><</capture>><</for>></ul><</if>>
+<<if $kept.length is 0>><p class="panel-empty">Nothing kept.</p><<else>><ul class="tray-list kept"><<for _id range $kept>><<capture _id>><li class="tray-item" @data-class="setup.documents[_id].classification"><<link setup.documents[_id].title setup.documents[_id].passage>><</link>><<if _id is "d4" and setup.packetHeld(State.variables) is "original" and setup.packet(State.variables).copy is "concealed">><span class="tray-seen">original and carbon copy</span><<elseif $docs[_id] and $docs[_id].copied>><span class="tray-seen">carbon copy</span><</if>></li><</capture>><</for>></ul><</if>>
 
 
 :: PanelPhone [panel nobr]
@@ -2605,32 +2898,6 @@ The Kremlin Files
 </div>
 
 
-:: Stub_Loyalist [stub]
-<div class="stub-card">
-<span class="ru-name" lang="ru">Верный</span>
-<h1>The Loyalist</h1>
-<span class="stub-flag">Branch in development · final version</span>
-
-In this ending, Volkov destroys the files as ordered and stays with the Party until the doors are sealed. It explores <strong>institutional collapse from the inside</strong>: a man who sincerely believes he protected the country from chaos, left holding nothing.
-
-<<set _c to setup.loyalistCircumstances(State.variables)>><div class="stub-draft"><p>Recorded for this ending:</p><ul>
-<<if _c.includes("handedPersonally")>><li>On Friday you carried the packet to Rudin yourself, so that he would know who brought it.</li><<elseif _c.includes("surrenderedEarly")>><li>You handed the packet to Rudin on Tuesday, before anyone ordered you to.</li><<else>><li>On Friday you fed the special correspondence into the shredder, as ordered.</li><</if>>
-<<if _c.includes("copyExisted")>><li>The carbon copy you typed on Monday night went the same way.</li><</if>>
-<<if _c.includes("rudinVouches")>><li>Rudin will vouch for you, for whatever that is now worth.</li><<elseif _c.includes("rudinDistrusts")>><li>Rudin never quite trusted you, and he will say so if asked.</li><</if>>
-<<if _c.includes("rudinProtected")>><li>Rudin kept your name off his list. You owe him now.</li><</if>>
-<<if _c.includes("leaning-loyalty")>><li>You still believe you did the right thing.</li><<elseif _c.includes("leaning-survival")>><li>You did what kept your family safe, and you tell yourself that is the same thing.</li><<elseif _c.includes("leaning-reform")>><li>You did as you were told, and you have not stopped arguing with yourself about it.</li><</if>>
-<<if _c.includes("reportedBelova")>><li>You reported Irina Belova's call. She knows.</li><</if>>
-<<if _c.includes("zaitsevAlly")>><li>Zaitsev still nods to you when you pass in the street.</li><</if>>
-</ul></div>
-
-This branch is in development for the final version of the game. Two complete routes currently lead to <em>The Survivor</em> and <em>The Witness</em>.
-
-<div class="choices"><<link "Load a saved game">><<run UI.saves()>><</link>>
-<<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
-[[Title screen|Start]]</div>
-</div>
-
-
 :: Stub_Scapegoat [stub]
 <div class="stub-card">
 <span class="ru-name" lang="ru">Козёл отпущения</span>
@@ -2639,7 +2906,7 @@ This branch is in development for the final version of the game. Two complete ro
 
 Too many small risks added up: the questions, the calls, the copies, the trust placed in the wrong people. In this ending Volkov is named in the investigation of the coup's organisers. It explores what happens to <strong>individuals when authoritarian structures collapse</strong>: relatively innocent intentions, real consequences.
 
-This branch is in development for the final version of the game. To reach <em>The Survivor</em> or <em>The Witness</em>, play again and take fewer risks.
+This branch is in development for the final version of the game. To reach <em>The Survivor</em>, <em>The Witness</em> or <em>The Loyalist</em>, play again and take fewer risks.
 
 <div class="choices">[[Title screen|Start]]
 <<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>></div>

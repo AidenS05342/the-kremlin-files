@@ -14,7 +14,7 @@ There is no time to walk to Ilyinka. You use the city line on your desk and keep
 
 <p class="say">Andrei Nikolaevich. On Monday you said you would call. It is Friday. Everyone in Moscow is calling me this week to tell me what they always knew.</p><</if>>
 
-<<if setup.packetHeld(State.variables) is "copy">>You tell her it is your carbon copy. The original is in box twelve, and box twelve is going into the shredder this afternoon.
+<<if setup.packetHeld(State.variables) is "copy">>You tell her it is your carbon copy. <<if setup.packet(State.variables).original is "surrendered">>The original is in Rudin's safe, and Rudin is emptying his safe this afternoon.<<else>>The original is in box twelve, and box twelve is going into the shredder this afternoon.<</if>>
 
 <p class="say">Then the copy is all there is. They will say you typed it yourself last night. Is there anything that shows the original ever existed?</p><<else>>You tell her it is the original: registration stamp, initials, the margin note.
 
