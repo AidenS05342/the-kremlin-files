@@ -26,5 +26,11 @@ Concept, historical research direction and design decisions: Aiden Smith, Digita
 
 All visual elements (the desk, telephone, terminal, stamps and paper) are drawn with original CSS and SVG. No photographs or third-party images are used.
 
+<h2>Sound</h2>
+
+All sound is optional and is synthesized in the browser by the game's own code: office ambience (room tone, a wall clock, a 50-hertz electrical hum), the telephone bell, the receiver, paper, a typewriter, a desk drawer, the shredder and the terminal's beep. These are reconstructions made for this game, not recordings, and none comes from 1991 or from a sound library. There are no audio files.
+
+Russian pronunciation in the Dictionary uses the speech-synthesis voice already installed on the player's own device, if it has a Russian one. It is computer-generated and has not been checked by a native speaker.
+
 <div class="academic-nav"><<link "← Back">><<goto `$backTo or "Start"`>><</link>> [[About this project|About]] [[Bibliography|Bibliography]] [[Title screen|Start]]</div>
 </div>

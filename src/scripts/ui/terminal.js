@@ -36,6 +36,7 @@
 			if (!query) { return; }
 			var v = State.variables;
 			var result = setup.searchRegistry(query, v);
+			if (setup.audio) { setup.audio.play('beep'); }
 			/* The terminal's two error messages are Dictionary words: record them when shown. */
 			var word = result.status === 'notfound' ? 'zapis-ne-naidena' : result.status === 'restricted' ? 'dostup-ogranichen' : null;
 			if (word && v.glossary.indexOf(word) === -1) { v.glossary.push(word); }

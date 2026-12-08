@@ -29,6 +29,7 @@
 <li>[[Dictionary|Dictionary]]</li>
 <li>[[Historical notes|NotesIndex]]</li>
 <li><<link "Save / Load">><<run UI.saves()>><</link>></li>
+<li><<link "Sound">><<run setup.audio.openSettings()>><</link>></li>
 <li>[[About|About]]</li>
 <li>[[Bibliography|Bibliography]]</li>
 <li>[[Title|Start]]</li>

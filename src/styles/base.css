@@ -252,3 +252,12 @@ a:focus-visible .ru::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Sound settings (SugarCube's Settings dialog, restyled to match) */
+#ui-dialog-body.settings [id|="header-body"] h2 { margin-top: 0; color: var(--brass); font-family: var(--narrow); }
+#ui-dialog-body.settings [id|="header-body"] p { color: #e0d3b4; font-style: italic; }
+#ui-dialog-body.settings label { color: var(--cream); font: 15px var(--serif); }
+#ui-dialog-body.settings input[type="range"] { width: 100%; accent-color: var(--red); }
+#ui-dialog-body.settings [id|="setting-body"] > div > [id|="setting-control"].enabled { background-color: var(--brass); color: var(--ink); border-color: var(--brass); font-weight: 700; }
+#ui-dialog-body.settings [id|="setting-body"] > div > [id|="setting-control"].enabled:hover { background-color: var(--cream); }
+#ui-dialog-body.settings button:focus-visible, #ui-dialog-body.settings input:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }

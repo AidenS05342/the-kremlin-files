@@ -89,7 +89,7 @@ export function createSimulator(model = { marksClues: true, terminal: 'all' }) {
     return trees.get(name);
   };
   const Save = { autosave: { ok: () => false, has: () => false } };
-  const UI = { saves: () => {} }; // browser-only dialogs; they do not navigate
+  const UI = { saves: () => {}, settings: () => {} }; // browser-only dialogs; they do not navigate
   function run(js, v, temp) {
     if (!fnCache.has(js)) fnCache.set(js, new Function('State', 'setup', 'temp', 'Save', 'UI', `return (${js});`));
     return fnCache.get(js)({ variables: v }, setup, temp, Save, UI);

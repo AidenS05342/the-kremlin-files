@@ -2,7 +2,7 @@
 
 An interactive historical political mystery set inside the Central Committee of the Communist Party of the Soviet Union during the August Coup of 1991. You play Andrei Volkov, a mid-level Party official who finds evidence that "emergency measures" were prepared before the coup, and who has to decide what to do with it as his own institution collapses around him.
 
-> **Final development (December 2026).** The whole story is playable: the Prologue, Act I and all four endings, *The Survivor*, *The Witness*, *The Loyalist* and *The Scapegoat*, each reachable from more than one route. Still planned: more documents and vocabulary, ambient sound, an endings gallery, playtesting for length and page-level verification of every citation.
+> **Final development (December 2026).** The whole story is playable: the Prologue, Act I and all four endings, *The Survivor*, *The Witness*, *The Loyalist* and *The Scapegoat*, each reachable from more than one route. Optional sound (office ambience, a few effects, and synthesized Russian pronunciation) is built in. Still planned: an endings gallery, native-speaker pronunciation recordings, playtesting for length and page-level verification of every citation.
 
 Final project for an undergraduate **Digital Humanities** course at the **University of Tennessee**. Built with **Twine 2 / SugarCube 2**.
 
@@ -23,7 +23,8 @@ The game argues that the Soviet collapse was not a single event but a contested 
 | Soviet-office desk interface: in-tray, desk drawer, rotary phone, ES-1841-style registry terminal, notebook, dictionary | Endings gallery on the title screen |
 | Prologue (12 Aug) and Act I (19 Aug), fully playable and branching | Interface polish: the desk header still names the Central Committee's General Department in the September and December passages |
 | Investigation: mark clues in documents → search the registry terminal → unlock files | Verification of the Russian transliteration and the items listed in `src/scripts/data/glossary.js`; an "unread" indicator for new in-tray documents |
-| Relationships (trust with four characters), loyalty/reform/survival tracking, cumulative exposure | Ambient sound |
+| Relationships (trust with four characters), loyalty/reform/survival tracking, cumulative exposure | Audio verification: listening tests on real speakers and phones; real-device Russian speech synthesis; pronunciation accuracy checked by a Russian speaker |
+| Optional sound, synthesized in the browser (no audio files): office ambience, telephone bell and receiver, paper, typewriter, drawer, shredder, terminal; pronunciation buttons in the Dictionary using the device's Russian voice; settings saved in the browser. See [`docs/audio.md`](docs/audio.md) | |
 | All four endings complete: ***The Survivor***, ***The Witness***, ***The Loyalist*** and ***The Scapegoat*** (~15–20 min) | Page-level verification of every citation; expanded bibliography |
 | 15 historical notes, 9 in-game documents (4 of them optional), 57-entry dictionary with stress marks, About, Bibliography, Credits | Playtesting: measure actual first-playthrough time (current pacing figures are estimates) |
 | Onboarding: a new-game briefing (Volkov's personnel file) and *How to play* desk instructions, available from the title screen and the desk bar | Interactive practice mode |

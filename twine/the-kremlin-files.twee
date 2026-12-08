@@ -119,6 +119,12 @@ Concept, historical research direction and design decisions: Aiden Smith, Digita
 
 All visual elements (the desk, telephone, terminal, stamps and paper) are drawn with original CSS and SVG. No photographs or third-party images are used.
 
+<h2>Sound</h2>
+
+All sound is optional and is synthesized in the browser by the game's own code: office ambience (room tone, a wall clock, a 50-hertz electrical hum), the telephone bell, the receiver, paper, a typewriter, a desk drawer, the shredder and the terminal's beep. These are reconstructions made for this game, not recordings, and none comes from 1991 or from a sound library. There are no audio files.
+
+Russian pronunciation in the Dictionary uses the speech-synthesis voice already installed on the player's own device, if it has a Russian one. It is computer-generated and has not been checked by a native speaker.
+
 <div class="academic-nav"><<link "← Back">><<goto `$backTo or "Start"`>><</link>> [[About this project|About]] [[Bibliography|Bibliography]] [[Title screen|Start]]</div>
 </div>
 
@@ -1259,6 +1265,82 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 
 <div class="continue"><<link "Monday, 19 August →">><<set $act to "act1">><<set $date to "19 АВГ 1991">><<set $time to "06:00">><<goto "Act1_Bulletin">><</link>></div>
 </div>
+
+
+:: audio-cues.js [script]
+/*
+ * Audio: which sound belongs to which moment, which Russian voice may be used, and which
+ * terms may be pronounced. Node-safe (references only `setup`), so the rules are tested
+ * without a browser. Playback is in src/scripts/ui/audio.js (a different file name: Tweego names script
+ * passages by file name, so two files called audio.js would overwrite each other); documentation in
+ * docs/audio.md.
+ *
+ * Audio never reads or writes story variables beyond reading them here, and never
+ * changes what the player can do: every sound repeats something already shown in text.
+ */
+(function () {
+	'use strict';
+
+	/* Defaults for the Sound settings (stored by SugarCube's Setting API in the browser's
+	   local storage, never in the saved game). Ambient sound is off until the player turns
+	   it on; nothing plays before the player's first click or key press. */
+	setup.AUDIO_DEFAULTS = {
+		audioMaster: true,
+		audioAmbient: false,
+		audioEffects: true,
+		audioPronounce: true,
+		audioMasterVolume: 70,
+		audioAmbientVolume: 35,
+		audioEffectsVolume: 60
+	};
+
+	/* The sound effect for arriving at a passage, or null. Deliberately few:
+	   lifting the receiver for a call, paper for a document, and three moments where the
+	   text describes a machine at work. */
+	setup.audioCueFor = function (name, tags, v) {
+		tags = tags || [];
+		if (tags.indexOf('phone') !== -1) { return 'lift'; }
+		if (tags.indexOf('document') !== -1) { return 'paper'; }
+		if (name === 'A1_End') {
+			var d = v && v.flags && v.flags.a1Decision;
+			return d === 'copied' ? 'typewriter' : d === 'kept' ? 'drawer' : null;
+		}
+		if (name === 'A3_Shredder') { return 'shredder'; }
+		return null;
+	};
+
+	/* A pending call rings (a few times at most). */
+	setup.audioShouldRing = function (v) {
+		return !!(v && v.phone && v.phone.passage);
+	};
+
+	/* Pronunciation uses the browser's own speech synthesis. Only a voice whose language
+	   is Russian may be used; there is no fallback to another language. Prefers ru-RU and
+	   a voice installed on the device. Returns null if there is none. */
+	setup.pickRussianVoice = function (voices) {
+		var ru = (voices || []).filter(function (x) { return x && /^ru(-|_|$)/i.test(x.lang || ''); });
+		if (!ru.length) { return null; }
+		ru.sort(function (a, b) {
+			var sa = (/^ru[-_]RU$/i.test(a.lang) ? 2 : 0) + (a.localService ? 1 : 0);
+			var sb = (/^ru[-_]RU$/i.test(b.lang) ? 2 : 0) + (b.localService ? 1 : 0);
+			return sb - sa;
+		});
+		return ru[0];
+	};
+
+	/* Terms that are not pronounced: abbreviations read letter by letter (the glossary
+	   already spells out how they are said) and the reconstructed spoken form of 7/С. */
+	setup.AUDIO_NOT_PRONOUNCED = {
+		'tsk-kpss': 'abbreviation, read letter by letter (see the transliteration)',
+		'gkchp': 'abbreviation, read letter by letter (see the transliteration)',
+		'paket-sem-es': 'a reconstructed spoken form, not verified'
+	};
+
+	setup.pronounceable = function (id) {
+		return !!setup.glossary && !!setup.glossary[id] && !setup.AUDIO_NOT_PRONOUNCED[id];
+	};
+}());
+
 
 
 :: choice-notes.js [script]
@@ -2781,6 +2863,317 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 
 
 
+:: audio.js [script]
+/*
+ * Audio (browser only). Optional sound: office ambience, a few effects, and Russian
+ * pronunciation in the Dictionary. Documentation: docs/audio.md.
+ *
+ * - Every sound is synthesized here with the Web Audio API. There are no audio files:
+ *   nothing to license, nothing to download, nothing for GitHub Pages to serve. The
+ *   sounds are reconstructions, not recordings from 1991.
+ * - Pronunciation uses the browser's own speech synthesis, only with a Russian voice.
+ * - Preferences use SugarCube's Setting API (browser storage), never story variables,
+ *   so they do not affect saves, story state or the path simulation.
+ * - Nothing plays until the player clicks or presses a key (browser autoplay rules),
+ *   and any failure leaves the game silent but working.
+ */
+(function () {
+	'use strict';
+
+	var D = setup.AUDIO_DEFAULTS || {};
+	var ctx = null;
+	var bus = {};
+	var active = {};        // cue name -> { stop() }: one of each at a time
+	var ambient = null;
+	var ringingFor = null;  // the call currently ringing (or already rung)
+	var log = [];           // playback events, for testing (see docs/audio.md)
+	var unlocked = false;   // true after the player's first click or key press
+
+	function note(event, name) {
+		log.push({ t: Date.now(), event: event, name: name });
+		if (log.length > 200) { log.shift(); }
+	}
+	function s(name) {
+		try { return settings[name] === undefined ? D[name] : settings[name]; } catch (e) { return D[name]; }
+	}
+
+	/* ---- Sound settings (SugarCube Setting API: stored in browser storage) ---- */
+	try {
+		Setting.addHeader('Sound', 'All sound is optional. Everything you hear is also shown as text.');
+		Setting.addToggle('audioMaster', { label: 'Sound on', default: D.audioMaster, onChange: apply });
+		Setting.addRange('audioMasterVolume', { label: 'Overall volume', min: 0, max: 100, step: 10, default: D.audioMasterVolume, onChange: apply });
+		Setting.addToggle('audioAmbient', { label: 'Office ambience (room tone, clock, electrical hum)', default: D.audioAmbient, onChange: apply });
+		Setting.addRange('audioAmbientVolume', { label: 'Ambience volume', min: 0, max: 100, step: 10, default: D.audioAmbientVolume, onChange: apply });
+		Setting.addToggle('audioEffects', { label: 'Sound effects (telephone, paper, machines)', default: D.audioEffects, onChange: apply });
+		Setting.addRange('audioEffectsVolume', { label: 'Effects volume', min: 0, max: 100, step: 10, default: D.audioEffectsVolume, onChange: apply });
+		Setting.addToggle('audioPronounce', { label: 'Pronunciation buttons in the Dictionary (synthesized voice)', default: D.audioPronounce, onChange: apply });
+	} catch (e) { /* no settings: defaults apply */ }
+
+	/* ---- Audio context, created on the first click or key press ---- */
+	function ensure() {
+		if (!unlocked) { return null; }
+		if (ctx) {
+			if (ctx.state === 'suspended') { ctx.resume().catch(function () {}); }
+			return ctx;
+		}
+		var AC = window.AudioContext || window.webkitAudioContext;
+		if (!AC) { return null; }
+		try {
+			ctx = new AC();
+			bus.master = ctx.createGain();
+			bus.master.connect(ctx.destination);
+			bus.ambient = ctx.createGain();
+			bus.ambient.connect(bus.master);
+			bus.sfx = ctx.createGain();
+			bus.sfx.connect(bus.master);
+			note('init', ctx.state);
+		} catch (e) { ctx = null; }
+		return ctx;
+	}
+	function vol(x) { return Math.max(0, Math.min(100, Number(x) || 0)) / 100; }
+
+	/* Apply the settings to the gain stages; start or stop the ambience. */
+	function apply() {
+		try { applyNow(); } catch (e) { note('error', String(e)); }
+	}
+	function applyNow() {
+		if (!ctx) { refreshSayButtons(); return; }
+		var t = ctx.currentTime;
+		bus.master.gain.setTargetAtTime(s('audioMaster') ? vol(s('audioMasterVolume')) : 0, t, 0.05);
+		bus.ambient.gain.setTargetAtTime(vol(s('audioAmbientVolume')) * 0.5, t, 0.3);
+		bus.sfx.gain.setTargetAtTime(vol(s('audioEffectsVolume')), t, 0.05);
+		if (s('audioMaster') && s('audioAmbient')) { startAmbient(); } else { stopAmbient(); }
+		if (!s('audioMaster') || !s('audioEffects')) { stopEffects(); }
+		if (!s('audioMaster') || !s('audioPronounce')) { stopSpeech(); }
+		refreshSayButtons();
+	}
+
+	/* ---- Building blocks ---- */
+	function noiseBuffer(seconds, brown) {
+		var len = Math.floor(ctx.sampleRate * seconds);
+		var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+		var d = buf.getChannelData(0);
+		var last = 0;
+		for (var i = 0; i < len; i++) {
+			var w = Math.random() * 2 - 1;
+			if (brown) { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else { d[i] = w; }
+		}
+		return buf;
+	}
+	function envGain(t0, attack, hold, release, peak) {
+		var g = ctx.createGain();
+		g.gain.setValueAtTime(0, t0);
+		g.gain.linearRampToValueAtTime(peak, t0 + attack);
+		g.gain.setValueAtTime(peak, t0 + attack + hold);
+		g.gain.linearRampToValueAtTime(0, t0 + attack + hold + release);
+		return g;
+	}
+	function noiseBurst(out, t0, dur, type, freq, q, peak) {
+		var src = ctx.createBufferSource();
+		src.buffer = noiseBuffer(dur + 0.05, false);
+		var f = ctx.createBiquadFilter();
+		f.type = type; f.frequency.value = freq; f.Q.value = q || 1;
+		var g = envGain(t0, Math.min(0.01, dur / 4), dur * 0.3, dur * 0.7, peak);
+		src.connect(f); f.connect(g); g.connect(out);
+		src.start(t0); src.stop(t0 + dur + 0.05);
+		return [src];
+	}
+	function tone(out, t0, dur, freq, type, peak) {
+		var o = ctx.createOscillator();
+		o.type = type || 'sine'; o.frequency.value = freq;
+		var g = envGain(t0, 0.005, dur * 0.2, dur * 0.8, peak);
+		o.connect(g); g.connect(out);
+		o.start(t0); o.stop(t0 + dur + 0.02);
+		return [o];
+	}
+
+	/* ---- Effects. Each returns its sources; at most one of each plays at a time. ---- */
+	var SYNTH = {
+		/* Receiver lifted: a plastic click and a low knock. */
+		lift: function (out, t) { return noiseBurst(out, t, 0.04, 'highpass', 2500, 0.7, 0.5).concat(tone(out, t + 0.02, 0.08, 140, 'sine', 0.35)); },
+		/* A sheet of paper turned over: band-limited noise with a flutter. */
+		paper: function (out, t) {
+			var srcs = [];
+			for (var i = 0; i < 3; i++) { srcs = srcs.concat(noiseBurst(out, t + i * 0.07 + Math.random() * 0.03, 0.09, 'bandpass', 3500 + Math.random() * 1500, 0.8, 0.18)); }
+			return srcs;
+		},
+		/* Typewriter: a run of key strikes, then the carriage bell. */
+		typewriter: function (out, t) {
+			var srcs = [];
+			var at = t;
+			for (var i = 0; i < 16; i++) {
+				at += 0.08 + Math.random() * 0.07;
+				srcs = srcs.concat(noiseBurst(out, at, 0.025, 'bandpass', 1800, 1.5, 0.45), tone(out, at, 0.03, 220, 'square', 0.04));
+			}
+			return srcs.concat(tone(out, at + 0.2, 0.9, 2093, 'sine', 0.12));
+		},
+		/* Desk drawer: a wooden slide, then the lock. */
+		drawer: function (out, t) { return noiseBurst(out, t, 0.5, 'lowpass', 600, 0.7, 0.35).concat(noiseBurst(out, t + 0.6, 0.03, 'highpass', 3000, 1, 0.5)); },
+		/* Shredder: a motor and paper being torn, fading in and out over a few seconds. */
+		shredder: function (out, t) {
+			var o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 58;
+			var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 420;
+			var g = envGain(t, 0.6, 2.2, 1.2, 0.12);
+			o.connect(f); f.connect(g); g.connect(out); o.start(t); o.stop(t + 4.1);
+			return [o].concat(noiseBurst(out, t + 0.5, 3.0, 'bandpass', 1200, 0.6, 0.16));
+		},
+		/* Terminal: a short, low beep when a search is entered. */
+		beep: function (out, t) { return tone(out, t, 0.08, 660, 'square', 0.05); },
+		/* A Soviet desk telephone bell: a struck double bell, at most three rings. */
+		ring: function (out, t) {
+			var srcs = [];
+			for (var r = 0; r < 3; r++) {
+				var t0 = t + r * 3.0;
+				for (var k = 0; k < 24; k++) {
+					var tk = t0 + k * 0.045;
+					srcs = srcs.concat(tone(out, tk, 0.04, 1180, 'triangle', 0.12), tone(out, tk + 0.02, 0.04, 940, 'triangle', 0.1));
+				}
+			}
+			return srcs;
+		}
+	};
+
+	function play(cue) {
+		if (!SYNTH[cue] || !s('audioMaster') || !s('audioEffects')) { return false; }
+		if (!ensure()) { return false; }
+		stop(cue); // never stack the same effect
+		try {
+			var srcs = SYNTH[cue](bus.sfx, ctx.currentTime + 0.02);
+			active[cue] = { stop: function () { srcs.forEach(function (x) { try { x.stop(); } catch (e) {} }); } };
+			note('play', cue);
+			return true;
+		} catch (e) { return false; }
+	}
+	function stop(cue) {
+		if (active[cue]) { active[cue].stop(); delete active[cue]; note('stop', cue); }
+	}
+	function stopEffects() { Object.keys(active).forEach(stop); }
+
+	/* ---- Ambience: room tone, mains hum (50 Hz), and a wall clock ---- */
+	function startAmbient() {
+		if (ambient || !ensure()) { return; }
+		try {
+			var room = ctx.createBufferSource(); room.buffer = noiseBuffer(4, true); room.loop = true;
+			var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380;
+			var roomGain = ctx.createGain(); roomGain.gain.value = 0.25;
+			room.connect(lp); lp.connect(roomGain); roomGain.connect(bus.ambient);
+			var hum = ctx.createOscillator(); hum.frequency.value = 50;
+			var hum2 = ctx.createOscillator(); hum2.frequency.value = 100;
+			var humGain = ctx.createGain(); humGain.gain.value = 0.012;
+			hum.connect(humGain); hum2.connect(humGain); humGain.connect(bus.ambient);
+			/* Two seconds of tick-tock, looped. */
+			var len = ctx.sampleRate * 2;
+			var tb = ctx.createBuffer(1, len, ctx.sampleRate);
+			var d = tb.getChannelData(0);
+			[0, ctx.sampleRate].forEach(function (start, n) {
+				for (var i = 0; i < 300; i++) { d[start + i] = (Math.random() * 2 - 1) * Math.exp(-i / 60) * (n ? 0.22 : 0.3); }
+			});
+			var tick = ctx.createBufferSource(); tick.buffer = tb; tick.loop = true;
+			var tf = ctx.createBiquadFilter(); tf.type = 'bandpass'; tf.frequency.value = 2400;
+			var tg = ctx.createGain(); tg.gain.value = 0.35;
+			tick.connect(tf); tf.connect(tg); tg.connect(bus.ambient);
+			var srcs = [room, hum, hum2, tick];
+			srcs.forEach(function (x) { x.start(); });
+			ambient = { stop: function () { srcs.forEach(function (x) { try { x.stop(); } catch (e) {} }); } };
+			note('play', 'ambient');
+		} catch (e) { ambient = null; }
+	}
+	function stopAmbient() {
+		if (ambient) { ambient.stop(); ambient = null; note('stop', 'ambient'); }
+	}
+
+	/* ---- Pronunciation (browser speech synthesis, Russian voices only) ---- */
+	var synth = window.speechSynthesis || null;
+	function russianVoice() {
+		try { return synth ? setup.pickRussianVoice(synth.getVoices()) : null; } catch (e) { return null; }
+	}
+	function stopSpeech() { try { if (synth) { synth.cancel(); } } catch (e) {} }
+	function speak(id) {
+		var g = setup.glossary[id];
+		var voice = russianVoice();
+		if (!g || !voice || !setup.pronounceable(id) || !s('audioMaster') || !s('audioPronounce')) { return false; }
+		try {
+			stopSpeech(); // one word at a time
+			var u = new window.SpeechSynthesisUtterance(g.ru);
+			u.voice = voice;
+			u.lang = voice.lang;
+			u.rate = 0.85;
+			u.volume = vol(s('audioMasterVolume'));
+			synth.speak(u);
+			note('speak', id);
+			return true;
+		} catch (e) { return false; }
+	}
+
+	/* The Dictionary's pronunciation buttons are shown only when they can work; otherwise
+	   a note says why (no Russian voice on this device, or the setting is off). */
+	function refreshSayButtons() {
+		try { refreshSayButtonsNow(); } catch (e) { note('error', String(e)); }
+	}
+	function refreshSayButtonsNow() {
+		var status = $('.dict-voice');
+		if (!status.length) { return; }
+		var voice = russianVoice();
+		var on = s('audioMaster') && s('audioPronounce');
+		$('.say-btn').prop('hidden', !(voice && on));
+		if (!synth) { status.text('Pronunciation is not available: this browser has no speech synthesis.'); }
+		else if (!on) { status.text('Pronunciation is turned off in Sound settings.'); }
+		else if (!voice) { status.text('Pronunciation is not available: this device has no Russian voice installed. (The game will not use a voice for another language.)'); }
+		else { status.text('Pronunciation: ▶ plays a computer-synthesized Russian voice (“' + voice.name + '”, ' + voice.lang + '), not a recording of a native speaker. Synthesized voices can stress words wrongly; the marked stress in the Dictionary is the reference.'); }
+	}
+	if (synth && typeof synth.addEventListener === 'function') { synth.addEventListener('voiceschanged', refreshSayButtons); }
+	$(document).on('click', '.say-btn', function (ev) {
+		ev.preventDefault();
+		try { ensure(); speak($(this).attr('data-term')); } catch (e) { note('error', String(e)); }
+	});
+
+	/* ---- Hooks ---- */
+	/* Unlock on the first click or key press (autoplay rules), then apply settings. */
+	function unlock() {
+		unlocked = true;
+		try { if (ensure()) { apply(); } } catch (e) { note('error', String(e)); }
+		$(document).off('pointerdown keydown', unlock);
+	}
+	$(document).on('pointerdown keydown', unlock);
+
+	/* Leaving a passage stops its effects (the bell keeps ringing only while the call
+	   is pending; see below). */
+	/* Every hook is guarded: a failure in sound must never stop the story. */
+	$(document).on(':passageinit', function () {
+		try {
+			Object.keys(active).forEach(function (cue) { if (cue !== 'ring') { stop(cue); } });
+			stopSpeech();
+		} catch (e) { note('error', String(e)); }
+	});
+	$(document).on(':passagedisplay', function (ev) {
+		try {
+			var v = State.variables;
+			if (setup.audioShouldRing(v)) {
+				if (ringingFor !== v.phone.passage) { ringingFor = v.phone.passage; play('ring'); }
+			} else {
+				ringingFor = null;
+				stop('ring');
+			}
+			var cue = setup.audioCueFor(ev.passage.title, ev.passage.tags, v);
+			if (cue) { play(cue); }
+			refreshSayButtons();
+		} catch (e) { note('error', String(e)); }
+	});
+
+	setup.audio = {
+		play: play,
+		stop: stop,
+		stopEffects: stopEffects,
+		speak: speak,
+		apply: apply,
+		russianVoice: russianVoice,
+		state: function () { return { context: ctx ? ctx.state : 'none', ambient: !!ambient, active: Object.keys(active), log: log.slice() }; },
+		openSettings: function () { try { UI.settings(); } catch (e) {} }
+	};
+}());
+
+
+
 :: config.js [script]
 /* SugarCube configuration and passage bookkeeping (browser only). */
 (function () {
@@ -3031,6 +3424,7 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 			if (!query) { return; }
 			var v = State.variables;
 			var result = setup.searchRegistry(query, v);
+			if (setup.audio) { setup.audio.play('beep'); }
 			/* The terminal's two error messages are Dictionary words: record them when shown. */
 			var word = result.status === 'notfound' ? 'zapis-ne-naidena' : result.status === 'restricted' ? 'dostup-ogranichen' : null;
 			if (word && v.glossary.indexOf(word) === -1) { v.glossary.push(word); }
@@ -3164,6 +3558,7 @@ The Kremlin Files
 <dt>Notebook</dt><dd>Every phrase you have marked, with its registry key, and a line on how Volkov is holding up.</dd>
 <dt>Dictionary</dt><dd>Words with a <span class="demo-ru">dotted underline</span> are Russian. Hover, tap or tab to one to see its meaning. Each word you meet is added to the Dictionary.</dd>
 <dt>Historical notes</dt><dd>Click a red <span class="stamp-inline" lang="ru">ИСТОРИЧЕСКАЯ СПРАВКА</span> stamp to read what really happened, with sources. Notes you open are listed here. Everything without the stamp is fiction.</dd>
+<dt>Sound</dt><dd>Optional. “Sound” on the desk bar (and “Sound settings” on the title screen) turns on office ambience, a few sound effects such as the telephone bell, and pronunciation buttons in the Dictionary, each with its own volume. Nothing plays until you click or press a key, and everything you could hear is also shown as text. Pronunciation uses your device's Russian speech-synthesis voice, if it has one: it is computer-generated, not a native speaker.</dd>
 <dt>Save / Load</dt><dd>The game saves itself each time a new scene begins, and “Continue” on the title screen returns you there. Use a save slot to keep your exact place, for example before closing the page, or to try a different choice later. Slots can also be saved to a file.</dd>
 </dl>
 
@@ -3204,6 +3599,7 @@ The Kremlin Files
 <li>[[Dictionary|Dictionary]]</li>
 <li>[[Historical notes|NotesIndex]]</li>
 <li><<link "Save / Load">><<run UI.saves()>><</link>></li>
+<li><<link "Sound">><<run setup.audio.openSettings()>><</link>></li>
 <li>[[About|About]]</li>
 <li>[[Bibliography|Bibliography]]</li>
 <li>[[Title|Start]]</li>
@@ -3224,7 +3620,8 @@ The Kremlin Files
 <div class="sheet dictionary">
 <h1><span lang="ru">Словарь</span> · Dictionary</h1>
 <p>Russian words you have met so far. Hover or tap any dotted word in the game to see its meaning. An accent mark (as in <span lang="ru">до́пуск</span>) shows which syllable is stressed; it is not written in ordinary Russian.</p>
-<<if $glossary.length is 0>><p>No words yet.</p><<else>><dl class="dict"><<for _g range setup.sortedGlossary(State.variables)>><dt lang="ru"><<print setup.glossary[_g].ru>></dt><dd><em><<print setup.glossary[_g].translit>></em><<if setup.glossary[_g].stress>> · <span lang="ru" class="dict-stress" title="stressed syllable marked"><<print setup.glossary[_g].stress>></span><</if>> — <<print setup.glossary[_g].en>></dd><</for>></dl><</if>>
+<p class="dict-voice" aria-live="polite">Pronunciation buttons appear here when sound is on and this device has a Russian voice.</p>
+<<if $glossary.length is 0>><p>No words yet.</p><<else>><dl class="dict"><<for _g range setup.sortedGlossary(State.variables)>><dt><span lang="ru"><<print setup.glossary[_g].ru>></span><<if setup.pronounceable(_g)>> <button type="button" class="say-btn" hidden @data-term="_g" @aria-label="'Hear “' + setup.glossary[_g].ru + '” (synthesized Russian voice)'">▶</button><<else>> <span class="say-none" @title="'No pronunciation: ' + setup.AUDIO_NOT_PRONOUNCED[_g]">no audio</span><</if>></dt><dd><em><<print setup.glossary[_g].translit>></em><<if setup.glossary[_g].stress>> · <span lang="ru" class="dict-stress" title="stressed syllable marked"><<print setup.glossary[_g].stress>></span><</if>> — <<print setup.glossary[_g].en>></dd><</for>></dl><</if>>
 <<returnlink>>
 </div>
 
@@ -3280,6 +3677,7 @@ This game's record of what happened to Packet 7/С does not match any decision y
 <<link "New game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>>
 <<if Save.autosave.ok() and Save.autosave.has()>><<link "Continue">><<run Save.autosave.load()>><</link>><</if>>
 <<link "How to play">><<run setup.openManual()>><</link>>
+<<link "Sound settings">><<run setup.audio.openSettings()>><</link>>
 [[About this project|About]]
 [[Bibliography|Bibliography]]
 </div>
@@ -3569,6 +3967,15 @@ a:focus-visible .ru::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Sound settings (SugarCube's Settings dialog, restyled to match) */
+#ui-dialog-body.settings [id|="header-body"] h2 { margin-top: 0; color: var(--brass); font-family: var(--narrow); }
+#ui-dialog-body.settings [id|="header-body"] p { color: #e0d3b4; font-style: italic; }
+#ui-dialog-body.settings label { color: var(--cream); font: 15px var(--serif); }
+#ui-dialog-body.settings input[type="range"] { width: 100%; accent-color: var(--red); }
+#ui-dialog-body.settings [id|="setting-body"] > div > [id|="setting-control"].enabled { background-color: var(--brass); color: var(--ink); border-color: var(--brass); font-weight: 700; }
+#ui-dialog-body.settings [id|="setting-body"] > div > [id|="setting-control"].enabled:hover { background-color: var(--cream); }
+#ui-dialog-body.settings button:focus-visible, #ui-dialog-body.settings input:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
 
 
 
@@ -4196,6 +4603,18 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 	.dict { grid-template-columns: 1fr; }
 	.dict dd { margin-bottom: 8px; }
 }
+
+/* Pronunciation buttons in the Dictionary (shown only when they can work) */
+.say-btn {
+	margin-left: 0.4em; padding: 0 0.45em; min-width: 28px; min-height: 28px;
+	font: 700 13px var(--narrow); line-height: 1;
+	background: var(--paper-shade); color: var(--ink); border: 1px solid var(--ink-soft); border-radius: 3px; cursor: pointer;
+}
+.say-btn:hover { background: var(--paper); }
+.say-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.say-none { margin-left: 0.4em; font: italic 12px var(--serif); color: var(--ink-soft); font-weight: 400; }
+.dict-voice { font-size: 0.92em; font-style: italic; border-left: 3px solid var(--brass); padding-left: 0.6em; }
+.dict-stress { font-style: normal; }
 
 
 
