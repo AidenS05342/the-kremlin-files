@@ -61,7 +61,7 @@ Your briefcase feels as heavy as a person. A man in a grey raincoat is smoking b
 
 <<if setup.resolveEnding(State.variables) is "scapegoat">><<if not $flags.serviceGate>>He looks at yours for a long time. Then he looks at a list.<</if>>
 
-<div class="continue"><<link "Continue →">><<goto `setup.endingPassage(State.variables)`>><</link>></div><<else>><<if $flags.serviceGate>>That evening, you hear, someone fixed a wax <<ru "pechat">>, a seal, across the doors of Entrance 5. The sign on the door now reads <<ru "zakryto">>.<<else>>He looks at yours, and then at the next one. The doors close behind you. Someone fixes a wax <<ru "pechat">>, a seal, across the handles. The sign on the door now reads <<ru "zakryto">>.<</if>>
+<div class="continue"><<link "September 1991 →">><<set $act to "epilogue">><<set $date to "16 СЕН 1991">><<set $time to "10:00">><<goto `setup.endingPassage(State.variables)`>><</link>></div><<else>><<if $flags.serviceGate>>That evening, you hear, someone fixed a wax <<ru "pechat">>, a seal, across the doors of Entrance 5. The sign on the door now reads <<ru "zakryto">>.<<else>>He looks at yours, and then at the next one. The doors close behind you. Someone fixes a wax <<ru "pechat">>, a seal, across the handles. The sign on the door now reads <<ru "zakryto">>.<</if>>
 
 <div class="continue"><<link "December 1991 →">><<set $act to "epilogue">><<set $date to "25 ДЕК 1991">><<set $time to "19:30">><<goto `setup.endingPassage(State.variables)`>><</link>></div><</if>>
 </div>

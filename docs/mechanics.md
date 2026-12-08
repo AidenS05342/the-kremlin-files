@@ -1,8 +1,7 @@
 # Mechanics reference
 
-How the game's hidden variables are written and read, as of Phase 6 (7 December 2026).
-It is meant to guide the Scapegoat writing phase. Code:
-`src/scripts/logic/state.js`, `endings.js`, `alignment.js`, `witness.js`, `loyalist.js`; texts in `src/scripts/data/`.
+How the game's hidden variables are written and read, as of Phase 7 (7 December 2026), when all four endings are complete. Code:
+`src/scripts/logic/state.js`, `endings.js`, `alignment.js`, `witness.js`, `loyalist.js`, `scapegoat.js`; texts in `src/scripts/data/`.
 
 Nothing here is ever shown to the player as a number. The Notebook describes Volkov's
 state of mind and the people around him in words; characters change their tone.
@@ -81,7 +80,7 @@ Alignment never decides the ending. The final decision and the documents do (see
 
 Raised by: lying to Rudin or asking him about the packet (+1, Prologue); asking on what legal basis (+1); telling Belova (+1); agreeing to meet Markova (+1); typing a carbon copy (+1); opening the briefcase for Markova on the boulevard (+1); signing Rudin's record of destruction (+1); signing for the restricted card (+1); taking a filed packet back out without Zaitsev's key (+1); handing Rudin a carbon copy (+1); keeping the packet and walking past the policeman (+1); disclosing without Markova's protection (+1); Rudin naming the defiant (+1); a reform question to a hostile Rudin (+1).
 Lowered by: Rudin's protection of the obedient (−1, not below 0).
-Read only at A3_Exit, by `setup.resolveEnding`, the same way on every route.
+Read only at A3_Exit, by `setup.resolveEnding`, the same way on every route. The Scapegoat ending explains it in the story's terms: the investigator's file lists the records Volkov actually left (§9), never a number.
 
 ## 4. Document access: Packet 7/С (Act I)
 
@@ -98,10 +97,11 @@ No other record was restricted further. Other documents need no clues: the draft
 
 ## 5. Ending resolution (unchanged from Phase 3)
 
-Final decision → ending, if the documents match it (`setup.endingProblem`): kept → Survivor; disclosed (needs Markova) → Witness; destroyed or surrendered → Loyalist; exposure ≥ 5 overrides all three → Scapegoat. Invalid states go to `Ending_Unresolved`. Alignment and trust change only the circumstances, the opportunities and exposure.
+`setup.ENDINGS` maps each ending to its first passage: Epilogue_Survivor, Epilogue_Witness, Epilogue_Loyalist, and Scapegoat_Questioning (which leads to Epilogue_Scapegoat). Final decision → ending, if the documents match it (`setup.endingProblem`): kept → Survivor; disclosed (needs Markova) → Witness; destroyed or surrendered → Loyalist; exposure ≥ 5 overrides all three → Scapegoat. Invalid states go to `Ending_Unresolved`. Alignment and trust change only the circumstances, the opportunities and exposure.
 
 Circumstance keys for the ending texts:
 - `setup.loyalistCircumstances` (`loyalist.js`, used by Epilogue_Loyalist and A3_Shredder, §8): handedPersonally / surrenderedEarly / returnedByRudin / shreddedHimself, rudinProtected, leaning-*, rudinVouches / rudinDistrusts, reportedBelova, confessedBelova, zaitsevAlly, copyExisted, hidCopy, copyToRudin, pledge-(party | man | question), indexSaved / indexFed / indexAlone, signedAct / refusedAct, toldRudin / liedToRudin. (The flag `shreddedOriginal`, set by `decideFinal`, tells whether Volkov fed the original in himself.)
+- `setup.scapegoatCircumstances` (`scapegoat.js`, the only way Scapegoat_Questioning and Epilogue_Scapegoat read the game, §9).
 - `setup.witnessCircumstances` (used by Epilogue_Witness, §7): originalGiven / copyGiven, viaBelova, markovaTrusts / markovaWilling / markovaWary, arrangedEarly, askedWhoWrote, belovaCorroborates, sourceProtected, showedEarly, registerGiven, promiseBroken, motive-(reform | loyalty | survival | silent | unasked), sergeiWaiting.
 
 ## 6. Story flags
@@ -110,16 +110,7 @@ All flags are listed with a one-line description in `setup.FLAGS` (`endings.js`)
 
 **Now read in gameplay (Phase 4):** `liedToRudin` and `askedRudin` (Rudin remembers them at the Act I briefing; a lie is recalled in Act III if Volkov holds the packet); `toldBelova` (Markova mentions it in A1 and A2; Witness epilogue corroboration); `pressArranged` (A3_Call_Markova; Witness circumstances); `promisedZaitsev`, `aideContact`, `signedForPacket` and `askedWhoWrote` are also read by the Witness route; `markovaRefused` (Notebook; Belova's reconnection).
 
-**Reserved for coming phases:**
-
-| Flag | Intended use |
-|---|---|
-| `aideRefused` | Survivor variants and Scapegoat: Sergei's people remember who hung up |
-| `rudinSigned` | Scapegoat: Rudin knows Volkov read the packet on his signature (read in A2_Rudin since Phase 6) |
-| `signedForPacket` | Scapegoat: Volkov's name is in the restricted register the investigators read |
-| `rudinNamedYou` | Scapegoat: Rudin's notebook is the list the policeman holds |
-| `promisedZaitsev` | Survivor epilogue (used); Scapegoat: whether Zaitsev is dragged in |
-| `serviceGate` | Circumstances of the Survivor text |
+**No flag is reserved any more (Phase 7).** The flags kept for the Scapegoat are now read by it: `aideRefused` and `aideContact` (Sergei's list), `rudinSigned` (the request in the file), `signedForPacket` (the restricted register), `rudinNamedYou` (Rudin's notebook), `signedAct` (the record of destruction), `promisedZaitsev` (whether Volkov's account names him), `serviceGate` (the note from the gate), and many others listed in §9.
 
 `toldRudin`, `liedToRudin`, `askedRudin`, `rudinSigned`, `reportedBelova`, `handedPersonally` and the Phase 6 flags (`rudinAnswer`, `hidCopy`, `confessedBelova`, `rudinPledge`, `packetReturned`, `shreddedOriginal`, `savedIndex`, `fedIndex`, `signedAct`, `refusedAct`) are read by the Loyalist route.
 
@@ -163,3 +154,41 @@ Passages: `A2_Rudin` → `A2_Rudin_Margin` → `A2_Rudin_End` → `A2_Night` (Ac
 The Rudin route does not force the Loyalist ending: a returned packet or a hidden carbon copy keeps every ending open (the simulation reaches all four from the Rudin route). Signing the record happens before `A3_Exit`, so it can make a compliant Volkov the Scapegoat.
 
 Balance (thorough-player simulation, share of compliance endings that are the Loyalist rather than the Scapegoat, Rudin route): 91% without signing and without handing over a copy; 75% after signing; 44% after handing over the copy; 16% after both.
+
+## 9. The Scapegoat ending (Phase 7)
+
+**Resolution unchanged.** Exposure ≥ 5 at A3_Exit, on any route and after any final decision, is the Scapegoat (`setup.resolveEnding`). The ending is now a short sequence rather than a card: `A3_Exit` → (`setup.endingPassage`) → `Scapegoat_Questioning` (16 September 1991) → `Epilogue_Scapegoat` (25 December 1991). Both passages are tagged `ending`; the explorer stops at the first, as at every other ending.
+
+**One decision, narrative only.** At the questioning Volkov answers the investigator (`setup.answerInvestigator`, flag `scapegoatAnswer`): tell everything from the twelfth / answer only what is asked / "I did what I was instructed to do" / "Why am I in this chair, and not the men who wrote the list?". It changes no trust, exposure or packet state and cannot leave the ending; it shapes the epilogue's first paragraph (and whether Zaitsev's name is in his account).
+
+**The file is built only from what the player did** (`setup.scapegoatCircumstances`):
+
+| Key | From | In the story |
+|---|---|---|
+| decision-*, heldOriginal / heldCopy, originalGiven / copyGiven, handedPersonally / surrenderedEarly, shreddedHimself / boxTwelve, returnedByRudin, copyTyped, hidCopy | final decision and packet state | the investigator's reading of the route: keeping it "for something"; a copy that makes him witness or author; the press without accountability; destruction after the decree; a superior's word |
+| listAtDoor / listOfStaff / serviceGate | how he left on 23 August | the first page of the file |
+| restrictedRegister | `signedForPacket` | his signature in the restricted register |
+| rudinRequest | `rudinSigned` | Rudin's request in Volkov's name |
+| rudinNotebook | `rudinNamedYou` | a page from Rudin's notebook |
+| destructionRecord | `signedAct` | his signature on the record of destruction |
+| belovaReport / belovaConfession | `reportedBelova` / `confessedBelova` | Rudin's memorandum about Belova |
+| boulevard | `showedMarkova` | an unsigned report of the meeting on Chistye Prudy |
+| printedName | disclosed without `markovaProtects` | a newspaper cutting with his name |
+| legalQuestionRecorded, lieRecorded | `a1Brief: questioned`, `liedToRudin`, only when Rudin blames him | Rudin's notebook remembers them against him |
+| rudinBlames / rudinTried / rudinSilent | `rudinNamedYou` or trust ≤ −1 / `rudinProtected` or trust ≥ 2 / otherwise | Rudin protects himself, tries to help, or says he initialled a hundred papers a day |
+| zaitsevConfirms / zaitsevRegister / zaitsevSilent, promisedZaitsev | Zaitsev trust ≥ 1 (and not `gaveRegister`, not `fedIndex`) / `gaveRegister` / otherwise | the register shows the packet came by courier before Volkov saw it; or Zaitsev says only what it shows; or nothing |
+| belovaStatement / belovaBetrayed / belovaDistant | `toldBelova` with Belova trust ≥ 1 / reported or named her / otherwise | a statement that helps and harms; silence; a message of regret |
+| markovaKeptName / markovaPrinted / markovaNoDocument | disclosure with or without protection / contact without disclosure | what Markova can and cannot do |
+| sergeiCalled / sergeiPromiseBroken / sergeiRefused | `aideContact` and kept / `aideContact` otherwise / `aideRefused` | one call that did not help; a broken promise; not on their list |
+| mixed / lean-* | `setup.leaningKey` (torn or undecided = mixed) | how the file, and Volkov, read his motives |
+| answer-* | `scapegoatAnswer` | the epilogue's first paragraph |
+
+No record appears unless the player's own decision created it (tests check a clean state shows none). The epilogue states no charge, conviction or imprisonment: he has been questioned, not charged, and not told he will not be.
+
+## 10. Simulation performance (Phase 7)
+
+- **Sequential runs.** `scripts/test.sh` runs `node --test --test-concurrency=1 tests/`, so the two exhaustive simulations no longer run side by side. Measured peaks: thorough about 2.7 GB, inattentive about 1.8 GB (the machine has 18 GB; Node's default heap limit is about 4.1 GB per process). The whole suite takes about 3 minutes.
+- **No state growth.** The Scapegoat sequence follows the ending's resolution, so the explored graph is unchanged: 2,255,451 states (thorough) and 1,485,423 (inattentive), 75% and 50% of the unchanged 3,000,000 limit.
+- **Exhaustive coverage of the sequence.** Because the two Scapegoat passages read the game only through `setup.scapegoatCircumstances` (enforced by a test), two Scapegoat states with the same circumstance list produce the same questioning and epilogue. The path tests therefore play every distinct list reached (13,738 thorough, 11,972 inattentive, out of 260,160 and 185,644 Scapegoat states) through all four answers to the epilogue: about 55,000 playthroughs in about 5 seconds.
+- **Compact bookkeeping** from Phase 6 is retained.
+- **Narrative-only state, identified but not excluded.** These flags are read only by text and circumstance functions, never by a condition that offers or withholds a choice or changes trust, exposure or the packet: `witnessMotive`, `showedMarkova`, `gaveRegister`, `rudinAnswer`, `rudinPledge`, `savedIndex`, `fedIndex`, `signedAct`, `refusedAct`, `shreddedOriginal`, `pArchive`, `a1Brief`, `scapegoatAnswer`. (Their mechanical effects are applied when they are set.) Excluding them from de-duplication would merge states that differ only in later text; it was not needed this phase, so they remain part of the state key and every narrative combination is still explored.

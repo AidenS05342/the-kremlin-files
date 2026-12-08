@@ -262,8 +262,8 @@ test('the Witness route can still end as the Scapegoat', () => {
   let [name, w] = go('A3_Order', v, /Phone Lena Markova/);
   [name, w] = go(name, w, /on my way/);
   assert.match(sim.render(name, w), /Then he looks at a list/);
-  [name] = go(name, w, /Continue/);
-  assert.equal(name, 'Stub_Scapegoat');
+  [name] = go(name, w, /September 1991/);
+  assert.equal(name, 'Scapegoat_Questioning');
 });
 
 test('the Notebook stops saying "for Irina\'s sake" once Markova has her own reason', () => {
@@ -279,7 +279,7 @@ test('a carbon copy hidden from Rudin: the original is in his safe, not box twel
   v.flags.markovaContact = true;
   assert.match(sim.render('A3_Call_Markova', v), /The original is in Rudin's safe/);
   const [, w] = go('A3_Call_Markova', v, /on my way/);
-  const [, x] = go('A3_Exit', w, /December 1991|Continue/);
+  const [, x] = go('A3_Exit', w, /December 1991|September 1991/);
   assert.match(sim.render('Epilogue_Witness', x), /went into Rudin's safe on 20 August/);
 });
 

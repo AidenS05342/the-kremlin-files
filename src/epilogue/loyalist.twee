@@ -21,7 +21,7 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 <div class="concept-box"><h2>What this ending shows</h2>
 <p><strong>Institutional collapse from the inside.</strong> An institution exists only as long as people carry out its rules. In August 1991 the Party's authority drained away within days. In this story its officials go on carrying out orders that no longer have anyone behind them. Volkov's obedience is real and, in its way, sincere; it protects him from almost everything, and leaves him holding nothing. <<note "old-square-sealed">></p>
 <p><strong>Loyalty to an institution, or to the people running it.</strong> Volkov is asked to be loyal to the Party, to its procedures and to Rudin. In August those stop being the same thing, and the game does not decide for the player which of them he served.</p>
-<p>The Loyalist is one of four endings. <em>The Scapegoat</em> is in development for the final version.</p></div>
+<p>The Loyalist is one of four endings, each of which can be reached from more than one route.</p></div>
 
 <div class="choices">[[About this project|About]]
 <<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>

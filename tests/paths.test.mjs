@@ -59,12 +59,12 @@ test('every ending is reached through the ending resolution at A3_Exit', () => {
 test('exposure is evaluated the same way on every route', () => {
   for (const e of ends) {
     const over = e.v.exposure >= setup.EXPOSURE_THRESHOLD;
-    assert.equal(e.passage === 'Stub_Scapegoat', over, `exposure ${e.v.exposure} → ${e.passage}`);
+    assert.equal(e.passage === 'Scapegoat_Questioning', over, `exposure ${e.v.exposure} → ${e.passage}`);
   }
 });
 
 test('the Scapegoat is reachable from every route, not only the Survivor route', () => {
-  const routes = new Set(ends.filter((e) => e.passage === 'Stub_Scapegoat').map((e) => e.v.flags.route));
+  const routes = new Set(ends.filter((e) => e.passage === 'Scapegoat_Questioning').map((e) => e.v.flags.route));
   assert.deepEqual([...routes].sort(), ['loyalist', 'survivor', 'witness']);
 });
 
@@ -297,4 +297,54 @@ test('the Loyalist storyline is playable from the title screen (scripted walkthr
   assert.ok(v.flags.packetReturned);
   assert.deepEqual({ ...setup.packet(v) }, { original: 'destroyed', copy: 'destroyed' });
   assert.match(sim.render(name, v), /Rudin gave Packet 7\/С back to you to destroy/);
+});
+
+// ---- Phase 7: the Scapegoat storyline ----
+// The Scapegoat sequence (Scapegoat_Questioning → Epilogue_Scapegoat) comes after the
+// ending is resolved, so the explorer stops at its first passage. Its two passages read
+// the game only through setup.scapegoatCircumstances (tests/scapegoat.test.mjs checks
+// this), so every reachable variation is one distinct circumstance list. Each one, with
+// each of Volkov's four answers, is played through to the epilogue here: exhaustive
+// over every Scapegoat state the simulation reaches.
+const scapegoatEnds = ends.filter((e) => e.passage === setup.ENDINGS.scapegoat);
+const scapegoatVariants = new Map();
+for (const e of scapegoatEnds) {
+  const sig = setup.scapegoatCircumstances(e.v).join('|');
+  if (!scapegoatVariants.has(sig)) scapegoatVariants.set(sig, e.v);
+}
+
+test('every reachable Scapegoat variation plays through the questioning to the epilogue', () => {
+  assert.ok(scapegoatEnds.length > 1000 && scapegoatVariants.size > 100, `${scapegoatEnds.length} states, ${scapegoatVariants.size} variations`);
+  for (const v of scapegoatVariants.values()) {
+    const live = structuredClone(v);
+    const { choices } = sim.view(setup.ENDINGS.scapegoat, live);
+    assert.equal(choices.length, 4, 'four answers, no way out of the ending');
+    const q = sim.render(setup.ENDINGS.scapegoat, v);
+    assert.match(q, /makes a shape/);
+    assert.doesNotMatch(q, /undefined|NaN|\[object/);
+    for (const c of choices) {
+      const [name, w] = sim.take(c, structuredClone(live));
+      assert.equal(name, 'Epilogue_Scapegoat');
+      const t = sim.render(name, w);
+      assert.match(t, /You have not been charged with anything/);
+      assert.doesNotMatch(t, /undefined|NaN|\[object/);
+      assert.equal(setup.resolveEnding(w), 'scapegoat', 'answering changes nothing mechanical');
+    }
+  }
+});
+
+test('the Scapegoat is reached from every route and every final decision, in every major variation', () => {
+  const keys = new Set(scapegoatEnds.flatMap((e) => setup.scapegoatCircumstances(e.v)));
+  for (const k of ['decision-kept', 'decision-disclosed', 'decision-destroyed', 'decision-surrendered',
+    'heldOriginal', 'heldCopy', 'originalGiven', 'copyGiven', 'handedPersonally', 'surrenderedEarly', 'shreddedHimself', 'boxTwelve',
+    'returnedByRudin', 'copyTyped', 'hidCopy', 'listAtDoor', 'listOfStaff', 'serviceGate', 'restrictedRegister', 'rudinRequest',
+    'rudinNotebook', 'destructionRecord', 'belovaReport', 'belovaConfession', 'boulevard', 'printedName',
+    'rudinBlames', 'rudinTried', 'rudinSilent', 'legalQuestionRecorded', 'lieRecorded', 'askedWhoWrote',
+    'zaitsevConfirms', 'zaitsevRegister', 'zaitsevSilent', 'promisedZaitsev', 'belovaBetrayed', 'belovaStatement', 'belovaDistant',
+    'markovaKeptName', 'markovaPrinted', 'markovaNoDocument', 'sergeiCalled', 'sergeiPromiseBroken', 'sergeiRefused',
+    'mixed', 'lean-loyalty', 'lean-reform', 'lean-survival']) {
+    assert.ok(keys.has(k), `no Scapegoat with ${k}`);
+  }
+  const routes = new Set(scapegoatEnds.map((e) => e.v.flags.route));
+  assert.deepEqual([...routes].sort(), ['loyalist', 'survivor', 'witness']);
 });

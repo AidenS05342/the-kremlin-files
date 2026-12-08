@@ -100,7 +100,7 @@ var saveAs=saveAs||navigator.msSaveBlob&&navigator.msSaveBlob.bind(navigator)||f
 		<div id="init-lacking">Your browser lacks required capabilities. Please upgrade it or switch to another to continue.</div>
 		<div id="init-loading"><div>Loading&hellip;</div></div>
 	</div>
-	<!-- UUID://C9E94DF2-E150-485B-8B83-B726627425FB// --><tw-storydata name="The Kremlin Files" startnode="63" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="C9E94DF2-E150-485B-8B83-B726627425FB" zoom="1" format="SugarCube" format-version="2.30.0" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* twine-user-stylesheet #1: "academic.css" */
+	<!-- UUID://C9E94DF2-E150-485B-8B83-B726627425FB// --><tw-storydata name="The Kremlin Files" startnode="64" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="C9E94DF2-E150-485B-8B83-B726627425FB" zoom="1" format="SugarCube" format-version="2.30.0" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* twine-user-stylesheet #1: "academic.css" */
 /* ===== About, Bibliography, Credits ===== */
 .academic-page {
 	max-width: 760px;
@@ -1182,7 +1182,9 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 		'podlinnik':         { ru: 'подлинник', translit: 'podlinnik', en: 'the original (of a document)' },
 		'istochnik':         { ru: 'источник', translit: 'istochnik', en: 'source (of information)' },
 		'akt':               { ru: 'акт', translit: 'akt', en: 'formal record, certificate (e.g. of documents destroyed)' },
-		'partbilet':         { ru: 'партбилет', translit: 'partbilet', en: 'Party membership card' }
+		'partbilet':         { ru: 'партбилет', translit: 'partbilet', en: 'Party membership card' },
+		'sledovatel':        { ru: 'следователь', translit: 'sledovatel', en: 'investigator (who questions witnesses)' },
+		'protokol':          { ru: 'протокол', translit: 'protokol', en: 'formal record of an interview' }
 	};
 }());
 /* twine-user-script #5: "notes.js" */
@@ -1724,13 +1726,13 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 	setup.PACKET_ORIGINAL = ['tray', 'registry', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
 	setup.PACKET_COPY = ['none', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
 
-	/* Ending id → passage. The Scapegoat is a placeholder card until its narrative
-	   phase. */
+	/* Ending id → the ending's first passage. The Scapegoat ending is a short sequence:
+	   Scapegoat_Questioning (September 1991), then Epilogue_Scapegoat (December). */
 	setup.ENDINGS = {
 		survivor: 'Epilogue_Survivor',
 		witness: 'Epilogue_Witness',
 		loyalist: 'Epilogue_Loyalist',
-		scapegoat: 'Stub_Scapegoat'
+		scapegoat: 'Scapegoat_Questioning'
 	};
 
 	function removeFrom(list, id) {
@@ -1984,16 +1986,16 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 		pressArranged: 'Act II: arranged to give the packet to Markova (Witness route; Act III call and Witness epilogue)',
 		a2Intercept: 'internal: intercept delivered once',
 		aideContact: 'Act II: told Sergei he will bring something (Survivor epilogue)',
-		aideRefused: 'Act II: hung up on Sergei (future)',
+		aideRefused: 'Act II: hung up on Sergei (Scapegoat: not on the list of those who helped)',
 		finalDecision: 'Act III: final decision (ending: kept | disclosed | destroyed | surrendered)',
-		rudinSigned: 'Act I: Rudin signed Volkov\'s request for the restricted card (future: Rudin knows he read it)',
-		signedForPacket: 'Act I: Volkov signed for the card under his own name (+1 exposure; future: the investigators\' register)',
+		rudinSigned: 'Act I: Rudin signed Volkov\'s request for the restricted card (A2_Rudin; Scapegoat file)',
+		signedForPacket: 'Act I: Volkov signed for the card under his own name (+1 exposure; Scapegoat file: the restricted register)',
 		markovaViaBelova: 'Act II: Belova put Volkov back in touch with Markova (Witness circumstances)',
 		askedWhoWrote: 'Act III: asked Rudin who wrote the list (reform opportunity; Witness circumstances)',
 		handedPersonally: 'Act III: carried the packet to Rudin in person (loyalty opportunity; Loyalist circumstances)',
 		serviceGate: 'Act III: left by the service gate with the packet (survival opportunity)',
 		rudinProtected: 'Act III: Rudin kept Volkov\'s name off his list (Loyalist circumstances)',
-		rudinNamedYou: 'Act III: Rudin wrote Volkov\'s name down (future: Scapegoat circumstances)',
+		rudinNamedYou: 'Act III: Rudin wrote Volkov\'s name down (Scapegoat file: Rudin\'s notebook)',
 		markovaProtects: 'Act III: Markova trusted Volkov enough to protect her source (Witness circumstances)',
 		witnessMotive: 'Act II: what Volkov told Markova about why (reform | loyalty | survival | silent; Witness epilogue)',
 		showedMarkova: 'Act II: opened the briefcase for Markova on the boulevard (+1 Markova, +1 exposure; Witness epilogue)',
@@ -2007,7 +2009,8 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 		fedIndex: 'Act III: fed the card index to the shredder as ordered (-1 Zaitsev; Loyalist epilogue)',
 		signedAct: 'Act III: signed Rudin\'s record of destruction as witness (+1 Rudin, +1 exposure; Loyalist epilogue)',
 		shreddedOriginal: 'Act III: Volkov fed the original packet into the shredder with his own hands (Loyalist epilogue)',
-		refusedAct: 'Act III: refused to sign Rudin\'s record of destruction (-1 Rudin; Loyalist epilogue)'
+		refusedAct: 'Act III: refused to sign Rudin\'s record of destruction (-1 Rudin; Loyalist epilogue)',
+		scapegoatAnswer: 'Scapegoat ending: how Volkov answered the investigator (account | minimal | instructions | question; narrative only)'
 	};
 }());
 /* twine-user-script #11: "helpers.js" */
@@ -2294,7 +2297,98 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 		return { status: 'notfound', lines: ['ЗАПИСЬ НЕ НАЙДЕНА', 'RECORD NOT FOUND'] };
 	};
 }());
-/* twine-user-script #14: "state.js" */
+/* twine-user-script #14: "scapegoat.js" */
+/*
+ * The Scapegoat ending: what the investigator's file holds, and how the people around
+ * Volkov respond. Node-safe: references only `setup`. Mechanics reference:
+ * docs/mechanics.md §9.
+ *
+ * The ending itself is decided exactly as before, at A3_Exit (setup.resolveEnding:
+ * exposure at or above setup.EXPOSURE_THRESHOLD). The Scapegoat sequence that follows
+ * (Scapegoat_Questioning, September 1991 → Epilogue_Scapegoat, December 1991) only
+ * describes it. Its one choice, how Volkov answers the investigator, changes nothing
+ * mechanical and cannot leave the ending.
+ *
+ * The two passages read the game state ONLY through setup.scapegoatCircumstances (and
+ * the answer it records); a test enforces this. Every reachable variation of the
+ * sequence is therefore one distinct list of circumstance keys, which lets the path
+ * simulation check all of them exhaustively without exploring them as new states.
+ */
+(function () {
+	'use strict';
+
+	setup.SCAPEGOAT_ANSWERS = ['account', 'minimal', 'instructions', 'question'];
+
+	/* How Volkov answers the investigator. Narrative only. */
+	setup.answerInvestigator = function (v, answer) {
+		if (setup.SCAPEGOAT_ANSWERS.indexOf(answer) === -1) {
+			throw new Error('answerInvestigator: unknown answer "' + answer + '"');
+		}
+		v.flags.scapegoatAnswer = answer;
+	};
+
+	/* What the file says, and who says what, built only from what the player did. */
+	setup.scapegoatCircumstances = function (v) {
+		var f = v.flags;
+		var p = setup.packet(v);
+		var d = f.finalDecision;
+		var out = ['decision-' + d];
+
+		/* The packet */
+		if (d === 'kept') { out.push(setup.packetHeld(v) === 'copy' ? 'heldCopy' : 'heldOriginal'); }
+		else if (d === 'disclosed') { out.push(p.original === 'disclosed' ? 'originalGiven' : 'copyGiven'); }
+		else if (d === 'surrendered') { out.push(f.handedPersonally ? 'handedPersonally' : 'surrenderedEarly'); }
+		else { out.push(f.shreddedOriginal ? 'shreddedHimself' : 'boxTwelve'); }
+		if (f.packetReturned) { out.push('returnedByRudin'); }
+		if (p.copy !== 'none') { out.push('copyTyped'); }
+		if (f.hidCopy) { out.push('hidCopy'); }
+
+		/* The records in the investigator's folder */
+		if (f.serviceGate) { out.push('serviceGate'); }
+		else { out.push(d === 'kept' || d === 'disclosed' ? 'listAtDoor' : 'listOfStaff'); }
+		if (f.signedForPacket) { out.push('restrictedRegister'); }
+		if (f.rudinSigned) { out.push('rudinRequest'); }
+		if (f.rudinNamedYou) { out.push('rudinNotebook'); }
+		if (f.signedAct) { out.push('destructionRecord'); }
+		if (f.reportedBelova) { out.push('belovaReport'); } else if (f.confessedBelova) { out.push('belovaConfession'); }
+		if (f.showedMarkova) { out.push('boulevard'); }
+		if (d === 'disclosed' && !f.markovaProtects) { out.push('printedName'); }
+
+		/* Rudin: protects himself, tries to protect Volkov, or says as little as he can */
+		var rudin = f.rudinNamedYou || v.trust.rudin <= -1 ? 'rudinBlames' : f.rudinProtected || v.trust.rudin >= 2 ? 'rudinTried' : 'rudinSilent';
+		out.push(rudin);
+		if (rudin === 'rudinBlames' && f.a1Brief === 'questioned') { out.push('legalQuestionRecorded'); }
+		if (rudin === 'rudinBlames' && f.liedToRudin) { out.push('lieRecorded'); }
+		if (f.askedWhoWrote) { out.push('askedWhoWrote'); }
+
+		/* Zaitsev: the register can speak for Volkov, if Zaitsev will let it */
+		if (f.gaveRegister) { out.push('zaitsevRegister'); }
+		else if (v.trust.zaitsev >= 1 && !f.fedIndex) { out.push('zaitsevConfirms'); }
+		else { out.push('zaitsevSilent'); }
+		if (f.promisedZaitsev) { out.push('promisedZaitsev'); }
+
+		/* Belova */
+		if (f.reportedBelova || f.confessedBelova) { out.push('belovaBetrayed'); }
+		else if (f.toldBelova && v.trust.belova >= 1) { out.push('belovaStatement'); }
+		else { out.push('belovaDistant'); }
+
+		/* Markova */
+		if (d === 'disclosed') { out.push(f.markovaProtects ? 'markovaKeptName' : 'markovaPrinted'); }
+		else if (f.markovaContact) { out.push('markovaNoDocument'); }
+
+		/* Sergei */
+		if (f.aideContact) { out.push(d === 'kept' ? 'sergeiCalled' : 'sergeiPromiseBroken'); }
+		else if (f.aideRefused) { out.push('sergeiRefused'); }
+
+		/* Volkov's own motives, as the file cannot quite decide them */
+		var lean = setup.leaningKey(v);
+		out.push(lean === 'torn' || lean === 'undecided' ? 'mixed' : 'lean-' + lean);
+
+		if (f.scapegoatAnswer) { out.push('answer-' + f.scapegoatAnswer); }
+		return out;
+	};
+}());
+/* twine-user-script #15: "state.js" */
 /*
  * Game-state rules. Node-safe: references only the global `setup` at load time.
  * Every helper takes SugarCube's variables object (State.variables) as `v`.
@@ -2378,7 +2472,7 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 		st.history[st.index].variables = JSON.parse(JSON.stringify(variables));
 	};
 }());
-/* twine-user-script #15: "witness.js" */
+/* twine-user-script #16: "witness.js" */
 /*
  * The Witness storyline: the choices Volkov makes with Lena Markova, and the
  * circumstances the Witness epilogue reads. Node-safe: references only `setup`.
@@ -2444,7 +2538,7 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 		return out;
 	};
 }());
-/* twine-user-script #16: "config.js" */
+/* twine-user-script #17: "config.js" */
 /* SugarCube configuration and passage bookkeeping (browser only). */
 (function () {
 	'use strict';
@@ -2533,7 +2627,7 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 	var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon fill="%23a3201a" points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38"/></svg>';
 	$('<link rel="icon" type="image/svg+xml">').attr('href', 'data:image/svg+xml,' + svg).appendTo('head');
 }());
-/* twine-user-script #17: "macros.js" */
+/* twine-user-script #18: "macros.js" */
 /* Custom macros: <<ru>>, <<note>>, <<clue>>…<</clue>>, <<returnlink>> (browser only). */
 (function () {
 	'use strict';
@@ -2647,7 +2741,7 @@ html[data-kind~="title"] #desk, html[data-kind~="bulletin"] #desk, html[data-kin
 		}
 	});
 }());
-/* twine-user-script #18: "terminal.js" */
+/* twine-user-script #19: "terminal.js" */
 /* Registry terminal rendering: typed output, search, chips (browser only). */
 (function () {
 	'use strict';
@@ -2790,7 +2884,7 @@ Russian words appear with a dotted underline. Hover over one, or tap it, to see 
 
 &lt;h2&gt;Project status&lt;/h2&gt;
 
-This is a &lt;strong&gt;prototype&lt;/strong&gt; (November 2026). The Prologue and Act I are fully playable and branching, and three complete routes lead through Acts II–III to &lt;em&gt;The Survivor&lt;/em&gt;, &lt;em&gt;The Witness&lt;/em&gt; and &lt;em&gt;The Loyalist&lt;/em&gt;. The ending &lt;em&gt;The Scapegoat&lt;/em&gt; is designed and currently appears as a clearly marked &quot;in development&quot; card. Planned work includes the remaining branches and endings, more documents and vocabulary, ambient sound and page-level verification of every citation.
+This is the &lt;strong&gt;final-development version&lt;/strong&gt; (December 2026), which grew out of a prototype presented in November. The Prologue and Act I are fully playable and branching, and all four endings, &lt;em&gt;The Survivor&lt;/em&gt;, &lt;em&gt;The Witness&lt;/em&gt;, &lt;em&gt;The Loyalist&lt;/em&gt; and &lt;em&gt;The Scapegoat&lt;/em&gt;, are complete; each can be reached from more than one route. Still planned: more documents and vocabulary, ambient sound, an endings gallery, playtesting for length, and page-level verification of every citation.
 
 &lt;h2&gt;Built with&lt;/h2&gt;
 
@@ -2819,7 +2913,7 @@ Each historical note in the game shows its verification status. Claims were chec
 &lt;div class=&quot;academic-nav&quot;&gt;&lt;&lt;link &quot;← Back&quot;&gt;&gt;&lt;&lt;goto `$backTo or &quot;Start&quot;`&gt;&gt;&lt;&lt;/link&gt;&gt; [[About this project|About]] [[Credits|Credits]] [[Title screen|Start]]&lt;/div&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="3" name="Credits" tags="academic" position="350,100" size="100,100">&lt;div class=&quot;academic-page&quot;&gt;
 &lt;h1&gt;Credits&lt;/h1&gt;
-&lt;p class=&quot;subtitle&quot;&gt;The Kremlin Files · prototype, November 2026&lt;/p&gt;
+&lt;p class=&quot;subtitle&quot;&gt;The Kremlin Files · final-development version, December 2026&lt;/p&gt;
 
 &lt;h2&gt;Project&lt;/h2&gt;
 
@@ -3299,7 +3393,7 @@ Your briefcase feels as heavy as a person. A man in a grey raincoat is smoking b
 
 &lt;&lt;if setup.resolveEnding(State.variables) is &quot;scapegoat&quot;&gt;&gt;&lt;&lt;if not $flags.serviceGate&gt;&gt;He looks at yours for a long time. Then he looks at a list.&lt;&lt;/if&gt;&gt;
 
-&lt;div class=&quot;continue&quot;&gt;&lt;&lt;link &quot;Continue →&quot;&gt;&gt;&lt;&lt;goto `setup.endingPassage(State.variables)`&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;&lt;&lt;else&gt;&gt;&lt;&lt;if $flags.serviceGate&gt;&gt;That evening, you hear, someone fixed a wax &lt;&lt;ru &quot;pechat&quot;&gt;&gt;, a seal, across the doors of Entrance 5. The sign on the door now reads &lt;&lt;ru &quot;zakryto&quot;&gt;&gt;.&lt;&lt;else&gt;&gt;He looks at yours, and then at the next one. The doors close behind you. Someone fixes a wax &lt;&lt;ru &quot;pechat&quot;&gt;&gt;, a seal, across the handles. The sign on the door now reads &lt;&lt;ru &quot;zakryto&quot;&gt;&gt;.&lt;&lt;/if&gt;&gt;
+&lt;div class=&quot;continue&quot;&gt;&lt;&lt;link &quot;September 1991 →&quot;&gt;&gt;&lt;&lt;set $act to &quot;epilogue&quot;&gt;&gt;&lt;&lt;set $date to &quot;16 СЕН 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;10:00&quot;&gt;&gt;&lt;&lt;goto `setup.endingPassage(State.variables)`&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;&lt;&lt;else&gt;&gt;&lt;&lt;if $flags.serviceGate&gt;&gt;That evening, you hear, someone fixed a wax &lt;&lt;ru &quot;pechat&quot;&gt;&gt;, a seal, across the doors of Entrance 5. The sign on the door now reads &lt;&lt;ru &quot;zakryto&quot;&gt;&gt;.&lt;&lt;else&gt;&gt;He looks at yours, and then at the next one. The doors close behind you. Someone fixes a wax &lt;&lt;ru &quot;pechat&quot;&gt;&gt;, a seal, across the handles. The sign on the door now reads &lt;&lt;ru &quot;zakryto&quot;&gt;&gt;.&lt;&lt;/if&gt;&gt;
 
 &lt;div class=&quot;continue&quot;&gt;&lt;&lt;link &quot;December 1991 →&quot;&gt;&gt;&lt;&lt;set $act to &quot;epilogue&quot;&gt;&gt;&lt;&lt;set $date to &quot;25 ДЕК 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;19:30&quot;&gt;&gt;&lt;&lt;goto `setup.endingPassage(State.variables)`&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;&lt;&lt;/if&gt;&gt;
 &lt;/div&gt;</tw-passagedata><tw-passagedata pid="32" name="A3_Call_Markova" tags="scene phone" position="225,475" size="100,100">&lt;&lt;set $time to &quot;14:20&quot;&gt;&gt;
@@ -3441,11 +3535,67 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 &lt;div class=&quot;concept-box&quot;&gt;&lt;h2&gt;What this ending shows&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Institutional collapse from the inside.&lt;/strong&gt; An institution exists only as long as people carry out its rules. In August 1991 the Party&#39;s authority drained away within days. In this story its officials go on carrying out orders that no longer have anyone behind them. Volkov&#39;s obedience is real and, in its way, sincere; it protects him from almost everything, and leaves him holding nothing. &lt;&lt;note &quot;old-square-sealed&quot;&gt;&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Loyalty to an institution, or to the people running it.&lt;/strong&gt; Volkov is asked to be loyal to the Party, to its procedures and to Rudin. In August those stop being the same thing, and the game does not decide for the player which of them he served.&lt;/p&gt;
-&lt;p&gt;The Loyalist is one of four endings. &lt;em&gt;The Scapegoat&lt;/em&gt; is in development for the final version.&lt;/p&gt;&lt;/div&gt;
+&lt;p&gt;The Loyalist is one of four endings, each of which can be reached from more than one route.&lt;/p&gt;&lt;/div&gt;
 
 &lt;div class=&quot;choices&quot;&gt;[[About this project|About]]
 &lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="39" name="Epilogue_Survivor" tags="ending" position="1100,475" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="39" name="Scapegoat_Questioning" tags="ending scene conversation" position="1100,475" size="100,100">&lt;&lt;set _s to setup.scapegoatCircumstances(State.variables)&gt;&gt;
+&lt;div class=&quot;scene-body&quot;&gt;
+&lt;p class=&quot;lead&quot;&gt;A borrowed office · Moscow · 16 September 1991&lt;/p&gt;
+&lt;div class=&quot;speaker&quot; data-who=&quot;investigator&quot;&gt;&lt;div class=&quot;speaker-portrait&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;speaker-name&quot;&gt;The investigator&lt;/span&gt;&lt;span class=&quot;speaker-role&quot;&gt;A &lt;&lt;ru &quot;sledovatel&quot;&gt;&gt; looking into the events of August&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+
+The office has been borrowed from someone who left in a hurry. There is a pale rectangle on the wall where a portrait used to hang. The investigator is younger than you, and polite, and has a cardboard folder with your name on the cover, written in ink and then traced over in pencil, as if someone had not been sure of the spelling.
+
+He does not tell you what you are. “For now, Andrei Nikolaevich, you are a person who can help us.” Then he opens the folder and lays the pages out one by one, facing you.
+
+&lt;&lt;if _s.includes(&quot;serviceGate&quot;)&gt;&gt;A note on a sheet torn from a pad: the service gate on the lane, 23 August, 15:10, a referent with a briefcase. Your name, spelled correctly.&lt;&lt;elseif _s.includes(&quot;listAtDoor&quot;)&gt;&gt;A list from Entrance 5, 23 August: the names of those who left the building carrying more than a coat. Yours is the eleventh.&lt;&lt;else&gt;&gt;A staff list of the General Department, typed, with a tick in pencil against some of the names. One of them is yours. He does not say who made the ticks.&lt;&lt;/if&gt;&gt;&lt;&lt;if _s.includes(&quot;restrictedRegister&quot;)&gt;&gt; A page from the restricted register: 19 August, box twelve, Packet 7/С. Your signature.&lt;&lt;/if&gt;&gt;&lt;&lt;if _s.includes(&quot;rudinRequest&quot;)&gt;&gt; A request for the restricted card, 19 August, in your name, signed by Rudin.&lt;&lt;/if&gt;&gt;&lt;&lt;if _s.includes(&quot;rudinNotebook&quot;)&gt;&gt; A page torn from a small pocket notebook, in Rudin&#39;s hand: your name, a date, and two words, “took 7/С.”&lt;&lt;/if&gt;&gt;&lt;&lt;if _s.includes(&quot;destructionRecord&quot;)&gt;&gt; The record of destruction of 23 August: the special correspondence of the sector, destroyed in the presence of the undersigned. Two signatures. One of them is yours.&lt;&lt;/if&gt;&gt;&lt;&lt;if _s.includes(&quot;belovaReport&quot;)&gt;&gt; A memorandum from Rudin&#39;s files: on 19 August referent Volkov reported a telephone call from instructor Belova.&lt;&lt;elseif _s.includes(&quot;belovaConfession&quot;)&gt;&gt; A memorandum from Rudin&#39;s files: on 20 August referent Volkov stated that he had discussed the draft with instructor Belova.&lt;&lt;/if&gt;&gt;&lt;&lt;if _s.includes(&quot;boulevard&quot;)&gt;&gt; A typed report, unsigned: Chistye Prudy, 20 August, 15:20, a man and a woman on a bench, a briefcase opened.&lt;&lt;/if&gt;&gt;&lt;&lt;if _s.includes(&quot;printedName&quot;)&gt;&gt; A newspaper cutting, with one paragraph underlined in red. Your name, and your department.&lt;&lt;/if&gt;&gt;
+
+&lt;&lt;if _s.includes(&quot;legalQuestionRecorded&quot;)&gt;&gt;Rudin has also remembered, for the record, that on 19 August you asked him on what legal basis the Committee acted. He offers it as proof that you knew it had none.&lt;&lt;if _s.includes(&quot;lieRecorded&quot;)&gt;&gt; And that on 12 August you told him you had never seen the packet.&lt;&lt;/if&gt;&gt;
+
+&lt;&lt;elseif _s.includes(&quot;lieRecorded&quot;)&gt;&gt;Rudin has also remembered, for the record, that on 12 August you told him you had never seen the packet.
+
+&lt;&lt;/if&gt;&gt;&lt;p class=&quot;say&quot;&gt;None of this is a crime, Andrei Nikolaevich. Not one page of it. But laid out together it makes a shape, and the shape is of a man who knew.&lt;/p&gt;
+
+&lt;&lt;if _s.includes(&quot;heldOriginal&quot;)&gt;&gt;&lt;p class=&quot;say&quot;&gt;And you still have it. You carried a secret Party document out of a sealed building and you have kept it at home for three weeks. A man who keeps a paper like that is keeping it for something.&lt;/p&gt;&lt;&lt;if _s.includes(&quot;sergeiCalled&quot;)&gt;&gt; &lt;p class=&quot;say&quot;&gt;Someone in the Russian government telephoned on your behalf. He says you offered to help them in August. It tells me you knew what the paper was worth.&lt;/p&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;elseif _s.includes(&quot;heldCopy&quot;)&gt;&gt;&lt;p class=&quot;say&quot;&gt;A carbon copy, in your own typing, of a list whose original nobody can now produce. You see the difficulty. Either you are a witness to this paper, or you are its author.&lt;/p&gt;&lt;&lt;if _s.includes(&quot;sergeiCalled&quot;)&gt;&gt; &lt;p class=&quot;say&quot;&gt;Someone in the Russian government telephoned on your behalf. He says you offered to help them in August. It tells me you knew what the paper was worth.&lt;/p&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;elseif _s.includes(&quot;originalGiven&quot;) or _s.includes(&quot;copyGiven&quot;)&gt;&gt;&lt;p class=&quot;say&quot;&gt;We are grateful to the press. But someone carried a document out of a sealed building and gave it to a newspaper, and the men whose orders are in it have read the article too. They have lawyers. &lt;&lt;if _s.includes(&quot;copyGiven&quot;)&gt;&gt;Their lawyers say it is a forgery, typed by a referent with a grievance.&lt;&lt;else&gt;&gt;Their lawyers say: ask the referent who had it.&lt;&lt;/if&gt;&gt;&lt;/p&gt;&lt;&lt;elseif _s.includes(&quot;decision-destroyed&quot;)&gt;&gt;&lt;p class=&quot;say&quot;&gt;On 23 August the activity of the Party was suspended by decree. That afternoon its papers were destroyed. You understand what that looks like from this side of the desk.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;p class=&quot;say&quot;&gt;You gave it to your superior. Your superior says he destroyed it. You understand that I have only his word for that, and yours.&lt;/p&gt;&lt;&lt;/if&gt;&gt;
+
+&lt;&lt;if _s.includes(&quot;mixed&quot;)&gt;&gt;He turns the pages back and forth. “Your file says different things about you on different pages. I have to decide which of them is true. So do you, I think.”&lt;&lt;/if&gt;&gt;
+
+He uncaps his pen over a fresh &lt;&lt;ru &quot;protokol&quot;&gt;&gt;, the record of the interview.
+
+&lt;p class=&quot;say&quot;&gt;Tell me about Packet 7/С.&lt;/p&gt;
+
+&lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Tell him everything, in order, from the routing slip on the twelfth.&quot;&gt;&gt;&lt;&lt;run setup.answerInvestigator(State.variables, &quot;account&quot;)&gt;&gt;&lt;&lt;set $date to &quot;25 ДЕК 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;19:30&quot;&gt;&gt;&lt;&lt;goto &quot;Epilogue_Scapegoat&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;Answer what he asks, and nothing else.&quot;&gt;&gt;&lt;&lt;run setup.answerInvestigator(State.variables, &quot;minimal&quot;)&gt;&gt;&lt;&lt;set $date to &quot;25 ДЕК 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;19:30&quot;&gt;&gt;&lt;&lt;goto &quot;Epilogue_Scapegoat&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;“I did what I was instructed to do. Everyone in that building did.”&quot;&gt;&gt;&lt;&lt;run setup.answerInvestigator(State.variables, &quot;instructions&quot;)&gt;&gt;&lt;&lt;set $date to &quot;25 ДЕК 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;19:30&quot;&gt;&gt;&lt;&lt;goto &quot;Epilogue_Scapegoat&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;“Why am I in this chair, and not the men who wrote the list?”&quot;&gt;&gt;&lt;&lt;run setup.answerInvestigator(State.variables, &quot;question&quot;)&gt;&gt;&lt;&lt;set $date to &quot;25 ДЕК 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;19:30&quot;&gt;&gt;&lt;&lt;goto &quot;Epilogue_Scapegoat&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="40" name="Epilogue_Scapegoat" tags="ending" position="1225,475" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
+&lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Козёл отпущения&lt;/span&gt;
+&lt;h1&gt;The Scapegoat&lt;/h1&gt;
+&lt;p class=&quot;lead-date&quot;&gt;&lt;strong&gt;Moscow · 25 December 1991&lt;/strong&gt;&lt;/p&gt;&lt;&lt;set _s to setup.scapegoatCircumstances(State.variables)&gt;&gt;
+
+&lt;&lt;if _s.includes(&quot;answer-account&quot;)&gt;&gt;You told the investigator everything, from the routing slip on the twelfth. It took four hours. Your account is the most complete thing in the file, and the file now rests on it.&lt;&lt;if _s.includes(&quot;promisedZaitsev&quot;)&gt;&gt; Zaitsev&#39;s name is in it. You had promised him it would not be.&lt;&lt;/if&gt;&gt;&lt;&lt;elseif _s.includes(&quot;answer-minimal&quot;)&gt;&gt;You answered what the investigator asked, and nothing else. The file has stayed thin, and your name has stayed in the middle of it.&lt;&lt;elseif _s.includes(&quot;answer-instructions&quot;)&gt;&gt;You told the investigator you did what you were instructed to do. He wrote it down without looking up. It is, he told you later, what everyone tells him.&lt;&lt;else&gt;&gt;You asked the investigator why it was you in that chair, and not the men who wrote the list. He said it was a fair question, and that it was not his to answer. He has asked you back three times since.&lt;&lt;/if&gt;&gt; You have been questioned four times since September. You have not been charged with anything. Nobody has told you that you will not be.
+
+The Party&#39;s activity in Russia was ended by decree in November, &lt;&lt;note &quot;cpsu-suspended&quot;&gt;&gt; and with it your post. The new ministries do not take on men whose names are in files about August, and yours is in one that everybody in Moscow seems to have heard of and nobody has read. You keep the books for a cooperative that repairs refrigerators. It does not ask what you did before.&lt;&lt;if _s.includes(&quot;sergeiCalled&quot;)&gt;&gt; Sergei telephoned for you once, in September. It did not help, and he has not telephoned again.&lt;&lt;elseif _s.includes(&quot;sergeiPromiseBroken&quot;)&gt;&gt; In August you told Sergei you would bring him something. You never did. His people keep their own list of who helped that week, and you are not on it.&lt;&lt;elseif _s.includes(&quot;sergeiRefused&quot;)&gt;&gt; Sergei&#39;s people keep their own list of who helped that week. You are not on it. In August, that was the point.&lt;&lt;/if&gt;&gt;
+
+&lt;&lt;if _s.includes(&quot;heldOriginal&quot;)&gt;&gt;The investigators took Packet 7/С from your safe in October and gave you a receipt for it. It is evidence now, in a case in which you are also a name. More people have read it than ever, with your name clipped to the front.&lt;&lt;elseif _s.includes(&quot;heldCopy&quot;)&gt;&gt;Your carbon copy is in the file. Because it is in your typing, everyone who reads it asks the same first question, and the question is about you.&lt;&lt;elseif _s.includes(&quot;originalGiven&quot;)&gt;&gt;The article was read for a week. The original is in the file now; Lena Markova handed it over. It proves that the list existed. It also proves who carried it out of the building.&lt;&lt;elseif _s.includes(&quot;copyGiven&quot;)&gt;&gt;The article quoted your copy. Without the original, the men in it call it a forgery, and the only person who can say otherwise is you.&lt;&lt;elseif _s.includes(&quot;decision-surrendered&quot;)&gt;&gt;Packet 7/С went into Rudin&#39;s safe, and from there nobody knows where. The file contains a great deal about the man who brought it to him, and very little about the man who received it.&lt;&lt;elseif _s.includes(&quot;destructionRecord&quot;)&gt;&gt;Packet 7/С no longer exists. The record of its destruction does, with your signature as witness.&lt;&lt;else&gt;&gt;Packet 7/С no longer exists. Nothing in the file proves what was in it except what you remember, and what you remember is now evidence of what you knew.&lt;&lt;/if&gt;&gt;
+
+Of the men who drafted the measures for “Day X” you have heard nothing. Their names were never on any page you were shown. &lt;&lt;if _s.includes(&quot;rudinBlames&quot;)&gt;&gt;Rudin was questioned once, as a witness. His notebook did most of his talking for him. He has gone to live at his dacha.&lt;&lt;elseif _s.includes(&quot;rudinTried&quot;)&gt;&gt;Rudin told the investigator that you were a conscientious man who did as he was told. It helped less than either of you had hoped, and he has not telephoned since.&lt;&lt;else&gt;&gt;Rudin was questioned once, as a witness, and said, you hear, that he initialled a hundred papers a day.&lt;&lt;/if&gt;&gt;&lt;&lt;if _s.includes(&quot;askedWhoWrote&quot;)&gt;&gt; You told the investigator what Rudin said on 23 August when you asked him who wrote the list. It is in the file. Nobody has followed it.&lt;&lt;/if&gt;&gt;
+
+&lt;&lt;if _s.includes(&quot;zaitsevConfirms&quot;)&gt;&gt;Zaitsev told the investigator what the register shows: the packet came by courier, outside normal channels, and was registered on 14 August, five days before you ever saw it. It is the most useful thing anyone has said on your behalf.&lt;&lt;if _s.includes(&quot;answer-account&quot;) and _s.includes(&quot;promisedZaitsev&quot;)&gt;&gt; He said it although you had put his name in your account.&lt;&lt;/if&gt;&gt;&lt;&lt;elseif _s.includes(&quot;zaitsevRegister&quot;)&gt;&gt;Zaitsev was questioned about the register, because you had sent a journalist to it. He told the investigator exactly what it shows, and nothing else.&lt;&lt;else&gt;&gt;Zaitsev has retired. Nobody has asked him anything, and he has not offered.&lt;&lt;/if&gt;&gt; &lt;&lt;if _s.includes(&quot;belovaStatement&quot;)&gt;&gt;Irina gave the investigator a statement: on 19 August, while the Committee still held the city, you told her about a draft dated the fourteenth. It shows that you did not hide what you knew. It also shows that you knew.&lt;&lt;elseif _s.includes(&quot;belovaBetrayed&quot;)&gt;&gt;Irina has seen the memorandum about her. She has said nothing to you about it. She does not need to.&lt;&lt;else&gt;&gt;Irina Belova sent word through a colleague that she was sorry. She is not in a position to do anything else, and you would not ask her to.&lt;&lt;/if&gt;&gt;
+
+&lt;&lt;if _s.includes(&quot;markovaKeptName&quot;)&gt;&gt;Lena Markova never printed your name, and has refused to give it to anyone. The investigators found it anyway, in other papers.&lt;&lt;elseif _s.includes(&quot;markovaPrinted&quot;)&gt;&gt;Lena Markova printed your name. In October she telephoned to say she would testify to what you gave her, and when, and to nothing else. It was what she could do.&lt;&lt;elseif _s.includes(&quot;markovaNoDocument&quot;)&gt;&gt;Lena Markova telephoned once, in September. She said she was sorry about the file, and that she still had no document. You both understood what she meant.&lt;&lt;/if&gt;&gt;
+
+&lt;&lt;if _s.includes(&quot;mixed&quot;)&gt;&gt;The investigator once asked you which of the men in your file you were: the one who kept the rules, the one who talked, or the one who looked after himself. You said you did not know. He wrote that down too.&lt;&lt;elseif _s.includes(&quot;lean-loyalty&quot;)&gt;&gt;You served the Party your whole career and did what it asked in its last week. It is not there now to say so.&lt;&lt;elseif _s.includes(&quot;lean-reform&quot;)&gt;&gt;You wanted people to know what was decided in their name. Some of them now know your name instead.&lt;&lt;else&gt;&gt;Everything you did in August, you did to keep your family off a list. Your name is on one.&lt;&lt;/if&gt;&gt;
+
+This evening you watch on television as Gorbachev resigns. Shortly afterwards the red flag over the Kremlin comes down. &lt;&lt;note &quot;gorbachev-resignation&quot;&gt;&gt; You keep a folder of your own now, in the drawer where the Party card used to be: a carbon copy of everything you have signed since August.
+
+&lt;div class=&quot;concept-box&quot;&gt;&lt;h2&gt;What this ending shows&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;What happens to individuals when authoritarian structures collapse.&lt;/strong&gt; When a regime falls, someone has to answer for it, and the answer is often shaped by whoever is left holding the papers. Volkov is implicated, not proved guilty: a signature, a list, a copy, a conversation, each harmless alone. In this story the men who wrote the orders are further from the file than the referent who registered them. &lt;&lt;note &quot;old-square-sealed&quot;&gt;&gt;&lt;/p&gt;
+&lt;p&gt;The Scapegoat is one of four endings, each of which can be reached from more than one route.&lt;/p&gt;&lt;/div&gt;
+
+&lt;div class=&quot;choices&quot;&gt;[[About this project|About]]
+&lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="41" name="Epilogue_Survivor" tags="ending" position="100,600" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
 &lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Уцелевший&lt;/span&gt;
 &lt;h1&gt;The Survivor&lt;/h1&gt;
 &lt;p class=&quot;lead-date&quot;&gt;&lt;strong&gt;Moscow · 25 December 1991&lt;/strong&gt;&lt;/p&gt;
@@ -3460,11 +3610,11 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 
 &lt;div class=&quot;concept-box&quot;&gt;&lt;h2&gt;What this ending shows&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Regime change without elite turnover.&lt;/strong&gt; The Soviet state collapsed, but many of the people who had run it moved into the institutions that replaced it, often by trading on what they knew and held. Volkov survives because the new order needs the old order&#39;s paperwork. &lt;&lt;note &quot;nomenklatura&quot;&gt;&gt;&lt;/p&gt;
-&lt;p&gt;The Survivor is one of four endings. &lt;em&gt;The Scapegoat&lt;/em&gt; is in development for the final version.&lt;/p&gt;&lt;/div&gt;
+&lt;p&gt;The Survivor is one of four endings, each of which can be reached from more than one route.&lt;/p&gt;&lt;/div&gt;
 
 &lt;div class=&quot;choices&quot;&gt;[[About this project|About]]
 &lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="40" name="Epilogue_Witness" tags="ending" position="1225,475" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="42" name="Epilogue_Witness" tags="ending" position="225,600" size="100,100">&lt;div class=&quot;ending-card&quot;&gt;
 &lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Свидетель&lt;/span&gt;
 &lt;h1&gt;The Witness&lt;/h1&gt;
 &lt;p class=&quot;lead-date&quot;&gt;&lt;strong&gt;Moscow · 25 December 1991&lt;/strong&gt;&lt;/p&gt;&lt;&lt;set _w to setup.witnessCircumstances(State.variables)&gt;&gt;
@@ -3488,11 +3638,11 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 &lt;div class=&quot;concept-box&quot;&gt;&lt;h2&gt;What this ending shows&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;Democratization and the transfer of legitimacy.&lt;/strong&gt; In August 1991 authority moved, within days, away from the Party&#39;s institutions and towards those that claimed to answer to the public: a Russian president elected that June, &lt;&lt;note &quot;yeltsin-tank&quot;&gt;&gt; and a press that kept printing after it was banned. &lt;&lt;note &quot;press-suspended&quot;&gt;&gt; Volkov&#39;s disclosure belongs to that shift: a secret of the old order becomes a matter for public judgement.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Disclosure is not accountability.&lt;/strong&gt; Making wrongdoing known does not decide who answers for it. In this game the file reaches the public and changes less than Volkov hoped: it costs him his career, and it is overtaken by larger events.&lt;/p&gt;
-&lt;p&gt;The Witness is one of four endings. &lt;em&gt;The Scapegoat&lt;/em&gt; is in development for the final version.&lt;/p&gt;&lt;/div&gt;
+&lt;p&gt;The Witness is one of four endings, each of which can be reached from more than one route.&lt;/p&gt;&lt;/div&gt;
 
 &lt;div class=&quot;choices&quot;&gt;[[About this project|About]]
 &lt;&lt;link &quot;Play again from the beginning&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="41" name="Prologue_Bulletin" tags="bulletin" position="100,600" size="100,100">&lt;div class=&quot;bulletin-sheet&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="43" name="Prologue_Bulletin" tags="bulletin" position="350,600" size="100,100">&lt;div class=&quot;bulletin-sheet&quot;&gt;
 &lt;div class=&quot;bulletin-head&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;ТАСС · ТЕЛЕТАЙП&lt;/span&gt;&lt;span&gt;&lt;span lang=&quot;ru&quot;&gt;ПРОЛОГ&lt;/span&gt; · PROLOGUE&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;bulletin-date&quot; lang=&quot;ru&quot;&gt;12 &lt;&lt;ru &quot;avgust&quot; &quot;АВГУСТА&quot;&gt;&gt; 1991&lt;/div&gt;
 
@@ -3503,7 +3653,7 @@ In eight days, on 20 August, the new Union Treaty is to be signed, loosening Mos
 At the Central Committee building on Staraya Ploshchad, the summer staff work through the in-trays as they always have.
 
 &lt;div class=&quot;continue&quot;&gt;&lt;&lt;link &quot;Go to work →&quot;&gt;&gt;&lt;&lt;set $act to &quot;prologue&quot;&gt;&gt;&lt;&lt;set $date to &quot;12 АВГ 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;09:00&quot;&gt;&gt;&lt;&lt;goto &quot;P_Desk&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="42" name="P_Desk" tags="scene" position="225,600" size="100,100">&lt;&lt;if not $flags.pDeskInit&gt;&gt;&lt;&lt;set $flags.pDeskInit to true&gt;&gt;&lt;&lt;set $tray to [&quot;d1&quot;, &quot;d2&quot;]&gt;&gt;&lt;&lt;/if&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="44" name="P_Desk" tags="scene" position="475,600" size="100,100">&lt;&lt;if not $flags.pDeskInit&gt;&gt;&lt;&lt;set $flags.pDeskInit to true&gt;&gt;&lt;&lt;set $tray to [&quot;d1&quot;, &quot;d2&quot;]&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;Staraya Ploshchad · Entrance 5 · Room 412 · 09:00&lt;/p&gt;
 
@@ -3518,7 +3668,7 @@ Two items are waiting in your &lt;&lt;ru &quot;vkhodyashchie&quot;&gt;&gt;. Open
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Take the routing slip down to the archive&quot;&gt;&gt;&lt;&lt;set $time to &quot;11:20&quot;&gt;&gt;&lt;&lt;goto &quot;P_Archive&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;&lt;&lt;else&gt;&gt;
 &lt;div class=&quot;choices&quot;&gt;[[Open the circular|D1_Circular]]
 [[Open the routing slip|D2_RoutingSlip]]&lt;/div&gt;&lt;&lt;/if&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="43" name="P_Archive" tags="scene conversation" position="350,600" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="45" name="P_Archive" tags="scene conversation" position="600,600" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;The archive · basement level · 11:20&lt;/p&gt;
 &lt;div class=&quot;speaker&quot; data-who=&quot;zaitsev&quot;&gt;&lt;div class=&quot;speaker-portrait&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;speaker-name&quot;&gt;Pyotr Fomich Zaitsev&lt;/span&gt;&lt;span class=&quot;speaker-role&quot;&gt;Archivist · sixty-one · has served under every Party leader since Khrushchev&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
 
@@ -3533,7 +3683,7 @@ He turns the slip over, as if something might be written on the back.
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;“You&#39;ve noticed it too, then, Pyotr Fomich?” (ask gently)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;zaitsev&quot;, 1); setup.addPull(State.variables, &quot;survival&quot;, 1)&gt;&gt;&lt;&lt;set $flags.pArchive to &quot;tactful&quot;&gt;&gt;&lt;&lt;goto &quot;P_Terminal_Hint&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“Who sent it? You must know where it came from.” (press him)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;zaitsev&quot;, -1); setup.addPull(State.variables, &quot;reform&quot;, 1)&gt;&gt;&lt;&lt;set $flags.pArchive to &quot;pressed&quot;&gt;&gt;&lt;&lt;goto &quot;P_Terminal_Hint&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“Forget I showed you.” (drop it)&quot;&gt;&gt;&lt;&lt;run setup.addPull(State.variables, &quot;survival&quot;, 1)&gt;&gt;&lt;&lt;set $flags.pArchive to &quot;dropped&quot;&gt;&gt;&lt;&lt;goto &quot;P_Terminal_Hint&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="44" name="P_Terminal_Hint" tags="scene conversation" position="475,600" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="46" name="P_Terminal_Hint" tags="scene conversation" position="725,600" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;The archive · 11:35&lt;/p&gt;
 &lt;div class=&quot;speaker&quot; data-who=&quot;zaitsev&quot;&gt;&lt;div class=&quot;speaker-portrait&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;speaker-name&quot;&gt;Pyotr Fomich Zaitsev&lt;/span&gt;&lt;span class=&quot;speaker-role&quot;&gt;Archivist&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
 
@@ -3553,7 +3703,7 @@ The terminal is on the right of your desk. Try searching for the packet number f
 
 &lt;div class=&quot;choices&quot;&gt;[[Use the registry terminal|Terminal]]
 &lt;&lt;link &quot;Go up to the canteen for lunch&quot;&gt;&gt;&lt;&lt;set $time to &quot;13:10&quot;&gt;&gt;&lt;&lt;goto &quot;P_Corridor&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="45" name="P_Corridor" tags="scene conversation" position="600,600" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="47" name="P_Corridor" tags="scene conversation" position="850,600" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;Canteen, fourth floor · 13:10&lt;/p&gt;
 &lt;div class=&quot;speaker&quot; data-who=&quot;belova&quot;&gt;&lt;div class=&quot;speaker-portrait&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;speaker-name&quot;&gt;Irina Sergeyevna Belova&lt;/span&gt;&lt;span class=&quot;speaker-role&quot;&gt;Instructor, General Department · reads every newspaper in Moscow&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
 
@@ -3568,14 +3718,14 @@ She lowers her voice.
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;“Maybe it&#39;s time the republics had their say.” (agree)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;belova&quot;, 1); setup.addPull(State.variables, &quot;reform&quot;, 1)&gt;&gt;&lt;&lt;goto &quot;P_Late&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“I just log the paperwork, Irina Sergeyevna.” (deflect)&quot;&gt;&gt;&lt;&lt;run setup.addPull(State.variables, &quot;survival&quot;, 1)&gt;&gt;&lt;&lt;goto &quot;P_Late&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“Be careful who hears you talking like that.” (warn her)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;belova&quot;, -1); setup.addPull(State.variables, &quot;loyalty&quot;, 1)&gt;&gt;&lt;&lt;goto &quot;P_Late&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="46" name="P_Late" tags="scene" position="725,600" size="100,100">&lt;&lt;set $time to &quot;18:40&quot;&gt;&gt;&lt;&lt;set $phone to {passage: &quot;P_Call_Rudin&quot;, from: &quot;Rudin · internal line&quot;}&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="48" name="P_Late" tags="scene" position="975,600" size="100,100">&lt;&lt;set $time to &quot;18:40&quot;&gt;&gt;&lt;&lt;set $phone to {passage: &quot;P_Call_Rudin&quot;, from: &quot;Rudin · internal line&quot;}&gt;&gt;
 &lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;Room 412 · 18:40&lt;/p&gt;
 
 The afternoon goes the way afternoons do: stamps, numbers, signatures. The courtyard turns gold, then grey. You are reaching for your jacket when the internal phone rings: two short rings, which means someone on this floor.
 
 &lt;div class=&quot;choices&quot;&gt;[[Answer the phone|P_Call_Rudin]]&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="47" name="P_Call_Rudin" tags="scene phone" position="850,600" size="100,100">&lt;&lt;set $phone to null&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="49" name="P_Call_Rudin" tags="scene phone" position="1100,600" size="100,100">&lt;&lt;set $phone to null&gt;&gt;
 &lt;div class=&quot;scene-body&quot;&gt;&lt;div class=&quot;call&quot;&gt;
 &lt;span class=&quot;call-header&quot;&gt;☎ Internal line · 18:41&lt;/span&gt;
 &lt;div class=&quot;speaker&quot; data-who=&quot;rudin&quot;&gt;&lt;div class=&quot;speaker-portrait&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;speaker-name&quot;&gt;Gennady Ivanovich Rudin&lt;/span&gt;&lt;span class=&quot;speaker-role&quot;&gt;Deputy head of sector · your superior&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
@@ -3589,7 +3739,7 @@ A pause. You can hear him breathing, and somewhere behind him a door closing.
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;“No, Gennady Ivanovich. I never saw it.” (lie)&quot;&gt;&gt;&lt;&lt;run setup.addExposure(State.variables, 1)&gt;&gt;&lt;&lt;set $flags.liedToRudin to true&gt;&gt;&lt;&lt;goto &quot;P_Evening&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“I saw the routing slip. Nothing more.” (admit it)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;rudin&quot;, 1); setup.addPull(State.variables, &quot;loyalty&quot;, 1)&gt;&gt;&lt;&lt;set $flags.toldRudin to true&gt;&gt;&lt;&lt;goto &quot;P_Evening&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;“What&#39;s in it, if I may ask?” (ask)&quot;&gt;&gt;&lt;&lt;run setup.adjustTrust(State.variables, &quot;rudin&quot;, -1); setup.addPull(State.variables, &quot;reform&quot;, 1); setup.addExposure(State.variables, 1)&gt;&gt;&lt;&lt;set $flags.askedRudin to true&gt;&gt;&lt;&lt;goto &quot;P_Evening&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="48" name="P_Evening" tags="scene" position="975,600" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
+&lt;/div&gt;&lt;/div&gt;</tw-passagedata><tw-passagedata pid="50" name="P_Evening" tags="scene" position="1225,600" size="100,100">&lt;div class=&quot;scene-body&quot;&gt;
 &lt;p class=&quot;lead&quot;&gt;Home · Kutuzovsky Prospekt · evening&lt;/p&gt;
 
 &lt;&lt;if $flags.liedToRudin&gt;&gt;Rudin said only &quot;Good,&quot; and hung up. You keep hearing the word on the Metro home.&lt;&lt;elseif $flags.toldRudin&gt;&gt;Rudin thanked you warmly, like an uncle, and told you to forget about it. You find that you can&#39;t.&lt;&lt;else&gt;&gt;Rudin was quiet for a long moment. Then: &quot;Curiosity, Andrei Nikolaevich, is a young man&#39;s habit.&quot; He hung up.&lt;&lt;/if&gt;&gt;
@@ -3599,14 +3749,14 @@ At home your wife is watching the news with the sound low. Your daughter is at t
 You go to bed early. The week passes. Nothing happens, and then the weekend passes too.
 
 &lt;div class=&quot;continue&quot;&gt;&lt;&lt;link &quot;Monday, 19 August →&quot;&gt;&gt;&lt;&lt;set $act to &quot;act1&quot;&gt;&gt;&lt;&lt;set $date to &quot;19 АВГ 1991&quot;&gt;&gt;&lt;&lt;set $time to &quot;06:00&quot;&gt;&gt;&lt;&lt;goto &quot;Act1_Bulletin&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="49" name="StoryInit" tags="" position="1100,600" size="100,100">&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;</tw-passagedata><tw-passagedata pid="50" name="StoryInterface" tags="" position="1225,600" size="100,100">&lt;a class=&quot;skip-link&quot; href=&quot;#passages&quot;&gt;Skip to story&lt;/a&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="51" name="StoryInit" tags="" position="100,725" size="100,100">&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;</tw-passagedata><tw-passagedata pid="52" name="StoryInterface" tags="" position="225,725" size="100,100">&lt;a class=&quot;skip-link&quot; href=&quot;#passages&quot;&gt;Skip to story&lt;/a&gt;
 &lt;div id=&quot;desk&quot;&gt;
 	&lt;header id=&quot;desk-header&quot; data-passage=&quot;PanelCalendar&quot;&gt;&lt;/header&gt;
 	&lt;aside id=&quot;tray&quot; aria-label=&quot;In-tray and kept files&quot; data-passage=&quot;PanelTray&quot;&gt;&lt;/aside&gt;
 	&lt;main id=&quot;passages&quot; tabindex=&quot;-1&quot;&gt;&lt;/main&gt;
 	&lt;aside id=&quot;instruments&quot; aria-label=&quot;Telephone and registry terminal&quot; data-passage=&quot;PanelPhone&quot;&gt;&lt;/aside&gt;
 	&lt;nav id=&quot;desk-bar&quot; aria-label=&quot;Desk tools&quot; data-passage=&quot;PanelBar&quot;&gt;&lt;/nav&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="51" name="Briefing" tags="briefing nobr" position="100,725" size="100,100">&lt;div class=&quot;doc briefing&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="53" name="Briefing" tags="briefing nobr" position="350,725" size="100,100">&lt;div class=&quot;doc briefing&quot;&gt;
 &lt;span class=&quot;stamp stamp--violet&quot; lang=&quot;ru&quot;&gt;ЛИЧНОЕ ДЕЛО&lt;/span&gt;
 &lt;div class=&quot;doc-header&quot;&gt;&lt;span class=&quot;doc-org&quot; lang=&quot;ru&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;doc-sub&quot;&gt;Personnel file · staff card&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;routing-slip&quot;&gt;&lt;table&gt;
@@ -3624,7 +3774,7 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 &lt;div class=&quot;choices briefing-actions&quot;&gt;&lt;&lt;link &quot;Read the desk instructions (how to play)&quot;&gt;&gt;&lt;&lt;run setup.openManual()&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;Report for duty →&quot; &quot;Prologue_Bulletin&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
 &lt;div class=&quot;doc-footer&quot;&gt;&lt;em&gt;Fictional personnel file created for this game.&lt;/em&gt; Volkov and his colleagues are invented; the events of August 1991 are real.&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="52" name="HowToPlay" tags="manual nobr" position="225,725" size="100,100">&lt;div class=&quot;manual&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="54" name="HowToPlay" tags="manual nobr" position="475,725" size="100,100">&lt;div class=&quot;manual&quot;&gt;
 &lt;p class=&quot;manual-lede&quot;&gt;You are Andrei Volkov, a records officer at the Communist Party&#39;s headquarters in Moscow, August 1991. Read the documents that reach you, find what does not add up, and decide what to do about it. &lt;strong&gt;No Russian is needed:&lt;/strong&gt; every Russian word is translated.&lt;/p&gt;
 
 &lt;h3&gt;&lt;span lang=&quot;ru&quot;&gt;Стол&lt;/span&gt; · The desk&lt;/h3&gt;
@@ -3657,20 +3807,20 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 
 &lt;h3&gt;&lt;span lang=&quot;ru&quot;&gt;Решения&lt;/span&gt; · Decisions&lt;/h3&gt;
 &lt;p&gt;Choices appear as boxed lines under the text; the note in brackets, such as “(press him)”, tells you how Volkov will say it. A choice cannot be taken back: the browser&#39;s Back button does not undo it. What you say and do changes whom you can trust, how much attention you draw, and which ending you reach. There is no single right path.&lt;/p&gt;
-&lt;p class=&quot;manual-note&quot;&gt;This is a prototype: three routes can be played to their endings; endings still in development are clearly marked.&lt;/p&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="53" name="PanelCalendar" tags="panel nobr" position="350,725" size="100,100">&lt;div class=&quot;calendar&quot; aria-label=&quot;Date&quot;&gt;&lt;span class=&quot;cal-month&quot; lang=&quot;ru&quot;&gt;$date&lt;/span&gt;&lt;/div&gt;
+&lt;p class=&quot;manual-note&quot;&gt;The story has four endings. Which one you reach depends on your decisions.&lt;/p&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="55" name="PanelCalendar" tags="panel nobr" position="600,725" size="100,100">&lt;div class=&quot;calendar&quot; aria-label=&quot;Date&quot;&gt;&lt;span class=&quot;cal-month&quot; lang=&quot;ru&quot;&gt;$date&lt;/span&gt;&lt;/div&gt;
 &lt;div class=&quot;org&quot;&gt;&lt;span class=&quot;org-ru&quot; lang=&quot;ru&quot;&gt;ЦК КПСС · Общий отдел&lt;/span&gt;&lt;span class=&quot;org-en&quot;&gt;CPSU Central Committee · General Department&lt;/span&gt;&lt;/div&gt;
-&lt;div class=&quot;clock&quot; aria-label=&quot;Time&quot;&gt;$time&lt;/div&gt;</tw-passagedata><tw-passagedata pid="54" name="PanelTray" tags="panel nobr" position="475,725" size="100,100">&lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Входящие&lt;/span&gt; In-tray&lt;/h2&gt;
+&lt;div class=&quot;clock&quot; aria-label=&quot;Time&quot;&gt;$time&lt;/div&gt;</tw-passagedata><tw-passagedata pid="56" name="PanelTray" tags="panel nobr" position="725,725" size="100,100">&lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Входящие&lt;/span&gt; In-tray&lt;/h2&gt;
 &lt;&lt;if $tray.length is 0&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Empty.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;tray-list&quot;&gt;&lt;&lt;for _id range $tray&gt;&gt;&lt;&lt;capture _id&gt;&gt;&lt;li class=&quot;tray-item&quot; @data-class=&quot;setup.documents[_id].classification&quot;&gt;&lt;&lt;link setup.documents[_id].title setup.documents[_id].passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if $docs[_id] and $docs[_id].seen&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;read&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;
 &lt;h2 class=&quot;panel-title&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Ящик стола&lt;/span&gt; Desk drawer&lt;/h2&gt;
-&lt;&lt;if $kept.length is 0&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Nothing kept.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;tray-list kept&quot;&gt;&lt;&lt;for _id range $kept&gt;&gt;&lt;&lt;capture _id&gt;&gt;&lt;li class=&quot;tray-item&quot; @data-class=&quot;setup.documents[_id].classification&quot;&gt;&lt;&lt;link setup.documents[_id].title setup.documents[_id].passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if _id is &quot;d4&quot; and setup.packetHeld(State.variables) is &quot;original&quot; and setup.packet(State.variables).copy is &quot;concealed&quot;&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;original and carbon copy&lt;/span&gt;&lt;&lt;elseif $docs[_id] and $docs[_id].copied&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;carbon copy&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="55" name="PanelPhone" tags="panel nobr" position="600,725" size="100,100">&lt;div @class=&quot;&#39;phone&#39; + ($phone ? &#39; ringing&#39; : &#39;&#39;)&quot;&gt;
+&lt;&lt;if $kept.length is 0&gt;&gt;&lt;p class=&quot;panel-empty&quot;&gt;Nothing kept.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;tray-list kept&quot;&gt;&lt;&lt;for _id range $kept&gt;&gt;&lt;&lt;capture _id&gt;&gt;&lt;li class=&quot;tray-item&quot; @data-class=&quot;setup.documents[_id].classification&quot;&gt;&lt;&lt;link setup.documents[_id].title setup.documents[_id].passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;if _id is &quot;d4&quot; and setup.packetHeld(State.variables) is &quot;original&quot; and setup.packet(State.variables).copy is &quot;concealed&quot;&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;original and carbon copy&lt;/span&gt;&lt;&lt;elseif $docs[_id] and $docs[_id].copied&gt;&gt;&lt;span class=&quot;tray-seen&quot;&gt;carbon copy&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="57" name="PanelPhone" tags="panel nobr" position="850,725" size="100,100">&lt;div @class=&quot;&#39;phone&#39; + ($phone ? &#39; ringing&#39; : &#39;&#39;)&quot;&gt;
 &lt;svg class=&quot;phone-svg&quot; viewBox=&quot;0 0 120 90&quot; aria-hidden=&quot;true&quot;&gt;&lt;path class=&quot;ph-handset&quot; d=&quot;M10 22c0-8 16-14 50-14s50 6 50 14l-4 10c-1 3-4 4-7 3l-14-4c-3-1-4-3-4-6v-5c-14-3-28-3-42 0v5c0 3-1 5-4 6l-14 4c-3 1-6 0-7-3z&quot;/&gt;&lt;path class=&quot;ph-body&quot; d=&quot;M24 44c4-6 14-8 36-8s32 2 36 8l14 34c1 4-1 7-5 7H15c-4 0-6-3-5-7z&quot;/&gt;&lt;circle class=&quot;ph-dial&quot; cx=&quot;60&quot; cy=&quot;62&quot; r=&quot;17&quot;/&gt;&lt;circle class=&quot;ph-hub&quot; cx=&quot;60&quot; cy=&quot;62&quot; r=&quot;6&quot;/&gt;&lt;/svg&gt;
 &lt;&lt;if $phone&gt;&gt;&lt;p class=&quot;phone-label&quot;&gt;☎ &lt;&lt;print $phone.from&gt;&gt;&lt;/p&gt;&lt;&lt;link &quot;Answer the phone&quot; $phone.passage&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;&lt;else&gt;&gt;&lt;p class=&quot;phone-label&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Вертушка&lt;/span&gt; · silent&lt;/p&gt;&lt;&lt;/if&gt;&gt;
 &lt;/div&gt;
 &lt;div class=&quot;terminal-card&quot;&gt;
 &lt;div class=&quot;term-screen&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;ЕС-1841&lt;/span&gt;&lt;span class=&quot;term-cursor&quot;&gt;█&lt;/span&gt;&lt;/div&gt;
 [[Registry terminal|Terminal]]
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="56" name="PanelBar" tags="panel nobr" position="725,725" size="100,100">&lt;ul class=&quot;bar-list&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="58" name="PanelBar" tags="panel nobr" position="975,725" size="100,100">&lt;ul class=&quot;bar-list&quot;&gt;
 &lt;li&gt;&lt;&lt;link &quot;How to play&quot;&gt;&gt;&lt;&lt;run setup.openManual()&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/li&gt;
 &lt;li&gt;[[Notebook|Notebook]]&lt;/li&gt;
 &lt;li&gt;[[Dictionary|Dictionary]]&lt;/li&gt;
@@ -3679,34 +3829,23 @@ You go to bed early. The week passes. Nothing happens, and then the weekend pass
 &lt;li&gt;[[About|About]]&lt;/li&gt;
 &lt;li&gt;[[Bibliography|Bibliography]]&lt;/li&gt;
 &lt;li&gt;[[Title|Start]]&lt;/li&gt;
-&lt;/ul&gt;</tw-passagedata><tw-passagedata pid="57" name="Notebook" tags="side nobr" position="850,725" size="100,100">&lt;div class=&quot;sheet notebook&quot;&gt;
+&lt;/ul&gt;</tw-passagedata><tw-passagedata pid="59" name="Notebook" tags="side nobr" position="1100,725" size="100,100">&lt;div class=&quot;sheet notebook&quot;&gt;
 &lt;h1&gt;&lt;span lang=&quot;ru&quot;&gt;Блокнот&lt;/span&gt; · Notebook&lt;/h1&gt;
 &lt;p class=&quot;state-of-mind&quot;&gt;&lt;&lt;print setup.stateOfMind(State.variables)&gt;&gt;&lt;/p&gt;
 &lt;&lt;set _people to setup.peopleNotes(State.variables)&gt;&gt;&lt;&lt;if _people.length gt 0&gt;&gt;&lt;h2 class=&quot;notebook-head&quot;&gt;People&lt;/h2&gt;&lt;ul class=&quot;people-notes&quot;&gt;&lt;&lt;for _line range _people&gt;&gt;&lt;li&gt;&lt;&lt;print _line&gt;&gt;&lt;/li&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;h2 class=&quot;notebook-head&quot;&gt;Key phrases&lt;/h2&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;if $clues.length is 0&gt;&gt;&lt;p&gt;No notes yet. Click underlined key phrases in documents to record them here.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ol class=&quot;clue-list&quot;&gt;&lt;&lt;for _c range $clues&gt;&gt;&lt;li&gt;&lt;&lt;print setup.clues[_c].label&gt;&gt; &lt;span class=&quot;clue-key&quot;&gt;registry key: &lt;code&gt;&lt;&lt;print setup.clues[_c].registryKey&gt;&gt;&lt;/code&gt;&lt;/span&gt;&lt;/li&gt;&lt;&lt;/for&gt;&gt;&lt;/ol&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;returnlink&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="58" name="Dictionary" tags="side nobr" position="975,725" size="100,100">&lt;div class=&quot;sheet dictionary&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="60" name="Dictionary" tags="side nobr" position="1225,725" size="100,100">&lt;div class=&quot;sheet dictionary&quot;&gt;
 &lt;h1&gt;&lt;span lang=&quot;ru&quot;&gt;Словарь&lt;/span&gt; · Dictionary&lt;/h1&gt;
 &lt;p&gt;Russian words you have met so far. Hover or tap any dotted word in the game to see its meaning.&lt;/p&gt;
 &lt;&lt;if $glossary.length is 0&gt;&gt;&lt;p&gt;No words yet.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;dl class=&quot;dict&quot;&gt;&lt;&lt;for _g range setup.sortedGlossary(State.variables)&gt;&gt;&lt;dt lang=&quot;ru&quot;&gt;&lt;&lt;print setup.glossary[_g].ru&gt;&gt;&lt;/dt&gt;&lt;dd&gt;&lt;em&gt;&lt;&lt;print setup.glossary[_g].translit&gt;&gt;&lt;/em&gt; — &lt;&lt;print setup.glossary[_g].en&gt;&gt;&lt;/dd&gt;&lt;&lt;/for&gt;&gt;&lt;/dl&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;returnlink&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="59" name="NotesIndex" tags="side nobr" position="1100,725" size="100,100">&lt;div class=&quot;sheet notes-index&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="61" name="NotesIndex" tags="side nobr" position="100,850" size="100,100">&lt;div class=&quot;sheet notes-index&quot;&gt;
 &lt;h1&gt;&lt;span lang=&quot;ru&quot;&gt;Исторические справки&lt;/span&gt; · Historical notes&lt;/h1&gt;
 &lt;p&gt;Notes you have opened. Everything marked with the red stamp is documented history; everything else in the game is fiction.&lt;/p&gt;
 &lt;&lt;if $notesSeen.length is 0&gt;&gt;&lt;p&gt;No notes opened yet.&lt;/p&gt;&lt;&lt;else&gt;&gt;&lt;ul class=&quot;notes-list&quot;&gt;&lt;&lt;for _n range $notesSeen&gt;&gt;&lt;&lt;capture _n&gt;&gt;&lt;li&gt;&lt;&lt;link setup.plainTitle(_n)&gt;&gt;&lt;&lt;run setup.openNote(_n)&gt;&gt;&lt;&lt;/link&gt;&gt; &lt;span class=&quot;note-date-inline&quot;&gt;&lt;&lt;print setup.notes[_n].date&gt;&gt;&lt;/span&gt;&lt;/li&gt;&lt;&lt;/capture&gt;&gt;&lt;&lt;/for&gt;&gt;&lt;/ul&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;returnlink&gt;&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="60" name="Stub_Scapegoat" tags="stub" position="1225,725" size="100,100">&lt;div class=&quot;stub-card&quot;&gt;
-&lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Козёл отпущения&lt;/span&gt;
-&lt;h1&gt;The Scapegoat&lt;/h1&gt;
-&lt;span class=&quot;stub-flag&quot;&gt;Branch in development · final version&lt;/span&gt;
-
-Too many small risks added up: the questions, the calls, the copies, the trust placed in the wrong people. In this ending Volkov is named in the investigation of the coup&#39;s organisers. It explores what happens to &lt;strong&gt;individuals when authoritarian structures collapse&lt;/strong&gt;: relatively innocent intentions, real consequences.
-
-This branch is in development for the final version of the game. To reach &lt;em&gt;The Survivor&lt;/em&gt;, &lt;em&gt;The Witness&lt;/em&gt; or &lt;em&gt;The Loyalist&lt;/em&gt;, play again and take fewer risks.
-
-&lt;div class=&quot;choices&quot;&gt;[[Title screen|Start]]
-&lt;&lt;link &quot;Start a new game&quot;&gt;&gt;&lt;&lt;run Object.assign(State.variables, setup.newGame())&gt;&gt;&lt;&lt;goto &quot;Briefing&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="61" name="Ending_Unresolved" tags="error" position="100,850" size="100,100">&lt;div class=&quot;stub-card&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="62" name="Ending_Unresolved" tags="error" position="225,850" size="100,100">&lt;div class=&quot;stub-card&quot;&gt;
 &lt;span class=&quot;ru-name&quot; lang=&quot;ru&quot;&gt;Ошибка в деле&lt;/span&gt;
 &lt;h1&gt;The file does not add up&lt;/h1&gt;
 &lt;span class=&quot;stub-flag&quot;&gt;Saved game inconsistent&lt;/span&gt;
@@ -3716,7 +3855,7 @@ This game&#39;s record of what happened to Packet 7/С does not match any decisi
 &lt;div class=&quot;choices&quot;&gt;&lt;&lt;link &quot;Return to Rudin&#39;s order and decide again&quot;&gt;&gt;&lt;&lt;goto &quot;A3_Order&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;link &quot;Load a saved game&quot;&gt;&gt;&lt;&lt;run UI.saves()&gt;&gt;&lt;&lt;/link&gt;&gt;
 [[Title screen|Start]]&lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="62" name="Terminal" tags="terminal side nobr" position="225,850" size="100,100">&lt;div class=&quot;term-wrap&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="63" name="Terminal" tags="terminal side nobr" position="350,850" size="100,100">&lt;div class=&quot;term-wrap&quot;&gt;
 &lt;div class=&quot;term-bezel&quot;&gt;&lt;div class=&quot;term-crt&quot;&gt;
 &lt;div class=&quot;term-boot&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;ЕС-1841 · АСУ «ДЕЛОПРОИЗВОДСТВО» · ЦК КПСС&lt;/span&gt;&lt;br&gt;registry control system · General Department · terminal 3&lt;/div&gt;
 &lt;div class=&quot;term-help&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;ВВЕДИТЕ: ПОИСК &amp;lt;номер | ключ&amp;gt;&lt;/span&gt; — enter a registration number or key&lt;/div&gt;
@@ -3730,7 +3869,7 @@ This game&#39;s record of what happened to Packet 7/С does not match any decisi
 &lt;&lt;returnlink&gt;&gt;
 &lt;span class=&quot;term-note&quot;&gt;&lt;&lt;note &quot;office-computers&quot;&gt;&gt;&lt;/span&gt;
 &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="63" name="Start" tags="title nobr" position="350,850" size="100,100">&lt;div class=&quot;title-screen&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="64" name="Start" tags="title nobr" position="475,850" size="100,100">&lt;div class=&quot;title-screen&quot;&gt;
 &lt;div class=&quot;title-star&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
 &lt;p class=&quot;title-kicker&quot;&gt;&lt;span lang=&quot;ru&quot;&gt;Совершенно секретно&lt;/span&gt; · Top secret&lt;/p&gt;
 &lt;h1 class=&quot;title-main&quot;&gt;&lt;span class=&quot;title-ru&quot; lang=&quot;ru&quot;&gt;Кремлёвские досье&lt;/span&gt;&lt;span class=&quot;title-en&quot;&gt;The Kremlin Files&lt;/span&gt;&lt;/h1&gt;
@@ -3743,7 +3882,7 @@ This game&#39;s record of what happened to Packet 7/С does not match any decisi
 [[Bibliography|Bibliography]]
 &lt;/div&gt;
 &lt;p class=&quot;fiction-notice&quot;&gt;Andrei Volkov, his colleagues, and the files he investigates are fictional. The events of August 1991 are real: anything stamped &lt;span class=&quot;stamp-inline&quot; lang=&quot;ru&quot;&gt;ИСТОРИЧЕСКАЯ СПРАВКА&lt;/span&gt; opens a historical note with its sources.&lt;/p&gt;
-&lt;p class=&quot;title-credit&quot;&gt;A Digital Humanities project · University of Tennessee · Prototype, November 2026&lt;/p&gt;
+&lt;p class=&quot;title-credit&quot;&gt;A Digital Humanities project · University of Tennessee · Final-development version, December 2026&lt;/p&gt;
 &lt;/div&gt;</tw-passagedata></tw-storydata>
 	<script id="script-sugarcube" type="text/javascript">
 	/*! SugarCube JS */

@@ -133,18 +133,14 @@ test('every document has a passage tagged document', () => {
   }
 });
 
-test('the unfinished ending is a stub; the Survivor, Witness and Loyalist endings are complete', () => {
-  for (const name of ['Stub_Scapegoat']) {
-    const p = passages.get(name);
-    assert.ok(p && p.tags.includes('stub'), `${name} must exist as a stub`);
-    assert.match(p.text, /in development/i);
-  }
-  for (const name of ['Epilogue_Survivor', 'Epilogue_Witness', 'Epilogue_Loyalist']) {
+test('all four endings are complete; no placeholder cards remain', () => {
+  for (const name of ['Epilogue_Survivor', 'Epilogue_Witness', 'Epilogue_Loyalist', 'Scapegoat_Questioning', 'Epilogue_Scapegoat']) {
     const s = passages.get(name);
-    assert.ok(s && s.tags.includes('ending'), `${name} is a complete ending`);
-    assert.doesNotMatch(s.text, /stub-flag|Branch in development/);
+    assert.ok(s && s.tags.includes('ending'), `${name} is a complete ending passage`);
+    assert.doesNotMatch(s.text, /stub-flag|Branch in development|in development/);
   }
-  assert.ok(!passages.has('Stub_Witness') && !passages.has('Stub_Loyalist'), 'the Witness and Loyalist placeholder cards are gone');
+  assert.deepEqual([...passages.values()].filter((p) => p.tags.includes('stub')).map((p) => p.name), [], 'no stub cards');
+  for (const name of ['Stub_Witness', 'Stub_Loyalist', 'Stub_Scapegoat']) assert.ok(!passages.has(name), `${name} is gone`);
 });
 
 test('macro expressions use backticks, not bare parentheses (SugarCube 2.30)', () => {
@@ -291,8 +287,10 @@ test('every <<unavailable>> reason has explanation text', () => {
 });
 
 test('the Scapegoat card does not show exposure numbers', () => {
-  const card = passages.get('Stub_Scapegoat').text;
-  assert.doesNotMatch(card, /\$exposure|EXPOSURE_THRESHOLD|threshold/i);
+  for (const name of ['Scapegoat_Questioning', 'Epilogue_Scapegoat']) {
+    const card = passages.get(name).text;
+    assert.doesNotMatch(card, /\$exposure|EXPOSURE_THRESHOLD|threshold|exposure/i);
+  }
 });
 
 test('the invalid-state page offers a way back', () => {

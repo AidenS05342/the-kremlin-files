@@ -25,13 +25,13 @@
 	setup.PACKET_ORIGINAL = ['tray', 'registry', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
 	setup.PACKET_COPY = ['none', 'concealed', 'surrendered', 'destroyed', 'disclosed'];
 
-	/* Ending id → passage. The Scapegoat is a placeholder card until its narrative
-	   phase. */
+	/* Ending id → the ending's first passage. The Scapegoat ending is a short sequence:
+	   Scapegoat_Questioning (September 1991), then Epilogue_Scapegoat (December). */
 	setup.ENDINGS = {
 		survivor: 'Epilogue_Survivor',
 		witness: 'Epilogue_Witness',
 		loyalist: 'Epilogue_Loyalist',
-		scapegoat: 'Stub_Scapegoat'
+		scapegoat: 'Scapegoat_Questioning'
 	};
 
 	function removeFrom(list, id) {
@@ -285,16 +285,16 @@
 		pressArranged: 'Act II: arranged to give the packet to Markova (Witness route; Act III call and Witness epilogue)',
 		a2Intercept: 'internal: intercept delivered once',
 		aideContact: 'Act II: told Sergei he will bring something (Survivor epilogue)',
-		aideRefused: 'Act II: hung up on Sergei (future)',
+		aideRefused: 'Act II: hung up on Sergei (Scapegoat: not on the list of those who helped)',
 		finalDecision: 'Act III: final decision (ending: kept | disclosed | destroyed | surrendered)',
-		rudinSigned: 'Act I: Rudin signed Volkov\'s request for the restricted card (future: Rudin knows he read it)',
-		signedForPacket: 'Act I: Volkov signed for the card under his own name (+1 exposure; future: the investigators\' register)',
+		rudinSigned: 'Act I: Rudin signed Volkov\'s request for the restricted card (A2_Rudin; Scapegoat file)',
+		signedForPacket: 'Act I: Volkov signed for the card under his own name (+1 exposure; Scapegoat file: the restricted register)',
 		markovaViaBelova: 'Act II: Belova put Volkov back in touch with Markova (Witness circumstances)',
 		askedWhoWrote: 'Act III: asked Rudin who wrote the list (reform opportunity; Witness circumstances)',
 		handedPersonally: 'Act III: carried the packet to Rudin in person (loyalty opportunity; Loyalist circumstances)',
 		serviceGate: 'Act III: left by the service gate with the packet (survival opportunity)',
 		rudinProtected: 'Act III: Rudin kept Volkov\'s name off his list (Loyalist circumstances)',
-		rudinNamedYou: 'Act III: Rudin wrote Volkov\'s name down (future: Scapegoat circumstances)',
+		rudinNamedYou: 'Act III: Rudin wrote Volkov\'s name down (Scapegoat file: Rudin\'s notebook)',
 		markovaProtects: 'Act III: Markova trusted Volkov enough to protect her source (Witness circumstances)',
 		witnessMotive: 'Act II: what Volkov told Markova about why (reform | loyalty | survival | silent; Witness epilogue)',
 		showedMarkova: 'Act II: opened the briefcase for Markova on the boulevard (+1 Markova, +1 exposure; Witness epilogue)',
@@ -308,6 +308,7 @@
 		fedIndex: 'Act III: fed the card index to the shredder as ordered (-1 Zaitsev; Loyalist epilogue)',
 		signedAct: 'Act III: signed Rudin\'s record of destruction as witness (+1 Rudin, +1 exposure; Loyalist epilogue)',
 		shreddedOriginal: 'Act III: Volkov fed the original packet into the shredder with his own hands (Loyalist epilogue)',
-		refusedAct: 'Act III: refused to sign Rudin\'s record of destruction (-1 Rudin; Loyalist epilogue)'
+		refusedAct: 'Act III: refused to sign Rudin\'s record of destruction (-1 Rudin; Loyalist epilogue)',
+		scapegoatAnswer: 'Scapegoat ending: how Volkov answered the investigator (account | minimal | instructions | question; narrative only)'
 	};
 }());

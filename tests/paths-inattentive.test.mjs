@@ -29,7 +29,7 @@ test('a player whom nobody trusts can still finish the story', () => {
   const alone = ends.filter((e) => e.v.trust.zaitsev <= 0 && e.v.trust.rudin <= 0 && e.v.trust.belova <= 0);
   assert.ok(alone.length > 0);
   assert.ok(alone.every((e) => e.v.flags.signedForPacket), 'with no one to help, he signs for it himself');
-  assert.ok(alone.some((e) => e.passage !== 'Stub_Scapegoat'), 'and can still avoid the Scapegoat');
+  assert.ok(alone.some((e) => e.passage !== 'Scapegoat_Questioning'), 'and can still avoid the Scapegoat');
 });
 
 test('without clues or the terminal, the Witness can still be reached by either contact', () => {
@@ -40,4 +40,20 @@ test('without clues or the terminal, the Witness can still be reached by either 
 test('without clues or the terminal, the Loyalist is reached by surrender and by shredding', () => {
   const l = ends.filter((e) => e.passage === 'Epilogue_Loyalist');
   assert.ok(l.some((e) => e.v.flags.finalDecision === 'surrendered') && l.some((e) => e.v.flags.finalDecision === 'destroyed'));
+});
+
+test('without clues or the terminal, every reachable Scapegoat variation plays through to the epilogue', () => {
+  const variants = new Map();
+  for (const e of ends.filter((x) => x.passage === setup.ENDINGS.scapegoat)) variants.set(setup.scapegoatCircumstances(e.v).join('|'), e.v);
+  assert.ok(variants.size > 50);
+  for (const v of variants.values()) {
+    const live = structuredClone(v);
+    const { choices } = sim.view(setup.ENDINGS.scapegoat, live);
+    assert.equal(choices.length, 4);
+    for (const c of choices) {
+      const [name, w] = sim.take(c, structuredClone(live));
+      assert.equal(name, 'Epilogue_Scapegoat');
+      assert.doesNotMatch(sim.render(name, w), /undefined|NaN/);
+    }
+  }
 });

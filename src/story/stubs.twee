@@ -1,18 +1,3 @@
-:: Stub_Scapegoat [stub]
-<div class="stub-card">
-<span class="ru-name" lang="ru">Козёл отпущения</span>
-<h1>The Scapegoat</h1>
-<span class="stub-flag">Branch in development · final version</span>
-
-Too many small risks added up: the questions, the calls, the copies, the trust placed in the wrong people. In this ending Volkov is named in the investigation of the coup's organisers. It explores what happens to <strong>individuals when authoritarian structures collapse</strong>: relatively innocent intentions, real consequences.
-
-This branch is in development for the final version of the game. To reach <em>The Survivor</em>, <em>The Witness</em> or <em>The Loyalist</em>, play again and take fewer risks.
-
-<div class="choices">[[Title screen|Start]]
-<<link "Start a new game">><<run Object.assign(State.variables, setup.newGame())>><<goto "Briefing">><</link>></div>
-</div>
-
-
 :: Ending_Unresolved [error]
 <div class="stub-card">
 <span class="ru-name" lang="ru">Ошибка в деле</span>

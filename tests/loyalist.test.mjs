@@ -54,7 +54,7 @@ function actThree(v, final = /shredder|Do as you are told/, index = /other end|F
   }
   assert.equal(n, 'A3_Exit');
   const exit = sim.render(n, w);
-  [n, w] = go(n, w, /December 1991|Continue/);
+  [n, w] = go(n, w, /December 1991|September 1991/);
   return { name: n, v: w, exit };
 }
 
@@ -291,7 +291,7 @@ test('the Loyalist route can still end as the Scapegoat', () => {
   const v = friday({ copy: true, trust: -2 }); setup.answerRudin(v, 'copy');
   v.exposure = 4; // Rudin neither protects nor names him; signing the record is the last risk
   const r = actThree(v, /to the shredder/, undefined, /Sign as witness/);
-  assert.equal(r.name, 'Stub_Scapegoat');
+  assert.equal(r.name, 'Scapegoat_Questioning');
   assert.match(r.exit, /Then he looks at a list/);
 });
 

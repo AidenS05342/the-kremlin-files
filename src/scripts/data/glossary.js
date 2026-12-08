@@ -43,6 +43,8 @@
 		'podlinnik':         { ru: 'подлинник', translit: 'podlinnik', en: 'the original (of a document)' },
 		'istochnik':         { ru: 'источник', translit: 'istochnik', en: 'source (of information)' },
 		'akt':               { ru: 'акт', translit: 'akt', en: 'formal record, certificate (e.g. of documents destroyed)' },
-		'partbilet':         { ru: 'партбилет', translit: 'partbilet', en: 'Party membership card' }
+		'partbilet':         { ru: 'партбилет', translit: 'partbilet', en: 'Party membership card' },
+		'sledovatel':        { ru: 'следователь', translit: 'sledovatel', en: 'investigator (who questions witnesses)' },
+		'protokol':          { ru: 'протокол', translit: 'protokol', en: 'formal record of an interview' }
 	};
 }());

@@ -23,7 +23,7 @@ This evening you watch on television as Gorbachev resigns. Shortly afterwards th
 <div class="concept-box"><h2>What this ending shows</h2>
 <p><strong>Democratization and the transfer of legitimacy.</strong> In August 1991 authority moved, within days, away from the Party's institutions and towards those that claimed to answer to the public: a Russian president elected that June, <<note "yeltsin-tank">> and a press that kept printing after it was banned. <<note "press-suspended">> Volkov's disclosure belongs to that shift: a secret of the old order becomes a matter for public judgement.</p>
 <p><strong>Disclosure is not accountability.</strong> Making wrongdoing known does not decide who answers for it. In this game the file reaches the public and changes less than Volkov hoped: it costs him his career, and it is overtaken by larger events.</p>
-<p>The Witness is one of four endings. <em>The Scapegoat</em> is in development for the final version.</p></div>
+<p>The Witness is one of four endings, each of which can be reached from more than one route.</p></div>
 
 <div class="choices">[[About this project|About]]
 <<link "Play again from the beginning">><<run Object.assign(State.variables, setup.newGame())>><<goto "Start">><</link>></div>
